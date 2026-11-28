@@ -132,7 +132,14 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       val expected =
         Validated.valid(
-          (true, BracesStyle.Allman, BracePolicy.Keep, BracePolicy.ForceBraces, BracePolicy.Keep, SemicolonPolicy.Keep),
+          (
+            true,
+            BracesStyle.Allman,
+            BracePolicy.ForceBraces,
+            BracePolicy.ForceBraces,
+            BracePolicy.Keep,
+            SemicolonPolicy.Keep,
+          ),
         )
 
       val actual =

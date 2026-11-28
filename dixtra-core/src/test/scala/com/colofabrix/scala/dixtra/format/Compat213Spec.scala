@@ -62,7 +62,7 @@ class Compat213Spec extends AnyWordSpec with Matchers {
 
   "the compat213 setting" should {
 
-    "keep the Scala 2 form of every construct, forcing braces only on package and try" in {
+    "force the braces of every construct but the package clause" in {
       val config =
         Config
           .default
@@ -74,8 +74,8 @@ class Compat213Spec extends AnyWordSpec with Matchers {
           .values
           .map { construct =>
             val policy =
-              if construct == Construct.Package || construct == Construct.Try then BracePolicy.ForceBraces
-              else BracePolicy.Keep
+              if construct == Construct.Package then BracePolicy.Keep
+              else BracePolicy.ForceBraces
 
             construct -> policy
           }
@@ -113,7 +113,7 @@ class Compat213Spec extends AnyWordSpec with Matchers {
         (
           BracesStyle.Allman,
           ImportBraces.ForceBraces,
-          BracePolicy.Keep,
+          BracePolicy.ForceBraces,
           BracePolicy.Keep,
           SemicolonPolicy.Keep,
         )
@@ -163,9 +163,25 @@ class Compat213Spec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "give braces to the package clause" in {
+    "leave the package clause as written" in {
       val source   = "package a\n\nobject B {\n  val x = 1\n}\n"
-      val expected = "package a {\n\n  object B {\n    val x = 1\n  }\n\n}\n"
+      val expected = "package a\n\nobject B {\n  val x = 1\n}\n"
+      val actual   = formatted(source)
+
+      actual shouldBe expected
+    }
+
+    "give braces to a multi-statement body written without them" in {
+      val source   = "object A {\n  def f =\n    a()\n    b()\n}\n"
+      val expected = "object A {\n  def f = {\n    a()\n    b()\n  }\n}\n"
+      val actual   = formatted(source)
+
+      actual shouldBe expected
+    }
+
+    "write the parenthesized header of an if written with then" in {
+      val source   = "object A {\n  val x = if c then 1 else 2\n}\n"
+      val expected = "object A {\n  val x = if (c) 1 else 2\n}\n"
       val actual   = formatted(source)
 
       actual shouldBe expected

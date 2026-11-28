@@ -63,12 +63,13 @@ final case class Config(
         body = effectiveBody,
       )
 
-  // `keep` preserves the braces of the Scala 2 form of a construct; `package` and `try` are written without braces in
-  // that form, so `keep` would render them braceless, as Scala 3.
+  // A `package` clause stays as written: the header form is the Scala 2 form and needs no braces, so forcing them would
+  // add them wherever the author did not write them. Every other construct is forced into braces, which Scala 2.13
+  // needs for a multi-statement body and for the `then` and `do` forms it does not have.
   private def compatBracePolicy(construct: Construct): BracePolicy =
     construct match {
-      case Construct.Package | Construct.Try => BracePolicy.ForceBraces
-      case _                                 => BracePolicy.Keep
+      case Construct.Package => BracePolicy.Keep
+      case _                 => BracePolicy.ForceBraces
     }
 
 }
