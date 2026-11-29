@@ -75,6 +75,66 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
+  "selector-chain.known-namespaces" should {
+
+    val guessed = "def f =\n  com.colofabrix.scala.Files.exists(path)\n"
+    val deeper  = "def f =\n  com.colofabrix.scala.Files.exists(path).toString\n"
+
+    "keep the namespace of the longest pattern together, in place of the guess" in {
+      val input    = "def f =\n  com.colofabrix.scala.model.path\n"
+      val expected = "def f =\n  com.colofabrix\n    .scala\n    .model\n    .path\n"
+      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+    }
+
+    "replace the guess even when it keeps more together" in {
+      val input    = guessed
+      val expected = "def f =\n  com.colofabrix\n    .scala\n    .Files\n    .exists(path)\n"
+      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+    }
+
+    "keep the guess when no namespace matches" in {
+      val input    = guessed
+      val expected = "def f =\n  com.colofabrix.scala.Files.exists(path)\n"
+      input should formatTo(expected, knownNamespaces("org.example"))
+    }
+
+    "match one name with a star" in {
+      val input    = deeper
+      val expected = "def f =\n  com.colofabrix.scala\n    .Files\n    .exists(path)\n    .toString\n"
+      input should formatTo(expected, knownNamespaces("com.colofabrix.*"))
+    }
+
+    "match any number of names with a double star" in {
+      val input    = deeper
+      val expected = "def f =\n  com.colofabrix.scala\n    .Files\n    .exists(path)\n    .toString\n"
+      input should formatTo(expected, knownNamespaces("com.**.scala"))
+    }
+
+    "keep a capitalised namespace together" in {
+      val input = "def f =\n  Beesight.detection.core.SpeedClipper.clip(x).drain\n"
+      val expected =
+        "def f =\n  Beesight.detection\n    .core\n    .SpeedClipper\n    .clip(x)\n    .drain\n"
+      input should formatTo(expected, knownNamespaces("Beesight.detection"))
+    }
+
+    "not join a namespace the author broke inside" in {
+      val input    = "def f =\n  com\n    .colofabrix\n    .scala\n    .model\n"
+      val expected = input
+      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+    }
+
+    "break the namespace with always-break" in {
+      val input    = "def f =\n  com.colofabrix.scala.model\n"
+      val expected = "def f =\n  com\n    .colofabrix\n    .scala\n    .model\n"
+      val config =
+        withSelectorChain(
+          _.copy(knownNamespaces = List("com.colofabrix"), namespacePath = ChainHeadPolicy.AlwaysBreak),
+        )
+      input should formatTo(expected, config)
+    }
+
+  }
+
   "selector-chain.object-member" should {
 
     val oneLine  = "def f =\n  IO.pure(x).flatMap(f).map(g).void\n"
@@ -1479,6 +1539,9 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   private def receiverMinLength(n: Int): Config =
     withSelectorChain(_.copy(receiverMinLength = n))
+
+  private def knownNamespaces(namespaces: String*): Config =
+    withSelectorChain(_.copy(knownNamespaces = namespaces.toList))
 
   private def acrossComments(on: Boolean): Config =
     withAlignment(_.copy(acrossComments = on))

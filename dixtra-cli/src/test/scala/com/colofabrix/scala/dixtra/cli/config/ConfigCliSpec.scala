@@ -116,6 +116,19 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
+    "read the known namespaces of selector chains" in {
+      val settings = """selector-chain.known-namespaces = ["com.colofabrix", "com.**.scala"]"""
+
+      val expected = Validated.valid(List("com.colofabrix", "com.**.scala"))
+
+      val actual =
+        ConfigCli
+          .fromString(settings)
+          .map(_.selectorChain.knownNamespaces)
+
+      actual shouldBe expected
+    }
+
     "read compat213, enforcing the settings that keep the output valid Scala 2.13" in {
       val settings =
         """compat213 = true

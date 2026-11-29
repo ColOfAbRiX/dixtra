@@ -88,6 +88,7 @@ object Config {
         SelectorChainConfig(
           breakAtCount = 3,
           namespacePath = ChainHeadPolicy.Keep,
+          knownNamespaces = Nil,
           objectMember = ChainHeadPolicy.AlwaysBreak,
           receiverMinLength = 1,
           inlineChains = InlineChainPolicy.BreakAtCount,

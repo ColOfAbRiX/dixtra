@@ -206,17 +206,13 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
 
     ChainHead(path, objectMember || shortMember, if shortMember && !objectMember then 1 else 0)
 
-  // How many selections belong to a path that starts the chain: plain lowercase names up to and including the first
-  // capitalised one, as in `fs2.Stream`, `java.nio.file.Files` or `config.Defaults`. 0 when there is none, when it
-  // holds a comment, or when the author broke a line inside it and the policy is `keep` (then the whole chain breaks as
-  // usual).
+  // How many selections belong to a path that starts the chain: the leading names a known namespace covers
+  // (`selector-chain.known-namespaces`), else plain lowercase names up to and including the first capitalised one, as
+  // in `fs2.Stream`, `java.nio.file.Files` or `config.Defaults`. 0 when there is none, when it holds a comment, or when
+  // the author broke a line inside it and the policy is `keep` (then the whole chain breaks as usual).
   private def namespacePath(start: Term, selections: List[Term], policy: ChainHeadPolicy): Int =
-    // A plain lowercase root, kept where it is written.
-    def plainRoot(root: Term.Name): Boolean =
-      policy != ChainHeadPolicy.AlwaysBreak && root.value.headOption.exists(_.isLower) && !ctx.isParenthesized(root)
-
     start match {
-      case root: Term.Name if plainRoot(root) =>
+      case root: Term.Name if !ctx.isParenthesized(root) && policy != ChainHeadPolicy.AlwaysBreak =>
         val names =
           selections
             .map {
@@ -226,25 +222,33 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
             .takeWhile(_.isDefined)
             .flatten
 
-        val capital = names.indexWhere(_.headOption.exists(_.isUpper))
+        val known = NamespacePattern.covered(ctx.config.selectorChain.namespacePatterns, root.value :: names)
 
-        val end =
-          selections
-            .drop(capital)
-            .headOption
-            .map(_.pos.end)
-            .getOrElse(root.pos.end)
-
-        val broken     = ctx.slice(root.pos.start, end).contains('\n') && policy == ChainHeadPolicy.Keep
-        val noComments = ctx.commentsBetween(root.pos.start, end).isEmpty
-
-        if capital >= 0 && !broken && noComments then
-          capital + 1
-        else
-          0
+        known match {
+          case Some(count) =>
+            spanned(count - 1, root, selections, policy)
+          case None if root.value.headOption.exists(_.isLower) =>
+            val capital = names.indexWhere(_.headOption.exists(_.isUpper))
+            if capital >= 0 then spanned(capital + 1, root, selections, policy) else 0
+          case None =>
+            0
+        }
       case _ =>
         0
     }
+
+  // How many selections the path spans, or 0 when it spans none, when a comment sits inside it or when the author broke
+  // a line inside it and the policy is `keep`.
+  private def spanned(selected: Int, root: Term.Name, selections: List[Term], policy: ChainHeadPolicy): Int =
+    val last =
+      if selected >= 1 then selections.drop(selected - 1).headOption else None
+
+    val end = last.map(_.pos.end).getOrElse(root.pos.end)
+
+    val broken     = ctx.slice(root.pos.start, end).contains('\n') && policy == ChainHeadPolicy.Keep
+    val noComments = ctx.commentsBetween(root.pos.start, end).isEmpty
+
+    if selected >= 1 && !broken && noComments then selected else 0
 
   // Whether the first member of a capitalised name joins the chain's receiver: never with a comment before it, nor when
   // the author broke the line before its dot and the policy is `keep`.

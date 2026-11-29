@@ -29,6 +29,9 @@ enum ChainHeadPolicy(val key: String) {
  *                     it below `=` / `=>`.
  * @param namespacePath The lowercase names of a chain up to and including the first capitalised one
  *                      (`java.nio.file.Files`).
+ * @param knownNamespaces The namespaces whose path starts a chain, whatever the case of their names, matched against
+ *                        the leading names of the chain: a segment matches itself, `*` matches one segment, `**` any
+ *                        number of them.
  * @param objectMember The first member selected on a capitalised name (`Files.exists`).
  * @param receiverMinLength A chain breaks after a receiver name at least this long; a shorter one keeps its first
  *                          selection on its line (`v.trim`), and that selection still counts towards `breakAtCount`.
@@ -39,12 +42,21 @@ enum ChainHeadPolicy(val key: String) {
 final case class SelectorChainConfig(
   breakAtCount: Int,
   namespacePath: ChainHeadPolicy,
+  knownNamespaces: List[String],
   objectMember: ChainHeadPolicy,
   receiverMinLength: Int,
   inlineChains: InlineChainPolicy,
   inFor: NestedChainPolicy,
   inCall: NestedChainPolicy,
-)
+) {
+
+  /**
+   * The [[knownNamespaces]], parsed.
+   */
+  lazy val namespacePatterns: List[NamespacePattern] =
+    knownNamespaces.map(NamespacePattern.parse)
+
+}
 
 /**
  * How a chain nested where [[SelectorChainConfig.breakAtCount]] does not apply breaks: in the enumerators of a `for`

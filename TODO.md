@@ -4,7 +4,6 @@
 
 ## Next
 
-* [HIGH][FEAT] Introduce known namespaces to not break in selector chains
 * [MED][TASK] Test the project OS properties (atomic move, work on links, permissions, UTF, ...)
   across multiple OSes
 * [MED][FEAT] Add a command to recursively validate all dixtra configurations in the project

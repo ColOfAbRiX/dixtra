@@ -684,6 +684,11 @@ object ReferenceSettings extends SettingsResolver {
           policy =>
             config.copy(selectorChain = config.selectorChain.copy(namespacePath = policy)),
         )),
+      "selector-chain.known-namespaces" -> ((config, value) =>
+        parseNamespaces(value).map(
+          namespaces =>
+            config.copy(selectorChain = config.selectorChain.copy(knownNamespaces = namespaces)),
+        )),
       "selector-chain.object-member" -> ((config, value) =>
         enumValue(ChainHeadPolicy.values)(_.key, value).map(
           policy =>
@@ -962,6 +967,7 @@ object ReferenceSettings extends SettingsResolver {
       "selector-chain.in-for"                -> (_.selectorChain.inFor.key),
       "selector-chain.in-call"               -> (_.selectorChain.inCall.key),
       "selector-chain.namespace-path"        -> (_.selectorChain.namespacePath.key),
+      "selector-chain.known-namespaces"      -> (config => renderNamespaces(config.selectorChain.knownNamespaces)),
       "selector-chain.object-member"         -> (_.selectorChain.objectMember.key),
       "selector-chain.receiver-min-length"   -> (_.selectorChain.receiverMinLength.toString),
     )
@@ -986,6 +992,29 @@ object ReferenceSettings extends SettingsResolver {
 
   private def parseBoolean(value: String): Either[String, Boolean] =
     value.toBooleanOption.toRight(s"'$value' is not true or false")
+
+  private def parseNamespaces(value: String): Either[String, List[String]] =
+    val inner =
+      value
+        .trim
+        .stripPrefix("[")
+        .stripSuffix("]")
+    if inner.isBlank then
+      Right(Nil)
+    else
+      val namespaces =
+        inner
+          .split(",")
+          .toList
+          .map(_.trim)
+      Either.cond(
+        namespaces.forall(namespace => namespace.nonEmpty && !namespace.contains("..")),
+        namespaces,
+        s"'$value' is not a list of namespaces",
+      )
+
+  private def renderNamespaces(namespaces: List[String]): String =
+    namespaces.mkString("[", ", ", "]")
 
   private val groupPattern = """\[([^\]]*)\]""".r
 

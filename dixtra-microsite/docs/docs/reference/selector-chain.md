@@ -289,6 +289,95 @@ val b =
 //   selector-chain.namespace-path = always-break
 ```
 
+## `selector-chain.known-namespaces`
+
+**Default:** `[]`.
+
+The namespaces whose path starts a chain.
+
+The path of a chain is a guess: the run of lowercase names up to the first capitalised one (`java.nio.file.Files`).
+
+A namespace listed here replaces the guess for the chains whose leading names it matches, whatever the case of those names.
+
+Each entry is a namespace of dotted segments: a segment matches itself, `*` matches one name and `**` any number of them.
+
+A chain that matches no namespace keeps the guess.
+
+Before:
+
+```scala
+def f =
+  com.colofabrix.scala.Files.exists(path).toString
+
+def g =
+  com.colofabrix.model.Types.read(x).toList
+```
+
+### `selector-chain.known-namespaces = [com.colofabrix]`
+
+The matched names stay together as the receiver, the selections after them break:
+
+```scala
+def f =
+  com.colofabrix
+    .scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix
+    .model
+    .Types
+    .read(x)
+    .toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.colofabrix]
+```
+
+### `selector-chain.known-namespaces = [com.colofabrix.*]`
+
+One name follows the namespace, and the selections after it break:
+
+```scala
+def f =
+  com.colofabrix.scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix.model
+    .Types
+    .read(x)
+    .toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.colofabrix.*]
+```
+
+### `selector-chain.known-namespaces = [com.**.scala]`
+
+Any number of names follow the namespace, and a chain whose leading names do not reach a `scala` segment keeps the guess:
+
+```scala
+def f =
+  com.colofabrix.scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix.model.Types.read(x).toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.**.scala]
+```
+
 ## `selector-chain.object-member`
 
 **Default:** `always-break`.
