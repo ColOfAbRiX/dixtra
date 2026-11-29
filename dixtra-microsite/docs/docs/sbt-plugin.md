@@ -25,12 +25,12 @@ The tasks cover the unmanaged source directories of a configuration, so the gene
 
 ## Settings
 
-| Setting              | Default            | What it does                                                |
-| -------------------- | ------------------ | ----------------------------------------------------------- |
-| `dixtraVersion`      | the plugin version | The version of Dixtra to format with                        |
-| `dixtraConfig`       | `None`             | A configuration file, instead of the nearest `.dixtra.conf` |
-| `dixtraChangedSince` | `None`             | A git ref: format or check only the files changed since it  |
-| `dixtraOnCompile`    | `false`            | Format the sources of a configuration before compiling them |
+| Setting              | Default                                          | What it does                                                |
+| -------------------- | ------------------------------------------------ | ----------------------------------------------------------- |
+| `dixtraVersion`      | the dixtra-cli version the plugin was built with | The version of Dixtra to format with                        |
+| `dixtraConfig`       | `None`                                           | A configuration file, instead of the nearest `.dixtra.conf` |
+| `dixtraChangedSince` | `None`                                           | A git ref: format or check only the files changed since it  |
+| `dixtraOnCompile`    | `false`                                          | Format the sources of a configuration before compiling them |
 
 ```scala
 // build.sbt

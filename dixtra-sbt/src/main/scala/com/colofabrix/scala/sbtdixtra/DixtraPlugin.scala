@@ -10,8 +10,9 @@ import scala.collection.concurrent.TrieMap
 /**
  * Formats the Scala sources and the build definition of a project with dixtra.
  *
- * dixtra is not a dependency of the plugin: the plugin resolves it (version `dixtraVersion`) when a task runs and loads
- * it in a class loader of its own, so that dixtra runs on its own Scala version whatever the version of sbt. It runs
+ * dixtra is not a dependency of the plugin: the plugin resolves it (version `dixtraVersion`, the cli version the
+ * plugin was built with, so that the plugin and the cli are released independently) when a task runs and loads it in a
+ * class loader of its own, so that dixtra runs on its own Scala version whatever the version of sbt. It runs
  * the dixtra command line, and so reads the nearest `.dixtra.conf` of each file unless `dixtraConfig` names a
  * configuration file.
  *
@@ -122,7 +123,7 @@ object DixtraPlugin extends AutoPlugin {
   override lazy val projectSettings: Seq[Setting[?]] =
     val projectWide =
       Seq(
-        dixtraVersion      := BuildInfo.version,
+        dixtraVersion      := BuildInfo.dixtraCliVersion,
         dixtraConfig       := None,
         dixtraChangedSince := None,
         dixtraOnCompile    := false,

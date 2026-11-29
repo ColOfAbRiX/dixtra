@@ -195,7 +195,12 @@ lazy val sbtDixtra =
       Compile / doc / scalacOptions := Seq("-project", name.value, "-project-version", version.value),
       buildInfoPackage              := "com.colofabrix.scala.sbtdixtra",
       buildInfoKeys :=
-        Seq[BuildInfoKey](organization, version, "dixtraModule" -> (dixtraCli / moduleName).value),
+        Seq[BuildInfoKey](
+          organization,
+          version,
+          "dixtraModule"     -> (dixtraCli / moduleName).value,
+          "dixtraCliVersion" -> (dixtraCli / version).value,
+        ),
       scriptedLaunchOpts ++=
         Seq("-Xmx1024M", s"-Dplugin.version=${version.value}") ++
         // The scripted builds do not inherit the options of the sbt launcher (`/etc/sbt/sbtopts`): they are given the
