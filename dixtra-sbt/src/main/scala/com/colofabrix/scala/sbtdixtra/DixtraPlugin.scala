@@ -10,11 +10,10 @@ import scala.collection.concurrent.TrieMap
 /**
  * Formats the Scala sources and the build definition of a project with dixtra.
  *
- * dixtra is not a dependency of the plugin: the plugin resolves it (version `dixtraVersion`, the cli version the
- * plugin was built with, so that the plugin and the cli are released independently) when a task runs and loads it in a
- * class loader of its own, so that dixtra runs on its own Scala version whatever the version of sbt. It runs
- * the dixtra command line, and so reads the nearest `.dixtra.conf` of each file unless `dixtraConfig` names a
- * configuration file.
+ * dixtra is not a dependency of the plugin: the plugin resolves it (version `dixtraVersion`, the cli version the plugin
+ * was built with, so that the plugin and the cli are released independently) when a task runs and loads it in a class
+ * loader of its own, so that dixtra runs on its own Scala version whatever the version of sbt. It runs the dixtra
+ * command line, and so reads the nearest `.dixtra.conf` of each file unless `dixtraConfig` names a configuration file.
  *
  * `dixtraFormat` and `dixtraCheck` work on the sources of a configuration (`Compile` by default, `Test / dixtraFormat`
  * for the tests); a custom configuration gets them with `inConfig(MyConfig)(DixtraPlugin.configSettings)`.
@@ -46,6 +45,8 @@ object DixtraPlugin extends AutoPlugin {
       taskKey[Unit]("Format the Scala sources of every configuration, and the build files")
     val dixtraCheckAll: TaskKey[Unit] =
       taskKey[Unit]("Fail when a Scala source of any configuration, or a build file, is not formatted")
+    val dixtraValidate: TaskKey[Unit] =
+      taskKey[Unit]("Fail when a .dixtra.conf of the project is invalid, reporting every problem of every one")
     val dixtraFormatSbt: TaskKey[Unit] =
       taskKey[Unit]("Format the build definition: the .sbt files, and the sources in project/")
     val dixtraCheckSbt: TaskKey[Unit] =
@@ -69,9 +70,10 @@ object DixtraPlugin extends AutoPlugin {
   private val dixtraOnCompileFormat =
     taskKey[Unit]("Format the sources before compiling, if dixtraOnCompile")
 
-  // What a run does with the files: rewrite them, or report the ones that are not formatted.
+  // What a run does with the files: rewrite them, report the ones that are not formatted, or validate the
+  // configurations without touching any file.
   private enum Mode {
-    case Format, Check
+    case Format, Check, Validate
   }
 
   // What a run that fails does: fail the task, or only log a warning.
@@ -88,6 +90,9 @@ object DixtraPlugin extends AutoPlugin {
     Def.setting(buildFiles(baseDirectory.value))
   private val allSourcesAndBuild =
     Def.setting(allSourceDirectories.value ++ buildDefinition.value)
+  // The root of the project: what `dixtraValidate` walks for its `.dixtra.conf` files.
+  private val projectRoot =
+    Def.setting(Seq(baseDirectory.value))
 
   // The label of a run in the log: the project alone for the project-wide tasks, the project and its configuration for
   // the tasks on the sources of a configuration, e.g. `dixtraCore` and `dixtraCore / Compile`.
@@ -96,9 +101,10 @@ object DixtraPlugin extends AutoPlugin {
   private val projectAndConfig =
     Def.setting(s"${thisProjectRef.value.project} / ${configuration.value.name}")
 
-  // The summary of a run, as `CliReport` of dixtra writes it: `1 file`, or `12 files: 3 formatted, 9 unchanged`.
+  // The summary of a run, as `CliReport` of dixtra writes it: `1 file`, `12 files: 3 formatted, 9 unchanged`, or `2
+  // configs: 1 valid, 1 invalid`.
   private val summary =
-    """\d+ files?(:.*)?""".r
+    """\d+ (files?|configs)(:.*)?""".r
 
   /**
    * The tasks on the sources of a configuration.
@@ -132,6 +138,9 @@ object DixtraPlugin extends AutoPlugin {
         ),
         dixtraCheckAll := Def.uncached(
           dixtraTask(Mode.Check, allSourcesAndBuild, projectId, OnFailure.Fail).value,
+        ),
+        dixtraValidate := Def.uncached(
+          dixtraTask(Mode.Validate, projectRoot, projectId, OnFailure.Fail).value,
         ),
         dixtraFormatSbt := Def.uncached(
           dixtraTask(Mode.Format, buildDefinition, projectId, OnFailure.Fail).value,
@@ -200,12 +209,13 @@ object DixtraPlugin extends AutoPlugin {
     if paths.isEmpty then
       Nil
     else
-      val checkFlags   = if mode == Mode.Check then Seq("--check") else Nil
-      val configFlags  = config.toSeq.flatMap(file => Seq("--config-path", file.getAbsolutePath))
-      val changedFlags = changedSince.toSeq.flatMap(ref => Seq("--changed-since", ref))
-      val pathFlags    = paths.map(_.getAbsolutePath)
+      val checkFlags    = if mode == Mode.Check then Seq("--check") else Nil
+      val validateFlags = if mode == Mode.Validate then Seq("--validate") else Nil
+      val configFlags   = config.toSeq.flatMap(file => Seq("--config-path", file.getAbsolutePath))
+      val changedFlags  = changedSince.toSeq.flatMap(ref => Seq("--changed-since", ref))
+      val pathFlags     = paths.map(_.getAbsolutePath)
 
-      checkFlags ++ configFlags ++ changedFlags ++ pathFlags
+      checkFlags ++ validateFlags ++ configFlags ++ changedFlags ++ pathFlags
 
   // The files a task found formatted, in its own cache directory inside the target directory of the project: dixtra
   // does not format them again until they, their configuration or dixtra change.
@@ -235,6 +245,8 @@ object DixtraPlugin extends AutoPlugin {
           throw new MessageOnlyException("dixtra: some files are not formatted; the dixtraFormat* tasks format them")
         case (_, OnFailure.Fail, Mode.Format) =>
           throw new MessageOnlyException("dixtra: some files could not be formatted")
+        case (_, OnFailure.Fail, Mode.Validate) =>
+          throw new MessageOnlyException("dixtra: some configurations are invalid; the problems are listed above")
       }
 
   // Call `Embedded.run` of dixtra in its own class loader, whose parent is the platform class loader so that nothing of

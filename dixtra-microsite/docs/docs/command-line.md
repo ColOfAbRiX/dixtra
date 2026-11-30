@@ -7,6 +7,7 @@ The command line is `dixtra`. It formats the files and the directories you give 
 dixtra [--config-string <hocon> | --config-path <file>] 
        [--max-column <n>]
        [--check]
+       [--validate]
        [--changed-since <ref>]
        [--quiet] <path>...
 ```
@@ -17,6 +18,7 @@ dixtra [--config-string <hocon> | --config-path <file>]
 | ---------------------------- | ----------------------------------------------------------------------- |
 | `<path>...`                  | Files and directories to format. At least one is required               |
 | `--check`, `-c`              | Report the files that are not formatted, without writing them           |
+| `--validate`                 | Validate the `.dixtra.conf` files under the paths, formatting nothing   |
 | `--max-column <n>`, `-w <n>` | The longest a line can be, over every `max-column` of the configuration |
 | `--config-string <hocon>`    | The configuration, as HOCON text, instead of the `.dixtra.conf` files   |
 | `--config-path <file>`       | The configuration file to use, instead of the `.dixtra.conf` files      |
@@ -30,7 +32,7 @@ dixtra [--config-string <hocon> | --config-path <file>]
 | Code | When                                                          |
 | ---- | ------------------------------------------------------------- |
 | 0    | Everything was formatted, or everything was already formatted |
-| 1    | A file failed, or, in `--check` mode, a file would change     |
+| 1    | A file failed, or a file would change in `--check` mode, or a configuration has a problem in `--validate` mode |
 | 2    | The options are invalid                                       |
 
 ## Examples
@@ -45,6 +47,12 @@ Check that the sources are formatted, and fail when they are not:
 
 ```shell
 dixtra --check src
+```
+
+Validate every configuration of a project without formatting anything, reporting the problems of all of them:
+
+```shell
+dixtra --validate .
 ```
 
 Format only the files that changed since a branch:

@@ -27,7 +27,17 @@ class CliParserSpec extends AnyWordSpec with Matchers {
 
     "use the default max column when none is given" in {
       val expected =
-        Right(CliOptions(List(Paths.get("A.scala")), None, None, check = false, changedSince = None, quiet = false))
+        Right(
+          CliOptions(
+            List(Paths.get("A.scala")),
+            None,
+            None,
+            check = false,
+            validate = false,
+            changedSince = None,
+            quiet = false,
+          ),
+        )
 
       val actual = parse("A.scala")
 
@@ -36,10 +46,26 @@ class CliParserSpec extends AnyWordSpec with Matchers {
 
     "accept a positive max column and the check flag" in {
       val expected =
-        Right(CliOptions(List(Paths.get("A.scala")), None, Some(100), check = true, changedSince = None, quiet = false))
+        Right(
+          CliOptions(
+            List(Paths.get("A.scala")),
+            None,
+            Some(100),
+            check = true,
+            validate = false,
+            changedSince = None,
+            quiet = false,
+          ),
+        )
 
       val actual = parse("--max-column", "100", "--check", "A.scala")
 
+      actual shouldBe expected
+    }
+
+    "accept the validate flag" in {
+      val expected = Right(true)
+      val actual   = parse("--validate", "A.scala").map(_.validate)
       actual shouldBe expected
     }
 

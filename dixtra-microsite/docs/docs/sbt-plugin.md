@@ -16,6 +16,7 @@ addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "$VERSION")
 | `dixtraCheck`              | Fails when a source of a configuration is not formatted                                 |
 | `dixtraFormatAll`          | Formats the sources of `Compile` and `Test`, and the build files                        |
 | `dixtraCheckAll`           | Fails when a source of `Compile` or `Test`, or a build file, is not formatted           |
+| `dixtraValidate`           | Fails when a `.dixtra.conf` of the project is invalid, reporting every problem          |
 | `dixtraFormatSbt`          | Formats the build: the `.sbt` files, and the `.sbt` / `.scala` files in `project/`      |
 | `dixtraCheckSbt`           | Fails when a file of the build is not formatted                                         |
 | `dixtraFormatOnly <files>` | Formats the given files, relative to the project directory                              |

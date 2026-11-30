@@ -12,8 +12,8 @@ import java.nio.file.Path
  * Accepts one or more file or directory paths as positional arguments, an optional configuration (see
  * [[com.colofabrix.scala.dixtra.cli.config.ConfigCli]]), an optional `--max-column` width (which must be a positive
  * integer) overriding the configured one, a `--check` flag that switches the tool into verification mode, a
- * `--changed-since` git ref that limits it to the files changed since then, and a `--quiet` flag that leaves the
- * unchanged files out of the report.
+ * `--validate` flag that validates the configurations instead of formatting, a `--changed-since` git ref that limits it
+ * to the files changed since then, and a `--quiet` flag that leaves the unchanged files out of the report.
  */
 object CliParser {
 
@@ -32,6 +32,15 @@ object CliParser {
   private val check: Opts[Boolean] =
     Opts
       .flag("check", "Report unformatted files without writing changes.", "c")
+      .orFalse
+
+  private val validate: Opts[Boolean] =
+    Opts
+      .flag(
+        "validate",
+        "Validate the configurations under the paths without formatting anything, " +
+        "reporting every problem and failing when any configuration has one.",
+      )
       .orFalse
 
   private val changedSince: Opts[Option[String]] =
@@ -53,6 +62,8 @@ object CliParser {
    * The combined CLI options.
    */
   val options: Opts[CliOptions] =
-    (paths.map(_.toList), ConfigCli.declineOpts, maxColumn, check, changedSince, quiet).mapN(CliOptions.apply)
+    (paths.map(_.toList), ConfigCli.declineOpts, maxColumn, check, validate, changedSince, quiet).mapN(
+      CliOptions.apply,
+    )
 
 }

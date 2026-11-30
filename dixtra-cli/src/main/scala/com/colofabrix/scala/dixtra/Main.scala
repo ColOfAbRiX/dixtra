@@ -9,7 +9,8 @@ import com.colofabrix.scala.dixtra.cli.config.*
 import com.colofabrix.scala.dixtra.cli.engine.*
 import com.colofabrix.scala.dixtra.cli.files.*
 import com.monovore.decline.Opts
-import java.nio.file.Path
+import java.nio.file.*
+import scala.jdk.CollectionConverters.*
 
 /**
  * Command-line entry point for the dixtra formatter.
@@ -37,9 +38,82 @@ object Main extends IODeclineApp[CliOptions] {
   /**
    * Format or check the paths of `cliOptions`, reporting each file with `printer`, and return the exit code. The files
    * found formatted are remembered in `cacheFile`, and the next runs with it do not format them again (see
-   * [[com.colofabrix.scala.dixtra.cli.engine.ResultCache]]).
+   * [[com.colofabrix.scala.dixtra.cli.engine.ResultCache]]). With `--validate`, no file is formatted: the
+   * configurations are validated instead.
    */
   def program(cliOptions: CliOptions, printer: CliReport.Printer, cacheFile: Option[Path]): IO[ExitCode] =
+    if cliOptions.validate then
+      validate(cliOptions, printer)
+    else
+      format(cliOptions, printer, cacheFile)
+
+  // `--validate`: every problem of every configuration under the paths, accumulated, then one summary and the exit code
+  // — no file is read as a source and none is formatted. A configuration given on the command line replaces the
+  // discovery, as it does in a formatting run; a path that is neither a directory nor a file is itself a problem.
+  private def validate(cliOptions: CliOptions, printer: CliReport.Printer): IO[ExitCode] =
+    val entries =
+      cliOptions.config match {
+        case Some(config) =>
+          IO.pure(List(config))
+        case None =>
+          IO.blocking {
+            val missing =
+              cliOptions
+                .paths
+                .filterNot(path => Files.isDirectory(path) || Files.isRegularFile(path))
+                .map(path => Validated.invalidNel[String, LoadedConfig](s"${path.toString}: no such file or directory"))
+            val found =
+              cliOptions
+                .paths
+                .flatMap(configurationFiles)
+                .distinct
+                .sortBy(_.toString)
+                .map(ConfigLoading.loadFile)
+
+            missing ++ found
+          }
+      }
+
+    val problemsOf: ValidatedNel[String, LoadedConfig] => List[String] =
+      _.fold(
+        errors => errors.toList.map(error => s"error: $error"),
+        loaded => loaded.warnings.map(warning => s"warning: $warning"),
+      )
+
+    for
+      loaded  <- entries
+      reported = loaded.flatMap(problemsOf)
+      invalid  = loaded.count(problemsOf(_).nonEmpty)
+      _       <- reported.traverse_(line => printer.err(line))
+      _       <- IO.whenA(loaded.nonEmpty)(printer.out(validationSummary(loaded.size, invalid)))
+    yield
+      if invalid > 0 then ExitCode.Error else ExitCode.Success
+
+  // The summary of a validation run, e.g. `3 configs: 1 valid, 2 invalid`.
+  private def validationSummary(total: Int, invalid: Int): String =
+    val noun = if total == 1 then "config" else "configs"
+    s"$total $noun: ${total - invalid} valid, $invalid invalid"
+
+  // The `.dixtra.conf` files under `path` (or the file itself), skipping the `target` and `.git` directories.
+  private def configurationFiles(path: Path): List[Path] =
+    if Files.isDirectory(path) then
+      Files
+        .walk(path)
+        .iterator()
+        .asScala
+        .toList
+        .filter(
+          candidate =>
+            Files.isRegularFile(candidate) &&
+            candidate.getFileName.toString == ConfigCli.fileName &&
+            !candidate.iterator().asScala.exists(segment => segment.toString == "target" || segment.toString == ".git"),
+        )
+    else if Files.isRegularFile(path) then
+      List(path)
+    else
+      Nil
+
+  private def format(cliOptions: CliOptions, printer: CliReport.Printer, cacheFile: Option[Path]): IO[ExitCode] =
     val configs =
       cliOptions
         .paths

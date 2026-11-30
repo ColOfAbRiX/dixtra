@@ -1,0 +1,8 @@
+# A project whose configurations are valid passes
+> dixtraValidate
+# An invalid configuration fails the task, however it got there
+$ copy-file changes/broken.conf .dixtra.conf
+-> dixtraValidate
+# Restored, it passes again
+$ copy-file changes/valid.conf .dixtra.conf
+> dixtraValidate
