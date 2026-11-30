@@ -81,6 +81,48 @@ class LambdaSpec extends AnyWordSpec with Matchers with FormatMatchers {
       input should formatTo(expected)
     }
 
+    "format the body of a lambda written with a placeholder" in {
+      val input =
+        """val f =
+          |  _.filter(_.paid).map(_.amount).sum
+          |""".stripMargin
+
+      val expected =
+        """val f =
+          |  _
+          |    .filter(_.paid)
+          |    .map(_.amount)
+          |    .sum
+          |""".stripMargin
+
+      input should formatTo(expected)
+    }
+
+    "keep a one-line placeholder lambda on its line" in {
+      val input    = "val inc = xs.map(_ + 1)\n"
+      val expected = "val inc = xs.map(_ + 1)\n"
+
+      input should formatTo(expected)
+    }
+
+    "keep the placeholder with the first selection" in {
+      val input =
+        """val f =
+          |  _.statefulMapEmits(initial, drain)
+          |""".stripMargin
+
+      val expected = input
+
+      input should formatTo(expected)
+    }
+
+    "render several placeholders" in {
+      val input    = "val f = xs.reduce(_ + _)\n"
+      val expected = "val f = xs.reduce(_ + _)\n"
+
+      input should formatTo(expected)
+    }
+
   }
 
 }

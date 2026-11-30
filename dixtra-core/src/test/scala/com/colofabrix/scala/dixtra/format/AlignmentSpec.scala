@@ -492,6 +492,40 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
       input should formatTo(expected)
     }
 
+    "align the arrows of a match inside a lambda written with a placeholder" in {
+      val input =
+        """def clip(window: Window): Unit =
+          |  _.statefulMapEmits(initial, drain) { (currentRow, window) =>
+          |    val clipped =
+          |      window match {
+          |        case filled: NonEmptyFilled[IndexedPoint] => clipWindow(filled)
+          |        case other => other
+          |      }
+          |
+          |    clipped
+          |      .push(currentRow)
+          |      .swap
+          |  }
+          |""".stripMargin
+
+      val expected =
+        """def clip(window: Window): Unit =
+          |  _.statefulMapEmits(initial, drain) { (currentRow, window) =>
+          |    val clipped =
+          |      window match {
+          |        case filled: NonEmptyFilled[IndexedPoint] => clipWindow(filled)
+          |        case other                                => other
+          |      }
+          |
+          |    clipped
+          |      .push(currentRow)
+          |      .swap
+          |  }
+          |""".stripMargin
+
+      input should formatTo(expected)
+    }
+
     "put every body below its => when a case would not fit once aligned" in {
       val input =
         """def f =

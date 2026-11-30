@@ -1,0 +1,15 @@
+private[jumpevents] class SpeedClipper private (config: JumpEventsConfig) {
+
+  def clip[F[_]]: fs2.Pipe[F, IndexedPoint, IndexedPoint] =
+    _.statefulMapEmits(initialState, drainWindow) { (currentRow, window) =>
+      val clipped =
+        window match {
+          case filled: NonEmptyFilled[IndexedPoint] => clipWindow(filled)
+          case other => other
+        }
+
+      clipped
+        .push(currentRow)
+        .swap
+    }
+}

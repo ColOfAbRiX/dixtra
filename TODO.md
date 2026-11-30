@@ -6,7 +6,7 @@
 
 * [MED][TASK] Test the project OS properties (atomic move, work on links, permissions, UTF, ...)
   across multiple OSes
-* [MED][FEAT] Add a command to recursively validate all dixtra configurations in the project
+* [MED][FEAT] Add a CLI command to recursively validate all dixtra configurations in the project
 * [MED][FEAT] Support special comments tags (NOTE/FIXME/TODO) and align text in them
 * [MED][FEAT] Add option to align end-of-line comments
 
@@ -23,24 +23,4 @@ val notes =
         s"  ${quirkZone.size} golden head rows are computed by the Viewer over shortened windows and are not compared"
       }
       .toList
-```
-
-* [HIGH][BUG] The arrows in the `case` are not aligned:
-```
-// See beesight-detection\src\main\scala\com\colofabrix\scala\beesight\detection\jumpevents\SpeedClipper.scala
-
-private[jumpevents] class SpeedClipper private (config: JumpEventsConfig) {
-
-  def clip[F[_]]: fs2.Pipe[F, IndexedPoint, IndexedPoint] =
-    _.statefulMapEmits(initialState, drainWindow) { (currentRow, window) =>
-      val clipped =
-        window match {
-          case filled: NonEmptyFilled[IndexedPoint] => clipWindow(filled)
-          case other => other
-        }
-
-      clipped
-        .push(currentRow)
-        .swap
-    }
 ```

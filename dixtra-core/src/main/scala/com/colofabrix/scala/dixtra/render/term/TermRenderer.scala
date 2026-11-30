@@ -80,6 +80,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
             .filterNot(_.is[Token.Whitespace])
             .lastOption
         }
+
     val header = opener.map(o => ctx.slice(n.pos.start, o.start).trim)
     (opener, header) match {
       case _ if !n.pos.text.contains('\n') && ctx.fits(inline, indent) =>
@@ -306,6 +307,8 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
     term match {
       case block: Term.Block =>
         blocks.render(block, indent, forceExplode)
+      case anonymous: Term.AnonymousFunction =>
+        render(anonymous.body, indent, forceExplode, asBody)
       case ifTerm: Term.If =>
         ifElses.render(ifTerm, indent)
       case interpolate: Term.Interpolate =>
