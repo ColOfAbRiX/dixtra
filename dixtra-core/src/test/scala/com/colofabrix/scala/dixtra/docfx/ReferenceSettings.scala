@@ -702,45 +702,69 @@ object ReferenceSettings extends SettingsResolver {
 
   private val getters: Map[String, Config => String] =
     Map(
-      "max-column"                       -> (_.maxColumn.toString),
-      "call-site.trailing-commas"        -> (_.callSite.trailingCommas.key),
-      "call-site.groups-separator"       -> (_.callSite.groupsSeparator.key),
-      "call-site.groups-break"           -> (_.callSite.groupsBreak.key),
-      "definition-site.trailing-commas"  -> (_.definitionSite.trailingCommas.key),
-      "definition-site.groups-separator" -> (_.definitionSite.groupsSeparator.key),
-      "overflow.trailing-comment"        -> (_.overflow.trailingComment.key),
-      "alignment.assignment-groups"      -> (config => renderGroups(config.alignment.assignmentGroups)),
-      "alignment.operators"              -> (config => renderOperators(config.alignment.operators)),
-      "braces.style"                     -> (_.braces.style.key),
-      "braces.imports"                   -> (_.braces.imports.key),
-      "braces.abstract-class"            -> (config => config.braces(Construct.AbstractClass).key),
-      "braces.block-argument"            -> (config => config.braces(Construct.BlockArgument).key),
-      "braces.case-body"                 -> (config => config.braces(Construct.CaseBody).key),
-      "braces.case-class"                -> (config => config.braces(Construct.CaseClass).key),
-      "braces.class"                     -> (config => config.braces(Construct.Class).key),
-      "braces.def"                       -> (config => config.braces(Construct.Def).key),
-      "braces.enum"                      -> (config => config.braces(Construct.Enum).key),
-      "braces.extension"                 -> (config => config.braces(Construct.Extension).key),
-      "braces.for"                       -> (config => config.braces(Construct.For).key),
-      "braces.for-yield"                 -> (config => config.braces(Construct.ForYield).key),
-      "braces.given-alias"               -> (config => config.braces(Construct.GivenAlias).key),
-      "braces.given-instance"            -> (config => config.braces(Construct.GivenInstance).key),
-      "braces.if"                        -> (config => config.braces(Construct.If).key),
-      "braces.lambda-argument"           -> (config => config.braces(Construct.LambdaArgument).key),
-      "braces.lambda-body"               -> (config => config.braces(Construct.LambdaBody).key),
-      "braces.lazy-val"                  -> (config => config.braces(Construct.LazyVal).key),
-      "braces.match"                     -> (config => config.braces(Construct.Match).key),
-      "braces.new-anonymous"             -> (config => config.braces(Construct.NewAnonymous).key),
-      "braces.object"                    -> (config => config.braces(Construct.Object).key),
-      "braces.package"                   -> (config => config.braces(Construct.Package).key),
-      "braces.package-object"            -> (config => config.braces(Construct.PackageObject).key),
-      "braces.test-case"                 -> (config => config.braces(Construct.TestCase).key),
-      "braces.test-group"                -> (config => config.braces(Construct.TestGroup).key),
-      "braces.trait"                     -> (config => config.braces(Construct.Trait).key),
-      "braces.try"                       -> (config => config.braces(Construct.Try).key),
-      "braces.val"                       -> (config => config.braces(Construct.Val).key),
-      "braces.var"                       -> (config => config.braces(Construct.Var).key),
-      "braces.while"                     -> (config => config.braces(Construct.While).key),
+      "max-column" -> (_.maxColumn.toString),
+      "call-site.trailing-commas" -> (_
+        .callSite
+        .trailingCommas
+        .key),
+      "call-site.groups-separator" -> (_
+        .callSite
+        .groupsSeparator
+        .key),
+      "call-site.groups-break" -> (_
+        .callSite
+        .groupsBreak
+        .key),
+      "definition-site.trailing-commas" -> (_
+        .definitionSite
+        .trailingCommas
+        .key),
+      "definition-site.groups-separator" -> (_
+        .definitionSite
+        .groupsSeparator
+        .key),
+      "overflow.trailing-comment" -> (_
+        .overflow
+        .trailingComment
+        .key),
+      "alignment.assignment-groups" -> (config => renderGroups(config.alignment.assignmentGroups)),
+      "alignment.operators"         -> (config => renderOperators(config.alignment.operators)),
+      "braces.style" -> (_
+        .braces
+        .style
+        .key),
+      "braces.imports" -> (_
+        .braces
+        .imports
+        .key),
+      "braces.abstract-class"  -> (config => config.braces(Construct.AbstractClass).key),
+      "braces.block-argument"  -> (config => config.braces(Construct.BlockArgument).key),
+      "braces.case-body"       -> (config => config.braces(Construct.CaseBody).key),
+      "braces.case-class"      -> (config => config.braces(Construct.CaseClass).key),
+      "braces.class"           -> (config => config.braces(Construct.Class).key),
+      "braces.def"             -> (config => config.braces(Construct.Def).key),
+      "braces.enum"            -> (config => config.braces(Construct.Enum).key),
+      "braces.extension"       -> (config => config.braces(Construct.Extension).key),
+      "braces.for"             -> (config => config.braces(Construct.For).key),
+      "braces.for-yield"       -> (config => config.braces(Construct.ForYield).key),
+      "braces.given-alias"     -> (config => config.braces(Construct.GivenAlias).key),
+      "braces.given-instance"  -> (config => config.braces(Construct.GivenInstance).key),
+      "braces.if"              -> (config => config.braces(Construct.If).key),
+      "braces.lambda-argument" -> (config => config.braces(Construct.LambdaArgument).key),
+      "braces.lambda-body"     -> (config => config.braces(Construct.LambdaBody).key),
+      "braces.lazy-val"        -> (config => config.braces(Construct.LazyVal).key),
+      "braces.match"           -> (config => config.braces(Construct.Match).key),
+      "braces.new-anonymous"   -> (config => config.braces(Construct.NewAnonymous).key),
+      "braces.object"          -> (config => config.braces(Construct.Object).key),
+      "braces.package"         -> (config => config.braces(Construct.Package).key),
+      "braces.package-object"  -> (config => config.braces(Construct.PackageObject).key),
+      "braces.test-case"       -> (config => config.braces(Construct.TestCase).key),
+      "braces.test-group"      -> (config => config.braces(Construct.TestGroup).key),
+      "braces.trait"           -> (config => config.braces(Construct.Trait).key),
+      "braces.try"             -> (config => config.braces(Construct.Try).key),
+      "braces.val"             -> (config => config.braces(Construct.Val).key),
+      "braces.var"             -> (config => config.braces(Construct.Var).key),
+      "braces.while"           -> (config => config.braces(Construct.While).key),
       "braces.single-expr.case-body" -> (config =>
         config
           .braces
@@ -932,44 +956,159 @@ object ReferenceSettings extends SettingsResolver {
           .bodyEdges
           .getOrElse(Construct.While, BlankLinePolicy.Keep)
           .key),
-      "blank-lines.between-alignment-groups" -> (_.blankLines.betweenAlignmentGroups.key),
-      "blank-lines.before-scaladoc"          -> (_.blankLines.beforeScaladoc.key),
-      "body.def"                             -> (_.body.defBody.key),
-      "body.val"                             -> (_.body.valBody.key),
-      "body.lazy-val"                        -> (_.body.lazyVal.key),
-      "body.var"                             -> (_.body.varBody.key),
-      "body.given-alias"                     -> (_.body.givenAlias.key),
-      "body.type-def"                        -> (_.body.typeDef.key),
-      "body.assignment"                      -> (_.body.assignment.key),
-      "body.named-argument"                  -> (_.body.namedArgument.key),
-      "body.lambda-argument"                 -> (_.body.lambdaArgument.key),
-      "body.lambda-body"                     -> (_.body.lambdaBody.key),
-      "body.block-argument"                  -> (_.body.blockArgument.key),
-      "body.test-case"                       -> (_.body.testCase.key),
-      "body.test-group"                      -> (_.body.testGroup.key),
-      "body.for"                             -> (_.body.forBody.key),
-      "body.while"                           -> (_.body.whileBody.key),
-      "body.if"                              -> (_.body.ifBody.key),
-      "body.case-body"                       -> (_.body.caseBody.key),
-      "body.try"                             -> (_.body.tryBody.key),
-      "body.for-yield"                       -> (_.body.forYield.key),
-      "body.semicolon-statements"            -> (_.body.semicolonStatements.key),
-      "alignment.arrows.cases"               -> (_.alignment.arrows.cases.toString),
-      "alignment.arrows.pairs"               -> (_.alignment.arrows.pairs.toString),
-      "alignment.arrows.for-enumerators"     -> (_.alignment.arrows.forEnumerators.toString),
-      "alignment.extends-clauses"            -> (_.alignment.extendsClauses.toString),
-      "alignment.named-arguments"            -> (_.alignment.namedArguments.toString),
-      "alignment.trailing-comments"          -> (_.alignment.trailingComments.toString),
-      "alignment.across-comments"            -> (_.alignment.acrossComments.toString),
-      "alignment.scaladoc.tags"              -> (_.alignment.scaladoc.tags.toString),
-      "selector-chain.inline-chains"         -> (_.selectorChain.inlineChains.key),
-      "selector-chain.break-at-count"        -> (_.selectorChain.breakAtCount.toString),
-      "selector-chain.in-for"                -> (_.selectorChain.inFor.key),
-      "selector-chain.in-call"               -> (_.selectorChain.inCall.key),
-      "selector-chain.namespace-path"        -> (_.selectorChain.namespacePath.key),
-      "selector-chain.known-namespaces"      -> (config => renderNamespaces(config.selectorChain.knownNamespaces)),
-      "selector-chain.object-member"         -> (_.selectorChain.objectMember.key),
-      "selector-chain.receiver-min-length"   -> (_.selectorChain.receiverMinLength.toString),
+      "blank-lines.between-alignment-groups" -> (_
+        .blankLines
+        .betweenAlignmentGroups
+        .key),
+      "blank-lines.before-scaladoc" -> (_
+        .blankLines
+        .beforeScaladoc
+        .key),
+      "body.def" -> (_
+        .body
+        .defBody
+        .key),
+      "body.val" -> (_
+        .body
+        .valBody
+        .key),
+      "body.lazy-val" -> (_
+        .body
+        .lazyVal
+        .key),
+      "body.var" -> (_
+        .body
+        .varBody
+        .key),
+      "body.given-alias" -> (_
+        .body
+        .givenAlias
+        .key),
+      "body.type-def" -> (_
+        .body
+        .typeDef
+        .key),
+      "body.assignment" -> (_
+        .body
+        .assignment
+        .key),
+      "body.named-argument" -> (_
+        .body
+        .namedArgument
+        .key),
+      "body.lambda-argument" -> (_
+        .body
+        .lambdaArgument
+        .key),
+      "body.lambda-body" -> (_
+        .body
+        .lambdaBody
+        .key),
+      "body.block-argument" -> (_
+        .body
+        .blockArgument
+        .key),
+      "body.test-case" -> (_
+        .body
+        .testCase
+        .key),
+      "body.test-group" -> (_
+        .body
+        .testGroup
+        .key),
+      "body.for" -> (_
+        .body
+        .forBody
+        .key),
+      "body.while" -> (_
+        .body
+        .whileBody
+        .key),
+      "body.if" -> (_
+        .body
+        .ifBody
+        .key),
+      "body.case-body" -> (_
+        .body
+        .caseBody
+        .key),
+      "body.try" -> (_
+        .body
+        .tryBody
+        .key),
+      "body.for-yield" -> (_
+        .body
+        .forYield
+        .key),
+      "body.semicolon-statements" -> (_
+        .body
+        .semicolonStatements
+        .key),
+      "alignment.arrows.cases" -> (_
+        .alignment
+        .arrows
+        .cases
+        .toString),
+      "alignment.arrows.pairs" -> (_
+        .alignment
+        .arrows
+        .pairs
+        .toString),
+      "alignment.arrows.for-enumerators" -> (_
+        .alignment
+        .arrows
+        .forEnumerators
+        .toString),
+      "alignment.extends-clauses" -> (_
+        .alignment
+        .extendsClauses
+        .toString),
+      "alignment.named-arguments" -> (_
+        .alignment
+        .namedArguments
+        .toString),
+      "alignment.trailing-comments" -> (_
+        .alignment
+        .trailingComments
+        .toString),
+      "alignment.across-comments" -> (_
+        .alignment
+        .acrossComments
+        .toString),
+      "alignment.scaladoc.tags" -> (_
+        .alignment
+        .scaladoc
+        .tags
+        .toString),
+      "selector-chain.inline-chains" -> (_
+        .selectorChain
+        .inlineChains
+        .key),
+      "selector-chain.break-at-count" -> (_
+        .selectorChain
+        .breakAtCount
+        .toString),
+      "selector-chain.in-for" -> (_
+        .selectorChain
+        .inFor
+        .key),
+      "selector-chain.in-call" -> (_
+        .selectorChain
+        .inCall
+        .key),
+      "selector-chain.namespace-path" -> (_
+        .selectorChain
+        .namespacePath
+        .key),
+      "selector-chain.known-namespaces" -> (config => renderNamespaces(config.selectorChain.knownNamespaces)),
+      "selector-chain.object-member" -> (_
+        .selectorChain
+        .objectMember
+        .key),
+      "selector-chain.receiver-min-length" -> (_
+        .selectorChain
+        .receiverMinLength
+        .toString),
     )
 
   def set(config: Config, key: String, value: String): Either[String, Config] =
