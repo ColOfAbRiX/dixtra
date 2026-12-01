@@ -72,7 +72,7 @@
           <button class="icon-button ar show-content"></button>
           <div class="header monospace mono-medium">
            <div class="signature">
-            <span class="modifiers"><span t="k">final case </span></span><span class="kind"><span t="k">class </span></span><a href="cli/CliOptions.html" t="n" class="documentableName ">CliOptions</a>(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">paths</span>: <span data-unresolved-link="" t="t">List</span>[<span data-unresolved-link="" t="t">Path</span>], <span t="k"></span><span data-unresolved-link="" t="n">config</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">ValidatedNel</span>[<span data-unresolved-link="" t="t">String</span>, <a href="cli/config/LoadedConfig.html" t="t">LoadedConfig</a>]], <span t="k"></span><span data-unresolved-link="" t="n">maxColumn</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">Int</span>], <span t="k"></span><span data-unresolved-link="" t="n">check</span>: <span data-unresolved-link="" t="t">Boolean</span>, <span t="k"></span><span data-unresolved-link="" t="n">changedSince</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">String</span>], <span t="k"></span><span data-unresolved-link="" t="n">quiet</span>: <span data-unresolved-link="" t="t">Boolean</span>)
+            <span class="modifiers"><span t="k">final case </span></span><span class="kind"><span t="k">class </span></span><a href="cli/CliOptions.html" t="n" class="documentableName ">CliOptions</a>(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">paths</span>: <span data-unresolved-link="" t="t">List</span>[<span data-unresolved-link="" t="t">Path</span>], <span t="k"></span><span data-unresolved-link="" t="n">config</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">ValidatedNel</span>[<span data-unresolved-link="" t="t">String</span>, <a href="cli/config/LoadedConfig.html" t="t">LoadedConfig</a>]], <span t="k"></span><span data-unresolved-link="" t="n">maxColumn</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">Int</span>], <span t="k"></span><span data-unresolved-link="" t="n">check</span>: <span data-unresolved-link="" t="t">Boolean</span>, <span t="k"></span><span data-unresolved-link="" t="n">validate</span>: <span data-unresolved-link="" t="t">Boolean</span>, <span t="k"></span><span data-unresolved-link="" t="n">changedSince</span>: <span data-unresolved-link="" t="t">Option</span>[<span data-unresolved-link="" t="t">String</span>], <span t="k"></span><span data-unresolved-link="" t="n">quiet</span>: <span data-unresolved-link="" t="t">Boolean</span>)
            </div>
           </div>
          </div>
@@ -113,6 +113,10 @@
               <dt class="body-small">quiet</dt>
               <dd class="body-medium">
                <p>When true, the unchanged files are not listed.</p>
+              </dd>
+              <dt class="body-small">validate</dt>
+              <dd class="body-medium">
+               <p>When true, do not format anything: validate the configurations instead, reporting every problem of every configuration and exiting non-zero if any of them has one.</p>
               </dd>
              </dl>
              <h2 class="h200">Attributes</h2>
@@ -167,7 +171,7 @@
             <div class="cover">
              <div class="doc">
               <p>Decline option definitions for the dixtra CLI.</p>
-              <p>Accepts one or more file or directory paths as positional arguments, an optional configuration (see <a href="cli/config/ConfigCli$.html">com.colofabrix.scala.dixtra.cli.config.ConfigCli</a>), an optional <code>--max-column</code> width (which must be a positive integer) overriding the configured one, a <code>--check</code> flag that switches the tool into verification mode, a <code>--changed-since</code> git ref that limits it to the files changed since then, and a <code>--quiet</code> flag that leaves the unchanged files out of the report.</p>
+              <p>Accepts one or more file or directory paths as positional arguments, an optional configuration (see <a href="cli/config/ConfigCli$.html">com.colofabrix.scala.dixtra.cli.config.ConfigCli</a>), an optional <code>--max-column</code> width (which must be a positive integer) overriding the configured one, a <code>--check</code> flag that switches the tool into verification mode, a <code>--validate</code> flag that validates the configurations instead of formatting, a <code>--changed-since</code> git ref that limits it to the files changed since then, and a <code>--quiet</code> flag that leaves the unchanged files out of the report.</p>
              </div>
              <h2 class="h200">Attributes</h2>
              <dl class="attributes attributes-small">

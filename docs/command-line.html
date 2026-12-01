@@ -128,6 +128,7 @@
         <pre class="keep-together pdf epub"><code class="text">dixtra [--config-string &lt;hocon&gt; | --config-path &lt;file&gt;] 
        [--max-column &lt;n&gt;]
        [--check]
+       [--validate]
        [--changed-since &lt;ref&gt;]
        [--quiet] &lt;path&gt;...</code></pre>
         
@@ -147,6 +148,10 @@
             <tr>
               <td><code>--check</code>, <code>-c</code></td>
               <td>Report the files that are not formatted, without writing them</td>
+            </tr>
+            <tr>
+              <td><code>--validate</code></td>
+              <td>Validate the <code>.dixtra.conf</code> files under the paths, formatting nothing</td>
             </tr>
             <tr>
               <td><code>--max-column &lt;n&gt;</code>, <code>-w &lt;n&gt;</code></td>
@@ -194,7 +199,7 @@
             </tr>
             <tr>
               <td>1</td>
-              <td>A file failed, or, in <code>--check</code> mode, a file would change</td>
+              <td>A file failed, or a file would change in <code>--check</code> mode, or a configuration has a problem in <code>--validate</code> mode</td>
             </tr>
             <tr>
               <td>2</td>
@@ -208,6 +213,8 @@
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra src</span></code></pre>
         <p>Check that the sources are formatted, and fail when they are not:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --check src</span></code></pre>
+        <p>Validate every configuration of a project without formatting anything, reporting the problems of all of them:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --validate .</span></code></pre>
         <p>Format only the files that changed since a branch:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --changed-since origin/main src</span></code></pre>
         <p>Format with a configuration that is not on the disk:</p>

@@ -198,7 +198,7 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
           <tbody>
             <tr>
               <td><code>braces.&lt;construct&gt;</code></td>
-              <td><code>keep</code>, except <code>package</code> and <code>try</code>: <code>force-braces</code></td>
+              <td><code>force-braces</code>, except <code>package</code>: <code>keep</code></td>
             </tr>
             <tr>
               <td><code>braces.single-expr.&lt;construct&gt;</code></td>
@@ -210,7 +210,7 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
             </tr>
           </tbody>
         </table>
-        <p><code>braces.style</code>, <code>braces.imports</code> and the other body settings keep their values. A source that is valid Scala 2.13 too keeps the braces of the Scala 2 form, and a <code>package</code> clause and a <code>try</code> written without braces get them:</p>
+        <p><code>braces.style</code>, <code>braces.imports</code> and the other body settings keep their values. A multi-statement body is written in braces, as Scala 2.13 needs, and a <code>package</code> clause stays as written: its header form is the Scala 2 form and needs no braces:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = {
   </span><span class="identifier">a</span><span>()
   </span><span class="identifier">b</span><span>()

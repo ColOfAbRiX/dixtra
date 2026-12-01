@@ -117,6 +117,7 @@
     <li class="level1 nav-leaf"><a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-in-call"><code>selector-chain.in-call</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-namespace-path"><code>selector-chain.namespace-path</code></a></li>
+    <li class="level1 nav-leaf"><a href="#selector-chain-known-namespaces"><code>selector-chain.known-namespaces</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-object-member"><code>selector-chain.object-member</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-receiver-min-length"><code>selector-chain.receiver-min-length</code></a></li>
   </ul>
@@ -336,6 +337,73 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   selector-chain.namespace-path = always-break</span></code></pre>
+        
+        <h2 id="selector-chain-known-namespaces" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces</code></h2>
+        <p><strong>Default:</strong> <code>[]</code>.</p>
+        <p>The namespaces whose path starts a chain.</p>
+        <p>The path of a chain is a guess: the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>).</p>
+        <p>A namespace listed here replaces the guess for the chains whose leading names it matches, whatever the case of those names.</p>
+        <p>Each entry is a namespace of dotted segments: a segment matches itself, <code>*</code> matches one name and <code>**</code> any number of them.</p>
+        <p>A chain that matches no namespace keeps the guess.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>.</span><span class="type-name">Files</span><span>.</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>).</span><span class="identifier">toString</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">model</span><span>.</span><span class="type-name">Types</span><span>.</span><span class="identifier">read</span><span>(</span><span class="identifier">x</span><span>).</span><span class="identifier">toList</span></code></pre>
+        
+        <h3 id="selector-chain-known-namespaces-com-colofabrix-1" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-colofabrix-1"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.colofabrix]</code></h3>
+        <p>The matched names stay together as the receiver, the selections after them break:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>
+    .</span><span class="identifier">scala</span><span>
+    .</span><span class="type-name">Files</span><span>
+    .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
+    .</span><span class="identifier">toString</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>
+    .</span><span class="identifier">model</span><span>
+    .</span><span class="type-name">Types</span><span>
+    .</span><span class="identifier">read</span><span>(</span><span class="identifier">x</span><span>)
+    .</span><span class="identifier">toList</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.colofabrix]</span></code></pre>
+        
+        <h3 id="selector-chain-known-namespaces-com-colofabrix-2" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-colofabrix-2"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.colofabrix.*]</code></h3>
+        <p>One name follows the namespace, and the selections after it break:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>
+    .</span><span class="type-name">Files</span><span>
+    .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
+    .</span><span class="identifier">toString</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">model</span><span>
+    .</span><span class="type-name">Types</span><span>
+    .</span><span class="identifier">read</span><span>(</span><span class="identifier">x</span><span>)
+    .</span><span class="identifier">toList</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.colofabrix.*]</span></code></pre>
+        
+        <h3 id="selector-chain-known-namespaces-com-scala" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-scala"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.**.scala]</code></h3>
+        <p>Any number of names follow the namespace, and a chain whose leading names do not reach a <code>scala</code> segment keeps the guess:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>
+    .</span><span class="type-name">Files</span><span>
+    .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
+    .</span><span class="identifier">toString</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> =
+  </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">model</span><span>.</span><span class="type-name">Types</span><span>.</span><span class="identifier">read</span><span>(</span><span class="identifier">x</span><span>).</span><span class="identifier">toList</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   selector-chain.known-namespaces = [com.**.scala]</span></code></pre>
         
         <h2 id="selector-chain-object-member" class="section"><a class="anchor-link left" href="#selector-chain-object-member"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.object-member</code></h2>
         <p><strong>Default:</strong> <code>always-break</code>.</p>
