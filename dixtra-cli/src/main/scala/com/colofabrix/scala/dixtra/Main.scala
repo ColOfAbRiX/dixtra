@@ -11,6 +11,7 @@ import com.colofabrix.scala.dixtra.cli.files.*
 import com.monovore.decline.Opts
 import java.nio.file.*
 import scala.jdk.CollectionConverters.*
+import scala.util.Using
 
 /**
  * Command-line entry point for the dixtra formatter.
@@ -68,7 +69,7 @@ object Main extends IODeclineApp[CliOptions] {
                 .flatMap(configurationFiles)
                 .distinct
                 .sortBy(_.toString)
-                .map(ConfigLoading.loadFile)
+                .map(ConfigCli.loadFile)
 
             missing ++ found
           }
@@ -97,17 +98,18 @@ object Main extends IODeclineApp[CliOptions] {
   // The `.dixtra.conf` files under `path` (or the file itself), skipping the `target` and `.git` directories.
   private def configurationFiles(path: Path): List[Path] =
     if Files.isDirectory(path) then
-      Files
-        .walk(path)
-        .iterator()
-        .asScala
-        .toList
-        .filter(
-          candidate =>
-            Files.isRegularFile(candidate) &&
-            candidate.getFileName.toString == ConfigCli.fileName &&
-            !candidate.iterator().asScala.exists(segment => segment.toString == "target" || segment.toString == ".git"),
-        )
+      Using.resource(Files.walk(path)) { walked =>
+        walked
+          .iterator()
+          .asScala
+          .toList
+          .filter(
+            candidate =>
+              Files.isRegularFile(candidate) &&
+              candidate.getFileName.toString == ConfigCli.fileName &&
+              !candidate.iterator().asScala.exists(segment => segment.toString == "target" || segment.toString == ".git"),
+          )
+      }
     else if Files.isRegularFile(path) then
       List(path)
     else

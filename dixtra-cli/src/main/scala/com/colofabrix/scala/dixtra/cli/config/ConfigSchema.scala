@@ -9,7 +9,7 @@ import pureconfig.*
  * The settings dixtra declares: `reference.conf` completed with the defaults of the schema, the defaults of a
  * configuration that omits keys, and the reserved keys of the configuration.
  */
-object ConfigSchema {
+private[cli] object ConfigSchema {
 
   // The reserved keys: the version of a configuration, and the settings that choose the files.
   private[cli] val versionKey =

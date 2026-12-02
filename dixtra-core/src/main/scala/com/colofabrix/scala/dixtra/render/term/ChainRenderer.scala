@@ -411,9 +411,9 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
       case Term.Select(qual, name) =>
         Some(Selection(qual, name, name.pos.end, Nil))
       case Term.ApplyType.After_4_6_0(fun, targs) if !ctx.isParenthesized(fun) =>
-        parts(fun).collect { case s @ Selection(_, _, _, Nil) => s.copy(memberEnd = targs.pos.end) }
+        parts(fun).collect { case Selection(qual, name, _, Nil) => Selection(qual, name, targs.pos.end, Nil) }
       case Term.Apply.After_4_6_0(fun, clause) if !ctx.isParenthesized(fun) =>
-        parts(fun).map(s => s.copy(clauses = s.clauses :+ clause))
+        parts(fun).map(s => Selection(s.qual, s.name, s.memberEnd, s.clauses :+ clause))
       case _ =>
         None
     }

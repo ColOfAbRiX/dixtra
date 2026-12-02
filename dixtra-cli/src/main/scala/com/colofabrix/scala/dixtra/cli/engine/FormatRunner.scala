@@ -36,15 +36,14 @@ final class FormatRunner private (
   cache: ResultCache,
 ) {
 
-  /**
-   * Process every input path, returning one result per discovered Scala file in the order the files were discovered.
-   * Input paths that cannot be expanded are reported as failures ahead of the per-file results.
-   */
-  def run(inputs: List[Path]): IO[List[FileResult]] =
+  // Like the other `run`, processing every discovered file.
+  private[cli] def run(inputs: List[Path]): IO[List[FileResult]] =
     run(inputs, _ => true)
 
   /**
-   * Like [[run]], processing only the discovered files for which `select` holds (e.g. the files changed in git).
+   * Process every input path, returning one result per discovered Scala file for which `select` holds (e.g. the
+   * files changed in git), in the order the files were discovered. Input paths that cannot be expanded are reported
+   * as failures ahead of the per-file results.
    */
   def run(inputs: List[Path], select: Path => Boolean): IO[List[FileResult]] =
     for
@@ -122,14 +121,9 @@ final class FormatRunner private (
 
 object FormatRunner {
 
-  /**
-   * A runner that formats files with [[Dixtra.format]] in the dialect of each file (see [[SourceDialect]]), selecting
-   * them with the configured paths.
-   *
-   * @param config The formatting configuration derived from the CLI options.
-   * @param check When true, run in verification mode and never write to disk.
-   */
-  def apply(config: Config, check: Boolean): FormatRunner =
+  // A runner that formats files with `config` in the dialect of each file, selecting them with the configured paths;
+  // with `check`, it never writes to disk.
+  private[cli] def apply(config: Config, check: Boolean): FormatRunner =
     new FormatRunner(check, path => Right(dixtra(config, path)), config.paths, _ => None, ResultCache.disabled)
 
   /**
@@ -149,7 +143,7 @@ object FormatRunner {
         .toEither
         .bimap(
           _.toList.mkString("; "),
-          config => maxColumn.fold(config)(column => config.copy(maxColumn = column)),
+          config => maxColumn.fold(config)(column => Config.withMaxColumn(config, column)),
         )
 
     new FormatRunner(
@@ -160,35 +154,17 @@ object FormatRunner {
       cache,
     )
 
-  /**
-   * Like the other `apply`, without a cache.
-   */
-  def apply(loaded: LoadedConfig, maxColumn: Option[Int], check: Boolean): FormatRunner =
-    apply(loaded, maxColumn, check, ResultCache.disabled)
-
   // Dixtra with `config`, in the dialect of `path`.
   private def dixtra(config: Config, path: Path): String => Either[FormatError, String] =
     source => Dixtra.format(source, config, SourceDialect.of(path.toString))
 
-  /**
-   * A runner that formats every file found with `format`.
-   *
-   * @param check When true, run in verification mode and never write to disk.
-   * @param format The formatting function applied to the contents of each file.
-   */
-  def withFormat(check: Boolean, format: String => Either[FormatError, String]): FormatRunner =
+  // A runner that formats every file found with `format`; with `check`, it never writes to disk.
+  private[cli] def withFormat(check: Boolean, format: String => Either[FormatError, String]): FormatRunner =
     new FormatRunner(check, _ => Right(format), PathsConfig.everything, _ => None, ResultCache.disabled)
 
-  /**
-   * A runner that formats every file found with `format`, except the ones that `cache` knows as formatted with the
-   * configuration `settings`.
-   *
-   * @param check When true, run in verification mode and never write to disk.
-   * @param format The formatting function applied to the contents of each file.
-   * @param cache The files that earlier runs found formatted.
-   * @param settings The configuration of every file as text.
-   */
-  def withFormat(
+  // A runner that formats every file found with `format`, except the ones that `cache` knows as formatted with the
+  // configuration `settings`.
+  private[cli] def withFormat(
     check: Boolean,
     format: String => Either[FormatError, String],
     cache: ResultCache,
@@ -196,15 +172,8 @@ object FormatRunner {
   ): FormatRunner =
     new FormatRunner(check, _ => Right(format), PathsConfig.everything, _ => Some(settings), cache)
 
-  /**
-   * A runner that formats the files selected by `paths` with `format`.
-   *
-   * @param check When true, run in verification mode and never write to disk.
-   * @param format The formatting function applied to the path and the contents of each file.
-   * @param paths The files to format inside the directories given (see
-   *              [[com.colofabrix.scala.dixtra.cli.files.SourceFiles]]).
-   */
-  def withFormat(
+  // A runner that formats the files that `paths` selects with `format`, given the path and the contents of each file.
+  private[cli] def withFormat(
     check: Boolean,
     format: (Path, String) => Either[FormatError, String],
     paths: PathsConfig,

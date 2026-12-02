@@ -1,6 +1,8 @@
 package com.colofabrix.scala.dixtra.docfx
 
 import java.nio.file.{ Files, Path }
+import scala.jdk.CollectionConverters.*
+import scala.util.Using
 import scala.util.matching.Regex
 
 /**
@@ -59,12 +61,13 @@ object ReferenceDocs {
       Nil
     else
       val files =
-        Files
-          .list(dir)
-          .toArray
-          .toList
-          .map(_.asInstanceOf[Path])
-          .filter(_.toString.endsWith(".md"))
+        Using.resource(Files.list(dir)) { listed =>
+          listed
+            .iterator()
+            .asScala
+            .toList
+            .filter(_.toString.endsWith(".md"))
+        }
 
       files.sortBy(_.toString).map(parsePage)
 
@@ -72,9 +75,8 @@ object ReferenceDocs {
     val lines =
       Files
         .readAllLines(path)
-        .toArray
+        .asScala
         .toList
-        .map(_.asInstanceOf[String])
 
     val sectionStarts =
       lines

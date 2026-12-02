@@ -1,5 +1,4 @@
 import org.typelevel.scalacoptions.ScalacOptions
-import scala.sys.process.*
 
 // Released with the Scala 3 LTS version
 val scala3Version = "3.9.0"
@@ -91,7 +90,6 @@ lazy val dixtraCore =
     .settings(scala3Settings)
     .settings(
       name        := "dixtra-core",
-      version     := "1.0.0-RC1",
       description := "The dixtra formatter for Scala 3: the formatting of a source text by a configuration.",
       libraryDependencies ++= List(
         "org.scalameta" %% "scalameta"                % "4.17.4",
@@ -111,7 +109,6 @@ lazy val dixtraCli =
     .settings(scala3Settings)
     .settings(
       name                := "dixtra-cli",
-      version             := "1.0.0-RC1",
       description         := "The dixtra command line: the configuration files, the files to format and the reports.",
       buildInfoKeys       := Seq[BuildInfoKey](version),
       buildInfoPackage    := "com.colofabrix.scala.dixtra",
@@ -187,9 +184,10 @@ lazy val sbtDixtra =
     .enablePlugins(SbtPlugin, BuildInfoPlugin)
     .settings(
       name                          := "sbt-dixtra",
-      version                       := "1.0.0-RC1",
       description                   := "The sbt plugin of dixtra: it formats the Scala sources on compile.",
       scalaVersion                  := sbtScalaVersion,
+      scalacOptions                 += "-Wall",
+      Compile / wartremoverErrors   := Warts.unsafe,
       semanticdbEnabled             := true,
       semanticdbVersion             := scalafixSemanticdb.revision,
       Compile / doc / scalacOptions := Seq("-project", name.value, "-project-version", version.value),
@@ -221,7 +219,6 @@ lazy val dixtraVsCode =
     .in(file("dixtra-vscode"))
     .settings(
       name           := "dixtra-vscode",
-      version        := "1.0.0-RC1",
       scalaVersion   := scala3Version,
       publish / skip := true,
     )

@@ -14,9 +14,9 @@ import scala.util.*
 
 /**
  * Loading a configuration: HOCON parsing, alias resolution, unknown-key warnings, `path-overrides` and the version
- * check, over the defaults of [[ConfigSchema]].
+ * check, over the defaults of `ConfigSchema`.
  */
-object ConfigLoading {
+private[cli] object ConfigLoading {
 
   /**
    * Parse a HOCON file of overrides over the defaults: the configuration of a file no override matches.
@@ -48,7 +48,14 @@ object ConfigLoading {
       )
       .bimap(
         _.map(error => s"${path.toString}: $error"),
-        loaded => loaded.copy(warnings = loaded.warnings.map(warning => s"${path.toString}: $warning")),
+        loaded =>
+          LoadedConfig(
+            base = loaded.base,
+            settings = loaded.settings,
+            overrides = loaded.overrides,
+            warnings = loaded.warnings.map(warning => s"${path.toString}: $warning"),
+            anchor = loaded.anchor,
+          ),
       )
 
   /**

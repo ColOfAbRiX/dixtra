@@ -38,7 +38,7 @@ class Corpus {
     config =
       mode match {
         case "check"    => Config.default
-        case "reformat" => Config.default.copy(maxColumn = 80)
+        case "reformat" => Config.withMaxColumn(80)
         case other      => sys.error(s"unknown mode $other")
       }
     tree     = dialect(source).parse[Source].get

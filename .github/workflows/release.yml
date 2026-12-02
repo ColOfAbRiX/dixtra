@@ -18,7 +18,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          versions="$(grep -E '^[[:space:]]*version[[:space:]]*:=' build.sbt | grep -o '"[^"]*"' | tr -d '"' | sort -u)"
+          versions="$(grep -E '^[[:space:]]*(ThisBuild[[:space:]]*/[[:space:]]*)?version[[:space:]]*:=' build.sbt | grep -o '"[^"]*"' | tr -d '"' | sort -u)"
           if [ -z "$versions" ] || [ "$(printf '%s\n' "$versions" | grep -c .)" -ne 1 ] || [ "$versions" != "$tag" ]; then
             echo "the tag $tag does not match the version(s) of build.sbt: $versions"
             exit 1

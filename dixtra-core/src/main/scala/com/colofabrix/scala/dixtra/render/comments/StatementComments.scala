@@ -54,7 +54,7 @@ private[render] final case class StatementComments(
    */
   def withOpeningBlank(policy: BlankLinePolicy): StatementComments =
     val edged = withEdgeBlanks(policy)
-    edged.copy(closing = edged.closing.reverse.dropWhile(_ == Doc.Empty).reverse)
+    StatementComments(edged.leading, edged.trailing, edged.closing.reverse.dropWhile(_ == Doc.Empty).reverse)
 
   def withEdgeBlanks(policy: BlankLinePolicy): StatementComments =
     val trimmed = withoutEdgeBlanks

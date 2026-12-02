@@ -9,8 +9,9 @@ import java.nio.file.*
 import scala.annotation.tailrec
 
 /**
- * CLI option definitions and the lookup of the configuration file for [[Config]]. The loading itself is
- * [[ConfigLoading]], the defaults it loads over [[ConfigSchema]], and the pureconfig instances [[ConfigInstances]].
+ * CLI option definitions and the lookup of the configuration file for [[Config]]: the entry point to the loading of
+ * configurations, done by `ConfigLoading` over the defaults of `ConfigSchema` with the pureconfig instances
+ * [[ConfigInstances]].
  *
  * The configuration is the defaults in `reference.conf` overridden by, in order of precedence: `--config-string`,
  * `--config-path`, or the nearest `.dixtra.conf` found walking up from each formatted path.
@@ -83,16 +84,12 @@ object ConfigCli {
       case Some(d)                                             => nearestFile(Option(d.getParent))
     }
 
-  /**
-   * Parse a HOCON file of overrides over the defaults: the configuration of a file no override matches.
-   */
-  def fromFile(path: Path): ValidatedNel[String, Config] =
+  // Parse a HOCON file of overrides over the defaults: the configuration of a file no override matches.
+  private[dixtra] def fromFile(path: Path): ValidatedNel[String, Config] =
     ConfigLoading.fromFile(path)
 
-  /**
-   * Parse a HOCON string of overrides over the defaults: the configuration of a file no override matches.
-   */
-  def fromString(configString: String): ValidatedNel[String, Config] =
+  // Parse a HOCON string of overrides over the defaults: the configuration of a file no override matches.
+  private[dixtra] def fromString(configString: String): ValidatedNel[String, Config] =
     ConfigLoading.fromString(configString)
 
   /**

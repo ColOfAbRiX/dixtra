@@ -53,14 +53,51 @@ final case class Config(
           .map(_ -> BracePolicy.Keep)
           .toMap
 
-      val effectiveBody = body.copy(semicolonStatements = SemicolonPolicy.Keep)
-
-      copy(
-        braces = braces.copy(
+      val effectiveBraces =
+        BraceConfig(
+          style = braces.style,
+          imports = braces.imports,
           policies = effectivePolicies,
           singleExpressions = effectiveSingleExpressions,
-        ),
+        )
+
+      val effectiveBody =
+        BodyConfig(
+          defBody = body.defBody,
+          valBody = body.valBody,
+          lazyVal = body.lazyVal,
+          varBody = body.varBody,
+          givenAlias = body.givenAlias,
+          typeDef = body.typeDef,
+          assignment = body.assignment,
+          namedArgument = body.namedArgument,
+          lambdaArgument = body.lambdaArgument,
+          lambdaBody = body.lambdaBody,
+          blockArgument = body.blockArgument,
+          testGroup = body.testGroup,
+          testCase = body.testCase,
+          ifBody = body.ifBody,
+          caseBody = body.caseBody,
+          tryBody = body.tryBody,
+          forBody = body.forBody,
+          forYield = body.forYield,
+          whileBody = body.whileBody,
+          semicolonStatements = SemicolonPolicy.Keep,
+        )
+
+      Config(
+        maxColumn = maxColumn,
+        overflow = overflow,
+        braces = effectiveBraces,
+        selectorChain = selectorChain,
         body = effectiveBody,
+        definitionSite = definitionSite,
+        callSite = callSite,
+        alignment = alignment,
+        blankLines = blankLines,
+        housekeeping = housekeeping,
+        paths = paths,
+        compat213 = compat213,
       )
 
   // A `package` clause stays as written: the header form is the Scala 2 form and needs no braces, so forcing them would
@@ -157,6 +194,25 @@ object Config {
    * The default configuration with a different maximum line width.
    */
   def withMaxColumn(maxColumn: Int): Config =
-    default.copy(maxColumn = maxColumn)
+    withMaxColumn(default, maxColumn)
+
+  /**
+   * The configuration with a different maximum line width.
+   */
+  def withMaxColumn(config: Config, maxColumn: Int): Config =
+    Config(
+      maxColumn = maxColumn,
+      overflow = config.overflow,
+      braces = config.braces,
+      selectorChain = config.selectorChain,
+      body = config.body,
+      definitionSite = config.definitionSite,
+      callSite = config.callSite,
+      alignment = config.alignment,
+      blankLines = config.blankLines,
+      housekeeping = config.housekeeping,
+      paths = config.paths,
+      compat213 = config.compat213,
+    )
 
 }
