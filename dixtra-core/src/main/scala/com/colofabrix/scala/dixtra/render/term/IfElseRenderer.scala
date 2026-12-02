@@ -5,7 +5,7 @@ import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.model.BracePolicy
 import com.colofabrix.scala.dixtra.model.Construct
 import com.colofabrix.scala.dixtra.render.comments.CommentGaps
-import com.colofabrix.scala.dixtra.render.context.RenderContext
+import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
 import scala.meta.*
 import scala.meta.tokens.Token
 
@@ -63,8 +63,8 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
   // Whether the if/else uses braces, and its `if (cond)` / `if cond then` part. With `braces.if = keep` the header stays
   // in the form the author wrote; the braces of the body follow the author's braces.
   private def header(ifTerm: Term.If): (Boolean, Doc) =
-    val condEnd = ctx.span(ifTerm.cond)._2
-    val hasThen = ctx.tokensBetween(condEnd, ctx.span(ifTerm.thenp)._1).exists(_.is[Token.KwThen])
+    val condEnd = ctx.span(ifTerm.cond).end
+    val hasThen = ctx.tokensBetween(condEnd, ctx.span(ifTerm.thenp).start).exists(_.is[Token.KwThen])
     val written = BodyLayout.writtenInBraces(ifTerm.thenp) || BodyLayout.writtenInBraces(ifTerm.elsep)
     val braces  = ctx.usesBraces(Construct.If, !hasThen || written)
     val kept    = ctx.config.braces(Construct.If) == BracePolicy.Keep
@@ -90,7 +90,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
     chain(ifTerm).exists { link =>
       val breakBeforeElse =
         elseKeyword(link).exists { kw =>
-          ctx.slice(ctx.span(link.thenp)._2, kw.start).contains('\n')
+          ctx.slice(ctx.span(link.thenp).end, kw.start).contains('\n')
         }
 
       breakBeforeElse
@@ -108,7 +108,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
           .filter(_ => elseIf(link).isEmpty)
           .map(kw => member(BodyLayout.writtenBelow(ctx, kw.end, link.elsep), link.elsep))
 
-      member(BodyLayout.writtenBelow(ctx, ctx.span(link.cond)._2, link.thenp), link.thenp) :: elseMember.toList
+      member(BodyLayout.writtenBelow(ctx, ctx.span(link.cond).end, link.thenp), link.thenp) :: elseMember.toList
     }
 
   // The if/else with each branch on the line of its `then` / `else`, each `else` on the line of the branch before it
@@ -185,7 +185,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
 
   private def elseKeyword(ifTerm: Term.If): Option[Token] =
     ctx
-      .tokensBetween(ctx.span(ifTerm.thenp)._2, ifTerm.pos.end)
+      .tokensBetween(ctx.span(ifTerm.thenp).end, ifTerm.pos.end)
       .collectFirst { case t: Token.KwElse => t }
 
   // The `if` of an `else if` continuation.
@@ -199,10 +199,10 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
   // `then`, before and after `else`), with the comments in place and canonical indentation: branch bodies one level in,
   // `else` aligned with `if`. A comment before the condition keeps the whole term verbatim.
   private def commented(ifTerm: Term.If, branches: Branches, indent: Int): Doc =
-    val (thenStart, thenEnd) = ctx.span(ifTerm.thenp)
-    val condComments         = ctx.commentsBetween(ifTerm.pos.start, ifTerm.cond.pos.start)
-    val thenGap              = CommentGaps.separator(ctx, ifTerm.cond.pos.end, thenStart)
-    val thenPart             = branches.ifThen ++ Doc.Nest(2, thenGap ++ branches.thenDoc)
+    val Span(thenStart, thenEnd) = ctx.span(ifTerm.thenp)
+    val condComments             = ctx.commentsBetween(ifTerm.pos.start, ifTerm.cond.pos.start)
+    val thenGap                  = CommentGaps.separator(ctx, ifTerm.cond.pos.end, thenStart)
+    val thenPart                 = branches.ifThen ++ Doc.Nest(2, thenGap ++ branches.thenDoc)
 
     branches.elseKeyword match {
       case _ if condComments.nonEmpty =>
@@ -210,7 +210,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
       case None =>
         thenPart
       case Some(kwElse) =>
-        val elseStart = ctx.span(ifTerm.elsep)._1
+        val elseStart = ctx.span(ifTerm.elsep).start
         val elseGap   = CommentGaps.separator(ctx, kwElse.end, elseStart)
 
         val elseBranch =

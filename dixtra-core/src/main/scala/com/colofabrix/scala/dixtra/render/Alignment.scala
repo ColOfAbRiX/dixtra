@@ -205,8 +205,8 @@ private[render] object Alignment {
   // True when `next` starts on the line after `prev` ends, with no comment line in between (a comment trailing `prev`
   // on its own line is allowed). With `alignment.across-comments` comment lines are allowed too, but not blank lines.
   private def adjacent(ctx: RenderContext, prev: Tree, next: Tree): Boolean =
-    val prevEnd   = ctx.span(prev)._2
-    val nextStart = ctx.span(next)._1
+    val prevEnd   = ctx.span(prev).end
+    val nextStart = ctx.span(next).start
     val gap       = ctx.slice(prevEnd, nextStart)
     val newline   = gap.indexOf('\n')
 
@@ -227,8 +227,8 @@ private[render] object Alignment {
   // True when no comment line separates two list elements (a comment trailing `prev` on its line is allowed; blank
   // lines are not kept in lists), or always with `alignment.across-comments`.
   private def listAdjacent(ctx: RenderContext, prev: Tree, next: Tree): Boolean =
-    val prevEnd   = ctx.span(prev)._2
-    val nextStart = ctx.span(next)._1
+    val prevEnd   = ctx.span(prev).end
+    val nextStart = ctx.span(next).start
     val newline   = ctx.slice(prevEnd, nextStart).indexOf('\n')
 
     if ctx.config.alignment.acrossComments then

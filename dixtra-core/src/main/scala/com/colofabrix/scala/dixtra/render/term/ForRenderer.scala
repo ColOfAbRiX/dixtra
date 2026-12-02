@@ -77,74 +77,84 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
     if braces == braced && oneLine(forLoop, inline, indent, policy == SingleBodyPolicy.AlwaysBreak) then
       inline
     else if braces then
-      val body = terms.renderBody(BodyLayout.unwrapped(ctx, forLoop.body), indent + 2, forceExplode = false)
-
-      val onLine =
-        enumeratorsOnLine(forLoop.enumsBlock, indent)
-          .map(enumerators => Doc.text("for (") ++ enumerators ++ Doc.text(") ") ++ body)
-          .filter(ctx.fits(_, indent))
-
-      val below  = BodyLayout.writtenBelow(ctx, forLoop.enumsBlock.pos.end, forLoop.body)
-      val member = BodyLayout.Member(below, onLine.isDefined, BodyLayout.isSimple(ctx, forLoop.body))
-
-      onLine
-        .filterNot(_ => BodyLayout.singleBelow(policy, member))
-        .getOrElse {
-          val bracedBody = terms.bracedBody(forLoop.body, indent + 2, Construct.For)
-
-          val opening =
-            Doc.text("for {") ++
-            enumeratorLines(forLoop.enumsBlock, indent) ++
-            Doc.Line ++
-            Doc.text("} ")
-
-          opening ++ Doc.braced(bracedBody)
-        }
+      bracedLoop(forLoop, indent, policy)
     else
-      val body = terms.renderBody(forLoop.body, indent + 2, forceExplode = false)
+      bracelessLoop(forLoop, indent, policy, kept)
 
-      val noEnumComments =
-        ctx.commentsBetween(forLoop.enumsBlock.pos.start, forLoop.enumsBlock.pos.end).isEmpty
+  // A `for` loop in the braces syntax: on one line without braces when its body goes on its line and it fits, else the
+  // enumerators and the body each in braces.
+  private def bracedLoop(forLoop: Term.For, indent: Int, policy: SingleBodyPolicy): Doc =
+    val body = terms.renderBody(BodyLayout.unwrapped(ctx, forLoop.body), indent + 2, forceExplode = false)
 
-      val single =
-        forLoop.enumsBlock.enums match {
-          case only :: Nil if noEnumComments =>
-            Some(enumerator(only, indent + 4, None)).filter { enumerated =>
-              ctx.fits(Doc.text("for ") ++ enumerated ++ Doc.text(" do"), indent)
-            }
-          case _ =>
-            None
-        }
+    val onLine =
+      enumeratorsOnLine(forLoop.enumsBlock, indent)
+        .map(enumerators => Doc.text("for (") ++ enumerators ++ Doc.text(") ") ++ body)
+        .filter(ctx.fits(_, indent))
 
-      val bodyStart = ctx.span(forLoop.body)._1
+    val below  = BodyLayout.writtenBelow(ctx, forLoop.enumsBlock.pos.end, forLoop.body)
+    val member = BodyLayout.Member(below, onLine.isDefined, BodyLayout.isSimple(ctx, forLoop.body))
 
-      val doEnd =
-        ctx
-          .tokensBetween(forLoop.enumsBlock.pos.end, bodyStart)
-          .collectFirst { case t: Token.KwDo => t.end }
-      val below = BodyLayout.writtenBelow(ctx, doEnd.getOrElse(forLoop.enumsBlock.pos.end), forLoop.body)
+    onLine
+      .filterNot(_ => BodyLayout.singleBelow(policy, member))
+      .getOrElse {
+        val bracedBody = terms.bracedBody(forLoop.body, indent + 2, Construct.For)
 
-      def afterDo(lineWidth: Int): Doc =
-        val member = BodyLayout.Member(below, ctx.fits(body, lineWidth + 1), BodyLayout.isSimple(ctx, forLoop.body))
-
-        if kept && BodyLayout.writtenInBraces(forLoop.body) then
-          Doc.text(" ") ++ Doc.braced(terms.bracedBody(forLoop.body, indent + 2, Construct.For))
-        else if BodyLayout.singleBelow(policy, member) then
-          Doc.Nest(2, Doc.Line ++ body)
-        else
-          Doc.text(" ") ++ body
-
-      single match {
-        case Some(enumerators) =>
-          val head = Doc.text("for ") ++ enumerators ++ Doc.text(" do")
-          head ++ afterDo(ctx.columnAfter(head, indent))
-        case None =>
-          Doc.text("for") ++
+        val opening =
+          Doc.text("for {") ++
           enumeratorLines(forLoop.enumsBlock, indent) ++
           Doc.Line ++
-          Doc.text("do") ++
-          afterDo(indent + 2)
+          Doc.text("} ")
+
+        opening ++ Doc.braced(bracedBody)
       }
+
+  // A braceless `for` loop: `for x <- xs do` when its single enumerator fits there, else the enumerators one per line
+  // between `for` and `do`, the body after `do` placed by `body.for` (`kept` keeps a body written in braces).
+  private def bracelessLoop(forLoop: Term.For, indent: Int, policy: SingleBodyPolicy, kept: Boolean): Doc =
+    val body = terms.renderBody(forLoop.body, indent + 2, forceExplode = false)
+
+    val noEnumComments =
+      ctx.commentsBetween(forLoop.enumsBlock.pos.start, forLoop.enumsBlock.pos.end).isEmpty
+
+    val single =
+      forLoop.enumsBlock.enums match {
+        case only :: Nil if noEnumComments =>
+          Some(enumerator(only, indent + 4, None)).filter { enumerated =>
+            ctx.fits(Doc.text("for ") ++ enumerated ++ Doc.text(" do"), indent)
+          }
+        case _ =>
+          None
+      }
+
+    val bodyStart = ctx.span(forLoop.body).start
+
+    val doEnd =
+      ctx
+        .tokensBetween(forLoop.enumsBlock.pos.end, bodyStart)
+        .collectFirst { case t: Token.KwDo => t.end }
+    val below = BodyLayout.writtenBelow(ctx, doEnd.getOrElse(forLoop.enumsBlock.pos.end), forLoop.body)
+
+    def afterDo(lineWidth: Int): Doc =
+      val member = BodyLayout.Member(below, ctx.fits(body, lineWidth + 1), BodyLayout.isSimple(ctx, forLoop.body))
+
+      if kept && BodyLayout.writtenInBraces(forLoop.body) then
+        Doc.text(" ") ++ Doc.braced(terms.bracedBody(forLoop.body, indent + 2, Construct.For))
+      else if BodyLayout.singleBelow(policy, member) then
+        Doc.Nest(2, Doc.Line ++ body)
+      else
+        Doc.text(" ") ++ body
+
+    single match {
+      case Some(enumerators) =>
+        val head = Doc.text("for ") ++ enumerators ++ Doc.text(" do")
+        head ++ afterDo(ctx.columnAfter(head, indent))
+      case None =>
+        Doc.text("for") ++
+        enumeratorLines(forLoop.enumsBlock, indent) ++
+        Doc.Line ++
+        Doc.text("do") ++
+        afterDo(indent + 2)
+    }
 
   // The enumerators on one line, `;` before a generator or a value definition and a space before a guard; None with
   // comments between them, or when one does not render on one line.
@@ -201,7 +211,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
       .headOption
       .flatMap { first =>
         ctx
-          .tokensBetween(forTerm.pos.start, ctx.span(first)._1)
+          .tokensBetween(forTerm.pos.start, ctx.span(first).start)
           .collectFirst {
             case t @ (_: Token.LeftBrace | _: Token.LeftParen) => t
           }
@@ -223,7 +233,8 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
     }
 
   private def sameLine(prev: Enumerator, next: Enumerator): Boolean =
-    val (prevEnd, nextStart) = (ctx.span(prev)._2, ctx.span(next)._1)
+    val prevEnd   = ctx.span(prev).end
+    val nextStart = ctx.span(next).start
     !ctx.slice(prevEnd, nextStart).contains('\n') && ctx.commentsBetween(prevEnd, nextStart).isEmpty
 
   // An enumerator with its trailing guards, which stay on its line while it fits; a guard that does not fit goes on its
@@ -247,12 +258,12 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
         val rendered  = Doc.Nest(col, terms.render(term, indent + col, forceExplode = false))
         headerDoc ++ rendered
       case (None, Some(col), Some(term)) if isGuard(enumeratorTree) =>
-        val start    = ctx.span(term)._1
+        val start    = ctx.span(term).start
         val leading  = Doc.text(" " * col) ++ ctx.trimmedSourceDoc(enumeratorTree.pos.start, start) ++ Doc.text(" ")
         val rendered = Doc.Nest(col, terms.render(term, indent + col, forceExplode = false))
         leading ++ rendered
       case (_, _, Some(term)) =>
-        val start = ctx.span(term)._1
+        val start = ctx.span(term).start
         ctx.trimmedSourceDoc(enumeratorTree.pos.start, start) ++
         Doc.text(" ") ++
         terms.render(term, indent, forceExplode = false)
@@ -264,7 +275,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
   // from the expression.
   private def header(enumeratorTree: Enumerator): Option[EnumeratorHeader] =
     generated(enumeratorTree).flatMap { rhs =>
-      val rhsStart = ctx.span(rhs)._1
+      val rhsStart = ctx.span(rhs).start
       ctx
         .tokensBetween(enumeratorTree.pos.start, rhsStart)
         .reverseIterator
@@ -298,7 +309,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
 
     val yieldEnd =
       ctx
-        .tokensBetween(forYield.enumsBlock.pos.end, ctx.span(body)._1)
+        .tokensBetween(forYield.enumsBlock.pos.end, ctx.span(body).start)
         .collect { case t: Token.KwYield => t.end }
 
     val below   = yieldEnd.lastOption.exists(BodyLayout.writtenBelow(ctx, _, body))

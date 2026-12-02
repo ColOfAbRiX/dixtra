@@ -30,7 +30,7 @@ private[definition] final class ArrowGivenRenderer(ctx: RenderContext, terms: Te
   def render(givenAlias: Defn.GivenAlias, baseIndent: Int, below: Boolean): Option[Doc] =
     for
       lead <- leadDoc(givenAlias)
-      eq   <- ctx.equalsBefore(givenAlias.decltpe.pos.end, ctx.span(givenAlias.body)._1)
+      eq   <- ctx.equalsBefore(givenAlias.decltpe.pos.end, ctx.span(givenAlias.body).start)
               if ctx.commentsBetween(givenAlias.pos.start, eq.start).isEmpty
     yield
       val signature = signatureDoc(givenAlias, lead, baseIndent)

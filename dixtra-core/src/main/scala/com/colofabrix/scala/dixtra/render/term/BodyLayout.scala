@@ -210,9 +210,9 @@ private[render] object BodyLayout {
           block
             .stats
             .headOption
-            .fold(ctx.span(block)._1)(first => ctx.span(first)._1)
+            .fold(ctx.span(block).start)(first => ctx.span(first).start)
         case _ =>
-          ctx.span(body)._1
+          ctx.span(body).start
       }
 
     ctx.slice(separatorEnd, start).contains('\n')
@@ -236,7 +236,7 @@ private[render] object BodyLayout {
      indent: Int,
      construct: Option[Construct],
    ): BodyLayout =
-     val bodyStart                   = ctx.span(body)._1
+     val bodyStart                   = ctx.span(body).start
      val authorBreak                 = ctx.slice(separatorEnd, bodyStart).contains('\n')
      val found                       = ctx.commentsBetween(separatorEnd, bodyStart).toList
      val comments                    = ctx.commentDocs(found)
@@ -324,7 +324,7 @@ private[render] object BodyLayout {
    * The end offset of a lambda's `=>`, or the start of its body if not found.
    */
   def arrowEnd(ctx: RenderContext, fn: Term.Function): Int =
-    val bodyStart = ctx.span(fn.body)._1
+    val bodyStart = ctx.span(fn.body).start
     ctx
       .arrowBefore(fn.pos.start, bodyStart)
       .map(_.end)

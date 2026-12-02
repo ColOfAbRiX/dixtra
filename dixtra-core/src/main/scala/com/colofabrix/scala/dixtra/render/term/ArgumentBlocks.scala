@@ -28,7 +28,7 @@ private[term] final class ArgumentBlocks(
   def colonLambda(block: Term.Block, indent: Int): Option[Doc] =
     block match {
       case Term.Block((fn: Term.Function) :: Nil) if !ctx.hasGapComments(block) && !ctx.hasGapComments(fn) =>
-        val written = !ctx.previousSignificant(ctx.span(block)._1).exists(_.is[Token.Colon])
+        val written = !ctx.previousSignificant(ctx.span(block).start).exists(_.is[Token.Colon])
         Option.when(!ctx.usesBraces(Construct.LambdaArgument, written)) {
           val arrowEnd = BodyLayout.arrowEnd(ctx, fn)
           val header   = ctx.trimmedSourceDoc(fn.pos.start, arrowEnd)
@@ -52,7 +52,7 @@ private[term] final class ArgumentBlocks(
     block.stats match {
       case (_: Term.Function) :: Nil =>
         None
-      case first :: _ if ctx.commentsBetween(block.pos.start, ctx.span(first)._1).isEmpty =>
+      case first :: _ if ctx.commentsBetween(block.pos.start, ctx.span(first).start).isEmpty =>
         val construct = blockConstruct(block)
         Option.when(!ctx.usesBraces(construct, ctx.writtenWithBraces(block))) {
           val body = blocks.bracelessStatements(block, indent + 2, ctx.config.blankLines(construct))
@@ -110,34 +110,7 @@ private[term] final class ArgumentBlocks(
 
     arg match {
       case block @ Term.Block((fn: Term.Function) :: Nil) =>
-        if ctx.hasGapComments(block) || ctx.hasGapComments(fn) then
-          ctx.ownSourceDoc(arg)
-        else
-          val arrowEnd = BodyLayout.arrowEnd(ctx, fn)
-          val header   = ctx.trimmedSourceDoc(fn.pos.start, arrowEnd)
-          val body     = BodyLayout.of(ctx, terms, arrowEnd, fn.body, indent + 2)
-          val braced   = (doc: Doc) => Doc.text("{ ") ++ header ++ Doc.text(" ") ++ doc ++ Doc.text(" }")
-
-          val onLine =
-            body
-              .onSeparatorLine(doc => ctx.fits(braced(doc), column))
-              .map(braced)
-              .filter(ctx.fits(_, column))
-
-          val member = BodyLayout.Member(body.writtenBelow, onLine.isDefined, body.simple)
-
-          // A multi-statement body keeps the blank lines between `=>` and `}`.
-          val below =
-            fn.body match {
-              case Term.Block(stats @ (_ :: _ :: _)) =>
-                blocks.statementsIn(arrowEnd, stats, block.pos.end, indent + 2, argumentEdges)
-              case _ =>
-                body.below
-            }
-
-          onLine
-            .filterNot(_ => BodyLayout.singleBelow(ctx.config.body.lambdaArgument, member))
-            .getOrElse(Doc.text("{ ") ++ header ++ Doc.Nest(2, Doc.Line ++ below) ++ Doc.Line ++ Doc.text("}"))
+        lambdaBlock(block, fn, indent, column)
 
       case block @ Term.Block(stats) if stats.nonEmpty =>
         val construct   = blockConstruct(block)
@@ -167,6 +140,38 @@ private[term] final class ArgumentBlocks(
       case other =>
         terms.render(other, indent, forceExplode = false)
     }
+
+  // A lambda in braces, `{ x => body }`: on one line while its body goes on the `=>` line and fits, else the body below
+  // the `=>`, placed by `body.lambda-argument`.
+  private def lambdaBlock(block: Term.Block, fn: Term.Function, indent: Int, column: Int): Doc =
+    if ctx.hasGapComments(block) || ctx.hasGapComments(fn) then
+      ctx.ownSourceDoc(block)
+    else
+      val arrowEnd = BodyLayout.arrowEnd(ctx, fn)
+      val header   = ctx.trimmedSourceDoc(fn.pos.start, arrowEnd)
+      val body     = BodyLayout.of(ctx, terms, arrowEnd, fn.body, indent + 2)
+      val braced   = (doc: Doc) => Doc.text("{ ") ++ header ++ Doc.text(" ") ++ doc ++ Doc.text(" }")
+
+      val onLine =
+        body
+          .onSeparatorLine(doc => ctx.fits(braced(doc), column))
+          .map(braced)
+          .filter(ctx.fits(_, column))
+
+      val member = BodyLayout.Member(body.writtenBelow, onLine.isDefined, body.simple)
+
+      // A multi-statement body keeps the blank lines between `=>` and `}`.
+      val below =
+        fn.body match {
+          case Term.Block(stats @ (_ :: _ :: _)) =>
+            blocks.statementsIn(arrowEnd, stats, block.pos.end, indent + 2, argumentEdges)
+          case _ =>
+            body.below
+        }
+
+      onLine
+        .filterNot(_ => BodyLayout.singleBelow(ctx.config.body.lambdaArgument, member))
+        .getOrElse(Doc.text("{ ") ++ header ++ Doc.Nest(2, Doc.Line ++ below) ++ Doc.Line ++ Doc.text("}"))
 
   // A single `case` that the author wrote on the line of its `{` stays there, with its body below it, like the
   // parameters of a lambda: `{ case (a, b) =>`.

@@ -5,7 +5,7 @@ import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.render.Alignment
-import com.colofabrix.scala.dixtra.render.context.RenderContext
+import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
 import scala.meta.*
 import scala.meta.tokens.Token
 
@@ -239,8 +239,8 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
   private def callOperation(call: Term.Apply, operators: Set[String]): Option[(String, Term.ApplyInfix)] =
     (call.fun, call.argClause.values) match {
       case (fun: Term.Name, (infix: Term.ApplyInfix) :: Nil) if writtenOperation(call, infix, operators) =>
-        val (start, end) = ctx.span(infix)
-        val written      = ctx.slice(fun.pos.end, start).trim == "(" && ctx.slice(end, call.pos.end).trim == ")"
+        val Span(start, end) = ctx.span(infix)
+        val written          = ctx.slice(fun.pos.end, start).trim == "(" && ctx.slice(end, call.pos.end).trim == ")"
         Option.when(written)((fun.value, infix))
       case _ =>
         None
@@ -289,7 +289,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
     render(term, indent, forceExplode, asBody = true)
 
   private def render(term: Term, indent: Int, forceExplode: Boolean, asBody: Boolean): Doc =
-    val (start, end) = ctx.span(term)
+    val Span(start, end) = ctx.span(term)
     if start == term.pos.start then
       renderUnwrapped(term, indent, forceExplode, asBody)
     else

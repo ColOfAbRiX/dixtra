@@ -23,8 +23,8 @@ import scala.meta.*
  * shorter than `selector-chain.receiver-min-length` (`v.trim`), which still counts as a selection. In the enumerators
  * of a `for` and in the arguments of a call (or the elements of a tuple), a chain does not break at
  * `selector-chain.break-at-count` selections; with `selector-chain.in-for` / `selector-chain.in-call` set to
- * `never-break`, a chain the author broke there is joined while it fits. Anywhere else, a chain of field selections only
- * (`config.server.http.port`) breaks by `selector-chain.field-paths`.
+ * `never-break`, a chain the author broke there is joined while it fits. Anywhere else, a chain of field selections
+ * only (`config.server.http.port`) breaks by `selector-chain.field-paths`.
  *
  * Comments before a dot are re-attached (trailing the previous segment, or on their own lines), and a comment after a
  * dot moves before it.
@@ -84,42 +84,59 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
             onLine ++ segment(selection, indent, onLine)
           }
 
-      val chain            = ctx.config.selectorChain
-      val call             = inCall(term)
-      val enumerator       = inEnumerator(term)
-      val statement        = asBody || !inExpression(term)
-      val neverBreakInFor  = chain.inFor == NestedChainPolicy.NeverBreak && enumerator
-      val neverBreakInCall = chain.inCall == NestedChainPolicy.NeverBreak && call
-      val fieldPath        = isFieldPath(start, all)
-      val ruledPath        = fieldPath && !call && !enumerator
-      val neverBreakPath   = ruledPath && chain.fieldPaths == FieldPathPolicy.NeverBreak
-      val countsSelections = !fieldPath || chain.fieldPaths == FieldPathPolicy.BreakAtCount
-      val countable        = statement && !call && countsSelections
-      val joins            = !comments.exists(_.forcesBreak) && (neverBreakInFor || neverBreakInCall || neverBreakPath)
+      val rules = breakRules(term, start, all, asBody)
+      val joins = rules.joins && !comments.exists(_.forcesBreak)
 
       if joins && ctx.fits(inline, indent) then
         inline
-      else if !explodes(term, base, selections, head.counted, comments, indent, forceExplode, countable) then
+      else if !explodes(term, base, selections, head.counted, comments, indent, forceExplode, rules.countable) then
         inline
       else
-        // A receiver whose arguments the renderer expanded closes on a line of its own: the selections then line up
-        // with that closing parenthesis, instead of hanging one level further in from it.
-        val offset =
-          if endsWithDanglingParenthesis(baseDoc, indent) then 0 else 2
+        exploded(baseDoc, selections, comments, indent)
 
-        val selectionIndent = indent + offset
+  // What the place and the kind of a chain decide about its breaks: whether it joins while it fits (in a call or an
+  // enumerator with `never-break`, or as a field path with `selector-chain.field-paths = never-break`), and whether its
+  // selections count towards `selector-chain.break-at-count` (as a body or a statement outside the arguments of a call,
+  // unless it is a field path that `selector-chain.field-paths` does not count).
+  private def breakRules(
+    term: Term,
+    start: Term,
+    all: List[Term],
+    asBody: Boolean,
+  ): (joins: Boolean, countable: Boolean) =
+    val chain            = ctx.config.selectorChain
+    val call             = inCall(term)
+    val enumerator       = inEnumerator(term)
+    val statement        = asBody || !inExpression(term)
+    val neverBreakInFor  = chain.inFor == NestedChainPolicy.NeverBreak && enumerator
+    val neverBreakInCall = chain.inCall == NestedChainPolicy.NeverBreak && call
+    val fieldPath        = isFieldPath(start, all)
+    val ruledPath        = fieldPath && !call && !enumerator
+    val neverBreakPath   = ruledPath && chain.fieldPaths == FieldPathPolicy.NeverBreak
+    val countsSelections = !fieldPath || chain.fieldPaths == FieldPathPolicy.BreakAtCount
 
-        val selectionDocs =
-          selections
-            .zip(comments)
-            .map { (selection, comment) =>
-              val leading  = comment.trailing ++ Doc.concat(comment.ownLines.map(Doc.Line ++ _))
-              val selected = Doc.Line ++ segment(selection, selectionIndent, Doc.Empty)
+    (joins = neverBreakInFor || neverBreakInCall || neverBreakPath, countable = statement && !call && countsSelections)
 
-              leading ++ selected
-            }
+  // The receiver on its own line and each selection below it, one per line. A receiver whose arguments the renderer
+  // expanded closes on a line of its own: the selections then line up with that closing parenthesis, instead of hanging
+  // one level further in from it.
+  private def exploded(baseDoc: Doc, selections: List[Term], comments: List[DotComments], indent: Int): Doc =
+    val offset =
+      if endsWithDanglingParenthesis(baseDoc, indent) then 0 else 2
 
-        baseDoc ++ Doc.Nest(offset, Doc.concat(selectionDocs))
+    val selectionIndent = indent + offset
+
+    val selectionDocs =
+      selections
+        .zip(comments)
+        .map { (selection, comment) =>
+          val leading  = comment.trailing ++ Doc.concat(comment.ownLines.map(Doc.Line ++ _))
+          val selected = Doc.Line ++ segment(selection, selectionIndent, Doc.Empty)
+
+          leading ++ selected
+        }
+
+    baseDoc ++ Doc.Nest(offset, Doc.concat(selectionDocs))
 
   // Whether the term is part of an expression, where a chain does not break at `selector-chain.brak-at-count`: an
   // operand of an operation, as argument, a tuple element, an enumerator, a condition, a scrutinee, the target of an
@@ -279,7 +296,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
   // the author broke the line before its dot and the policy is `keep`.
   private def joinsHead(policy: ChainHeadPolicy, member: Term): Boolean =
     parts(member).exists { s =>
-      val qualEnd = ctx.span(s.qual)._2
+      val qualEnd = ctx.span(s.qual).end
       val clean   = ctx.commentsBetween(qualEnd, s.name.pos.start).isEmpty
       policy match {
         case ChainHeadPolicy.AlwaysJoin  => clean
@@ -319,7 +336,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
   ): Boolean =
     val breakBeforeDot  = selections.exists(sel => gapBeforeDot(sel).contains('\n'))
     val commentBreak    = comments.exists(_.forcesBreak)
-    val internalNewline = ctx.slice(ctx.span(base)._2, term.pos.end).contains('\n')
+    val internalNewline = ctx.slice(ctx.span(base).end, term.pos.end).contains('\n')
     val overflow        = ctx.overflows(ctx.ownSourceDoc(term), indent)
     val authorBreak     = breakBeforeDot || commentBreak
     val tooLong         = selections.sizeIs >= 2 && (overflow || internalNewline)
@@ -337,7 +354,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
       case None =>
         DotComments(Doc.Empty, Nil, forcesBreak = false)
       case Some(Selection(qual, name, _, _)) =>
-        val qualEnd = ctx.span(qual)._2
+        val qualEnd = ctx.span(qual).end
         val dot     = ctx.dotBefore(qualEnd, name.pos.start)
         val dotEnd  = dot.fold(qualEnd)(_.end)
 
@@ -386,7 +403,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
   // The source text between a selection's qualifier and its member name (the dot region). A newline here means the
   // author broke the chain before that dot.
   private def gapBeforeDot(selection: Term): String =
-    parts(selection).fold("") { s => ctx.slice(ctx.span(s.qual)._2, s.name.pos.start) }
+    parts(selection).fold("") { s => ctx.slice(ctx.span(s.qual).end, s.name.pos.start) }
 
   // One selection at the given indent, after `before` on its line, its argument clauses deciding their layout from the
   // column where they start.
@@ -421,7 +438,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
   // The `.member[T]` slice of a selection, from its dot to `memberEnd`, so neither whitespace before the dot nor the
   // qualifier's closing parenthesis is included.
   private def memberDoc(qual: Term, name: Term.Name, memberEnd: Int): Doc =
-    val qualEnd = ctx.span(qual)._2
+    val qualEnd = ctx.span(qual).end
     ctx.dotBefore(qualEnd, name.pos.start) match {
       case Some(_) => Doc.text(".") ++ ctx.sourceDoc(name.pos.start, memberEnd) // a trailing dot joins its member
       case None    => ctx.sourceDoc(qualEnd, memberEnd)

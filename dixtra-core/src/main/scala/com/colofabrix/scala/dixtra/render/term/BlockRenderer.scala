@@ -56,7 +56,7 @@ private[term] final class BlockRenderer(
    */
   def statements(block: Term.Block, indent: Int, edges: BlankLinePolicy): Doc =
     val paired   = EndMarkers.pair(ctx, block.stats)
-    val comments = StatementComments.of(ctx, block.pos.start, paired.map(_._1), block.pos.end)
+    val comments = StatementComments.of(ctx, block.pos.start, paired.map(_.stat), block.pos.end)
     comments.withEdgeBlanks(edges).lines(renderStats(paired, indent))
 
   /**
@@ -65,7 +65,7 @@ private[term] final class BlockRenderer(
    */
   def bracelessStatements(block: Term.Block, indent: Int, edges: BlankLinePolicy): Doc =
     val paired   = EndMarkers.pair(ctx, block.stats)
-    val comments = StatementComments.of(ctx, block.pos.start, paired.map(_._1), block.pos.end)
+    val comments = StatementComments.of(ctx, block.pos.start, paired.map(_.stat), block.pos.end)
     comments.withOpeningBlank(edges).lines(renderStats(paired, indent))
 
   /**
@@ -76,20 +76,20 @@ private[term] final class BlockRenderer(
   def statementsIn(start: Int, stats: List[Stat], end: Int, indent: Int, edges: BlankLinePolicy): Doc =
     val paired = EndMarkers.pair(ctx, stats)
     StatementComments
-      .of(ctx, start, paired.map(_._1), end)
+      .of(ctx, start, paired.map(_.stat), end)
       .withEdgeBlanks(edges)
       .lines(renderStats(paired, indent))
 
   // The statements inside a block: a term runs through the term rules, a local definition through the definition rules;
   // anything else is copied verbatim, keeping its relative layout. Each is followed by the `end` marker its brace style
   // asks for (see [[EndMarkers]]).
-  private def renderStats(paired: List[(Stat, Option[Term.EndMarker])], indent: Int): List[Doc] =
-    val stats       = paired.map(_._1)
+  private def renderStats(paired: List[EndMarkers.Paired], indent: Int): List[Doc] =
+    val stats       = paired.map(_.stat)
     val assignments = terms.alignedAssignments(stats, _ => indent)
     paired
       .zip(definitions(stats, indent))
       .zip(assignments)
-      .map { case (((stat, marker), definition), assignment) =>
+      .map { case ((EndMarkers.Paired(stat, marker), definition), assignment) =>
         val doc =
           (stat, definition, assignment) match {
             case (_: Term, _, Some(assignment)) => assignment

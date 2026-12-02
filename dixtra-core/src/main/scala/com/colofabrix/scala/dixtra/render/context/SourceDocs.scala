@@ -49,7 +49,7 @@ final class SourceDocs(original: String, tokens: SourceTokens) {
    * The source text of a tree (with its grouping parentheses) as a document.
    */
   def sourceDoc(tree: Tree): Doc =
-    val (start, end) = tokens.span(tree)
+    val Span(start, end) = tokens.span(tree)
     sourceDoc(start, end)
 
   /**

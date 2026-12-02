@@ -107,9 +107,9 @@ final class RenderContext(original: String, val config: Config) {
    * Spans must be in source order; one starting inside the previous one is skipped. `render` receives the source column
    * of the span's start, so the internal breaks of each span stay aligned.
    */
-  def spliceSpans(regionStart: Int, regionEnd: Int, spans: List[(Int, Int, Int => String)]): String =
+  def spliceSpans(regionStart: Int, regionEnd: Int, spans: List[Splice]): String =
     val (sb, cursor) =
-      spans.foldLeft((new StringBuilder, regionStart)) { case ((acc, pos), (start, end, render)) =>
+      spans.foldLeft((new StringBuilder, regionStart)) { case ((acc, pos), Splice(start, end, render)) =>
         if start >= pos then
           acc.append(original.substring(pos, start))
           acc.append(render(columnOf(start)))

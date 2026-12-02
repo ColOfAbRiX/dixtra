@@ -70,25 +70,33 @@ final class DefinitionAlignment(ctx: RenderContext, assignments: AssignmentRende
         case ((stat, Some(Alignment.Placement.Padded(target))), _) =>
           definitionDoc(stat, indentOf(stat), Some(target), false)
         case ((stat, Some(Alignment.Placement.Broken)), before) if separatesWhenBroken(stat) =>
-          // Broken, it would get a blank line before it, which ends its group; with `always-join` its body would then
-          // move up again
-          val grouped =
-            before.exists { (prev, target) =>
-              val oneLineApart = ctx.slice(prev.pos.end, stat.pos.start).count(_ == '\n') == 1
-
-              target.isDefined && oneLineApart
-            }
-
-          unpadded
-            .get(stat.pos.start)
-            .flatten
-            .map { doc =>
-              if grouped then Doc.Line ++ doc else doc
-            }
+          brokenApart(stat, before, unpadded)
         case ((stat, Some(Alignment.Placement.Broken)), _) =>
           definitionDoc(stat, indentOf(stat), None, true)
         case ((stat, None), _) =>
           unpadded.get(stat.pos.start).flatten
+      }
+
+  // A definition that would break after its `=` and get a blank line before it, which ends its group: it keeps its
+  // unpadded layout, with that blank line when it follows a definition of the group on the line above. With
+  // `always-join`, breaking it would move its body up again.
+  private def brokenApart(
+    stat: Stat,
+    before: Option[(Stat, Option[Alignment.Placement])],
+    unpadded: Map[Int, Option[Doc]],
+  ): Option[Doc] =
+    val grouped =
+      before.exists { (prev, target) =>
+        val oneLineApart = ctx.slice(prev.pos.end, stat.pos.start).count(_ == '\n') == 1
+
+        target.isDefined && oneLineApart
+      }
+
+    unpadded
+      .get(stat.pos.start)
+      .flatten
+      .map { doc =>
+        if grouped then Doc.Line ++ doc else doc
       }
 
   // A definition right after a scaladoc, which gets blank lines around it (see MethodSpacingNormalizer), so it never

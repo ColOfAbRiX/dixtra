@@ -3,7 +3,7 @@ package com.colofabrix.scala.dixtra.render
 import com.colofabrix.scala.dixtra.*
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.normalize.SourceEdits
-import com.colofabrix.scala.dixtra.render.context.RenderContext
+import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Splice }
 import com.colofabrix.scala.dixtra.render.definition.*
 import com.colofabrix.scala.dixtra.render.term.TermRenderer
 import com.colofabrix.scala.dixtra.verify.Equivalence
@@ -79,10 +79,10 @@ final class TreeRenderer(original: String, config: Config) {
     val spans =
       EndMarkers
         .pair(ctx, stats)
-        .map { (stat, marker) =>
+        .map { case EndMarkers.Paired(stat, marker) =>
           val definition = prerendered.get(stat.pos.start).flatten
           val render     = (indent: Int) => renderStat(stat, marker, indent, definition, extendsAt.get(stat.pos.start))
-          (stat.pos.start, marker.fold(stat.pos.end)(_.pos.end), render)
+          Splice(stat.pos.start, marker.fold(stat.pos.end)(_.pos.end), render)
         }
 
     ctx.spliceSpans(start, end, spans)

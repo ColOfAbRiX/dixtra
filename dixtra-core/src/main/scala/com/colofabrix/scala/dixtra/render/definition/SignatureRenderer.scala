@@ -6,7 +6,7 @@ import com.colofabrix.scala.dixtra.model.TrailingCommas
 import com.colofabrix.scala.dixtra.render.*
 import com.colofabrix.scala.dixtra.render.ClauseGroups.Group
 import com.colofabrix.scala.dixtra.render.comments.CommentedList
-import com.colofabrix.scala.dixtra.render.context.RenderContext
+import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
 import scala.meta.*
 import scala.meta.tokens.Token
 
@@ -44,13 +44,13 @@ private[render] final class SignatureRenderer(ctx: RenderContext) {
    */
   def hasUnattachableComments(parts: SignatureParts, end: Int): Boolean =
     val clauses = parts.tparamClause :: parts.clauseOpenings.flatten ++ parts.paramClauses
-    val spans   = clauses.map(c => (c.pos.start, c.pos.end)) ++ parts.returnType.toList.map(ctx.span)
+    val spans   = clauses.map(c => Span(c.pos.start, c.pos.end)) ++ parts.returnType.toList.map(ctx.span)
     val moved   = afterLastClause(parts).map(c => (c.start, c.end)).toSet
     val outside =
       ctx
         .commentsBetween(parts.nameEnd, end)
         .exists { comment =>
-          val insideAnySpan = spans.exists { case (from, to) => comment.start >= from && comment.end <= to }
+          val insideAnySpan = spans.exists(span => comment.start >= span.start && comment.end <= span.end)
           !insideAnySpan && !moved((comment.start, comment.end))
         }
     val inEmptyClause =
@@ -155,9 +155,9 @@ private[render] final class SignatureRenderer(ctx: RenderContext) {
   // line does not fit breaks its own type parameters one per line, by the same rule. One with comments is kept as
   // written.
   private def typeParam(tparam: Type.Param, indent: Int): Doc =
-    val (start, end) = ctx.span(tparam)
-    val inner        = tparam.tparamClause
-    val fitsOneLine  = ctx.fits(oneLine(tparam) ++ Doc.text(","), indent)
+    val Span(start, end) = ctx.span(tparam)
+    val inner            = tparam.tparamClause
+    val fitsOneLine      = ctx.fits(oneLine(tparam) ++ Doc.text(","), indent)
 
     if ctx.commentsBetween(start, end).nonEmpty then
       ctx.sourceDoc(tparam)
@@ -182,7 +182,7 @@ private[render] final class SignatureRenderer(ctx: RenderContext) {
       opening ++ indented ++ closing
 
   private def oneLine(tparam: Type.Param): Doc =
-    val (start, end) = ctx.span(tparam)
+    val Span(start, end) = ctx.span(tparam)
     if ctx.commentsBetween(start, end).nonEmpty then ctx.sourceDoc(tparam)
     else oneLine(start, end)
 

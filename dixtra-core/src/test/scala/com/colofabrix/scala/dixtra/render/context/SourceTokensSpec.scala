@@ -16,7 +16,7 @@ class SourceTokensSpec extends AnyWordSpec with Matchers {
     "include redundant grouping parentheses" in {
       val source   = "val x = (a + b).foo\n"
       val qual     = find(parse(source)) { case s: Term.Select => s.qual }
-      val expected = (8, 15)
+      val expected = Span(8, 15)
 
       val actual = new SourceTokens(source).span(qual)
 
@@ -26,7 +26,7 @@ class SourceTokensSpec extends AnyWordSpec with Matchers {
     "not include the parentheses of an argument clause" in {
       val source   = "val x = f(a)\n"
       val arg      = find(parse(source)) { case n @ Term.Name("a") => n }
-      val expected = (10, 11)
+      val expected = Span(10, 11)
 
       val actual = new SourceTokens(source).span(arg)
 

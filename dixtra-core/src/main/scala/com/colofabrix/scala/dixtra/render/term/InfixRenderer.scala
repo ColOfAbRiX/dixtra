@@ -3,7 +3,7 @@ package com.colofabrix.scala.dixtra.render.term
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.render.Alignment
-import com.colofabrix.scala.dixtra.render.context.RenderContext
+import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
 import scala.meta.*
 
 /**
@@ -59,7 +59,7 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
   private def severalArguments(infix: Term.ApplyInfix, indent: Int): Doc =
     val lhs    = applications.operand(infix.lhs, indent)
     val op     = ctx.ownSourceDoc(infix.op)
-    val before = ctx.slice(ctx.span(infix.lhs)._2, infix.op.pos.start).contains('\n')
+    val before = ctx.slice(ctx.span(infix.lhs).end, infix.op.pos.start).contains('\n')
     val after  = ctx.slice(infix.op.pos.end, infix.argClause.pos.start).contains('\n')
 
     if before then
@@ -185,7 +185,7 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
   private def flattenable(infix: Term.ApplyInfix): Option[Term] =
     operation(infix).filter { arg =>
       val plain    = !ctx.isParenthesized(infix) && !ctx.hasGapComments(infix)
-      val unbroken = !authorBreaks(infix, arg)._1
+      val unbroken = !authorBreaks(infix, arg).before
       plain && !isAssignment(infix.op.value) && unbroken
     }
 
@@ -288,10 +288,10 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
     }
 
   // Whether the author broke the line before and after the operator.
-  private def authorBreaks(infix: Term.ApplyInfix, arg: Term): (Boolean, Boolean) =
-    val before = ctx.slice(ctx.span(infix.lhs)._2, infix.op.pos.start).contains('\n')
-    val after  = ctx.slice(infix.op.pos.end, ctx.span(arg)._1).contains('\n')
-    (before, after)
+  private def authorBreaks(infix: Term.ApplyInfix, arg: Term): (before: Boolean, after: Boolean) =
+    val before = ctx.slice(ctx.span(infix.lhs).end, infix.op.pos.start).contains('\n')
+    val after  = ctx.slice(infix.op.pos.end, ctx.span(arg).start).contains('\n')
+    (before = before, after = after)
 
   // The right-hand side, with the parentheses of its argument clause.
   private def rhs(infix: Term.ApplyInfix, arg: Term, at: Int): Doc =
@@ -315,17 +315,21 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
     left :+ rhs(infix, arg, indent)
 
   private def sameRun(outer: Term.ApplyInfix, inner: Term.ApplyInfix): Boolean =
-    val unbroken = operation(inner).exists(arg => authorBreaks(inner, arg) == (false, false))
+    val unbroken =
+      operation(inner).exists { arg =>
+        val breaks = authorBreaks(inner, arg)
+        !breaks.before && !breaks.after
+      }
 
     inner.op.value == outer.op.value && !ctx.isParenthesized(inner) && unbroken
 
   // The parentheses of the argument clause around `arg` (as in `a + (b * c)`), which belong to the clause rather than
   // to the argument; None when the clause holds anything else around the argument.
   private def clauseDelimiters(clause: Term.ArgClause, arg: Term): Option[(String, String)] =
-    val (argStart, argEnd) = ctx.span(arg)
-    val open               = ctx.slice(clause.pos.start, argStart)
-    val close              = ctx.slice(argEnd, clause.pos.end)
-    val onlyParens         = (open + close).forall(c => c == '(' || c == ')' || c.isWhitespace)
+    val Span(argStart, argEnd) = ctx.span(arg)
+    val open                   = ctx.slice(clause.pos.start, argStart)
+    val close                  = ctx.slice(argEnd, clause.pos.end)
+    val onlyParens             = (open + close).forall(c => c == '(' || c == ')' || c.isWhitespace)
     Option.when(onlyParens)((open.filterNot(_.isWhitespace), close.filterNot(_.isWhitespace)))
 
 }

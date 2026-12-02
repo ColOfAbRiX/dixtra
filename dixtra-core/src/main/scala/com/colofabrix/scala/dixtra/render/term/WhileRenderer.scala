@@ -37,7 +37,7 @@ private[term] final class WhileRenderer(ctx: RenderContext, terms: TermRenderer)
 
     val hasDo =
       ctx
-        .tokensBetween(ctx.span(whileTerm.expr)._2, ctx.span(whileTerm.body)._1)
+        .tokensBetween(ctx.span(whileTerm.expr).end, ctx.span(whileTerm.body).start)
         .exists(_.is[Token.KwDo])
 
     val kept       = ctx.config.braces(Construct.While) == BracePolicy.Keep
@@ -55,7 +55,7 @@ private[term] final class WhileRenderer(ctx: RenderContext, terms: TermRenderer)
     else if braces then
       val body   = terms.renderBody(BodyLayout.unwrapped(ctx, whileTerm.body), indent + 2, forceExplode = false)
       val onLine = Doc.text("while (") ++ cond ++ Doc.text(") ") ++ body
-      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr)._2, whileTerm.body)
+      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr).end, whileTerm.body)
       val member = BodyLayout.Member(below, ctx.fits(onLine, indent), BodyLayout.isSimple(ctx, whileTerm.body))
 
       if BodyLayout.singleBelow(policy, member) then
@@ -67,7 +67,7 @@ private[term] final class WhileRenderer(ctx: RenderContext, terms: TermRenderer)
       val body   = terms.renderBody(whileTerm.body, indent + 2, forceExplode = false)
       val head   = Doc.text("while ") ++ cond ++ Doc.text(" do")
       val onLine = head ++ Doc.text(" ") ++ body
-      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr)._2, whileTerm.body)
+      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr).end, whileTerm.body)
       val member = BodyLayout.Member(below, ctx.fits(onLine, indent), BodyLayout.isSimple(ctx, whileTerm.body))
 
       if kept && BodyLayout.writtenInBraces(whileTerm.body) then

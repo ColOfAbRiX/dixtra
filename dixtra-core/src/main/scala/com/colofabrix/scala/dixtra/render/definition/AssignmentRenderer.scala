@@ -29,7 +29,7 @@ final class AssignmentRenderer(ctx: RenderContext, terms: TermRenderer) {
    */
   def render(node: Tree, body: Term, baseIndent: Int, padTo: Option[Int], below: Boolean): Option[Doc] =
     ctx
-      .equalsBefore(node.pos.start, ctx.span(body)._1)
+      .equalsBefore(node.pos.start, ctx.span(body).start)
       .map { eq =>
         val name      = ctx.trimmedSourceDoc(node.pos.start, eq.start)
         val header    = name ++ Alignment.padding(padTo, Render.flatWidth(name)) ++ Doc.text(" =")
@@ -77,7 +77,7 @@ final class AssignmentRenderer(ctx: RenderContext, terms: TermRenderer) {
    */
   def headerWidth(node: Tree, body: Term): Option[Int] =
     ctx
-      .equalsBefore(node.pos.start, ctx.span(body)._1)
+      .equalsBefore(node.pos.start, ctx.span(body).start)
       .flatMap { eq =>
         Render.flatWidth(ctx.trimmedSourceDoc(node.pos.start, eq.start))
       }

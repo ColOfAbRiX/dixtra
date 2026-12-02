@@ -43,12 +43,14 @@ final class ImportRenderer(ctx: RenderContext) {
     }
 
   // The path of an importer, its selectors as written, and whether they go in braces.
-  private def importerParts(importer: Importer): (String, List[String], Boolean) =
+  private type ImporterParts = (ref: String, selectors: List[String], braced: Boolean)
+
+  private def importerParts(importer: Importer): ImporterParts =
     val ref       = ctx.slice(importer.ref.pos.start, importer.ref.pos.end)
     val selectors = importer.importees.map(i => ctx.slice(i.pos.start, i.pos.end))
     val written   = ctx.slice(importer.ref.pos.end, importer.pos.end).contains('{')
 
-    (ref, selectors, braced(importer.importees, written))
+    (ref = ref, selectors = selectors, braced = braced(importer.importees, written))
 
   // Whether the selectors go in braces, by `braces.imports`: only a single selector that can stand without them
   // changes.
@@ -74,9 +76,9 @@ final class ImportRenderer(ctx: RenderContext) {
       case _                    => false
     }
 
-  private def oneLineText(parts: (String, List[String], Boolean)): String =
-    val (ref, selectors, inBraces) = parts
-    if inBraces then ref + ".{ " + selectors.mkString(", ") + " }" else ref + "." + selectors.mkString(", ")
+  private def oneLineText(parts: ImporterParts): String =
+    val selectors = parts.selectors.mkString(", ")
+    if parts.braced then parts.ref + ".{ " + selectors + " }" else parts.ref + "." + selectors
 
   // `header` followed by the selectors packed onto as few lines as fit one level in, and `}` on its own line. The
   // selectors are names declared into scope, so their last comma follows `definition-site.trailing-commas`.

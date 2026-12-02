@@ -41,28 +41,7 @@ final class PackageRenderer(ctx: RenderContext, renderRegion: (Int, Int, List[St
         case (Some(open), Some(_)) if noNestedPkg && wantsRestyle =>
           val head = ctx.slice(pkg.pos.start, if braced then open.start else open.end).stripTrailing
 
-          if braced then
-            val body =
-              rendered
-                .drop(open.end - pkg.pos.start)
-                .split("\n", -1)
-                .toList
-
-            Option
-              .when(body.headOption.exists(_.isBlank) && body.lastOption.exists(_.trim == "}")) {
-                body
-                  .drop(1)
-                  .dropRight(1)
-                  .mkString("\n")
-              }
-              .flatMap(shifted(_, -2))
-              .map(members => (head + "\n" + members).stripTrailing)
-          else
-            val rest = rendered.drop(head.length).stripTrailing
-            Option
-              .when(rest.takeWhile(_ != '\n').isBlank && rest.contains('\n'))(rest)
-              .flatMap(shifted(_, 2))
-              .map(members => head + " {" + members + "\n}")
+          if braced then withoutBraces(pkg, rendered, head, open) else withBraces(rendered, head)
         case _ =>
           None
       }
@@ -90,6 +69,34 @@ final class PackageRenderer(ctx: RenderContext, renderRegion: (Int, Int, List[St
    */
   def restyles(pkg: Pkg): Boolean =
     packageBraces(pkg).exists(braced => ctx.usesBraces(Construct.Package, braced) != braced)
+
+  // The package `rendered` without its braces: its members one level out, below its header `head`. None when the
+  // rendering does not hold its members between a line ending with `{` and a line with `}`.
+  private def withoutBraces(pkg: Pkg, rendered: String, head: String, open: Token): Option[String] =
+    val body =
+      rendered
+        .drop(open.end - pkg.pos.start)
+        .split("\n", -1)
+        .toList
+
+    Option
+      .when(body.headOption.exists(_.isBlank) && body.lastOption.exists(_.trim == "}")) {
+        body
+          .drop(1)
+          .dropRight(1)
+          .mkString("\n")
+      }
+      .flatMap(shifted(_, -2))
+      .map(members => (head + "\n" + members).stripTrailing)
+
+  // The package `rendered` in braces: its members one level in, between `head {` and `}`. None when its members do not
+  // start on the line after its header.
+  private def withBraces(rendered: String, head: String): Option[String] =
+    val rest = rendered.drop(head.length).stripTrailing
+    Option
+      .when(rest.takeWhile(_ != '\n').isBlank && rest.contains('\n'))(rest)
+      .flatMap(shifted(_, 2))
+      .map(members => head + " {" + members + "\n}")
 
   // Whether the single package clause `pkg` is written with braces, when it can change style: it has members and no
   // nested package.

@@ -36,7 +36,7 @@ private[term] final class AssignRenderer(ctx: RenderContext, terms: TermRenderer
   // `lhs = rhs`, followed on its last line by `suffix` more columns (the comma
   // after a named argument), its value placed by `policy`.
   private def layout(assign: Term.Assign, indent: Int, padTo: Option[Int], suffix: Int, policy: SingleBodyPolicy): Doc =
-    ctx.equalsBefore(ctx.span(assign.lhs)._2, ctx.span(assign.rhs)._1) match {
+    ctx.equalsBefore(ctx.span(assign.lhs).end, ctx.span(assign.rhs).start) match {
       case Some(eq) =>
         val lhs    = ctx.sourceDoc(assign.lhs)
         val lead   = lhs ++ Alignment.padding(padTo, Render.flatWidth(lhs)) ++ Doc.text(" =")
@@ -69,14 +69,14 @@ private[term] final class AssignRenderer(ctx: RenderContext, terms: TermRenderer
    * padded to `padTo` columns when aligned.
    */
   def renderArgument(assign: Term.Assign, indent: Int, padTo: Option[Int]): Doc =
-    ctx.equalsBefore(ctx.span(assign.lhs)._2, ctx.span(assign.rhs)._1) match {
+    ctx.equalsBefore(ctx.span(assign.lhs).end, ctx.span(assign.rhs).start) match {
       case Some(eq) if hangsFromEq(assign, eq) =>
         val lhs    = ctx.sourceDoc(assign.lhs)
         val lead   = lhs ++ Alignment.padding(padTo, Render.flatWidth(lhs)) ++ Doc.text(" =")
         val column = ctx.columnAfter(lead, indent) + 1
 
         // A newline after `=` is an author signal for the value, as below a definition's `=`
-        val broken = ctx.slice(eq.end, ctx.span(assign.rhs)._1).contains('\n')
+        val broken = ctx.slice(eq.end, ctx.span(assign.rhs).start).contains('\n')
 
         // Laid out where its lines go, below the `=` or hanging from it, so a value that fits only at the argument's
         // own indent breaks the same either way
@@ -123,7 +123,7 @@ private[term] final class AssignRenderer(ctx: RenderContext, terms: TermRenderer
   // The value can hang from the `=`: by its shape, with no comments between `=` and it, and the policy allows hanging
   // given whether the author wrote it below.
   private def hangsFromEq(assign: Term.Assign, eq: Token): Boolean =
-    val rhsStart  = ctx.span(assign.rhs)._1
+    val rhsStart  = ctx.span(assign.rhs).start
     val noComment = ctx.commentsBetween(eq.start, rhsStart).isEmpty
     val byPolicy  = hangsBy(ctx.config.body.namedArgument, ctx.slice(eq.end, rhsStart).contains('\n'))
 

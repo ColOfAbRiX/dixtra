@@ -45,7 +45,7 @@ final class SourceTokens(original: String) {
   // The span of each tree already asked for: the renderers ask again for the same trees, and a span is computed by
   // walking the tokens around the tree. Keyed by identity, as a tree is a position in this source.
   private val spans =
-    new java.util.IdentityHashMap[Tree, (Int, Int)]
+    new java.util.IdentityHashMap[Tree, Span]
 
   /**
    * The tokens lying entirely within `[start, end)`, in source order.
@@ -68,10 +68,10 @@ final class SourceTokens(original: String) {
    * that a renderer rebuilding the node from its children would silently drop.
    */
   def hasGapComments(tree: Tree): Boolean =
-    val (start, end) = span(tree)
-    val childSpans   = tree.children.map(span)
+    val Span(start, end) = span(tree)
+    val childSpans       = tree.children.map(span)
     commentsBetween(start, end).exists { c =>
-      !childSpans.exists { case (cs, ce) => c.start >= cs && c.end <= ce }
+      !childSpans.exists(child => c.start >= child.start && c.end <= child.end)
     }
 
   /**
@@ -98,17 +98,17 @@ final class SourceTokens(original: String) {
    * e.g. `(a + b)` in `(a + b).foo`. Parentheses that coincide with the parent's own delimiters (such as an argument
    * clause) are not included.
    */
-  def span(tree: Tree): (Int, Int) =
+  def span(tree: Tree): Span =
     Option(spans.get(tree)).getOrElse {
       val computed = spanOf(tree)
       spans.put(tree, computed)
       computed
     }
 
-  private def spanOf(tree: Tree): (Int, Int) =
+  private def spanOf(tree: Tree): Span =
     val parentSpan = tree.parent.map(p => (p.pos.start, p.pos.end))
 
-    def loop(start: Int, end: Int): (Int, Int) =
+    def loop(start: Int, end: Int): Span =
       (previousSignificant(start), nextSignificant(end)) match {
         case (Some(open: Token.LeftParen), Some(close: Token.RightParen)) =>
           val within =
@@ -119,17 +119,17 @@ final class SourceTokens(original: String) {
               insideParent && !ownParens
             }
           if within && matchingParen(open).contains(close) then loop(open.start, close.end)
-          else (start, end)
+          else Span(start, end)
         case _ =>
-          (start, end)
+          Span(start, end)
       }
-    if tree.pos == Position.None then (0, 0) else loop(tree.pos.start, tree.pos.end)
+    if tree.pos == Position.None then Span(0, 0) else loop(tree.pos.start, tree.pos.end)
 
   /**
    * True when the tree is wrapped in redundant grouping parentheses.
    */
   def isParenthesized(tree: Tree): Boolean =
-    span(tree)._1 != tree.pos.start
+    span(tree).start != tree.pos.start
 
   /**
    * The last token that is not whitespace or a comment ending before `offset`.

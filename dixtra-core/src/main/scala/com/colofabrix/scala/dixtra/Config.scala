@@ -61,36 +61,12 @@ final case class Config(
           singleExpressions = effectiveSingleExpressions,
         )
 
-      val effectiveBody =
-        BodyConfig(
-          defBody = body.defBody,
-          valBody = body.valBody,
-          lazyVal = body.lazyVal,
-          varBody = body.varBody,
-          givenAlias = body.givenAlias,
-          typeDef = body.typeDef,
-          assignment = body.assignment,
-          namedArgument = body.namedArgument,
-          lambdaArgument = body.lambdaArgument,
-          lambdaBody = body.lambdaBody,
-          blockArgument = body.blockArgument,
-          testGroup = body.testGroup,
-          testCase = body.testCase,
-          ifBody = body.ifBody,
-          caseBody = body.caseBody,
-          tryBody = body.tryBody,
-          forBody = body.forBody,
-          forYield = body.forYield,
-          whileBody = body.whileBody,
-          semicolonStatements = SemicolonPolicy.Keep,
-        )
-
       Config(
         maxColumn = maxColumn,
         overflow = overflow,
         braces = effectiveBraces,
         selectorChain = selectorChain,
-        body = effectiveBody,
+        body = compatBody,
         definitionSite = definitionSite,
         callSite = callSite,
         alignment = alignment,
@@ -99,6 +75,31 @@ final case class Config(
         paths = paths,
         compat213 = compat213,
       )
+
+  // The body settings as they are, except semicolon-separated statements, which stay as written.
+  private def compatBody: BodyConfig =
+    BodyConfig(
+      defBody = body.defBody,
+      valBody = body.valBody,
+      lazyVal = body.lazyVal,
+      varBody = body.varBody,
+      givenAlias = body.givenAlias,
+      typeDef = body.typeDef,
+      assignment = body.assignment,
+      namedArgument = body.namedArgument,
+      lambdaArgument = body.lambdaArgument,
+      lambdaBody = body.lambdaBody,
+      blockArgument = body.blockArgument,
+      testGroup = body.testGroup,
+      testCase = body.testCase,
+      ifBody = body.ifBody,
+      caseBody = body.caseBody,
+      tryBody = body.tryBody,
+      forBody = body.forBody,
+      forYield = body.forYield,
+      whileBody = body.whileBody,
+      semicolonStatements = SemicolonPolicy.Keep,
+    )
 
   // A `package` clause stays as written: the header form is the Scala 2 form and needs no braces, so forcing them would
   // add them wherever the author did not write them. Every other construct is forced into braces, which Scala 2.13

@@ -31,7 +31,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
    */
   def renderMatch(matchTerm: Term.Match, indent: Int): Doc =
     val block     = matchTerm.casesBlock
-    val exprEnd   = ctx.span(matchTerm.expr)._2
+    val exprEnd   = ctx.span(matchTerm.expr).end
     val kwMatch   = ctx.tokensBetween(exprEnd, block.pos.start).collectFirst { case t: Token.KwMatch => t }
     val commented = kwMatch.forall(kw => ctx.commentsBetween(exprEnd, kw.start).nonEmpty)
 
@@ -91,7 +91,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
         else
           val bracedTry =
             ctx
-              .tokensBetween(tryTerm.pos.start, ctx.span(tryTerm.expr)._1)
+              .tokensBetween(tryTerm.pos.start, ctx.span(tryTerm.expr).start)
               .exists(_.is[Token.LeftBrace])
 
           val bracedBody = tryTerm.expr.is[Term.Block] && ctx.writtenWithBraces(tryTerm.expr)
@@ -101,7 +101,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
           val edges   = if braces then ctx.config.blankLines(Construct.Try) else BlankLinePolicy.Never
 
           val catches =
-            catchClause.map(c => (c.pos.start, cases(c.pos.start, c.cases, c.pos.end, indent + 2, edges)))
+            catchClause.map(c => cases(c.pos.start, c.cases, c.pos.end, indent + 2, edges))
 
           if braces then
 
@@ -111,7 +111,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
             val tryBody = Doc.text("try ") ++ braced(tryTerm.expr)
 
             val catchDoc =
-              catches.fold(Doc.Empty) { (_, caught) =>
+              catches.fold(Doc.Empty) { caught =>
                 Doc.text(" catch ") ++ Doc.braced(caught)
               }
 
@@ -124,7 +124,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
 
             tryBody ++ catchDoc ++ finallyDoc
           else
-            bracelessTry(tryTerm, indent, policy, catches.map(_._2))
+            bracelessTry(tryTerm, indent, policy, catches)
     }
 
   // A body of a try as a member of its group: a body holding an if, a match or a try cannot be on the line of its
@@ -140,7 +140,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
         .finallyp
         .flatMap { finallyTerm =>
           ctx
-            .tokensBetween(ctx.span(tryTerm.expr)._2, ctx.span(finallyTerm)._1)
+            .tokensBetween(ctx.span(tryTerm.expr).end, ctx.span(finallyTerm).start)
             .collect { case kw: Token.KwFinally => kw.end }
             .lastOption
         }
@@ -152,10 +152,10 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
           val doc   = terms.renderBody(term, indent + 2, forceExplode = false)
           val fits  = ctx.fits(doc, indent + keyword.length + 1)
           val below = BodyLayout.writtenBelow(ctx, keywordEnd, term)
-          (keyword, doc, tryMember(below, fits, term))
+          (keyword = keyword, doc = doc, member = tryMember(below, fits, term))
         }
 
-    val allBelow = BodyLayout.groupBelow(policy, bodies.map(_._3))
+    val allBelow = BodyLayout.groupBelow(policy, bodies.map(_.member))
 
     def part(keyword: String, doc: Doc): Doc =
       if allBelow then Doc.text(keyword) ++ Doc.Nest(2, Doc.Line ++ doc) else Doc.text(keyword + " ") ++ doc
@@ -163,11 +163,11 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
     val tryParts =
       bodies
         .headOption
-        .map((keyword, doc, _) => part(keyword, doc))
+        .map(body => part(body.keyword, body.doc))
         .toList
 
     val catchParts   = catches.map(caught => Doc.text("catch") ++ Doc.Nest(2, Doc.Line ++ caught)).toList
-    val finallyParts = bodies.drop(1).map((keyword, doc, _) => part(keyword, doc))
+    val finallyParts = bodies.drop(1).map(body => part(body.keyword, body.doc))
 
     Doc.intercalate(Doc.Line, tryParts ++ catchParts ++ finallyParts)
 
@@ -286,7 +286,7 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
   // The `case pattern if guard` part of a clause, before its arrow, and the end of the arrow.
   private def header(oneCase: Case): Option[(Doc, Int)] =
     ctx
-      .arrowBefore(oneCase.pos.start, ctx.span(oneCase.body)._1)
+      .arrowBefore(oneCase.pos.start, ctx.span(oneCase.body).start)
       .map { arrow =>
         (ctx.trimmedSourceDoc(oneCase.pos.start, arrow.start), arrow.end)
       }

@@ -134,7 +134,7 @@ final class DefRenderer(
     padTo: Option[Int],
     below: Boolean,
   ): Option[Doc] =
-    ctx.equalsBefore(signature.nameEnd, ctx.span(definitionBody)._1) match {
+    ctx.equalsBefore(signature.nameEnd, ctx.span(definitionBody).start) match {
       case Some(eq) if !signatures.hasUnattachableComments(signature, eq.start) =>
         val body = BodyLayout.of(ctx, terms, eq.end, definitionBody, baseIndent + 2, Some(construct))
         val pad  = Alignment.padding(padTo, signatures.inlineWidth(signature))

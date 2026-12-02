@@ -13,19 +13,27 @@ import scala.meta.*
 private[render] object EndMarkers {
 
   /**
+   * A statement with the `end` marker that closes it, if the source has one right after it.
+   *
+   * @param stat The statement.
+   * @param endMarker The `end` marker written right after it.
+   */
+  final case class Paired(stat: Stat, endMarker: Option[Term.EndMarker])
+
+  /**
    * Each statement with the `end` marker that closes it right after it (only whitespace between them); the markers
    * themselves are left out of the list.
    */
-  def pair(ctx: RenderContext, stats: List[Stat]): List[(Stat, Option[Term.EndMarker])] =
+  def pair(ctx: RenderContext, stats: List[Stat]): List[Paired] =
     def whitespaceBetween(prev: Stat, marker: Term.EndMarker): Boolean =
       ctx.slice(prev.pos.end, marker.pos.start).forall(_.isWhitespace)
 
     stats
-      .foldLeft(List.empty[(Stat, Option[Term.EndMarker])]) {
-        case ((prev, None) :: rest, marker: Term.EndMarker) if Constructs.closes(prev, marker) && whitespaceBetween(prev, marker) =>
-          (prev, Some(marker)) :: rest
+      .foldLeft(List.empty[Paired]) {
+        case (Paired(prev, None) :: rest, marker: Term.EndMarker) if Constructs.closes(prev, marker) && whitespaceBetween(prev, marker) =>
+          Paired(prev, Some(marker)) :: rest
         case (acc, stat) =>
-          (stat, None) :: acc
+          Paired(stat, None) :: acc
       }
       .reverse
 
