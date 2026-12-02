@@ -9,7 +9,7 @@ import scala.meta.tokens.Token
  * Token-derived facts about each line of a source text, shared by the line-oriented normalisers.
  *
  * Line-oriented passes (blank-line collapsing, method separation) must never insert or remove a line break that lies
- * inside a multi-line token — a `"""` string, an interpolation part, or a block/scaladoc comment — because that would
+ * inside a multi-line token - a `"""` string, an interpolation part, or a block/scaladoc comment - because that would
  * change the literal's content or the comment's text. This layout marks such lines so the passes can leave them alone.
  *
  * @param lines The source split on `\n` (trailing empty line preserved).

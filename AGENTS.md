@@ -16,7 +16,7 @@ Multi-module sbt 2 build from the root `build.sbt`:
 | `sbtDixtra`     | `dixtra-sbt/`       | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader.                  |
 | `dixtraVsCode`  | `dixtra-vscode/`    | VS Code extension, built with npm.                                                         |
 | `dixtraBench`   | `dixtra-bench/`     | JMH benchmarks over a frozen corpus. Not published.                                        |
-| —               | `dixtra-microsite/` | Documentation site. **Separate sbt 1.x build** (Laika), not aggregated by the root.        |
+| -               | `dixtra-microsite/` | Documentation site. **Separate sbt 1.x build** (Laika), not aggregated by the root.        |
 
 - Front-ends (`cli`, `sbt`, `vscode`, `bench`) depend on `core`, never the reverse. `core`
   stays free of I/O.

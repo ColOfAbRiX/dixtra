@@ -2,7 +2,7 @@
   "name": "dixtra-vscode",
   "displayName": "Dixtra",
   "description": "Opinionated Scala3 formatter",
-  "version": "1.0.0-RC1",
+  "version": "1.0.0-RC2",
   "publisher": "ColOfAbRiX",
   "license": "MIT",
   "repository": {

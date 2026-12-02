@@ -10,8 +10,8 @@ import scala.meta.*
  * placing braces by the brace indentation style, reflowing comments, canonicalising `=>` spacing, separating adjacent
  * methods, putting a blank line before scaladoc, and collapsing redundant blank-line runs. Redundant whitespace is
  * collapsed before rendering instead (see [[WhitespaceNormalizer]]), so the alignment the renderers add is kept.
- * Ordering matters — braces are placed first, then comments are reflowed and arrow spacing is enforced, then method and
- * scaladoc separation insert blanks, blank-line runs are collapsed, and finally trailing comments are aligned — so the
+ * Ordering matters - braces are placed first, then comments are reflowed and arrow spacing is enforced, then method and
+ * scaladoc separation insert blanks, blank-line runs are collapsed, and finally trailing comments are aligned - so the
  * facade sequences them in one place. Every pass is token-aware and leaves the interior of string literals and comments
  * untouched.
  */

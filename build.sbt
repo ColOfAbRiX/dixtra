@@ -7,7 +7,7 @@ val scala3Version = "3.9.0"
 val sbtScalaVersion = "3.8.4"
 
 ThisBuild / organization := "com.colofabrix.scala"
-ThisBuild / version      := "1.0.0-RC1"
+ThisBuild / version      := "1.0.0-RC2"
 
 Global / run / fork := true
 Global / tpolecatExcludeOptions ++=

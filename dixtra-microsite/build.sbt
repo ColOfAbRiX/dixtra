@@ -119,7 +119,7 @@ lazy val docsTheme =
     .site
     .pageNavigation(depth = 1)
     .site
-    .footer("Dixtra — An opinionated formatter for Scala 3 · MIT licensed")
+    .footer("Dixtra - An opinionated formatter for Scala 3 · MIT licensed")
     .site
     .landingPage(
       title = Some("Dixtra"),

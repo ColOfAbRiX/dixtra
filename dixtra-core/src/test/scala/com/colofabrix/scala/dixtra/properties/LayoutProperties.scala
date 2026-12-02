@@ -15,7 +15,7 @@ object LayoutProperties {
   /**
    * No line may strand a closing bracket against a following opening bracket.
    *
-   * A line that consists solely of delimiters is only a violation when it contains an opening bracket (`(`, `[`, `{`) —
+   * A line that consists solely of delimiters is only a violation when it contains an opening bracket (`(`, `[`, `{`) -
    * i.e. a close-then-open join such as `](` or `)(` that carries zero content. A line that is solely closing brackets
    * (e.g. a lone `)` terminating a collection) is valid and not flagged.
    */
@@ -66,7 +66,7 @@ object LayoutProperties {
    *
    * Detected textually per top-level statement: if any line (after the receiver) starts with `.` then *all* subsequent
    * `.member` selections of that chain must also start their own line. We approximate by flagging a line that contains
-   * a mid-line ` .` (space-dot) selection while some sibling selection is on its own line — i.e. a partially broken
+   * a mid-line ` .` (space-dot) selection while some sibling selection is on its own line - i.e. a partially broken
    * chain.
    */
   def partialBreakViolations(formatted: String): Vector[String] =
@@ -97,7 +97,7 @@ object LayoutProperties {
       .length
 
   /**
-   * Idempotency — formatting an already-formatted output yields itself.
+   * Idempotency - formatting an already-formatted output yields itself.
    */
   def isIdempotent(source: String, config: Config): Boolean =
     val result =
@@ -110,7 +110,7 @@ object LayoutProperties {
     result.getOrElse(false)
 
   /**
-   * Round-trip safety — parsing the formatted output yields a structurally equal tree to parsing the original
+   * Round-trip safety - parsing the formatted output yields a structurally equal tree to parsing the original
    * (formatting never changes semantics).
    */
   def isStructurePreserving(source: String, config: Config): Boolean =

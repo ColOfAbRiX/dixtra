@@ -49,7 +49,7 @@ object Main extends IODeclineApp[CliOptions] {
       format(cliOptions, printer, cacheFile)
 
   // `--validate`: every problem of every configuration under the paths, accumulated, then one summary and the exit code
-  // — no file is read as a source and none is formatted. A configuration given on the command line replaces the
+  // - no file is read as a source and none is formatted. A configuration given on the command line replaces the
   // discovery, as it does in a formatting run; a path that is neither a directory nor a file is itself a problem.
   private def validate(cliOptions: CliOptions, printer: CliReport.Printer): IO[ExitCode] =
     val entries =

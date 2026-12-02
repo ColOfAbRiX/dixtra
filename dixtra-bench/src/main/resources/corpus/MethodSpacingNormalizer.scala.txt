@@ -11,8 +11,8 @@ import scala.annotation.tailrec
  * `def`s are always visually separated. `given` definitions and `extension` groups are methods too and are separated
  * exactly like `def`s.
  *
- * A method's decorations — the annotations, scaladoc, and comments on the lines directly above its `def` (multi-line
- * scaladoc included) — form one group with it, so the blank line goes before the whole group, never between a
+ * A method's decorations - the annotations, scaladoc, and comments on the lines directly above its `def` (multi-line
+ * scaladoc included) - form one group with it, so the blank line goes before the whole group, never between a
  * decoration and the `def`. The blank line is inserted only when the line before the group is non-blank and is not an
  * opener: a line ending with `{` or `:` (Scala 3 braceless `object A:`) or with `with` (`given A: B with`), an
  * `extension (...)` header, or a line ending with `=` or `=>` that opens a braceless body (so a local `given` or `def`
