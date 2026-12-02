@@ -128,7 +128,11 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       val expected = "def f =\n  com\n    .colofabrix\n    .scala\n    .model\n"
       val config =
         withSelectorChain(
-          _.copy(knownNamespaces = List("com.colofabrix"), namespacePath = ChainHeadPolicy.AlwaysBreak),
+          _.copy(
+            knownNamespaces = List("com.colofabrix"),
+            namespacePath = ChainHeadPolicy.AlwaysBreak,
+            fieldPaths = FieldPathPolicy.BreakAtCount,
+          ),
         )
       input should formatTo(expected, config)
     }
@@ -191,7 +195,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
         Config
           .default
           .selectorChain
-          .copy(breakAtCount = 2, receiverMinLength = 3)
+          .copy(breakAtCount = 2, receiverMinLength = 3, fieldPaths = FieldPathPolicy.BreakAtCount)
 
       val config = Config.default.copy(selectorChain = chain)
 
@@ -754,9 +758,203 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     }
 
     "still break a chain in the body of a lambda argument at break-at-count selections" in {
-      val input    = "def f =\n  g { x =>\n    x.a.b.c\n  }\n"
-      val expected = "def f =\n  g { x =>\n    x\n      .a\n      .b\n      .c\n  }\n"
+      val input    = "def f =\n  g { x =>\n    x.a.b.c(y)\n  }\n"
+      val expected = "def f =\n  g { x =>\n    x\n      .a\n      .b\n      .c(y)\n  }\n"
       input should formatTo(expected, inCall(NestedChainPolicy.NeverBreak))
+    }
+
+  }
+
+  "selector-chain.field-paths" should {
+
+    val pathOnLine  = "val port = config.server.http.port\n"
+    val pathBelow   = "val port =\n  config.server.http.port\n"
+    val pathBroken  = "val port = config\n  .server\n  .http\n  .port\n"
+    val pathCounted = "val port =\n  config\n    .server\n    .http\n    .port\n"
+
+    "keep a field path on the line of its = by default" in {
+      val input    = pathOnLine
+      val expected = input
+      input should formatStablyTo(expected)
+    }
+
+    "keep a field path below its = on one line when keep" in {
+      val input    = pathBelow
+      val expected = input
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.Keep))
+    }
+
+    "keep a field path on one line however many selections it has when keep" in {
+      val input    = "val x = a.b.c.d.e.f.g.h\n"
+      val expected = input
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.Keep))
+    }
+
+    "keep a field path the author broke one selection per line when keep" in {
+      val input    = pathBroken
+      val expected = pathCounted
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.Keep))
+    }
+
+    "join a field path the author broke while it fits when never-break" in {
+      val input    = pathBroken
+      val expected = pathOnLine
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.NeverBreak))
+    }
+
+    "join a field path the author broke inside it while it fits when never-break" in {
+      val input    = "val port =\n  config.server\n    .http.port\n"
+      val expected = pathBelow
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.NeverBreak))
+    }
+
+    "break a field path at break-at-count selections when break-at-count" in {
+      val input    = pathOnLine
+      val expected = pathCounted
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.BreakAtCount))
+    }
+
+    "keep a field path with fewer than break-at-count selections on one line when break-at-count" in {
+      val input    = "val port = config.http.port\n"
+      val expected = input
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.BreakAtCount))
+    }
+
+    "follow inline-chains for a field path on the line of its = when break-at-count" in {
+      val input    = pathOnLine
+      val expected = input
+      val config   = withSelectorChain(_.copy(fieldPaths = FieldPathPolicy.BreakAtCount, inlineChains = InlineChainPolicy.Keep))
+      input should formatStablyTo(expected, config)
+    }
+
+    "break a field path that does not fit with every policy" in {
+      val input    = pathOnLine
+      val expected = pathCounted
+      FieldPathPolicy.values.foreach(policy => input should formatStablyTo(expected, fieldPaths(policy, 24)))
+    }
+
+    "not join a field path with a comment between its selections when never-break" in {
+      val input    = "val port =\n  config\n    // the server\n    .server\n    .http\n    .port\n"
+      val expected = input
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.NeverBreak))
+    }
+
+    "keep a field path that is the last statement of a block on one line by default" in {
+      val input    = "def f =\n  println(1)\n  config.server.http.port\n"
+      val expected = input
+      input should formatStablyTo(expected)
+    }
+
+    "keep a field path that is the body of a placeholder lambda on one line by default" in {
+      val input    = "val f: Config => Int = _.server.http.port\n"
+      val expected = input
+      input should formatStablyTo(expected)
+    }
+
+    "keep a field path in a placeholder lambda given to an infix operator on one line by default" in {
+      val input    = "val getters = List(\"port\" -> (_.server.http.port), \"host\" -> (_.server.http.host))\n"
+      val expected = input
+      input should formatStablyTo(expected)
+    }
+
+    "break a field path that is the body of a placeholder lambda at break-at-count selections when break-at-count" in {
+      val input    = "val f: Config => Int = _.server.http.port\n"
+      val expected = "val f: Config => Int =\n  _\n    .server\n    .http\n    .port\n"
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.BreakAtCount))
+    }
+
+    "keep a field path in the body of a lambda argument on one line by default" in {
+      val input    = "def f =\n  g { x =>\n    x.a.b.c\n  }\n"
+      val expected = input
+      input should formatStablyTo(expected)
+    }
+
+    "treat a path on this, super, a capitalised name or a namespace as a field path" in {
+      val table =
+        List(
+          "val x = this.state.count.value\n",
+          "val x = super.state.count.value\n",
+          "val x = Config.server.http.port\n",
+          "val x = java.nio.file.Files.separator.length\n",
+          "val x = config.Defaults.server.http.port\n",
+        )
+
+      table.foreach { input =>
+        val expected = input
+        input should formatStablyTo(expected)
+      }
+    }
+
+    "treat a chain with a call, a type argument, a lambda or a parenthesised part as a select chain with every policy" in {
+      val table =
+        List(
+          "val x = config.server.http.port()\n" -> "val x =\n  config\n    .server\n    .http\n    .port()\n",
+          "val x = config.server.port.toString()\n" -> "val x =\n  config\n    .server\n    .port\n    .toString()\n",
+          "val x = config.server(1).http.port\n" -> "val x =\n  config\n    .server(1)\n    .http\n    .port\n",
+          "val x = config.server.http.as[Int]\n" -> "val x =\n  config\n    .server\n    .http\n    .as[Int]\n",
+          "val x = config.servers.map(_.port).max\n" -> "val x =\n  config\n    .servers\n    .map(_.port)\n    .max\n",
+          "val x = (a + b).server.http.port\n" -> "val x =\n  (a + b)\n    .server\n    .http\n    .port\n",
+          "val x = (config.server).http.port.value\n" -> "val x =\n  (config.server)\n    .http\n    .port\n    .value\n",
+          "val x = f(a).server.http.port\n" -> "val x =\n  f(a)\n    .server\n    .http\n    .port\n",
+        )
+
+      for
+        (input, expected) <- table
+        policy            <- FieldPathPolicy.values.toList
+      do input should formatStablyTo(expected, fieldPaths(policy))
+    }
+
+    "not count the selection a short receiver keeps on its line when keep" in {
+      val input    = "val x = v.server.http\n"
+      val expected = input
+      val config   = withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.Keep, breakAtCount = 2))
+      input should formatStablyTo(expected, config)
+    }
+
+    "count the selection a short receiver keeps on its line when break-at-count" in {
+      val input    = "val x = v.server.http\n"
+      val expected = "val x =\n  v.server\n    .http\n"
+      val config   = withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.BreakAtCount, breakAtCount = 2))
+      input should formatStablyTo(expected, config)
+    }
+
+    "leave a field path in an argument to in-call" in {
+      val written = "def f =\n  g(\n    config\n      .server\n      .http\n      .port,\n  )\n"
+      val joined  = "def f =\n  g(\n    config.server.http.port,\n  )\n"
+
+      val table =
+        List(
+          (NestedChainPolicy.Keep, FieldPathPolicy.NeverBreak, written),
+          (NestedChainPolicy.NeverBreak, FieldPathPolicy.BreakAtCount, joined),
+          (NestedChainPolicy.NeverBreak, FieldPathPolicy.Keep, joined),
+        )
+
+      table.foreach { (inCallPolicy, fieldPathPolicy, expected) =>
+        val config = withSelectorChain(_.copy(inCall = inCallPolicy, fieldPaths = fieldPathPolicy))
+        written should formatStablyTo(expected, config)
+      }
+    }
+
+    "leave a field path in an enumerator to in-for" in {
+      val written = "def f =\n  for\n    x <- config\n           .server\n           .ports\n  yield x\n"
+      val joined  = "def f =\n  for\n    x <- config.server.ports\n  yield x\n"
+
+      val table =
+        List(
+          (NestedChainPolicy.Keep, FieldPathPolicy.NeverBreak, written),
+          (NestedChainPolicy.NeverBreak, FieldPathPolicy.BreakAtCount, joined),
+        )
+
+      table.foreach { (inForPolicy, fieldPathPolicy, expected) =>
+        val config = withSelectorChain(_.copy(inFor = inForPolicy, fieldPaths = fieldPathPolicy))
+        written should formatStablyTo(expected, config)
+      }
+    }
+
+    "join a field path the author broke in an operation when never-break" in {
+      val input    = "val total = base + config\n  .server\n  .http\n  .port\n"
+      val expected = "val total = base + config.server.http.port\n"
+      input should formatStablyTo(expected, fieldPaths(FieldPathPolicy.NeverBreak))
     }
 
   }
@@ -1537,11 +1735,12 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
   ): Config =
     withSelectorChain(_.copy(namespacePath = namespacePath, objectMember = objectMember))
 
+  // The receiver settings only show on a chain that breaks, so field paths count towards `break-at-count` here.
   private def receiverMinLength(n: Int): Config =
-    withSelectorChain(_.copy(receiverMinLength = n))
+    withSelectorChain(_.copy(receiverMinLength = n, fieldPaths = FieldPathPolicy.BreakAtCount))
 
   private def knownNamespaces(namespaces: String*): Config =
-    withSelectorChain(_.copy(knownNamespaces = namespaces.toList))
+    withSelectorChain(_.copy(knownNamespaces = namespaces.toList, fieldPaths = FieldPathPolicy.BreakAtCount))
 
   private def acrossComments(on: Boolean): Config =
     withAlignment(_.copy(acrossComments = on))
@@ -1553,6 +1752,9 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   private def inlineChains(policy: InlineChainPolicy, count: Int): Config =
     withSelectorChain(_.copy(inlineChains = policy, breakAtCount = count))
+
+  private def fieldPaths(policy: FieldPathPolicy, maxColumn: Int = 120): Config =
+    withSelectorChain(_.copy(fieldPaths = policy), Config.withMaxColumn(maxColumn))
 
   private def inCall(policy: NestedChainPolicy): Config =
     withSelectorChain(_.copy(inCall = policy))

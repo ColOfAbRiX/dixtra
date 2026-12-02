@@ -201,6 +201,91 @@ val s =
 //   selector-chain.in-call = keep
 ```
 
+## `selector-chain.field-paths`
+
+**Default:** `keep`.
+
+How a chain of field selections only breaks. A field path selects names one after the other on a name, `this` or a placeholder (`config.server.http.port`, `_.server.port`), with no call anywhere: a single argument clause, type argument, operator or lambda (`config.server.http.url()`) makes it a chain like any other.
+
+In the enumerators of a `for` and in the arguments of a call, `selector-chain.in-for` and `selector-chain.in-call` decide instead. A field path always breaks when it does not fit.
+
+Before:
+
+```scala
+val port = config.server.http.port
+val host = config
+  .server
+  .http
+  .host
+val url = config.server.http.url()
+```
+
+### `selector-chain.field-paths = never-break`
+
+On one line while it fits, even when the author broke it:
+
+```scala
+val port = config.server.http.port
+val host = config.server.http.host
+val url =
+  config
+    .server
+    .http
+    .url()
+
+// With settings:
+//   max-column = 80
+//   selector-chain.field-paths = never-break
+```
+
+### `selector-chain.field-paths = keep`
+
+It never breaks at `selector-chain.break-at-count` selections, and stays broken where the author broke it:
+
+```scala
+val port = config.server.http.port
+val host =
+  config
+    .server
+    .http
+    .host
+val url =
+  config
+    .server
+    .http
+    .url()
+
+// With settings:
+//   max-column = 80
+//   selector-chain.field-paths = keep
+```
+
+### `selector-chain.field-paths = break-at-count`
+
+It breaks at `selector-chain.break-at-count` selections like any other chain:
+
+```scala
+val port =
+  config
+    .server
+    .http
+    .port
+val host =
+  config
+    .server
+    .http
+    .host
+val url =
+  config
+    .server
+    .http
+    .url()
+
+// With settings:
+//   max-column = 80
+//   selector-chain.field-paths = break-at-count
+```
+
 ## `selector-chain.namespace-path`
 
 **Default:** `keep`.
@@ -465,7 +550,7 @@ The shortest receiver name a chain breaks after. The value is at least 1. A shor
 Before:
 
 ```scala
-val a = v.trim.toLowerCase.nonEmpty
+val a = v.trim.split(",").nonEmpty
 val b = values.map(_.trim).filter(_.nonEmpty).size
 ```
 
@@ -477,7 +562,7 @@ Every receiver breaks after its name:
 val a =
   v
     .trim
-    .toLowerCase
+    .split(",")
     .nonEmpty
 val b =
   values
@@ -497,7 +582,7 @@ val b =
 ```scala
 val a =
   v.trim
-    .toLowerCase
+    .split(",")
     .nonEmpty
 val b =
   values

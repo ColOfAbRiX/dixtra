@@ -38,6 +38,7 @@ enum ChainHeadPolicy(val key: String) {
  * @param inlineChains Whether a chain on the line of its `=` / `=>` breaks at `breakAtCount` selections too.
  * @param inFor Whether a chain in the enumerators of a `for` keeps the line breaks of its author.
  * @param inCall Whether a chain in the arguments of a call keeps the line breaks of its author.
+ * @param fieldPaths How a chain of field selections only, without any call (`config.server.http.port`), breaks.
  */
 final case class SelectorChainConfig(
   breakAtCount: Int,
@@ -48,6 +49,7 @@ final case class SelectorChainConfig(
   inlineChains: InlineChainPolicy,
   inFor: NestedChainPolicy,
   inCall: NestedChainPolicy,
+  fieldPaths: FieldPathPolicy,
 ) {
 
   /**
@@ -92,5 +94,30 @@ enum InlineChainPolicy(val key: String) {
    * One selection per line from `break-at-count` selections, like a chain below the `=` / `=>`.
    */
   case BreakAtCount extends InlineChainPolicy("break-at-count")
+
+}
+
+/**
+ * How a chain of field selections only (`config.server.http.port`) breaks: no argument clause, type argument, operator
+ * or lambda anywhere in it, so a single call (`config.server.port()`) makes it a select chain like any other. In the
+ * enumerators of a `for` and in the arguments of a call, [[SelectorChainConfig.inFor]] and
+ * [[SelectorChainConfig.inCall]] decide instead. A field path always breaks when it does not fit.
+ */
+enum FieldPathPolicy(val key: String) {
+
+  /**
+   * On one line while it fits, even when the author broke it.
+   */
+  case NeverBreak extends FieldPathPolicy("never-break")
+
+  /**
+   * Never broken at `break-at-count` selections: broken only where the author broke it.
+   */
+  case Keep extends FieldPathPolicy("keep")
+
+  /**
+   * One selection per line from `break-at-count` selections, like any other select chain.
+   */
+  case BreakAtCount extends FieldPathPolicy("break-at-count")
 
 }

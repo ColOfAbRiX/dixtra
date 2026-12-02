@@ -192,6 +192,7 @@ class ConfigAliasesSpec extends AnyWordSpec with Matchers {
 
   private lazy val chainPolicies =
     ChainHeadPolicy.values.map(_.key) ++
+    FieldPathPolicy.values.map(_.key) ++
     GroupsBreak.values.map(_.key) ++
     GroupsSeparator.values.map(_.key) ++
     InlineChainPolicy.values.map(_.key) ++

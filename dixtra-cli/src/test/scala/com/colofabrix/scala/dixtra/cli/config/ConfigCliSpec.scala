@@ -263,6 +263,21 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             NestedChainPolicy.Keep,
           ),
           (
+            "selector-chain.field-paths = never-break",
+            _.selectorChain.fieldPaths,
+            FieldPathPolicy.NeverBreak,
+          ),
+          (
+            "selector-chain.field-paths = keep",
+            _.selectorChain.fieldPaths,
+            FieldPathPolicy.Keep,
+          ),
+          (
+            "selector-chain.field-paths = break-at-count",
+            _.selectorChain.fieldPaths,
+            FieldPathPolicy.BreakAtCount,
+          ),
+          (
             "selector-chain.inline-chains = keep",
             _.selectorChain.inlineChains,
             InlineChainPolicy.Keep,
@@ -625,6 +640,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
           "config-version = \"2.0.0\""                        -> "not read by this dixtra",
           "config-version = 1"                                -> "must be a version like",
           "selector-chain.inline-chains = many"               -> "many",
+          "selector-chain.field-paths = always"               -> "always",
           "definition-site.groups-separator = middle"         -> "previous-group",
           "braces.test-block = force-end"                     -> "no end marker",
           "braces.test-case = force-end"                      -> "no end marker",

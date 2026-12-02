@@ -94,6 +94,7 @@ object Config {
           inlineChains = InlineChainPolicy.BreakAtCount,
           inFor = NestedChainPolicy.NeverBreak,
           inCall = NestedChainPolicy.NeverBreak,
+          fieldPaths = FieldPathPolicy.Keep,
         ),
       body =
         BodyConfig(

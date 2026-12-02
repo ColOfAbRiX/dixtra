@@ -104,6 +104,9 @@ object ConfigInstances {
   given ConfigReader[NestedChainPolicy] =
     keyed(NestedChainPolicy.values.toList)(_.key)
 
+  given ConfigReader[FieldPathPolicy] =
+    keyed(FieldPathPolicy.values.toList)(_.key)
+
   given ConfigReader[BracePolicy] =
     keyed(BracePolicy.values.toList)(_.key)
 
@@ -286,6 +289,9 @@ object ConfigInstances {
     keyedWriter(_.key)
 
   given ConfigWriter[NestedChainPolicy] =
+    keyedWriter(_.key)
+
+  given ConfigWriter[FieldPathPolicy] =
     keyedWriter(_.key)
 
   given ConfigWriter[BracePolicy] =

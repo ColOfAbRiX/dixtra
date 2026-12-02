@@ -277,6 +277,10 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
         NestedChainPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(inCall = p), c)),
       ),
       Setting(
+        "field-paths",
+        FieldPathPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(fieldPaths = p), c)),
+      ),
+      Setting(
         "namespace-path",
         ChainHeadPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(namespacePath = p), c)),
       ),

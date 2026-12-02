@@ -117,7 +117,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
         """def f(x: Option[String]) =
           |  x match {
           |    case Some(v) =>
-          |      v.trim.toLowerCase.nonEmpty
+          |      v.trim.split(",").nonEmpty
           |    case None => false
           |  }
           |""".stripMargin
@@ -128,7 +128,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |    case Some(v) =>
           |      v
           |        .trim
-          |        .toLowerCase
+          |        .split(",")
           |        .nonEmpty
           |    case None =>
           |      false
@@ -173,7 +173,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
         """def f =
           |   xs.collect {
           |     case Some(v) =>
-          |       v.trim.toLowerCase.nonEmpty
+          |       v.trim.split(",").nonEmpty
           |   }
           |""".stripMargin
 
@@ -183,7 +183,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |    case Some(v) =>
           |      v
           |        .trim
-          |        .toLowerCase
+          |        .split(",")
           |        .nonEmpty
           |  }
           |""".stripMargin
@@ -198,7 +198,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |      g()
           |    } catch {
           |      case e: Exception =>
-          |        e.getMessage.trim.nonEmpty
+          |        e.getMessage.split(",").nonEmpty
           |    }
           |""".stripMargin
 
@@ -210,7 +210,7 @@ class NestingSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |    case e: Exception =>
           |      e
           |        .getMessage
-          |        .trim
+          |        .split(",")
           |        .nonEmpty
           |  }
           |""".stripMargin

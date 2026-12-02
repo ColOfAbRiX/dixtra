@@ -23,7 +23,8 @@ import scala.meta.*
  * shorter than `selector-chain.receiver-min-length` (`v.trim`), which still counts as a selection. In the enumerators
  * of a `for` and in the arguments of a call (or the elements of a tuple), a chain does not break at
  * `selector-chain.break-at-count` selections; with `selector-chain.in-for` / `selector-chain.in-call` set to
- * `never-break`, a chain the author broke there is joined while it fits.
+ * `never-break`, a chain the author broke there is joined while it fits. Anywhere else, a chain of field selections only
+ * (`config.server.http.port`) breaks by `selector-chain.field-paths`.
  *
  * Comments before a dot are re-attached (trailing the previous segment, or on their own lines), and a comment after a
  * dot moves before it.
@@ -85,14 +86,20 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
 
       val chain            = ctx.config.selectorChain
       val call             = inCall(term)
+      val enumerator       = inEnumerator(term)
       val statement        = asBody || !inExpression(term)
-      val neverBreakInFor  = chain.inFor == NestedChainPolicy.NeverBreak && inEnumerator(term)
+      val neverBreakInFor  = chain.inFor == NestedChainPolicy.NeverBreak && enumerator
       val neverBreakInCall = chain.inCall == NestedChainPolicy.NeverBreak && call
-      val joins            = !comments.exists(_.forcesBreak) && (neverBreakInFor || neverBreakInCall)
+      val fieldPath        = isFieldPath(start, all)
+      val ruledPath        = fieldPath && !call && !enumerator
+      val neverBreakPath   = ruledPath && chain.fieldPaths == FieldPathPolicy.NeverBreak
+      val countsSelections = !fieldPath || chain.fieldPaths == FieldPathPolicy.BreakAtCount
+      val countable        = statement && !call && countsSelections
+      val joins            = !comments.exists(_.forcesBreak) && (neverBreakInFor || neverBreakInCall || neverBreakPath)
 
       if joins && ctx.fits(inline, indent) then
         inline
-      else if !explodes(term, base, selections, head.counted, comments, indent, forceExplode, statement && !call) then
+      else if !explodes(term, base, selections, head.counted, comments, indent, forceExplode, countable) then
         inline
       else
         // A receiver whose arguments the renderer expanded closes on a line of its own: the selections then line up
@@ -177,6 +184,24 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
         case parent =>
           inCall(parent)
       }
+
+  // Whether a chain selects fields only (`config.server.http.port`, `this.state.count`, `_.config.port`): a plain name,
+  // `this`, `super` or a placeholder followed by plain selections, with no argument clause, type argument or
+  // parenthesised part anywhere.
+  private def isFieldPath(start: Term, selections: List[Term]): Boolean =
+    val plainRoot =
+      start match {
+        case _: Term.Name | _: Term.This | _: Term.Super | _: Term.Placeholder => !ctx.isParenthesized(start)
+        case _                                                                 => false
+      }
+
+    val plainSelections =
+      selections.forall {
+        case selection: Term.Select => !ctx.isParenthesized(selection)
+        case _                      => false
+      }
+
+    plainRoot && plainSelections
 
   // The start of a chain kept together as its receiver: `path` selections of a namespace path, and with `member` the
   // selection after it too. `counted` of them still count towards `selector-chain.break-at-count`.
@@ -280,7 +305,8 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
   // overflow or any newline after the receiver (a newline inside the receiver itself, e.g. a multiline string literal,
   // does not count); for a chain that is a body or a statement (`asBody`), with `selector-chain.break-at-count` or more
   // selections (`counted` more from the receiver) also an author signal from the parent (a newline after `=` or `=>`),
-  // or nothing with `selector-chain.inline-chains = break-at-count`. A chain inside an operation, an argument or a condition does not count.
+  // or nothing with `selector-chain.inline-chains = break-at-count`. A chain inside an operation, an argument or a
+  // condition does not count, nor does a field path unless `selector-chain.field-paths = break-at-count`.
   private def explodes(
     term: Term,
     base: Term,
