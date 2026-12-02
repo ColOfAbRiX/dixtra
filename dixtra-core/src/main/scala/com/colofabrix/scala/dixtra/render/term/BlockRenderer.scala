@@ -94,6 +94,7 @@ private[term] final class BlockRenderer(
           (stat, definition, assignment) match {
             case (_: Term, _, Some(assignment)) => assignment
             case (term: Term, _, None)          => terms.render(term, indent, forceExplode = false)
+            case (_, _, Some(assignment))       => assignment
             case (_, Some(definition), _)       => definition
             case (other, None, _)               => ctx.sourceDoc(other)
           }

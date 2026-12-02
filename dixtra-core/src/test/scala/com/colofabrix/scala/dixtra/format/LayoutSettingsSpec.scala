@@ -823,7 +823,8 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     "follow inline-chains for a field path on the line of its = when break-at-count" in {
       val input    = pathOnLine
       val expected = input
-      val config   = withSelectorChain(_.copy(fieldPaths = FieldPathPolicy.BreakAtCount, inlineChains = InlineChainPolicy.Keep))
+      val config =
+        withSelectorChain(_.copy(fieldPaths = FieldPathPolicy.BreakAtCount, inlineChains = InlineChainPolicy.Keep))
       input should formatStablyTo(expected, config)
     }
 
@@ -888,13 +889,14 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     "treat a chain with a call, a type argument, a lambda or a parenthesised part as a select chain with every policy" in {
       val table =
         List(
-          "val x = config.server.http.port()\n" -> "val x =\n  config\n    .server\n    .http\n    .port()\n",
-          "val x = config.server.port.toString()\n" -> "val x =\n  config\n    .server\n    .port\n    .toString()\n",
-          "val x = config.server(1).http.port\n" -> "val x =\n  config\n    .server(1)\n    .http\n    .port\n",
-          "val x = config.server.http.as[Int]\n" -> "val x =\n  config\n    .server\n    .http\n    .as[Int]\n",
+          "val x = config.server.http.port()\n"      -> "val x =\n  config\n    .server\n    .http\n    .port()\n",
+          "val x = config.server.port.toString()\n"  -> "val x =\n  config\n    .server\n    .port\n    .toString()\n",
+          "val x = config.server(1).http.port\n"     -> "val x =\n  config\n    .server(1)\n    .http\n    .port\n",
+          "val x = config.server.http.as[Int]\n"     -> "val x =\n  config\n    .server\n    .http\n    .as[Int]\n",
           "val x = config.servers.map(_.port).max\n" -> "val x =\n  config\n    .servers\n    .map(_.port)\n    .max\n",
-          "val x = (a + b).server.http.port\n" -> "val x =\n  (a + b)\n    .server\n    .http\n    .port\n",
-          "val x = (config.server).http.port.value\n" -> "val x =\n  (config.server)\n    .http\n    .port\n    .value\n",
+          "val x = (a + b).server.http.port\n"       -> "val x =\n  (a + b)\n    .server\n    .http\n    .port\n",
+          "val x = (config.server).http.port.value\n" ->
+          "val x =\n  (config.server)\n    .http\n    .port\n    .value\n",
           "val x = f(a).server.http.port\n" -> "val x =\n  f(a)\n    .server\n    .http\n    .port\n",
         )
 
@@ -907,14 +909,16 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     "not count the selection a short receiver keeps on its line when keep" in {
       val input    = "val x = v.server.http\n"
       val expected = input
-      val config   = withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.Keep, breakAtCount = 2))
+      val config =
+        withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.Keep, breakAtCount = 2))
       input should formatStablyTo(expected, config)
     }
 
     "count the selection a short receiver keeps on its line when break-at-count" in {
       val input    = "val x = v.server.http\n"
       val expected = "val x =\n  v.server\n    .http\n"
-      val config   = withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.BreakAtCount, breakAtCount = 2))
+      val config =
+        withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.BreakAtCount, breakAtCount = 2))
       input should formatStablyTo(expected, config)
     }
 
@@ -1204,6 +1208,20 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       val input = "def f =\n  name := \"demo\"\n  scalacOptions += \"-preview\"\n  deps ++= Seq(a)\n"
       val expected =
         "def f =\n  name          := \"demo\"\n  scalacOptions += \"-preview\"\n  deps          ++= Seq(a)\n"
+      input should formatTo(expected)
+    }
+
+    "align the operators of adjacent one-line definitions" in {
+      val input =
+        "object D {\n" +
+        "  lazy val a = \"org.typelevel\" %% \"cats-effect\" % \"1.0\"\n" +
+        "  lazy val bbbb = \"co.fs2\" %% \"fs2\" % \"2.0\"\n" +
+        "}\n"
+      val expected =
+        "object D {\n" +
+        "  lazy val a    = \"org.typelevel\" %% \"cats-effect\" % \"1.0\"\n" +
+        "  lazy val bbbb = \"co.fs2\"        %% \"fs2\"         % \"2.0\"\n" +
+        "}\n"
       input should formatTo(expected)
     }
 

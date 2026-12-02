@@ -161,7 +161,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
       stats
         .map { stat =>
           val operation = operatorStatement(stat, operators)
-          val unpadded  = operation.map(o => render(o.term, indentOf(stat), forceExplode = false))
+          val unpadded  = operation.flatMap(o => unpaddedStatement(stat, o, indentOf(stat)))
           stat.pos.start -> OperatorRow(operation, unpadded, unpadded.flatMap(Render.flatWidth))
         }
         .toMap
@@ -189,6 +189,8 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
                 case first :: rest => first + fun.length + 1 :: rest
                 case Nil           => Nil
               }
+            case definition: OperatorStatement.Definition =>
+              definitionSegments(definition, indentOf(stat), operators)
           }
     val pads = Alignment.columnTargets(ctx, stats, Alignment.Grouping.Lines)(eligible, segments, fitsAt)
 
@@ -204,18 +206,21 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
             paddedInfixColumns(infix, indentOf(stat), operators, pad).map { arg =>
               Doc.text(fun + "(") ++ arg ++ Doc.text(")")
             }
+          case (Some(definition: OperatorStatement.Definition), Some(pad)) =>
+            paddedDefinition(definition, indentOf(stat), operators, pad)
           case _ =>
             row(stat).unpadded
         }
       }
 
   // A statement whose operators align (see `alignedAssignments`): an assignment
-  // `x = 1`, an operation `x += 1`, or a call `name(a op b)` written as
-  // `name(` + operation + `)`.
+  // `x = 1`, an operation `x += 1`, a call `name(a op b)` written as
+  // `name(` + operation + `)`, or a definition whose right-hand side is an operation.
   private enum OperatorStatement(val term: Term) {
     case Assign(assign: Term.Assign)                                 extends OperatorStatement(assign)
     case Infix(infix: Term.ApplyInfix)                               extends OperatorStatement(infix)
     case Call(call: Term.Apply, fun: String, infix: Term.ApplyInfix) extends OperatorStatement(call)
+    case Definition(stat: Stat, infix: Term.ApplyInfix, eq: Token)   extends OperatorStatement(infix)
   }
 
   // A statement among those `alignedAssignments` lays out: its operation if it has one, rendered without padding, and
@@ -230,9 +235,77 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
         Some(OperatorStatement.Infix(infix))
       case call: Term.Apply =>
         callOperation(call, operators).map((fun, arg) => OperatorStatement.Call(call, fun, arg))
+      case valDef: Defn.Val =>
+        definitionOperation(stat, valDef.rhs, operators)
+      case varDef: Defn.Var =>
+        definitionOperation(stat, varDef.body, operators)
       case _ =>
         None
     }
+
+  // A definition `val name = a op b` written on one line, whose right-hand side is an operation from `operators`.
+  private def definitionOperation(stat: Stat, body: Term, operators: Set[String]): Option[OperatorStatement] =
+    body match {
+      case infix: Term.ApplyInfix if operators(infix.op.value) && !ctx.isParenthesized(infix) =>
+        ctx
+          .equalsBefore(stat.pos.start, ctx.span(infix).start)
+          .map(eq => OperatorStatement.Definition(stat, infix, eq))
+      case _ =>
+        None
+    }
+
+  // The definition rendered without padding, for its width and as its layout when no pad applies, or None when the
+  // definition is not written as the one line this lays out: a header, ` = ` and an operation on that line.
+  private def unpaddedStatement(stat: Stat, operation: OperatorStatement, indent: Int): Option[Doc] =
+    operation match {
+      case definition: OperatorStatement.Definition =>
+        val infix = definition.infix
+        val rhs   = render(infix, indent, forceExplode = false)
+        for
+          nameWidth <- Render.flatWidth(definitionHeader(definition))
+          oneLine   <- Option.when(ctx.slice(definition.eq.end, ctx.span(infix).start).trim.isEmpty)(nameWidth)
+          _         <- Option.when(!ctx.slice(stat.pos.start, definition.eq.start).contains('\n'))(oneLine)
+        yield
+          definitionHeader(definition) ++ Doc.text(" = ") ++ rhs
+      case other =>
+        Some(render(other.term, indent, forceExplode = false))
+    }
+
+  // The header of the definition, from its keyword to the space before its `=`.
+  private def definitionHeader(definition: OperatorStatement.Definition): Doc =
+    ctx.trimmedSourceDoc(definition.stat.pos.start, definition.eq.start)
+
+  // The widths of the definition's text before each separator: its header before the `=`, and the right-hand side
+  // segments after it, shifted past the `= ` that opens the gap.
+  private def definitionSegments(
+    definition: OperatorStatement.Definition,
+    indent: Int,
+    operators: Set[String],
+  ): Option[List[Int]] =
+    for
+      headerWidth <- Render.flatWidth(definitionHeader(definition))
+      infixWidths <- infixSegments(definition.infix, indent, operators)
+      widened     <- infixWidths.headOption.map(head => (head + 1) :: infixWidths.drop(1))
+    yield
+      (headerWidth + 1) :: widened
+
+  // The definition with its header padded so its `=` reaches its segment and its right-hand side padded before each of
+  // its operators.
+  private def paddedDefinition(
+    definition: OperatorStatement.Definition,
+    indent: Int,
+    operators: Set[String],
+    pads: List[Int],
+  ): Option[Doc] =
+    for
+      headerWidth <- Render.flatWidth(definitionHeader(definition))
+      headerPad   <- pads.headOption
+      infixPads   <- Option.when(pads.nonEmpty)(pads.drop(1))
+      rhs         <- paddedInfixColumns(definition.infix, indent, operators, infixPads)
+    yield
+      val header = definitionHeader(definition)
+      val target = headerWidth + headerPad
+      header ++ Alignment.padding(Some(target), Some(headerWidth)) ++ Doc.text(" = ") ++ rhs
 
   // The name and the only argument of a call `name(a op b)` written as `name(` + argument + `)`, when the argument is
   // an operation from `operators`.

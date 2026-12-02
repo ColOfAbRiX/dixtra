@@ -71,7 +71,7 @@ final class TreeRenderer(original: String, config: Config) {
     val prerendered =
       stats
         .map(_.pos.start)
-        .zip(aligned.zip(assignments).map(_ orElse _))
+        .zip(assignments.zip(aligned).map(_ orElse _))
         .toMap
 
     val extendsAt = alignedExtends(stats, prerendered)
