@@ -41,9 +41,9 @@ final class FormatRunner private (
     run(inputs, _ => true)
 
   /**
-   * Process every input path, returning one result per discovered Scala file for which `select` holds (e.g. the
-   * files changed in git), in the order the files were discovered. Input paths that cannot be expanded are reported
-   * as failures ahead of the per-file results.
+   * Process every input path, returning one result per discovered Scala file for which `select` holds (e.g. the files
+   * changed in git), in the order the files were discovered. Input paths that cannot be expanded are reported as
+   * failures ahead of the per-file results.
    */
   def run(inputs: List[Path], select: Path => Boolean): IO[List[FileResult]] =
     for

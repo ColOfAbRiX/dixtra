@@ -37,6 +37,7 @@ enum ChainHeadPolicy(val key: String) {
  *                          selection on its line (`v.trim`), and that selection still counts towards `breakAtCount`.
  * @param inlineChains Whether a chain on the line of its `=` / `=>` breaks at `breakAtCount` selections too.
  * @param inFor Whether a chain in the enumerators of a `for` keeps the line breaks of its author.
+ * @param forGuards Where a guard (`if ...`) of the enumerators of a `for` goes.
  * @param inCall Whether a chain in the arguments of a call keeps the line breaks of its author.
  * @param fieldPaths How a chain of field selections only, without any call (`config.server.http.port`), breaks.
  */
@@ -48,6 +49,7 @@ final case class SelectorChainConfig(
   receiverMinLength: Int,
   inlineChains: InlineChainPolicy,
   inFor: NestedChainPolicy,
+  forGuards: GuardPolicy,
   inCall: NestedChainPolicy,
   fieldPaths: FieldPathPolicy,
 ) {

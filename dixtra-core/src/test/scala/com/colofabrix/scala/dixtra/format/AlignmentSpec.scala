@@ -383,7 +383,7 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
       formatTo(expected, withBraces(Construct.ForYield -> BracePolicy.Keep).copy(selectorChain = keepChains))
     }
 
-    "start a guard on its own line at the column of the expressions" in {
+    "start a guard on its own line at the column of the expressions with for-guards = keep" in {
       val input =
         """def f =
           |  for {
@@ -402,7 +402,10 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |  } yield a
           |""".stripMargin
 
-      input should formatTo(expected, withBraces(Construct.ForYield -> BracePolicy.Keep))
+      val config =
+        withSelectorChain(_.copy(forGuards = GuardPolicy.Keep), withBraces(Construct.ForYield -> BracePolicy.Keep))
+
+      input should formatTo(expected, config)
     }
 
     "keep a guard on the line of its generator while it fits" in {

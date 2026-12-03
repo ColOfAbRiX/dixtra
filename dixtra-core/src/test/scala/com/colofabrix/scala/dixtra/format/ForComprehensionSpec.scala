@@ -121,12 +121,25 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
         """def f =
           |  for
           |    a <- xs
+          |    b  = a + 1 if b > 2
+          |  yield b
+          |""".stripMargin
+
+      input should formatTo(expected)
+    }
+
+    "keep a guard on its own line with for-guards = keep" in {
+      val input = "def f =\n  for\n    a <- xs\n    b = a + 1\n    if b > 2\n  yield b\n"
+      val expected =
+        """def f =
+          |  for
+          |    a <- xs
           |    b  = a + 1
           |         if b > 2
           |  yield b
           |""".stripMargin
 
-      input should formatTo(expected)
+      input should formatTo(expected, withSelectorChain(_.copy(forGuards = GuardPolicy.Keep)))
     }
 
     "put a yield block below yield without braces" in {

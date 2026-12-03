@@ -149,6 +149,90 @@ def names =
 //   selector-chain.in-for = keep
 ```
 
+## `selector-chain.for-guards`
+
+**Default:** `always-join`.
+
+Where a guard (`if ...`) of the enumerators of a `for` goes. A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.
+
+Before:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+    if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+```
+
+### `selector-chain.for-guards = always-join`
+
+The guard goes after the enumerator before it when the line still fits:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   selector-chain.for-guards = always-join
+```
+
+### `selector-chain.for-guards = keep`
+
+The guard stays where the author wrote it:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+         if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   selector-chain.for-guards = keep
+```
+
+### `selector-chain.for-guards = always-break`
+
+The guard goes on a line of its own, even when it fits after its enumerator:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+         if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs
+         if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   selector-chain.for-guards = always-break
+```
+
 ## `selector-chain.in-call`
 
 **Default:** `never-break`.

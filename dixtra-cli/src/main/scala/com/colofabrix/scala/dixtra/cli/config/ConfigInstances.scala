@@ -107,6 +107,9 @@ object ConfigInstances {
   given ConfigReader[FieldPathPolicy] =
     keyed(FieldPathPolicy.values.toList)(_.key)
 
+  given ConfigReader[GuardPolicy] =
+    keyed(GuardPolicy.values.toList)(_.key)
+
   given ConfigReader[BracePolicy] =
     keyed(BracePolicy.values.toList)(_.key)
 
@@ -292,6 +295,9 @@ object ConfigInstances {
     keyedWriter(_.key)
 
   given ConfigWriter[FieldPathPolicy] =
+    keyedWriter(_.key)
+
+  given ConfigWriter[GuardPolicy] =
     keyedWriter(_.key)
 
   given ConfigWriter[BracePolicy] =

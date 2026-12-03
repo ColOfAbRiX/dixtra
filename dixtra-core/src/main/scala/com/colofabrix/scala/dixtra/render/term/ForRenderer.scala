@@ -217,14 +217,34 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
           }
       }
 
-  // The enumerators, each with the guards the author wrote after it on the same line (with no comment in between).
+  // The enumerators, each with the guards that follow it: the guards the author wrote after it on the same line and,
+  // with `enumerators.guards = join-when-fits`, also the guards on their own line (with no comment in between).
   private def withTrailingGuards(enums: List[Enumerator]): List[(Enumerator, List[Enumerator.Guard])] =
     enums.foldLeft(List.empty[(Enumerator, List[Enumerator.Guard])]) {
-      case (acc :+ ((lead, guards)), guard: Enumerator.Guard) if sameLine(guards.lastOption.getOrElse(lead), guard) =>
+      case (acc :+ ((lead, guards)), guard: Enumerator.Guard) if joinsGuard(guards.lastOption.getOrElse(lead), guard) =>
         acc :+ (lead, guards :+ guard)
       case (acc, enumeratorTree) =>
         acc :+ (enumeratorTree, Nil)
     }
+
+  // Whether a guard follows its lead on the same line: where the author wrote it there, or, with
+  // `selector-chain.for-guards = always-join`, on a line of its own that `enumeratorLine` then joins while it fits.
+  private def joinsGuard(prev: Enumerator, next: Enumerator): Boolean =
+    val policy =
+      ctx
+        .config
+        .selectorChain
+        .forGuards
+    val noComments = ctx.commentsBetween(ctx.span(prev).end, ctx.span(next).start).isEmpty
+
+    val joined =
+      policy match {
+        case GuardPolicy.AlwaysJoin  => true
+        case GuardPolicy.Keep        => sameLine(prev, next)
+        case GuardPolicy.AlwaysBreak => false
+      }
+
+    noComments && joined
 
   private def isGuard(enumeratorTree: Enumerator): Boolean =
     enumeratorTree match {

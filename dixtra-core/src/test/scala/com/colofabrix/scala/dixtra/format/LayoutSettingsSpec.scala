@@ -698,6 +698,49 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
+  "selector-chain.for-guards" should {
+
+    val apart  = "def f =\n  for\n    x <- xs\n         if x > 0\n  yield x\n"
+    val joined = "def f =\n  for\n    x <- xs if x > 0\n  yield x\n"
+
+    "join a guard the author put on its own line when it fits" in {
+      val input    = apart
+      val expected = joined
+      input should formatTo(expected, forGuards(GuardPolicy.AlwaysJoin))
+    }
+
+    "keep a guard on its own line where the author put it when keep" in {
+      val input    = apart
+      val expected = input
+      input should formatTo(expected, forGuards(GuardPolicy.Keep))
+    }
+
+    "keep a guard after its enumerator when the author put it there and keep" in {
+      val input    = joined
+      val expected = input
+      input should formatTo(expected, forGuards(GuardPolicy.Keep))
+    }
+
+    "put a guard on its own line when always-break" in {
+      val input    = joined
+      val expected = apart
+      input should formatTo(expected, forGuards(GuardPolicy.AlwaysBreak))
+    }
+
+    "put a guard on its own line when it does not fit on the line of its enumerator" in {
+      val input    = "def f =\n  for\n    x <- xsLongName if x > 0\n  yield x\n"
+      val expected = "def f =\n  for\n    x <- xsLongName\n         if x > 0\n  yield x\n"
+      GuardPolicy.values.foreach(policy => input should formatTo(expected, forGuards(policy, 26)))
+    }
+
+    "not join a guard with a comment between it and its enumerator" in {
+      val input    = "def f =\n  for\n    x <- xs\n         // why\n         if x > 0\n  yield x\n"
+      val expected = "def f =\n  for\n    x <- xs\n    // why\n         if x > 0\n  yield x\n"
+      input should formatTo(expected, forGuards(GuardPolicy.AlwaysJoin))
+    }
+
+  }
+
   "selector-chain.in-call" should {
 
     val broken = "def f =\n  g(\n    xs\n      .filter(p)\n      .map(h),\n  )\n"
@@ -1779,6 +1822,10 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   private def inFor(policy: NestedChainPolicy, maxColumn: Int): Config =
     withSelectorChain(_.copy(inFor = policy), Config.withMaxColumn(maxColumn))
+
+  // The guards of the enumerators of a `for` set to `policy`.
+  private def forGuards(policy: GuardPolicy, maxColumn: Int = 120): Config =
+    withSelectorChain(_.copy(forGuards = policy), Config.withMaxColumn(maxColumn))
 
   // The edge blank lines of `construct` set to `policy`, its braces kept as written.
   private def edges(construct: Construct, policy: BlankLinePolicy): Config =

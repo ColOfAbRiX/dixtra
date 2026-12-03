@@ -106,8 +106,8 @@ final case class Config(
   // needs for a multi-statement body and for the `then` and `do` forms it does not have.
   private def compatBracePolicy(construct: Construct): BracePolicy =
     construct match {
-      case Construct.Package => BracePolicy.Keep
-      case _                 => BracePolicy.ForceBraces
+      case Construct.Package | Construct.CaseBody => BracePolicy.Keep
+      case _                                      => BracePolicy.ForceBraces
     }
 
 }
@@ -131,6 +131,7 @@ object Config {
           receiverMinLength = 1,
           inlineChains = InlineChainPolicy.BreakAtCount,
           inFor = NestedChainPolicy.NeverBreak,
+          forGuards = GuardPolicy.AlwaysJoin,
           inCall = NestedChainPolicy.NeverBreak,
           fieldPaths = FieldPathPolicy.Keep,
         ),

@@ -1,8 +1,7 @@
 object Queries {
   def pairs(xs: List[Int], ys: List[Int]) =
     for {
-      x <- xs
-      if x > 0
+      x <- xs if x > 0
       longer <- ys
     } yield {
       x * longer

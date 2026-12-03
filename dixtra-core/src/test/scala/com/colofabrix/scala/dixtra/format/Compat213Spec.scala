@@ -62,7 +62,7 @@ class Compat213Spec extends AnyWordSpec with Matchers {
 
   "the compat213 setting" should {
 
-    "force the braces of every construct but the package clause" in {
+    "force the braces of every construct but the package clause and the case body" in {
       val config =
         Config
           .default
@@ -74,7 +74,7 @@ class Compat213Spec extends AnyWordSpec with Matchers {
           .values
           .map { construct =>
             val policy =
-              if construct == Construct.Package then BracePolicy.Keep
+              if construct == Construct.Package || construct == Construct.CaseBody then BracePolicy.Keep
               else BracePolicy.ForceBraces
 
             construct -> policy
@@ -91,6 +91,29 @@ class Compat213Spec extends AnyWordSpec with Matchers {
         )
 
       actual shouldBe expected
+    }
+
+    "keep the body of a case as written" in {
+      val input =
+        "object A {\n" +
+        "  def f(x: Int) = {\n" +
+        "    x match {\n" +
+        "      case 1 =>\n" +
+        "        val y = x + 1\n" +
+        "        y\n" +
+        "      case _ =>\n" +
+        "        0\n" +
+        "    }\n" +
+        "  }\n" +
+        "}\n"
+      val expected = input
+      val config   = Config.default.copy(compat213 = true)
+
+      val output = Dixtra.format(input, config)
+      val actual = (output.toOption, output.isRight)
+      val wanted = (Some(expected), true)
+
+      actual shouldBe wanted
     }
 
     "override the configured values, keeping the style and the import braces" in {

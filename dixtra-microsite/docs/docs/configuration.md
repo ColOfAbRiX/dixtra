@@ -55,15 +55,7 @@ This settings ensure that no line will exceed this width.
 
 ### Scala 2.13 compatibility
 
-`compat213` keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and Scala 3. When it is `true`, Dixtra enforces the settings that would otherwise write Scala 3 syntax, whatever the rest of the configuration says:
-
-| Setting                          | Value                                             |
-| -------------------------------- | ------------------------------------------------- |
-| `braces.<construct>`             | `force-braces`, except `package`: `keep`          |
-| `braces.single-expr.<construct>` | `keep`                                            |
-| `body.semicolon-statements`      | `keep`                                            |
-
-`braces.style`, `braces.imports` and the other body settings keep their values. A multi-statement body is written in braces, as Scala 2.13 needs, and a `package` clause stays as written: its header form is the Scala 2 form and needs no braces:
+`compat213` keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and Scala 3. When it is `true`, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the configuration says; every other setting keeps its value:
 
 ```scala
 def f = {

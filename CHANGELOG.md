@@ -2,10 +2,11 @@
 
 ## v1.0.0-RC2 (Unreleased)
 
+* `selector-chain.for-guards`: keep a for guard on one line when it fits
 * `dixtra --validate` and `dixtraValidate`: validate the configurations, fail on any problem
 * `selector-chain.field-paths`: how a chain of field selections only breaks
 * `selector-chain.known-namespaces`: the namespaces whose path starts a chain, instead of the guess
-* `compat213`: force the braces Scala 2.13 needs, except `package`
+* `compat213`: force the configuration Scala 2.13 needs
 
 ## v1.0.0-RC1
 
