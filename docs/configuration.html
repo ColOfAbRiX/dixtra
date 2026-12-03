@@ -187,30 +187,7 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
         <p>This settings ensure that no line will exceed this width.</p>
         
         <h3 id="scala-2-13-compatibility" class="section"><a class="anchor-link left" href="#scala-2-13-compatibility"><i class="icofont-laika link">&#xef71;</i></a>Scala 2.13 compatibility</h3>
-        <p><code>compat213</code> keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and Scala 3. When it is <code>true</code>, Dixtra enforces the settings that would otherwise write Scala 3 syntax, whatever the rest of the configuration says:</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Setting</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>braces.&lt;construct&gt;</code></td>
-              <td><code>force-braces</code>, except <code>package</code>: <code>keep</code></td>
-            </tr>
-            <tr>
-              <td><code>braces.single-expr.&lt;construct&gt;</code></td>
-              <td><code>keep</code></td>
-            </tr>
-            <tr>
-              <td><code>body.semicolon-statements</code></td>
-              <td><code>keep</code></td>
-            </tr>
-          </tbody>
-        </table>
-        <p><code>braces.style</code>, <code>braces.imports</code> and the other body settings keep their values. A multi-statement body is written in braces, as Scala 2.13 needs, and a <code>package</code> clause stays as written: its header form is the Scala 2 form and needs no braces:</p>
+        <p><code>compat213</code> keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and Scala 3. When it is <code>true</code>, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the configuration says; every other setting keeps its value:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = {
   </span><span class="identifier">a</span><span>()
   </span><span class="identifier">b</span><span>()
@@ -317,7 +294,7 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
         
 <hr class="footer-rule"/>
 <footer>
-  Dixtra — An opinionated formatter for Scala 3 · MIT licensed
+  Dixtra - An opinionated formatter for Scala 3 · MIT licensed
 </footer>
 
 
