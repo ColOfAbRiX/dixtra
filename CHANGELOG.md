@@ -4,7 +4,14 @@
 
 * `paths`: match the globs from the directory of the configuration file, as `path-overrides` does, so they select the same files under the sbt plugin
 * `body.for-guards`: keep a for guard on one line when it fits
-* `dixtra --validate` and `dixtraValidate`: validate the configurations, fail on any problem
+* `dixtra validate` and `dixtraValidate`: validate the configurations, fail on any problem
+* **Breaking:** `dixtra format`, `dixtra check`, `dixtra validate`: use subcommands instead of the `--check` and `--validate` flags
+* **Breaking:** `--config-override`: rename `--config-string`, and apply it over the configuration of each file instead of replacing it
+* **Breaking:** exit with 1 only when `dixtra check` finds files to reformat, 2 for an invalid command line, 3 for a failure
+* Format each file with its nearest `.dixtra.conf`, also one in a subdirectory of a directory given
+* Skip the files given explicitly that the `paths` of their configuration exclude, also in `dixtraFormatOnly`
+* `dixtra validate` and `dixtraValidate`: also validate the configuration that formatting each path uses
+* `dixtraCheck*`: name the task that formats the files, and tell a file that cannot be checked apart from an unformatted one
 * `selector-chain.field-paths`: how a chain of field selections only breaks
 * `selector-chain.known-packages`: the packages that start a chain as its package prefix, instead of the guess
 * `compat213`: force the configuration Scala 2.13 needs, and warn when the configuration sets a forced setting to another value

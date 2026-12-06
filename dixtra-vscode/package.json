@@ -35,7 +35,7 @@
             "type": "string"
           },
           "default": [],
-          "description": "Extra arguments for dixtra (e.g. --max-column 100)"
+          "description": "Extra arguments for dixtra format (e.g. --max-column 100)"
         }
       }
     }

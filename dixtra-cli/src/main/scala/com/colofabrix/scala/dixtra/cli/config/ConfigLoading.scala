@@ -101,12 +101,22 @@ private[cli] object ConfigLoading {
    * by two of them takes the value of the one that wins (see [[byPrecedence]]).
    */
   private[cli] def overridden(settings: HoconConfig, matching: List[PathOverride]): ValidatedNel[String, Config] =
-    val merged =
-      byPrecedence(matching).foldLeft(settings) { (acc, pathOverride) =>
-        pathOverride.settings.withFallback(acc)
-      }
+    readSettings(merged(settings, matching))
 
-    Validated.fromEither(read(merged.withFallback(ConfigSchema.references).resolve())).toValidatedNel
+  /**
+   * The settings of `matching` overrides over `settings`, without the defaults, the one that wins over the others (see
+   * [[byPrecedence]]).
+   */
+  private[cli] def merged(settings: HoconConfig, matching: List[PathOverride]): HoconConfig =
+    byPrecedence(matching).foldLeft(settings) { (acc, pathOverride) =>
+      pathOverride.settings.withFallback(acc)
+    }
+
+  /**
+   * The configuration of written `settings` over the defaults.
+   */
+  private[cli] def readSettings(settings: HoconConfig): ValidatedNel[String, Config] =
+    Validated.fromEither(read(settings.withFallback(ConfigSchema.references).resolve())).toValidatedNel
 
   /**
    * The settings that two of `matching` give different values, each with the glob that wins and every other glob whose

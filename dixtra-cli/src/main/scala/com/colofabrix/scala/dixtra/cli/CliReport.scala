@@ -9,10 +9,10 @@ import java.nio.file.Path
 /**
  * Renders per-file results to the console and derives the process exit code.
  *
- * In format mode the run fails only when a file could not be processed. In check mode it additionally fails when any
- * file would change, so the CLI is usable as a CI gate. A skipped file (Scala 2) is reported as a warning and fails
- * neither. A file under the working directory, the root of the project, is printed relative to it. A last line sums the
- * results up.
+ * A run fails (see [[ExitCodes.failure]]) when a file could not be processed. In check mode it otherwise fails with
+ * [[ExitCodes.unformatted]] when any file would change, so the CLI is usable as a CI gate. A skipped file (Scala 2) is
+ * reported as a warning and fails neither. A file under the working directory, the root of the project, is printed
+ * relative to it. A last line sums the results up.
  */
 object CliReport {
 
@@ -87,11 +87,13 @@ object CliReport {
     val absolute = path.toAbsolutePath.normalize
     if absolute.startsWith(root) && absolute != root then root.relativize(absolute).toString else absolute.toString
 
-  // The exit code of a run: an error when a file failed, or in check mode when a file would change.
+  // The exit code of a run: a failure when a file failed, else in check mode unformatted when a file would change.
   private def exitCode(results: List[FileResult], check: Boolean): ExitCode =
     val hasFailure = results.exists { case _: FileResult.Failed => true; case _ => false }
     val wouldChange =
       check && results.exists { case _: FileResult.WouldFormat => true; case _ => false }
-    if hasFailure || wouldChange then ExitCode.Error else ExitCode.Success
+    if hasFailure then ExitCodes.failure
+    else if wouldChange then ExitCodes.unformatted
+    else ExitCodes.success
 
 }

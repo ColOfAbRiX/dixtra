@@ -6,15 +6,12 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 /**
- * Option parsing and validation of the CLI arguments.
+ * Subcommand and option parsing and validation of the CLI arguments.
  */
 class CliParserSpec extends AnyWordSpec with Matchers {
 
-  private val command: Command[CliOptions] =
-    Command("dixtra", "test")(CliParser.options)
-
-  private def parse(args: String*): Either[Help, CliOptions] =
-    command.parse(args)
+  private def parse(args: String*): Either[Help, CliCommand] =
+    CliParser.parse(args.toList)
 
   private def errorsOf(args: String*): List[String] =
     parse(args*)
@@ -23,67 +20,91 @@ class CliParserSpec extends AnyWordSpec with Matchers {
       .toList
       .flatMap(_.errors)
 
+  private val defaults: FormatOptions =
+    FormatOptions(
+      List(Paths.get("A.scala")),
+      configPath = None,
+      configOverride = None,
+      maxColumn = None,
+      changedSince = None,
+      quiet = false,
+    )
+
   "the CLI parser" should {
 
-    "use the default max column when none is given" in {
+    "parse format with the default options" in {
+      val expected = Right(CliCommand.Format(defaults))
+      val actual   = parse("format", "A.scala")
+      actual shouldBe expected
+    }
+
+    "parse check with a positive max column, a git ref and the quiet flag" in {
       val expected =
-        Right(
-          CliOptions(
-            List(Paths.get("A.scala")),
-            None,
-            None,
-            check = false,
-            validate = false,
-            changedSince = None,
-            quiet = false,
-          ),
+        Right(CliCommand.Check(defaults.copy(maxColumn = Some(100), changedSince = Some("main"), quiet = true)))
+      val actual = parse("check", "--max-column", "100", "--changed-since", "main", "-q", "A.scala")
+      actual shouldBe expected
+    }
+
+    "parse validate with its paths" in {
+      val expected = Right(CliCommand.Validate(ValidateOptions(List(Paths.get("."), Paths.get("sub")), None)))
+      val actual   = parse("validate", ".", "sub")
+      actual shouldBe expected
+    }
+
+    "parse the version flag without a subcommand" in {
+      val expected = Right(CliCommand.Version)
+      val actual   = parse("--version")
+      actual shouldBe expected
+    }
+
+    "accept an invalid override, leaving its errors to the run" in {
+      val expected = Right(true)
+      val actual =
+        parse("format", "--config-override", "max-column = wide", "A.scala").map {
+          case CliCommand.Format(options) => options.configOverride.exists(_.isInvalid)
+          case _                          => false
+        }
+      actual shouldBe expected
+    }
+
+    "reject a command line without a subcommand" in {
+      val expected = true
+      val actual   = errorsOf("A.scala").nonEmpty
+      actual shouldBe expected
+    }
+
+    "reject the removed mode flags" in {
+      val table = List(List("--check", "A.scala"), List("-c", "A.scala"), List("--validate", "A.scala"))
+
+      table.foreach { args =>
+        val expected = true
+        val actual   = errorsOf(args*).nonEmpty
+        actual shouldBe expected
+      }
+    }
+
+    "reject the formatting options in validate" in {
+      val table =
+        List(
+          List("validate", "--max-column", "80", "."),
+          List("validate", "--changed-since", "HEAD", "."),
+          List("validate", "--quiet", "."),
+          List("validate", "--config-override", "max-column = 80", "."),
         )
 
-      val actual = parse("A.scala")
-
-      actual shouldBe expected
+      table.foreach { args =>
+        val expected = true
+        val actual   = errorsOf(args*).nonEmpty
+        actual shouldBe expected
+      }
     }
 
-    "accept a positive max column and the check flag" in {
+    "reject --config-override together with --config-path" in {
       val expected =
-        Right(
-          CliOptions(
-            List(Paths.get("A.scala")),
-            None,
-            Some(100),
-            check = true,
-            validate = false,
-            changedSince = None,
-            quiet = false,
-          ),
+        List(
+          "--config-override cannot be used with --config-path: write the overriding settings in the configuration file",
         )
-
-      val actual = parse("--max-column", "100", "--check", "A.scala")
-
-      actual shouldBe expected
-    }
-
-    "accept the validate flag" in {
-      val expected = Right(true)
-      val actual   = parse("--validate", "A.scala").map(_.validate)
-      actual shouldBe expected
-    }
-
-    "accept the quiet flag" in {
-      val expected = Right(true)
-      val actual   = parse("-q", "A.scala").map(_.quiet)
-      actual shouldBe expected
-    }
-
-    "accept a git ref to limit the files to" in {
-      val expected = Right(Some("main"))
-      val actual   = parse("--changed-since", "main", "A.scala").map(_.changedSince)
-      actual shouldBe expected
-    }
-
-    "accept an invalid configuration, leaving its errors to the paths that use it" in {
-      val expected = Right(true)
-      val actual   = parse("--config-string", "max-column = wide", "A.scala").map(_.config.exists(_.isInvalid))
+      val actual = errorsOf("format", "--config-override", "max-column = 80", "--config-path", "x.conf", "A.scala")
       actual shouldBe expected
     }
 
@@ -92,7 +113,7 @@ class CliParserSpec extends AnyWordSpec with Matchers {
 
       table.foreach { (flags, value) =>
         val expected = List(s"--max-column must be a positive integer, got $value")
-        val actual   = errorsOf((flags :+ "A.scala")*)
+        val actual   = errorsOf((("format" :: flags) :+ "A.scala")*)
         actual shouldBe expected
       }
     }

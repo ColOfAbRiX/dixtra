@@ -134,7 +134,7 @@ async function formatFile(file: string): Promise<FormatResult> {
   let failures = "";
 
   for (const candidate of candidates) {
-    const args = [...extraArguments, file];
+    const args = ["format", ...extraArguments, file];
     channel.debug(`running ${candidate} ${JSON.stringify(args)}`);
 
     const outcome = await run(candidate, args);

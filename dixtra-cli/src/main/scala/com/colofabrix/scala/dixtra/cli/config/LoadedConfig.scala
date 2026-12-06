@@ -95,10 +95,20 @@ final case class LoadedConfig(
         s"$prefix${conflict.key} is set to different values by $loser and $winner for $path, $winner wins"
       }
 
-  private def matchingOverrides(file: Path): List[PathOverride] =
+  /**
+   * The overrides whose glob matches the path of `file` relative to the anchor.
+   */
+  def matchingOverrides(file: Path): List[PathOverride] =
     relative(file).fold(List.empty[PathOverride]) { path =>
       overrides.filter(_.pattern.matches(path))
     }
+
+  /**
+   * The written settings of `file`, without the defaults: the ones outside `path-overrides` with the settings of every
+   * matching override over them.
+   */
+  def settingsFor(file: Path): HoconConfig =
+    ConfigLoading.merged(settings, matchingOverrides(file))
 
   // The path of `file` relative to the anchor, with `/` between directories, when `file` is inside it.
   private def relative(file: Path): Option[String] =

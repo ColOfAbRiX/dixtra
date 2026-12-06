@@ -47,16 +47,51 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
         val expected = (1, List(s"would format: ${file.toString}", "1 file: 1 would format"), Nil)
 
-        val actual = run("--check", file.toString)
+        val actual = run("check", file.toString)
 
         actual shouldBe expected
       }
     }
 
+    "return 3 when a file cannot be formatted" in {
+      withTempDir { dir =>
+        val file = write(dir.resolve("Broken.scala"), "object Broken {\n")
+
+        val expected = (3, List("1 file: 1 failed"), true)
+
+        val (code, out, err) = run("check", file.toString)
+        val actual           = (code, out, err.exists(_.startsWith(s"failed: ${file.toString}")))
+
+        actual shouldBe expected
+      }
+    }
+
+    "return 3 for an invalid --config-override, before reading any file" in {
+      withTempDir { dir =>
+        val file = write(dir.resolve("A.scala"), unformatted)
+
+        val expected = (3, Nil, 1, unformatted)
+
+        val (code, out, err) = run("format", "--config-override", "max-column = wide", file.toString)
+        val actual           = (code, out, err.count(_.startsWith("failed: --config-override: ")), read(file))
+
+        actual shouldBe expected
+      }
+    }
+
+    "return 0 and the usage on the standard output for --help" in {
+      val expected = (0, true, Nil)
+
+      val (code, out, err) = run("--help")
+      val actual           = (code, out.exists(_.contains("validate")), err)
+
+      actual shouldBe expected
+    }
+
     "return 2 and the usage for invalid arguments" in {
       val expected = (2, Nil, true)
 
-      val (code, out, err) = run("--max-column", "0", "A.scala")
+      val (code, out, err) = run("format", "--max-column", "0", "A.scala")
       val actual           = (code, out, err.exists(_.contains("--max-column must be a positive integer")))
 
       actual shouldBe expected
@@ -79,7 +114,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
             List(s"warning: ${conf.toString}: unknown setting max-colum (line 1), ignored"),
           )
 
-        val actual = run("--check", a.toString, b.toString)
+        val actual = run("check", a.toString, b.toString)
 
         actual shouldBe expected
       }
@@ -92,7 +127,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
           write(dir.resolve(ConfigCli.fileName), """path-overrides { "legacy/**" { trailing-commas = never } }""")
         val old = write(dir.resolve("legacy").resolve("A.scala"), call)
         val src = write(dir.resolve("src").resolve("A.scala"), call)
-        val _   = run("--max-column", "30", dir.toString)
+        val _   = run("format", "--max-column", "30", dir.toString)
 
         val expected = (call.replace("secondArgument,", "secondArgument"), call)
 
@@ -130,8 +165,59 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
             call.replace("secondArgument,", "secondArgument"),
           )
 
-        val (_, _, err) = run("--max-column", "30", dir.toString)
+        val (_, _, err) = run("format", "--max-column", "30", dir.toString)
         val actual      = (err, read(a), read(b))
+
+        actual shouldBe expected
+      }
+    }
+
+  }
+
+  "the configuration of each file" should {
+
+    "be the nearest .dixtra.conf, also in a subdirectory of a directory given" in {
+      withTempDir { dir =>
+        val call = "def f =\n  compute(\n    firstArgument,\n    secondArgument,\n  )\n"
+        val _    = write(dir.resolve(ConfigCli.fileName), "max-column = 30\n")
+        val _ =
+          write(dir.resolve("legacy").resolve(ConfigCli.fileName), "max-column = 30\ntrailing-commas = never\n")
+        val old = write(dir.resolve("legacy").resolve("A.scala"), call)
+        val src = write(dir.resolve("src").resolve("A.scala"), call)
+        val _   = run("format", dir.toString)
+
+        val expected = (call.replace("secondArgument,", "secondArgument"), call)
+
+        val actual = (read(old), read(src))
+
+        actual shouldBe expected
+      }
+    }
+
+    "take --config-override over the discovered configuration" in {
+      withTempDir { dir =>
+        val call = "def f =\n  compute(\n    firstArgument,\n    secondArgument,\n  )\n"
+        val _    = write(dir.resolve(ConfigCli.fileName), "max-column = 30\n")
+        val src  = write(dir.resolve("A.scala"), call)
+        val _    = run("format", "--config-override", "trailing-commas = never", dir.toString)
+
+        val expected = call.replace("secondArgument,", "secondArgument")
+
+        val actual = read(src)
+
+        actual shouldBe expected
+      }
+    }
+
+    "exclude a file given explicitly that its paths exclude" in {
+      withTempDir { dir =>
+        val _    = write(dir.resolve(ConfigCli.fileName), "paths.excluded = [\"generated/**\"]\n")
+        val file = write(dir.resolve("generated").resolve("A.scala"), unformatted)
+
+        val expected = (0, List("0 files"), unformatted)
+
+        val (code, out, _) = run("format", file.toString)
+        val actual         = (code, out, read(file))
 
         actual shouldBe expected
       }
@@ -148,7 +234,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
         git(dir, "add", "A.scala")
         git(dir, "commit", "-q", "-m", "a")
         val untracked      = write(dir.resolve("B.scala"), unformatted)
-        val (code, out, _) = run("--check", "--changed-since", "HEAD", dir.toString)
+        val (code, out, _) = run("check", "--changed-since", "HEAD", dir.toString)
         val report         = out.map(_.replace(untracked.toString, "B"))
         val listsCommitted = out.exists(_.contains(committed.getFileName.toString))
 
@@ -164,9 +250,9 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       withTempDir { dir =>
         val _ = write(dir.resolve("A.scala"), unformatted)
 
-        val expected = (1, true)
+        val expected = (3, true)
 
-        val (code, _, err) = run("--changed-since", "HEAD", dir.toString)
+        val (code, _, err) = run("format", "--changed-since", "HEAD", dir.toString)
         val actual         = (code, err.exists(_.startsWith(s"failed: ${dir.toString}")))
 
         actual shouldBe expected

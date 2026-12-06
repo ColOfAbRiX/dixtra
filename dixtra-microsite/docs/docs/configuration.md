@@ -20,16 +20,16 @@ For each file it formats, Dixtra uses the nearest `.dixtra.conf` in the director
 
 The lookup stops at the first configuration found: a `.dixtra.conf` in a subdirectory does not inherit the one of the directory above it. Put the settings that apply to a whole project in the configuration of its root, and the ones that apply to a subtree in the configuration of that subtree.
 
-## Replacing the configuration
+## Replacing or overriding the configuration
 
-A file given with `--config-path`, or text given with `--config-string`, replaces the lookup: no `.dixtra.conf` is read at all.
+A file given with `--config-path` replaces the lookup: no `.dixtra.conf` is read at all, and the file applies to every file formatted. The sbt plugin has the same option, as `dixtraConfig`.
+
+Settings given with `--config-override` apply over the configuration of each file, the `.dixtra.conf` found for it: a setting of the override beats the same setting of the `.dixtra.conf`, its `path-overrides` included. The two options cannot be given together.
 
 ```shell
-dixtra --config-string "max-column = 80, braces.style = allman" src
-dixtra --config-path build/.dixtra.conf src
+dixtra format --config-path build/.dixtra.conf src
+dixtra format --config-override "max-column = 80, braces.style = allman" src
 ```
-
-The same options exist in the sbt plugin, as `dixtraConfig`.
 
 ## The top-level settings
 
@@ -106,7 +106,7 @@ path-overrides {
 }
 ```
 
-- **Globs** are relative to the directory of the configuration file that declares them, or to the working directory for `--config-string`. A file outside that directory never matches. A glob holding a `.` must be quoted, or HOCON reads the `.` as a section separator.
+- **Globs** are relative to the directory of the configuration file that declares them, or to the working directory for `--config-override`. A file outside that directory never matches. A glob holding a `.` must be quoted, or HOCON reads the `.` as a section separator.
 - **Settings.** A section can set any setting or alias but `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
 - **Precedence.** A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside `path-overrides`, directly or through an alias.
 - **Conflicts.** Two matching globs that give a setting different values fail that file only, with the error `<setting> is set to different values by path-overrides."<glob>" and path-overrides."<glob>"`. An invalid value in an override fails the whole configuration.

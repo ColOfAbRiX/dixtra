@@ -15,7 +15,7 @@ The build needs sbt 2.0 and a JDK that sbt 2 supports (17 or later). It has five
 sbt publishLocal                    # publish the three artifacts to the local Ivy repository
 sbt test                            # the tests of the formatter and the command line
 sbt sbtDixtra/scripted              # the tests of the plugin
-sbt "run --check dixtra-core/src"   # the command line from the build
+sbt "run check dixtra-core/src"     # the command line from the build
 ```
 
 ## The sbt plugin

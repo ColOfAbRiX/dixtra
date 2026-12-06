@@ -29,7 +29,7 @@ for inconsistent results.
 | Setting                 | Default  | What it does                                    |
 | ----------------------- | -------- | ----------------------------------------------- |
 | `dixtra.executablePath` | ``       | The dixtra executable to format with            |
-| `dixtra.arguments`      | `[]`     | Extra arguments, e.g. `["--max-column", "100"]` |
+| `dixtra.arguments`      | `[]`     | Extra arguments of `dixtra format`, e.g. `["--max-column", "100"]` |
 
 The extension runs dixtra on the saved file, so the nearest `.dixtra.conf` and its `path-overrides`
 apply as in the command line. A document with unsaved changes is saved first.

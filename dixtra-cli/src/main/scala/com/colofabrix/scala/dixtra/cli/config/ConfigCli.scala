@@ -1,6 +1,7 @@
 package com.colofabrix.scala.dixtra.cli.config
 
 import cats.data.*
+import cats.syntax.all.*
 import com.colofabrix.scala.dixtra.Config
 import com.colofabrix.scala.dixtra.cli.files.SourceFiles
 import com.monovore.decline.Opts
@@ -13,8 +14,9 @@ import scala.annotation.tailrec
  * configurations, done by `ConfigLoading` over the defaults of `ConfigSchema` with the pureconfig instances
  * [[ConfigInstances]].
  *
- * The configuration is the defaults in `reference.conf` overridden by, in order of precedence: `--config-string`,
- * `--config-path`, or the nearest `.dixtra.conf` found walking up from each formatted path.
+ * The configuration of a file is the defaults in `reference.conf` overridden by the nearest `.dixtra.conf` found
+ * walking up from the file, or by the file given with `--config-path`; the text given with `--config-override` is
+ * applied over either.
  *
  * A configuration states the version of its schema in `config-version`, a semantic version (`1.0.0`). One without it is
  * read as the current version; one with another major version, or written for a later version, is rejected.
@@ -43,27 +45,47 @@ object ConfigCli {
     ConfigSchema.references
 
   /**
-   * A configuration given explicitly on the command line, if any. It is loaded but not validated here: an invalid one
-   * fails the paths that use it, as an invalid `.dixtra.conf` does, rather than the parsing of the command line.
+   * The configuration file given on the command line with `--config-path`, if any. It is loaded but not validated here:
+   * an invalid one fails the paths that use it, as an invalid `.dixtra.conf` does, rather than the parsing of the
+   * command line.
    */
-  lazy val declineOpts: Opts[Option[ValidatedNel[String, LoadedConfig]]] =
-    (configString orElse configPath).orNone
-
-  private lazy val configPath: Opts[ValidatedNel[String, LoadedConfig]] =
+  lazy val configPathOpts: Opts[Option[ValidatedNel[String, LoadedConfig]]] =
     Opts
       .option[String](
         long = "config-path",
-        help = s"Path to a HOCON file with override configuration (default: the nearest $fileName)",
+        help = s"Path to a HOCON file to use instead of the nearest $fileName of each file",
+        metavar = "file",
       )
       .map(path => loadFile(Paths.get(path)))
+      .orNone
 
-  private lazy val configString: Opts[ValidatedNel[String, LoadedConfig]] =
+  /**
+   * The configuration given on the command line with `--config-override`, if any, applied over the configuration of
+   * each file. Like `--config-path`, it is loaded but not validated here.
+   */
+  lazy val configOverrideOpts: Opts[Option[ValidatedNel[String, LoadedConfig]]] =
     Opts
       .option[String](
-        long = "config-string",
-        help = "Override configuration, in HOCON format",
+        long = "config-override",
+        help = "Settings in HOCON format, over the configuration of each file",
+        metavar = "hocon",
       )
       .map(load(_, workingDirectory))
+      .orNone
+
+  /**
+   * The configuration file and the overriding settings given on the command line, which cannot be given together.
+   */
+  lazy val declineOpts: Opts[(Option[ValidatedNel[String, LoadedConfig]], Option[ValidatedNel[String, LoadedConfig]])] =
+    (configPathOpts, configOverrideOpts)
+      .tupled
+      .mapValidated {
+        case (Some(_), Some(_)) =>
+          "--config-override cannot be used with --config-path: write the overriding settings in the configuration file"
+            .invalidNel
+        case options =>
+          options.validNel
+      }
 
   private def workingDirectory: Path =
     ConfigLoading.workingDirectory
@@ -75,6 +97,12 @@ object ConfigCli {
   def discover(path: Path): ValidatedNel[String, LoadedConfig] =
     nearestFile(SourceFiles.directoryOf(path))
       .fold(Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(workingDirectory)))(loadFile)
+
+  /**
+   * The nearest `.dixtra.conf` of `path`: in its directory or in any parent directory.
+   */
+  def nearest(path: Path): Option[Path] =
+    nearestFile(SourceFiles.directoryOf(path))
 
   @tailrec
   private def nearestFile(dir: Option[Path]): Option[Path] =

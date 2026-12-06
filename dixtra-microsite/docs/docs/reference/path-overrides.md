@@ -3,7 +3,7 @@
 
 Other settings for some of the files. The default is `path-overrides {}`: no file gets other settings.
 
-Each key is a glob, as those of [`paths`](paths.md), relative to the directory of the configuration file that declares it, or to the working directory for `--config-string`. Its section sets any setting or alias, except `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
+Each key is a glob, as those of [`paths`](paths.md), relative to the directory of the configuration file that declares it, or to the working directory for `--config-override`. Its section sets any setting or alias, except `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
 
 ```conf
 path-overrides {

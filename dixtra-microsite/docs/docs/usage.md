@@ -51,7 +51,7 @@ windows-x64  dixtra-win32-x64.exe
 Then format a directory:
 
 ```shell
-dixtra src
+dixtra format src
 ```
 
 The options are listed in [the command line](command-line.md).

@@ -40,6 +40,14 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
   private def selecting(include: List[String], exclude: List[String]): FormatRunner =
     FormatRunner.withFormat(false, (_, source) => Dixtra.format(source, Config.default), PathsConfig(include, exclude))
 
+  private def anchoredAt(anchor: Path, include: List[String], exclude: List[String]): FormatRunner =
+    FormatRunner.withFormat(
+      false,
+      (_, source) => Dixtra.format(source, Config.default),
+      PathsConfig(include, exclude),
+      Some(anchor),
+    )
+
   // A runner in check mode with the configuration `settings`, written in `dir`.
   private def configured(dir: Path, settings: String): FormatRunner =
     val conf = write(dir.resolve(ConfigCli.fileName), settings)
@@ -244,13 +252,41 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "always format a file given explicitly" in {
+    "skip a file given explicitly that is excluded, relative to the anchor" in {
       withTempDir { dir =>
         val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val expected = (List.empty[FileResult], unformatted)
+        val actual = (anchoredAt(dir, List("**"), List("gen")).run(List(a)).unsafeRunSync(), read(a))
 
+        actual shouldBe expected
+      }
+    }
+
+    "skip a file given explicitly that is not included, relative to the anchor" in {
+      withTempDir { dir =>
+        val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val expected = List.empty[FileResult]
+        val actual = anchoredAt(dir, List("src/**"), Nil).run(List(a)).unsafeRunSync()
+
+        actual shouldBe expected
+      }
+    }
+
+    "format a file given explicitly that is selected, relative to the anchor" in {
+      withTempDir { dir =>
+        val a = write(dir.resolve("src/A.scala"), unformatted)
         val expected = List(FileResult.Formatted(a))
+        val actual = anchoredAt(dir, List("src/**"), List("gen")).run(List(a)).unsafeRunSync()
 
-        val actual = selecting(List("src/**"), List("gen")).run(List(a)).unsafeRunSync()
+        actual shouldBe expected
+      }
+    }
+
+    "format a file given explicitly outside the anchor" in {
+      withTempDir { dir =>
+        val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val expected = List(FileResult.Formatted(a))
+        val actual = anchoredAt(dir.resolve("other"), List("src/**"), List("**")).run(List(a)).unsafeRunSync()
 
         actual shouldBe expected
       }

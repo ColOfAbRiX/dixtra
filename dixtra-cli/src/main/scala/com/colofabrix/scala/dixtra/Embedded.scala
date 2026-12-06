@@ -4,7 +4,6 @@ import cats.effect.IO
 import cats.effect.unsafe.implicits.global
 import com.colofabrix.scala.dixtra.cli.*
 import com.colofabrix.scala.dixtra.cli.engine.ResultCache
-import com.monovore.decline.Command
 import java.nio.file.*
 import java.util.function.Consumer
 
@@ -21,10 +20,12 @@ object Embedded {
    * @param args The command-line arguments.
    * @param out Receives the line of each processed file.
    * @param err Receives the warnings, the failures and the usage errors.
-   * @return The exit code: 0 on success, 1 when a file failed or, in check mode, would change, 2 for invalid arguments.
+   * @return The exit code (see [[com.colofabrix.scala.dixtra.cli.ExitCodes]]): 0 on success, 1 when `check` found files
+   *         that would be reformatted, 2 for an invalid command line, 3 when a file could not be formatted or a
+   *         configuration is invalid.
    */
   def run(args: Array[String], out: Consumer[String], err: Consumer[String]): Int =
-    runWith(args, out, err, cliOptions => ResultCache.userFile(cliOptions.paths))
+    runWith(args, out, err, command => ResultCache.userFile(command.paths))
 
   /**
    * Run the command line `args` (as for [[Main]]), remembering the files found formatted in `cacheFile`, so that the
@@ -34,7 +35,9 @@ object Embedded {
    * @param out Receives the line of each processed file.
    * @param err Receives the warnings, the failures and the usage errors.
    * @param cacheFile The file of the files found formatted, or `null`.
-   * @return The exit code: 0 on success, 1 when a file failed or, in check mode, would change, 2 for invalid arguments.
+   * @return The exit code (see [[com.colofabrix.scala.dixtra.cli.ExitCodes]]): 0 on success, 1 when `check` found files
+   *         that would be reformatted, 2 for an invalid command line, 3 when a file could not be formatted or a
+   *         configuration is invalid.
    */
   @SuppressWarnings(Array("org.wartremover.warts.Null"))
   def run(args: Array[String], out: Consumer[String], err: Consumer[String], cacheFile: String): Int =
@@ -44,16 +47,17 @@ object Embedded {
     args: Array[String],
     out: Consumer[String],
     err: Consumer[String],
-    cacheFile: CliOptions => Option[Path],
+    cacheFile: CliCommand => Option[Path],
   ): Int =
-    Command(Main.name, Main.header)(CliParser.options).parse(args.toList) match {
+    CliParser.parse(args.toList) match {
       case Left(help) =>
-        err.accept(help.toString)
-        2
-      case Right(cliOptions) =>
+        val printUsage = if help.errors.isEmpty then out else err
+        printUsage.accept(help.toString)
+        Main.usageExitCode(help).code
+      case Right(command) =>
         val printer = CliReport.Printer(line => IO(out.accept(line)), line => IO(err.accept(line)))
         Main
-          .program(cliOptions, printer, cacheFile(cliOptions))
+          .program(command, printer, cacheFile(command))
           .unsafeRunSync()
           .code
     }

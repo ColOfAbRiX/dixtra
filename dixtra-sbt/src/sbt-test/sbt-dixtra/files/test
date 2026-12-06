@@ -1,0 +1,16 @@
+# A file given explicitly that the configuration excludes is left alone
+> dixtraFormatOnly src/main/scala/generated/G.scala
+$ must-mirror src/main/scala/generated/G.scala changes/G.scala
+
+# A check that finds files to format names the task that formats them
+> checkNamesFormat
+
+# Each file gets the nearest .dixtra.conf, also in a subdirectory of a source directory
+> dixtraFormat
+$ must-mirror src/main/scala/narrow/N.scala expected/N.scala
+$ must-mirror src/main/scala/generated/G.scala changes/G.scala
+> dixtraCheck
+
+# A file that cannot be parsed is a failure, not a file to format
+$ copy-file changes/Broken.scala src/main/scala/Broken.scala
+> checkFailsBroken

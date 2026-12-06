@@ -21,6 +21,15 @@ Dixtra.format(source, Config.default, SourceDialect.sbt)    // an sbt 2 build fi
 - `Scala2Error`: the source is Scala 2;
 - `UnsafeOutputError`: the output would not be equivalent to the input. This signals a formatter bug, not a problem with the source.
 
-`Embedded.run` in `dixtra-cli` runs the command line without exiting the JVM, with Java types only: it hands each report line to a callback, one for the standard output and one for the standard error, and returns the exit code, 2 for invalid options. The sbt plugin calls it from its own class loader.
+`Embedded.run` in `dixtra-cli` runs the command line without exiting the JVM, with Java types only: it takes the arguments of the command line, subcommand first (`Array("check", "src")`), hands each report line to a callback, one for the standard output and one for the standard error, and returns the exit code of [the command line](command-line.md):
+
+| Code | When                                                                              |
+| ---- | --------------------------------------------------------------------------------- |
+| 0    | Success                                                                           |
+| 1    | `check` found files that would be reformatted                                     |
+| 2    | The command line is invalid                                                       |
+| 3    | A failure: a file could not be parsed or formatted, or a configuration is invalid |
+
+The sbt plugin calls it from its own class loader.
 
 The API is documented in the [API documentation](api.md).

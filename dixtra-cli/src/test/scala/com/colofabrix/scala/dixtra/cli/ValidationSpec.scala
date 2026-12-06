@@ -11,8 +11,9 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 /**
- * `--validate`: every configuration under the paths is checked, every problem of every one is reported, and the run
- * fails at the end when any configuration has a problem. No source file is read or written.
+ * `dixtra validate`: every configuration under the paths, and the one formatting each path would use, is checked, every
+ * problem of every one is reported, and the run fails at the end when any configuration has a problem. No source file
+ * is read or written.
  */
 class ValidationSpec extends AnyWordSpec with Matchers {
 
@@ -24,23 +25,15 @@ class ValidationSpec extends AnyWordSpec with Matchers {
     Files.createDirectories(file.getParent)
     Files.writeString(file, content)
 
-  private def validate(options: CliOptions): (ExitCode, List[String], List[String]) =
+  private def validate(options: ValidateOptions): (ExitCode, List[String], List[String]) =
     val outLines = ListBuffer.empty[String]
     val errLines = ListBuffer.empty[String]
     val printer  = CliReport.Printer(line => IO(outLines += line).void, line => IO(errLines += line).void)
-    val code     = Main.program(options, printer, None).unsafeRunSync()
+    val code     = Main.program(CliCommand.Validate(options), printer, None).unsafeRunSync()
     (code, outLines.toList, errLines.toList)
 
-  private def options(paths: List[Path], config: Option[ValidatedNel[String, LoadedConfig]] = None): CliOptions =
-    CliOptions(
-      paths,
-      config,
-      None,
-      check = false,
-      validate = true,
-      changedSince = None,
-      quiet = false,
-    )
+  private def options(paths: List[Path], config: Option[ValidatedNel[String, LoadedConfig]] = None): ValidateOptions =
+    ValidateOptions(paths, config)
 
   "the validation of the configurations under a path" should {
 
@@ -77,7 +70,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
           errLines.count(_.startsWith("warning: ")),
           errLines.exists(_.contains("one")) && errLines.exists(_.contains("two")),
         )
-      val expected = (ExitCode.Error, List("2 configs: 0 valid, 2 invalid"), 1, 1, true)
+      val expected = (ExitCode(3), List("2 configs: 0 valid, 2 invalid"), 1, 1, true)
 
       actual shouldBe expected
     }
@@ -88,10 +81,29 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       val actual = validate(options(List(missing)))
       val expected =
         (
-          ExitCode.Error,
+          ExitCode(3),
           List("1 config: 0 valid, 1 invalid"),
           List(s"error: ${missing.toString}: no such file or directory"),
         )
+
+      actual shouldBe expected
+    }
+
+    "validate the configuration above a path, which formatting it would use, once" in {
+      val root   = directory()
+      val module = root.resolve("module")
+      val conf   = write(root, ".dixtra.conf", "{{{\n")
+      val _      = write(root, "module/src/.dixtra.conf", "config-version = 1.0.0\n")
+
+      val (code, outLines, errLines) = validate(options(List(module, module.resolve("src"), conf)))
+      val actual =
+        (
+          code,
+          outLines,
+          errLines.size,
+          errLines.forall(_.startsWith(s"error: ${conf.toAbsolutePath.normalize.toString}")),
+        )
+      val expected = (ExitCode(3), List("2 configs: 1 valid, 1 invalid"), 1, true)
 
       actual shouldBe expected
     }
@@ -114,7 +126,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
 
       val (code, outLines, errLines) = validate(options(List(root), Some(commandConfig)))
       val actual                     = (code, outLines, errLines.exists(_.contains("unknown setting")))
-      val expected                   = (ExitCode.Error, List("1 config: 0 valid, 1 invalid"), true)
+      val expected                   = (ExitCode(3), List("1 config: 0 valid, 1 invalid"), true)
 
       actual shouldBe expected
     }
