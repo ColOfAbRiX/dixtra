@@ -250,10 +250,10 @@ object ConfigInstances {
 
   given ConfigReader[AlignmentConfig] =
     deriveReader[AlignmentConfig].emap { alignment =>
-      val all        = alignment.assignmentGroups.flatMap(_.toList)
+      val all        = alignment.definitionGroups.flatMap(_.toList)
       val duplicated = all.diff(all.distinct).distinct
       if duplicated.nonEmpty then
-        Left(cannotConvert(duplicated.map(_.key).mkString(", "), "a keyword can be in only one alignment group"))
+        Left(cannotConvert(duplicated.map(_.key).mkString(", "), "a keyword can be in only one definition group"))
       else if alignment.operators.exists(_.isBlank) then
         Left(cannotConvert("\"\"", "an operator cannot be empty"))
       else

@@ -10,7 +10,7 @@ import scala.meta.*
 
 /**
  * Renders the definitions among a run of statements (`val`, `lazy val`, `var`, `def`, `given` alias, `type` alias),
- * aligning the `=` of consecutive one-line definitions of the same alignment group (`alignment.assignment-groups`, see
+ * aligning the `=` of consecutive one-line definitions of the same definition group (`alignment.definition-groups`, see
  * [[Alignment]]). A definition that would not fit once aligned has its body moved below the `=`, and the definitions
  * before and after it align separately. The `import` and `export` clauses among them are rendered too, never aligned.
  *
@@ -25,7 +25,7 @@ final class DefinitionAlignment(ctx: RenderContext, assignments: AssignmentRende
 
   /**
    * The definitions among `stats` (None for other statements), with the `=` of consecutive one-line definitions of the
-   * same alignment group aligned. Each definition is laid out once unpadded: a one-line definition still fits once
+   * same definition group aligned. Each definition is laid out once unpadded: a one-line definition still fits once
    * padded when its line plus the padding does, and one that does not breaks after its `=`.
    */
   def aligned(stats: List[Stat], indentOf: Stat => Int): List[Option[Doc]] =

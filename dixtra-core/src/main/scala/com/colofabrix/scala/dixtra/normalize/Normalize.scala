@@ -43,7 +43,7 @@ object Normalize {
       MethodSpacingNormalizer.normalize(
         arrowSpaced,
         config.alignment,
-        config.blankLines.betweenAlignmentGroups,
+        config.blankLines.betweenDefinitionGroups,
         config.blankLines.beforeScaladoc,
       )
 

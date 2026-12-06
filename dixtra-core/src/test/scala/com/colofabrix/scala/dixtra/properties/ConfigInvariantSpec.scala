@@ -99,15 +99,15 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
           List(Set(Val, LazyVal, Var), Set(Def)),
           List(Set(Val, LazyVal, Var, Def, GivenAlias, TypeDef)),
           Nil,
-        ).map(groups => (c: Config) => alignment(c)(_.copy(assignmentGroups = groups))),
+        ).map(groups => (c: Config) => alignment(c)(_.copy(definitionGroups = groups))),
       ),
       Setting(
         "before-scaladoc",
         ScaladocSpacing.values.toVector.map(p => (c: Config) => withBlankLines(_.copy(beforeScaladoc = p), c)),
       ),
       Setting(
-        "between-alignment-groups",
-        BlankLinePolicy.values.toVector.map(p => (c: Config) => withBlankLines(_.copy(betweenAlignmentGroups = p), c)),
+        "between-definition-groups",
+        BlankLinePolicy.values.toVector.map(p => (c: Config) => withBlankLines(_.copy(betweenDefinitionGroups = p), c)),
       ),
       Setting(
         "arrows.cases",
@@ -244,6 +244,10 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
         "for-yield",
         (b, p) => b.copy(forYield = p),
       ),
+      Setting(
+        "for-guards",
+        GuardPolicy.values.toVector.map(p => (c: Config) => c.copy(body = c.body.copy(forGuards = p))),
+      ),
       body(
         "while",
         (b, p) => b.copy(whileBody = p),
@@ -281,12 +285,12 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
         FieldPathPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(fieldPaths = p), c)),
       ),
       Setting(
-        "namespace-path",
-        ChainHeadPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(namespacePath = p), c)),
+        "package-prefix",
+        ChainHeadPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(packagePrefix = p), c)),
       ),
       Setting(
-        "object-member",
-        ChainHeadPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(objectMember = p), c)),
+        "capitalised-receiver",
+        ChainHeadPolicy.values.toVector.map(p => (c: Config) => withSelectorChain(_.copy(capitalisedReceiver = p), c)),
       ),
     )
 

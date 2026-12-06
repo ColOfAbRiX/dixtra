@@ -2548,11 +2548,11 @@ def fTwo(): Unit =
 //   blank-lines.body-edges.while = never
 ```
 
-## `blank-lines.between-alignment-groups`
+## `blank-lines.between-definition-groups`
 
 **Default:** `keep`.
 
-The blank line between two adjacent one-line definitions of different alignment groups (see [`alignment.assignment-groups`](alignment.md)). The examples are with `alignment.assignment-groups = [[val], [def]]`, so a `val` and a `def` are two groups.
+The blank line between two adjacent one-line definitions of different definition groups (see [`alignment.definition-groups`](alignment.md)). The examples are with `alignment.definition-groups = [[val], [def]]`, so a `val` and a `def` are two groups.
 
 Before:
 
@@ -2565,7 +2565,7 @@ val c = 3
 def d = 4
 ```
 
-### `blank-lines.between-alignment-groups = keep`
+### `blank-lines.between-definition-groups = keep`
 
 As written: no blank line between the first two definitions, one between the last two:
 
@@ -2579,11 +2579,11 @@ def d = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val], [def]]
-//   blank-lines.between-alignment-groups = keep
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = keep
 ```
 
-### `blank-lines.between-alignment-groups = always`
+### `blank-lines.between-definition-groups = always`
 
 A blank line between both pairs:
 
@@ -2598,11 +2598,11 @@ def d = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val], [def]]
-//   blank-lines.between-alignment-groups = always
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = always
 ```
 
-### `blank-lines.between-alignment-groups = never`
+### `blank-lines.between-definition-groups = never`
 
 No blank line between either pair:
 
@@ -2614,8 +2614,8 @@ def d = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val], [def]]
-//   blank-lines.between-alignment-groups = never
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = never
 ```
 
 ## `blank-lines.before-scaladoc`

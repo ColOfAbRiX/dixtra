@@ -116,15 +116,15 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "read the known namespaces of selector chains" in {
-      val settings = """selector-chain.known-namespaces = ["com.colofabrix", "com.**.scala"]"""
+    "read the known packages of selector chains" in {
+      val settings = """selector-chain.known-packages = ["com.colofabrix", "com.**.scala"]"""
 
       val expected = Validated.valid(List("com.colofabrix", "com.**.scala"))
 
       val actual =
         ConfigCli
           .fromString(settings)
-          .map(_.selectorChain.knownNamespaces)
+          .map(_.selectorChain.knownPackages)
 
       actual shouldBe expected
     }
@@ -208,8 +208,8 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             4,
           ),
           (
-            "blank-lines.between-alignment-groups = always",
-            _.blankLines.betweenAlignmentGroups,
+            "blank-lines.between-definition-groups = always",
+            _.blankLines.betweenDefinitionGroups,
             BlankLinePolicy.Always,
           ),
           (
@@ -278,14 +278,24 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             FieldPathPolicy.BreakAtCount,
           ),
           (
-            "selector-chain.inline-chains = keep",
+            "selector-chain.inline-chains = break-at-count",
             _.selectorChain.inlineChains,
-            InlineChainPolicy.Keep,
+            InlineChainPolicy.BreakAtCount,
           ),
           (
-            "selector-chain.object-member = always-join",
-            _.selectorChain.objectMember,
-            ChainHeadPolicy.AlwaysJoin,
+            "selector-chain.capitalised-receiver = always-break",
+            _.selectorChain.capitalisedReceiver,
+            ChainHeadPolicy.AlwaysBreak,
+          ),
+          (
+            "selector-chain.package-prefix = always-break",
+            _.selectorChain.packagePrefix,
+            ChainHeadPolicy.AlwaysBreak,
+          ),
+          (
+            "body.for-guards = keep",
+            _.body.forGuards,
+            GuardPolicy.Keep,
           ),
           (
             "definition-site.groups-separator = previous-group",
@@ -395,7 +405,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "set the assignment groups" in {
+    "set the definition groups" in {
       val expected =
         Validated.valid(
           List(
@@ -406,8 +416,8 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       val actual =
         ConfigCli
-          .fromString("alignment.assignment-groups = [[val, lazy-val], [def, given-alias, type-def]]")
-          .map(_.alignment.assignmentGroups)
+          .fromString("alignment.definition-groups = [[val, lazy-val], [def, given-alias, type-def]]")
+          .map(_.alignment.definitionGroups)
 
       actual shouldBe expected
     }
@@ -498,6 +508,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             tryBody = MultiBodyPolicy.AlwaysBreak,
             forBody = SingleBodyPolicy.AlwaysJoin,
             forYield = YieldBodyPolicy.BreakComplex,
+            forGuards = GuardPolicy.AlwaysBreak,
             whileBody = SingleBodyPolicy.AlwaysJoin,
             semicolonStatements = SemicolonPolicy.Keep,
           ),
@@ -511,7 +522,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
               |  type-def = always-break, assignment = always-join, named-argument = always-break
               |  lambda-argument = always-join, lambda-body = always-break, block-argument = always-join
               |  test-group = always-break, test-case = always-join, if = join-mixed, case-body = always-join
-              |  try = always-break
+              |  try = always-break, for-guards = always-break
               |  for = always-join, for-yield = break-complex, while = always-join, semicolon-statements = keep
               |}""".stripMargin,
           )
@@ -523,13 +534,19 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
     "ignore the settings that no longer exist, with a warning" in {
       val table =
         List(
-          "body.if-else = explode"      -> "body.if-else",
-          "body.cases = break-together" -> "body.cases",
-          "body.try-finally = keep"     -> "body.try-finally",
-          "body.loops = keep"           -> "body.loops",
-          "braces-style = 1tbs"         -> "braces-style",
-          "body.all-constructs = keep"  -> "body.all-constructs",
-          "body.after-equals = keep"    -> "body.after-equals",
+          "body.if-else = explode"                      -> "body.if-else",
+          "body.cases = break-together"                 -> "body.cases",
+          "body.try-finally = keep"                     -> "body.try-finally",
+          "body.loops = keep"                           -> "body.loops",
+          "braces-style = 1tbs"                         -> "braces-style",
+          "body.all-constructs = keep"                  -> "body.all-constructs",
+          "body.after-equals = keep"                    -> "body.after-equals",
+          "selector-chain.for-guards = keep"            -> "selector-chain.for-guards",
+          "selector-chain.object-member = keep"         -> "selector-chain.object-member",
+          "selector-chain.namespace-path = keep"        -> "selector-chain.namespace-path",
+          "selector-chain.known-namespaces = []"        -> "selector-chain.known-namespaces",
+          "alignment.assignment-groups = []"            -> "alignment.assignment-groups",
+          "blank-lines.between-alignment-groups = keep" -> "blank-lines.between-alignment-groups",
         )
 
       table.foreach { (setting, key) =>
@@ -650,7 +667,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
           "braces.case-body = force-end"                      -> "no end marker",
           "braces.single-expr.def = force-end"                -> "no end marker",
           "braces.single-expr.def = sometimes"                -> "force-braces",
-          "alignment.assignment-groups = [[val], [val, def]]" -> "only one alignment group",
+          "alignment.definition-groups = [[val], [val, def]]" -> "only one definition group",
           """alignment.operators = ["=", " "]"""              -> "cannot be empty",
           "selector-chain.break-at-count = 1"                 -> "at least 2",
           "housekeeping.line-ending = macos"                  -> "macos",

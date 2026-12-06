@@ -16,15 +16,15 @@ import scala.meta.*
  * clause the formatter expanded has its selections lined up with that parenthesis instead. Each exploded segment is
  * re-rendered through the term rules at its new indent, so a fitting lambda stays inline and a multiline block
  * re-indents (D3, D4). A chain with a single selection never breaks at its dot: it stays where it was written, with a
- * newline inside its argument block hanging off the sole `.member` (D7). A path of lowercase names ending at the first
- * capitalised one (`fs2.Stream`, `config.Defaults`) that starts the chain is its receiver: it never breaks and its
- * selections do not count, unless the author broke a line inside it (D10). With `selector-chain.object-member` the
- * first member of a capitalised receiver (`IO.pure(x)`) joins it too, and so does the first member of a receiver name
- * shorter than `selector-chain.receiver-min-length` (`v.trim`), which still counts as a selection. In the enumerators
- * of a `for` and in the arguments of a call (or the elements of a tuple), a chain does not break at
- * `selector-chain.break-at-count` selections; with `selector-chain.in-for` / `selector-chain.in-call` set to
- * `never-break`, a chain the author broke there is joined while it fits. Anywhere else, a chain of field selections
- * only (`config.server.http.port`) breaks by `selector-chain.field-paths`.
+ * newline inside its argument block hanging off the sole `.member` (D7). A package prefix, the lowercase names up to
+ * the first capitalised one (`fs2.Stream`, `config.Defaults`) that start the chain, is its receiver: it never breaks
+ * and its selections do not count, unless the author broke a line inside it (D10). With
+ * `selector-chain.capitalised-receiver` the first member of a capitalised receiver (`IO.pure(x)`) joins it too, and so
+ * does the first member of a receiver name shorter than `selector-chain.receiver-min-length` (`v.trim`), which still
+ * counts as a selection. In the enumerators of a `for` and in the arguments of a call (or the elements of a tuple), a
+ * chain does not break at `selector-chain.break-at-count` selections; with `selector-chain.in-for` /
+ * `selector-chain.in-call` set to `never-break`, a chain the author broke there is joined while it fits. Anywhere else,
+ * a chain of field selections only (`config.server.http.port`) breaks by `selector-chain.field-paths`.
  *
  * Comments before a dot are re-attached (trailing the previous segment, or on their own lines), and a comment after a
  * dot moves before it.
@@ -220,17 +220,17 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
 
     plainRoot && plainSelections
 
-  // The start of a chain kept together as its receiver: `path` selections of a namespace path, and with `member` the
+  // The start of a chain kept together as its receiver: `path` selections of a package prefix, and with `member` the
   // selection after it too. `counted` of them still count towards `selector-chain.break-at-count`.
   private final case class ChainHead(path: Int, member: Boolean, counted: Int)
 
-  // The receiver of a chain (D10): a namespace path (`java.nio.file.Files`) by `selector-chain.namespace-path`, then
+  // The receiver of a chain (D10): a package prefix (`java.nio.file.Files`) by `selector-chain.package-prefix`, then
   // the first member of the capitalised name that ends it, or of a capitalised root (`IO.pure(x)`), by
-  // `selector-chain.object-member`; or the first member of a root name shorter than
+  // `selector-chain.capitalised-receiver`; or the first member of a root name shorter than
   // `selector-chain.receiver-min-length`, unless the author broke the line before its dot.
   private def chainHead(start: Term, selections: List[Term]): ChainHead =
     val chain = ctx.config.selectorChain
-    val path  = namespacePath(start, selections, chain.namespacePath)
+    val path  = packagePrefixLength(start, selections, chain.packagePrefix)
 
     val (capitalRoot, shortRoot) =
       start match {
@@ -240,19 +240,36 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
           (false, false)
       }
 
-    val joinsObject = selections.lift(path).exists(joinsHead(chain.objectMember, _))
-    val joinsShort  = selections.headOption.exists(joinsHead(ChainHeadPolicy.Keep, _))
+    val joinsCapital = selections.lift(path).exists(joinsHead(chain.capitalisedReceiver, _))
+    val joinsShort   = selections.headOption.exists(joinsHead(ChainHeadPolicy.Keep, _))
 
-    val objectMember = (path > 0 || capitalRoot) && joinsObject
-    val shortMember  = path == 0 && shortRoot && joinsShort
+    // A known package can end with a lowercase name, whose first member is not a capitalised receiver's
+    val capitalEnd =
+      if path > 0 then
+        selections
+          .lift(path - 1)
+          .exists {
+            case Term.Select(_, name) =>
+              name
+                .value
+                .headOption
+                .exists(_.isUpper)
+            case _ =>
+              false
+          }
+      else
+        capitalRoot
 
-    ChainHead(path, objectMember || shortMember, if shortMember && !objectMember then 1 else 0)
+    val capitalMember = capitalEnd && joinsCapital
+    val shortMember   = path == 0 && shortRoot && joinsShort
 
-  // How many selections belong to a path that starts the chain: the leading names a known namespace covers
-  // (`selector-chain.known-namespaces`), else plain lowercase names up to and including the first capitalised one, as
-  // in `fs2.Stream`, `java.nio.file.Files` or `config.Defaults`. 0 when there is none, when it holds a comment, or when
+    ChainHead(path, capitalMember || shortMember, if shortMember && !capitalMember then 1 else 0)
+
+  // How many selections belong to a path that starts the chain: the leading names a known package covers
+  // (`selector-chain.known-packages`), else plain lowercase names up to and including the first capitalised one, as in
+  // `fs2.Stream`, `java.nio.file.Files` or `config.Defaults`. 0 when there is none, when it holds a comment, or when
   // the author broke a line inside it and the policy is `keep` (then the whole chain breaks as usual).
-  private def namespacePath(start: Term, selections: List[Term], policy: ChainHeadPolicy): Int =
+  private def packagePrefixLength(start: Term, selections: List[Term], policy: ChainHeadPolicy): Int =
     start match {
       case root: Term.Name if !ctx.isParenthesized(root) && policy != ChainHeadPolicy.AlwaysBreak =>
         val names =
@@ -264,7 +281,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
             .takeWhile(_.isDefined)
             .flatten
 
-        val known = NamespacePattern.covered(ctx.config.selectorChain.namespacePatterns, root.value :: names)
+        val known = PackagePattern.covered(ctx.config.selectorChain.packagePatterns, root.value :: names)
 
         known match {
           case Some(count) =>
@@ -305,7 +322,7 @@ private[term] final class ChainRenderer(ctx: RenderContext, terms: TermRenderer,
       }
     }
 
-  // A package path on one line.
+  // A package prefix on one line.
   private def pathDoc(path: Term): Doc =
     Doc.text(ctx.slice(path.pos.start, path.pos.end).filterNot(_.isWhitespace))
 

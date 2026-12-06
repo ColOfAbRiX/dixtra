@@ -27,6 +27,7 @@ package com.colofabrix.scala.dixtra.model
  * @param tryBody The bodies after the `try` and the `finally` of a try.
  * @param forBody The body after the `do` of a `for` loop.
  * @param forYield The expression after the `yield` of a for-comprehension.
+ * @param forGuards Where a guard (`if ...`) of the enumerators of a `for` goes.
  * @param whileBody The body after the `do` of a `while` loop.
  * @param semicolonStatements The statements of a body written on one line, separated by `;`.
  */
@@ -49,6 +50,7 @@ final case class BodyConfig(
   tryBody: MultiBodyPolicy,
   forBody: SingleBodyPolicy,
   forYield: YieldBodyPolicy,
+  forGuards: GuardPolicy,
   whileBody: SingleBodyPolicy,
   semicolonStatements: SemicolonPolicy,
 ) {

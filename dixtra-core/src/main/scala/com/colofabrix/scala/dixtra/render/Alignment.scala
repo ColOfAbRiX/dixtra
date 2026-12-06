@@ -81,8 +81,8 @@ private[render] object Alignment {
 
   /**
    * Like [[targets]] for statements, where two adjacent items group only when `sameGroup` holds for them (e.g.
-   * definitions whose keywords are in the same alignment group). An item that would not fit once padded is broken after
-   * its separator instead of left out: the items before and after it align among themselves.
+   * definitions whose keywords are in the same definition group). An item that would not fit once padded is broken
+   * after its separator instead of left out: the items before and after it align among themselves.
    *
    * @return The placement of each item, or None for an item that is not aligned.
    */

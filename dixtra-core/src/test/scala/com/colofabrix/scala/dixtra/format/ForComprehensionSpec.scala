@@ -140,7 +140,7 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
           |  yield b
           |""".stripMargin
 
-      input should formatTo(expected, withSelectorChain(_.copy(forGuards = GuardPolicy.Keep)))
+      input should formatTo(expected, withBody(_.copy(forGuards = GuardPolicy.Keep)))
     }
 
     "put a yield block below yield without braces" in {

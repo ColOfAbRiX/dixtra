@@ -56,8 +56,8 @@ object ReferenceSettings extends SettingsResolver {
         enumValue(TrailingOverflow.values)(_.key, value).map(
           overflow => config.copy(overflow = config.overflow.copy(trailingComment = overflow)),
         )),
-      "alignment.assignment-groups" -> ((config, value) =>
-        parseGroups(value).map(groups => config.copy(alignment = config.alignment.copy(assignmentGroups = groups)))),
+      "alignment.definition-groups" -> ((config, value) =>
+        parseGroups(value).map(groups => config.copy(alignment = config.alignment.copy(definitionGroups = groups)))),
       "alignment.operators" -> ((config, value) =>
         parseOperators(value).map(operators => config.copy(alignment = config.alignment.copy(operators = operators)))),
       "braces.style" -> ((config, value) =>
@@ -514,10 +514,10 @@ object ReferenceSettings extends SettingsResolver {
                 config.blankLines.copy(bodyEdges = config.blankLines.bodyEdges.updated(Construct.While, policy)),
             ),
         )),
-      "blank-lines.between-alignment-groups" -> ((config, value) =>
+      "blank-lines.between-definition-groups" -> ((config, value) =>
         enumValue(BlankLinePolicy.values)(_.key, value).map(
           policy =>
-            config.copy(blankLines = config.blankLines.copy(betweenAlignmentGroups = policy)),
+            config.copy(blankLines = config.blankLines.copy(betweenDefinitionGroups = policy)),
         )),
       "blank-lines.before-scaladoc" -> ((config, value) =>
         enumValue(ScaladocSpacing.values)(_.key, value).map(
@@ -619,6 +619,11 @@ object ReferenceSettings extends SettingsResolver {
           policy =>
             config.copy(body = config.body.copy(forYield = policy)),
         )),
+      "body.for-guards" -> ((config, value) =>
+        enumValue(GuardPolicy.values)(_.key, value).map(
+          policy =>
+            config.copy(body = config.body.copy(forGuards = policy)),
+        )),
       "body.semicolon-statements" -> ((config, value) =>
         enumValue(SemicolonPolicy.values)(_.key, value).map(
           policy =>
@@ -674,11 +679,6 @@ object ReferenceSettings extends SettingsResolver {
           policy =>
             config.copy(selectorChain = config.selectorChain.copy(inFor = policy)),
         )),
-      "selector-chain.for-guards" -> ((config, value) =>
-        enumValue(GuardPolicy.values)(_.key, value).map(
-          policy =>
-            config.copy(selectorChain = config.selectorChain.copy(forGuards = policy)),
-        )),
       "selector-chain.in-call" -> ((config, value) =>
         enumValue(NestedChainPolicy.values)(_.key, value).map(
           policy =>
@@ -689,20 +689,20 @@ object ReferenceSettings extends SettingsResolver {
           policy =>
             config.copy(selectorChain = config.selectorChain.copy(fieldPaths = policy)),
         )),
-      "selector-chain.namespace-path" -> ((config, value) =>
+      "selector-chain.package-prefix" -> ((config, value) =>
         enumValue(ChainHeadPolicy.values)(_.key, value).map(
           policy =>
-            config.copy(selectorChain = config.selectorChain.copy(namespacePath = policy)),
+            config.copy(selectorChain = config.selectorChain.copy(packagePrefix = policy)),
         )),
-      "selector-chain.known-namespaces" -> ((config, value) =>
-        parseNamespaces(value).map(
-          namespaces =>
-            config.copy(selectorChain = config.selectorChain.copy(knownNamespaces = namespaces)),
+      "selector-chain.known-packages" -> ((config, value) =>
+        parsePackages(value).map(
+          packages =>
+            config.copy(selectorChain = config.selectorChain.copy(knownPackages = packages)),
         )),
-      "selector-chain.object-member" -> ((config, value) =>
+      "selector-chain.capitalised-receiver" -> ((config, value) =>
         enumValue(ChainHeadPolicy.values)(_.key, value).map(
           policy =>
-            config.copy(selectorChain = config.selectorChain.copy(objectMember = policy)),
+            config.copy(selectorChain = config.selectorChain.copy(capitalisedReceiver = policy)),
         )),
       "selector-chain.receiver-min-length" -> ((config, value) =>
         parseInt(value, 1).map(
@@ -737,7 +737,7 @@ object ReferenceSettings extends SettingsResolver {
         .overflow
         .trailingComment
         .key),
-      "alignment.assignment-groups" -> (config => renderGroups(config.alignment.assignmentGroups)),
+      "alignment.definition-groups" -> (config => renderGroups(config.alignment.definitionGroups)),
       "alignment.operators"         -> (config => renderOperators(config.alignment.operators)),
       "braces.style" -> (_
         .braces
@@ -966,9 +966,9 @@ object ReferenceSettings extends SettingsResolver {
           .bodyEdges
           .getOrElse(Construct.While, BlankLinePolicy.Keep)
           .key),
-      "blank-lines.between-alignment-groups" -> (_
+      "blank-lines.between-definition-groups" -> (_
         .blankLines
-        .betweenAlignmentGroups
+        .betweenDefinitionGroups
         .key),
       "blank-lines.before-scaladoc" -> (_
         .blankLines
@@ -1050,6 +1050,10 @@ object ReferenceSettings extends SettingsResolver {
         .body
         .forYield
         .key),
+      "body.for-guards" -> (_
+        .body
+        .forGuards
+        .key),
       "body.semicolon-statements" -> (_
         .body
         .semicolonStatements
@@ -1102,10 +1106,6 @@ object ReferenceSettings extends SettingsResolver {
         .selectorChain
         .inFor
         .key),
-      "selector-chain.for-guards" -> (_
-        .selectorChain
-        .forGuards
-        .key),
       "selector-chain.in-call" -> (_
         .selectorChain
         .inCall
@@ -1114,14 +1114,14 @@ object ReferenceSettings extends SettingsResolver {
         .selectorChain
         .fieldPaths
         .key),
-      "selector-chain.namespace-path" -> (_
+      "selector-chain.package-prefix" -> (_
         .selectorChain
-        .namespacePath
+        .packagePrefix
         .key),
-      "selector-chain.known-namespaces" -> (config => renderNamespaces(config.selectorChain.knownNamespaces)),
-      "selector-chain.object-member" -> (_
+      "selector-chain.known-packages" -> (config => renderPackages(config.selectorChain.knownPackages)),
+      "selector-chain.capitalised-receiver" -> (_
         .selectorChain
-        .objectMember
+        .capitalisedReceiver
         .key),
       "selector-chain.receiver-min-length" -> (_
         .selectorChain
@@ -1150,7 +1150,7 @@ object ReferenceSettings extends SettingsResolver {
   private def parseBoolean(value: String): Either[String, Boolean] =
     value.toBooleanOption.toRight(s"'$value' is not true or false")
 
-  private def parseNamespaces(value: String): Either[String, List[String]] =
+  private def parsePackages(value: String): Either[String, List[String]] =
     val inner =
       value
         .trim
@@ -1159,19 +1159,19 @@ object ReferenceSettings extends SettingsResolver {
     if inner.isBlank then
       Right(Nil)
     else
-      val namespaces =
+      val packages =
         inner
           .split(",")
           .toList
           .map(_.trim)
       Either.cond(
-        namespaces.forall(namespace => namespace.nonEmpty && !namespace.contains("..")),
-        namespaces,
-        s"'$value' is not a list of namespaces",
+        packages.forall(name => name.nonEmpty && !name.contains("..")),
+        packages,
+        s"'$value' is not a list of packages",
       )
 
-  private def renderNamespaces(namespaces: List[String]): String =
-    namespaces.mkString("[", ", ", "]")
+  private def renderPackages(packages: List[String]): String =
+    packages.mkString("[", ", ", "]")
 
   private val groupPattern = """\[([^\]]*)\]""".r
 

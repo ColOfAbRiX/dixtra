@@ -20,9 +20,9 @@ import scala.annotation.tailrec
  * instead (see `EdgeBlankLines`).
  *
  * One-line definitions (`val`, `lazy val`, `var`, `def`, `given`, `type`, a one-line declaration without a body
- * included) at the same indent whose keywords are both in an alignment group follow the groups instead: two adjacent
+ * included) at the same indent whose keywords are both in a definition group follow the groups instead: two adjacent
  * one-liners of the same group are a block and are not separated; between two of different groups the blank line
- * follows [[BlankLinesConfig.betweenAlignmentGroups]] (kept as written, always, or never). Comments and annotations
+ * follows [[BlankLinesConfig.betweenDefinitionGroups]] (kept as written, always, or never). Comments and annotations
  * above a one-liner do not change that, but a scaladoc does: the blank line before a definition with a scaladoc follows
  * `blank-lines.before-scaladoc` (added with `always`, and with `always-multiline` for a multi-line scaladoc), and a
  * one-line one also gets a blank line after it, before the next statement at its indent.
@@ -55,7 +55,7 @@ object MethodSpacingNormalizer {
 
   /**
    * Insert a blank line before each method (and its decorations) that follows adjacent content, with the given
-   * alignment groups and blank line between them, and the given blank line before a scaladoc.
+   * definition groups and blank line between them, and the given blank line before a scaladoc.
    */
   def normalize(
     source: String,
@@ -90,7 +90,7 @@ object MethodSpacingNormalizer {
       .mkString("\n")
 
   // The lines that get a blank line before them: the first line of a method with its decorations after other content,
-  // and a one-liner after one of another alignment group when those are always separated.
+  // and a one-liner after one of another definition group when those are always separated.
   private def blankBefore(
     layout: LineLayout,
     alignment: AlignmentConfig,
@@ -190,7 +190,7 @@ object MethodSpacingNormalizer {
   private def documented(layout: LineLayout, start: Int, i: Int): Boolean =
     documented(layout, start, i, _ => true)
 
-  // The blank lines between one-liners of different alignment groups, when those are never separated.
+  // The blank lines between one-liners of different definition groups, when those are never separated.
   private def blanksToRemove(layout: LineLayout, alignment: AlignmentConfig, betweenGroups: BlankLinePolicy): Set[Int] =
     if betweenGroups != BlankLinePolicy.Never then
       Set.empty

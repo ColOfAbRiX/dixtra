@@ -1,11 +1,11 @@
 package com.colofabrix.scala.dixtra.model
 
 /**
- * A known namespace of a select chain: a pattern of dotted name segments, matched against the leading names of the
- * chain. A segment matches the name equal to it, `*` matches exactly one name, `**` any number of them. A pattern with
- * an empty segment matches nothing.
+ * A known package of a select chain: a pattern of dotted name segments, matched against the leading names of the chain.
+ * A segment matches the name equal to it, `*` matches exactly one name, `**` any number of them. A pattern with an
+ * empty segment matches nothing.
  */
-final case class NamespacePattern(segments: List[String]) {
+final case class PackagePattern(segments: List[String]) {
 
   /**
    * How many leading names [[covered]] covers, the longest match first, or `None` when it matches no prefix.
@@ -36,18 +36,18 @@ final case class NamespacePattern(segments: List[String]) {
 
 }
 
-object NamespacePattern {
+object PackagePattern {
 
   /**
    * The pattern written as dotted segments.
    */
-  def parse(pattern: String): NamespacePattern =
-    NamespacePattern(pattern.split("\\.", -1).toList)
+  def parse(pattern: String): PackagePattern =
+    PackagePattern(pattern.split("\\.", -1).toList)
 
   /**
    * The longest prefix of `names` covered by one of `patterns`, or `None` when none of them matches.
    */
-  def covered(patterns: List[NamespacePattern], names: List[String]): Option[Int] =
+  def covered(patterns: List[PackagePattern], names: List[String]): Option[Int] =
     patterns.flatMap(_.covered(names)).maxOption
 
 }

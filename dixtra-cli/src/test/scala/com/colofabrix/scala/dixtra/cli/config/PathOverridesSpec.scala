@@ -147,19 +147,65 @@ class PathOverridesSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "fail the file when they give a setting different values, and only that file" in {
+    "give a setting the value of the glob with more literal segments when they disagree" in {
       withTempDir { dir =>
-        val settings = """path-overrides { "src/**" { max-column = 50 }, "**/A.scala" { max-column = 60 } }"""
+        val settings = """path-overrides { "src/main/**" { max-column = 50 }, "**/A.scala" { max-column = 60 } }"""
 
-        val expected =
-          List(
-            Validated.invalidNel(
-              """max-column is set to different values by path-overrides."**/A.scala" and path-overrides."src/**"""",
-            ),
-            Validated.valid(50),
+        val expected = List(Validated.valid(50), Validated.valid(50), Validated.valid(60))
+
+        val actual =
+          configs(dir, settings, "src/main/A.scala", "src/main/B.scala", "test/A.scala").map(_.map(_.maxColumn))
+
+        actual shouldBe expected
+      }
+    }
+
+    "give a setting the value of the glob written later when they are as specific" in {
+      withTempDir { dir =>
+        val laterLast =
+          """path-overrides {
+            |  "src/**" { max-column = 50 }
+            |  "**/A.scala" { max-column = 60 }
+            |}""".stripMargin
+
+        val laterFirst =
+          """path-overrides {
+            |  "**/A.scala" { max-column = 60 }
+            |  "src/**" { max-column = 50 }
+            |}""".stripMargin
+
+        val expected = (List(Validated.valid(60)), List(Validated.valid(50)))
+
+        val actual =
+          (
+            configs(dir.resolve("a"), laterLast, "src/A.scala").map(_.map(_.maxColumn)),
+            configs(dir.resolve("b"), laterFirst, "src/A.scala").map(_.map(_.maxColumn)),
           )
 
-        val actual = configs(dir, settings, "src/A.scala", "src/B.scala").map(_.map(_.maxColumn))
+        actual shouldBe expected
+      }
+    }
+
+    "warn once for each setting they disagree on, naming the configuration, a file, the globs and the winner" in {
+      withTempDir { dir =>
+        val settings =
+          """path-overrides {
+            |  "**/A.scala" { max-column = 60, trailing-commas = never }
+            |  "src/main/**" { max-column = 50, trailing-commas = never }
+            |}""".stripMargin
+
+        val conf  = write(dir.resolve(ConfigCli.fileName), settings)
+        val files = List("src/main/A.scala", "src/main/sub/A.scala", "src/main/B.scala").map(dir.resolve)
+
+        val expected =
+          Validated.valid(
+            List(
+              s"""${conf.toString}: max-column is set to different values by path-overrides."**/A.scala" and """ +
+              """path-overrides."src/main/**" for src/main/A.scala, path-overrides."src/main/**" wins""",
+            ),
+          )
+
+        val actual = ConfigCli.loadFile(conf).map(_.overrideWarnings(files))
 
         actual shouldBe expected
       }

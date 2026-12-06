@@ -237,7 +237,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
       }
 
   // The enumerators, each with the guards that follow it: the guards the author wrote after it on the same line and,
-  // with `enumerators.guards = join-when-fits`, also the guards on their own line (with no comment in between).
+  // with `body.for-guards = always-join`, also the guards on their own line (with no comment in between).
   private def withTrailingGuards(enums: List[Enumerator]): List[(Enumerator, List[Enumerator.Guard])] =
     enums.foldLeft(List.empty[(Enumerator, List[Enumerator.Guard])]) {
       case (acc :+ ((lead, guards)), guard: Enumerator.Guard) if joinsGuard(guards.lastOption.getOrElse(lead), guard) =>
@@ -247,12 +247,12 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
     }
 
   // Whether a guard follows its lead on the same line: where the author wrote it there, or, with
-  // `selector-chain.for-guards = always-join`, on a line of its own that `enumeratorLine` then joins while it fits.
+  // `body.for-guards = always-join`, on a line of its own that `enumeratorLine` then joins while it fits.
   private def joinsGuard(prev: Enumerator, next: Enumerator): Boolean =
     val policy =
       ctx
         .config
-        .selectorChain
+        .body
         .forGuards
     val noComments = ctx.commentsBetween(ctx.span(prev).end, ctx.span(next).start).isEmpty
 

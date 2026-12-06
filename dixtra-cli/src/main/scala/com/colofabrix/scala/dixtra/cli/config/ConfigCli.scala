@@ -113,7 +113,7 @@ object ConfigCli {
 
   /**
    * The configuration of the files that `matching` overrides match, over `settings`. A setting given different values
-   * by two of them is an error.
+   * by two of them takes the value of the most specific one.
    */
   private[cli] def overridden(settings: HoconConfig, matching: List[PathOverride]): ValidatedNel[String, Config] =
     ConfigLoading.overridden(settings, matching)

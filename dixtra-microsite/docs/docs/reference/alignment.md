@@ -7,11 +7,15 @@ Only adjacent one-line items align: a blank line, an item over several lines or 
 
 An item that would not fit once aligned breaks instead, and the items before and after it align separately.
 
-## `alignment.assignment-groups`
+## `alignment.definition-groups`
 
 **Default:** `[[val, lazy-val, var, def]]`.
 
-The groups of keywords whose adjacent one-line definitions align their `=`. The keywords are `val`, `lazy-val`, `var`, `def`, `given-alias` and `type-def`. A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.
+The groups of definition keywords whose adjacent one-line definitions align their `=`. 
+
+The keywords are `val`, `lazy-val`, `var`, `def`, `given-alias` and `type-def`. 
+
+A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.
 
 Before:
 
@@ -22,7 +26,7 @@ val c = 3
 def dddd = 4
 ```
 
-### `alignment.assignment-groups = [[val, lazy-val, var, def]]`
+### `alignment.definition-groups = [[val, lazy-val, var, def]]`
 
 All four keywords are in one group, so the three definitions align their `=`:
 
@@ -34,10 +38,10 @@ def dddd = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, lazy-val, var, def]]
+//   alignment.definition-groups = [[val, lazy-val, var, def]]
 ```
 
-### `alignment.assignment-groups = [[val, var], [def]]`
+### `alignment.definition-groups = [[val, var], [def]]`
 
 The `def` is in a group of its own, so it aligns with neither `val` nor `var`:
 
@@ -49,10 +53,10 @@ def dddd = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, var], [def]]
+//   alignment.definition-groups = [[val, var], [def]]
 ```
 
-### `alignment.assignment-groups = [[val, def]]`
+### `alignment.definition-groups = [[val, def]]`
 
 The `var` is in no group, so it never aligns and ends the groups around it:
 
@@ -64,10 +68,10 @@ def dddd = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, def]]
+//   alignment.definition-groups = [[val, def]]
 ```
 
-### `alignment.assignment-groups = []`
+### `alignment.definition-groups = []`
 
 No keyword is in a group, so no definition aligns:
 
@@ -80,7 +84,7 @@ def dddd = 4
 
 // With settings:
 //   max-column = 80
-//   alignment.assignment-groups = []
+//   alignment.definition-groups = []
 ```
 
 ## `alignment.operators`

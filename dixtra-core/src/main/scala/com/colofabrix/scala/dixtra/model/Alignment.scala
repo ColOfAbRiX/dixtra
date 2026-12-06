@@ -32,7 +32,7 @@ final case class ScaladocAlignmentConfig(tags: Boolean)
 /**
  * What aligns with what.
  *
- * @param assignmentGroups Adjacent one-line definitions align their `=` when their keywords are in the same group; a
+ * @param definitionGroups Adjacent one-line definitions align their `=` when their keywords are in the same group; a
  *                         keyword in no group never aligns. A keyword is in at most one group.
  * @param operators The operators (`=`, `+=`, `:=`, `%`, ...) that adjacent one-line statements, and adjacent one-line
  *                  elements of a list laid out one per line, align column by column.
@@ -45,7 +45,7 @@ final case class ScaladocAlignmentConfig(tags: Boolean)
  *                       elements, enumerators) keeps them in one alignment group.
  */
 final case class AlignmentConfig(
-  assignmentGroups: List[Set[DefinitionKind]],
+  definitionGroups: List[Set[DefinitionKind]],
   operators: List[String],
   arrows: ArrowsConfig,
   extendsClauses: Boolean,
@@ -59,7 +59,7 @@ final case class AlignmentConfig(
    * The index of the group of `kind`, if it is in one.
    */
   def groupOf(kind: DefinitionKind): Option[Int] =
-    assignmentGroups.indexWhere(_.contains(kind)) match {
+    definitionGroups.indexWhere(_.contains(kind)) match {
       case -1 => None
       case i  => Some(i)
     }

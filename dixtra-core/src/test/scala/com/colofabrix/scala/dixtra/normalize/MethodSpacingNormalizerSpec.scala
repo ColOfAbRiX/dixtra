@@ -15,7 +15,7 @@ class MethodSpacingNormalizerSpec extends AnyWordSpec with Matchers {
     MethodSpacingNormalizer.normalize(
       source,
       Config.default.alignment,
-      Config.default.blankLines.betweenAlignmentGroups,
+      Config.default.blankLines.betweenDefinitionGroups,
       Config.default.blankLines.beforeScaladoc,
     )
 

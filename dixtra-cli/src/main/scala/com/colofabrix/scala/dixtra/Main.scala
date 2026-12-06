@@ -129,12 +129,27 @@ object Main extends IODeclineApp[CliOptions] {
         .distinct
 
     for
-      _       <- warnings.traverse_(warning => printer.err(s"warning: $warning"))
-      cache   <- cacheFile.fold(IO.pure(ResultCache.disabled))(file => ResultCache.load(file))
-      results <- configs.flatTraverse((path, loaded) => formatPath(cliOptions, path, loaded, cache))
-      _       <- cacheFile.traverse_(file => saveCache(cache, file, printer))
-      code    <- CliReport.emit(results, cliOptions.check, cliOptions.quiet, printer)
+      _         <- warnings.traverse_(warning => printer.err(s"warning: $warning"))
+      cache     <- cacheFile.fold(IO.pure(ResultCache.disabled))(file => ResultCache.load(file))
+      formatted <- configs.traverse((path, loaded) => formatPath(cliOptions, path, loaded, cache).map(loaded -> _))
+      conflicts  = formatted.flatMap((loaded, results) => overrideWarnings(loaded, results)).distinct
+      _         <- conflicts.traverse_(warning => printer.err(s"warning: $warning"))
+      _         <- cacheFile.traverse_(file => saveCache(cache, file, printer))
+      code      <- CliReport.emit(formatted.flatMap(_._2), cliOptions.check, cliOptions.quiet, printer)
     yield code
+
+  // The warnings about the settings that two matching `path-overrides` set differently for the files of `results`.
+  private def overrideWarnings(loaded: ValidatedNel[String, LoadedConfig], results: List[FileResult]): List[String] =
+    val files =
+      results.map {
+        case FileResult.Unchanged(path)   => path
+        case FileResult.Formatted(path)   => path
+        case FileResult.WouldFormat(path) => path
+        case FileResult.Skipped(path, _)  => path
+        case FileResult.Failed(path, _)   => path
+      }
+
+    loaded.toList.flatMap(_.overrideWarnings(files))
 
   // A cache that cannot be written only costs the next run its time: it is a warning.
   private def saveCache(cache: ResultCache, file: Path, printer: CliReport.Printer): IO[Unit] =

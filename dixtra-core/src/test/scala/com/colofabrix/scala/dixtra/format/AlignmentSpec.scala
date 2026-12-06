@@ -403,7 +403,7 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |""".stripMargin
 
       val config =
-        withSelectorChain(_.copy(forGuards = GuardPolicy.Keep), withBraces(Construct.ForYield -> BracePolicy.Keep))
+        withBody(_.copy(forGuards = GuardPolicy.Keep), withBraces(Construct.ForYield -> BracePolicy.Keep))
 
       input should formatTo(expected, config)
     }

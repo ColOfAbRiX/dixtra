@@ -55,6 +55,7 @@ private[cli] object ConfigLoading {
             overrides = loaded.overrides,
             warnings = loaded.warnings.map(warning => s"${path.toString}: $warning"),
             anchor = loaded.anchor,
+            origin = Some(path),
           ),
       )
 
@@ -83,7 +84,7 @@ private[cli] object ConfigLoading {
       (merged, versionWarnings) <- supported(settings.withFallback(defaults).resolve())
       base                      <- read(merged)
       compatWarnings             = compat213Warnings(base, settings, merged, "")
-      overrides                 <- entries.traverse((glob, written) => pathOverride(glob, written, settings, defaults))
+      overrides                 <- entries.traverse(entry => pathOverride(entry, settings, defaults))
       overrideWarnings           = overrides.flatMap(_._2)
     yield
       LoadedConfig(
@@ -92,47 +93,61 @@ private[cli] object ConfigLoading {
         overrides.map(_._1),
         unknown ++ versionWarnings ++ compatWarnings ++ overrideWarnings,
         anchor,
+        None,
       )
 
   /**
    * The configuration of the files that `matching` overrides match, over `settings`. A setting given different values
-   * by two of them is an error.
+   * by two of them takes the value of the one that wins (see [[byPrecedence]]).
    */
   private[cli] def overridden(settings: HoconConfig, matching: List[PathOverride]): ValidatedNel[String, Config] =
-    val conflicts =
-      matching
-        .flatMap { pathOverride =>
-          pathOverride
-            .settings
-            .entrySet()
-            .asScala
-            .toList
-            .map { entry =>
-              (entry.getKey, pathOverride.glob, entry.getValue.unwrapped)
-            }
-        }
-        .groupBy(_._1)
-        .toList
-        .sortBy(_._1)
-        .collect {
-          case (key, values) if values.map(_._3).distinct.sizeIs > 1 =>
-            s"$key is set to different values by ${values.map(v => s"${ConfigSchema.overridesKey}.\"${v._2}\"").mkString(" and ")}"
-        }
+    val merged =
+      byPrecedence(matching).foldLeft(settings) { (acc, pathOverride) =>
+        pathOverride.settings.withFallback(acc)
+      }
 
-    NonEmptyList.fromList(conflicts) match {
-      case Some(errors) =>
-        Validated.invalid(errors)
-      case None =>
-        val merged =
-          matching.foldLeft(settings) { (acc, pathOverride) =>
-            pathOverride.settings.withFallback(acc)
+    Validated.fromEither(read(merged.withFallback(ConfigSchema.references).resolve())).toValidatedNel
+
+  /**
+   * The settings that two of `matching` give different values, each with the glob that wins and every other glob whose
+   * value it drops, by setting.
+   */
+  private[cli] def conflicts(matching: List[PathOverride]): List[OverrideConflict] =
+    val written =
+      byPrecedence(matching).flatMap { pathOverride =>
+        pathOverride
+          .settings
+          .entrySet()
+          .asScala
+          .toList
+          .map(entry => (entry.getKey, pathOverride.glob, entry.getValue.unwrapped))
+      }
+
+    written
+      .groupBy(_._1)
+      .toList
+      .sortBy(_._1)
+      .flatMap { (key, values) =>
+        values
+          .lastOption
+          .toList
+          .flatMap { (_, winner, value) =>
+            values.collect { case (_, loser, other) if other != value => OverrideConflict(key, loser, winner) }
           }
+      }
 
-        Validated.fromEither(read(merged.withFallback(ConfigSchema.references).resolve())).toValidatedNel
-    }
+  /**
+   * The overrides from the weakest to the strongest: the strongest has more literal path segments (see
+   * [[PathOverride.literalSegments]]), or as many and is written later in the file.
+   */
+  private[cli] def byPrecedence(overrides: List[PathOverride]): List[PathOverride] =
+    overrides.sortBy(pathOverride => (pathOverride.literalSegments, pathOverride.line))
 
-  // The settings outside `path-overrides`, and its entries: each glob with its settings.
-  private def splitOverrides(parsed: HoconConfig): Either[String, (HoconConfig, List[(String, HoconConfig)])] =
+  // An entry of `path-overrides` as written: its glob, its settings and its line in the file.
+  private final case class OverrideEntry(glob: String, settings: HoconConfig, line: Int)
+
+  // The settings outside `path-overrides`, and its entries.
+  private def splitOverrides(parsed: HoconConfig): Either[String, (HoconConfig, List[OverrideEntry])] =
     if !parsed.hasPathOrNull(ConfigSchema.overridesKey) then
       Right((parsed, Nil))
     else
@@ -144,7 +159,7 @@ private[cli] object ConfigLoading {
             .sortBy(_._1)
             .traverse {
               case (glob, settings: ConfigObject) =>
-                Right(glob -> settings.toConfig)
+                Right(OverrideEntry(glob, settings.toConfig, settings.origin.lineNumber))
               case (glob, _) =>
                 Left(s"${ConfigSchema.overridesKey}.\"$glob\" must be a section of settings")
             }
@@ -155,12 +170,11 @@ private[cli] object ConfigLoading {
 
   // An entry of `path-overrides`, its aliases resolved, checked over `settings`; and the warnings about it.
   private def pathOverride(
-    glob: String,
-    written: HoconConfig,
+    entry: OverrideEntry,
     settings: HoconConfig,
     defaults: HoconConfig,
   ): Either[String, (PathOverride, List[String])] =
-    val name = s"${ConfigSchema.overridesKey}.\"$glob\""
+    val name = s"${ConfigSchema.overridesKey}.\"${entry.glob}\""
 
     // The settings an override can set: all but the ones that choose the files and the version
     val eligible =
@@ -171,13 +185,13 @@ private[cli] object ConfigLoading {
 
     val loaded =
       for
-        resolved        <- ConfigAliases.resolve(written, eligible)
+        resolved        <- ConfigAliases.resolve(entry.settings, eligible)
         (known, unknown) = knownOnly(resolved, eligible, s"$name.")
         merged           = known.withFallback(settings).withFallback(defaults).resolve()
         config          <- read(merged)
         compatWarnings   = compat213Warnings(config, known, merged, s"$name.")
       yield
-        (PathOverride(glob, SourceFiles.globRegex(glob), known), unknown ++ compatWarnings)
+        (PathOverride(entry.glob, SourceFiles.globRegex(entry.glob), known, entry.line), unknown ++ compatWarnings)
 
     loaded.left.map(error => s"$name: $error")
 

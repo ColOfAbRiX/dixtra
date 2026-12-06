@@ -1351,6 +1351,92 @@ def b =
 //   body.for-yield = break-complex
 ```
 
+## `body.for-guards`
+
+**Default:** `always-join`.
+
+Where a guard (`if ...`) of the enumerators of a `for` goes. 
+
+A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.
+
+Before:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+         if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+```
+
+### `body.for-guards = always-join`
+
+The guard goes after the enumerator before it when the line still fits:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   body.for-guards = always-join
+```
+
+### `body.for-guards = keep`
+
+The guard stays where the author wrote it:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+         if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   body.for-guards = keep
+```
+
+### `body.for-guards = always-break`
+
+The guard goes on a line of its own, even when it fits after its enumerator:
+
+```scala
+def positives(xs: List[Int]) =
+  for
+    x <- xs
+         if x > 0
+  yield x
+
+def negatives(xs: List[Int]) =
+  for
+    x <- xs
+         if x < 0
+  yield x
+
+// With settings:
+//   max-column = 80
+//   body.for-guards = always-break
+```
+
 ## `body.while`
 
 **Default:** `keep`.

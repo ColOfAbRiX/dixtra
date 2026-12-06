@@ -30,7 +30,7 @@ class CommentSpec extends AnyWordSpec with Matchers with FormatMatchers {
     "move from between a selection and its arguments to after the arguments" in {
       val input    = "val t = xs.compute /* heavy */ (a, b).sum.max\n"
       val expected = "val t =\n  xs\n    .compute(a, b) /* heavy */\n    .sum\n    .max\n"
-      input should formatStablyTo(expected)
+      input should formatStablyTo(expected, withSelectorChain(_.copy(inlineChains = InlineChainPolicy.BreakAtCount)))
     }
 
     "move from before the return type to after the last parameter" in {

@@ -27,38 +27,36 @@ enum ChainHeadPolicy(val key: String) {
  *
  * @param breakAtCount A chain with at least this many selections breaks one selection per line when the author writes
  *                     it below `=` / `=>`.
- * @param namespacePath The lowercase names of a chain up to and including the first capitalised one
+ * @param packagePrefix The package prefix of a chain: its lowercase names up to and including the first capitalised one
  *                      (`java.nio.file.Files`).
- * @param knownNamespaces The namespaces whose path starts a chain, whatever the case of their names, matched against
- *                        the leading names of the chain: a segment matches itself, `*` matches one segment, `**` any
- *                        number of them.
- * @param objectMember The first member selected on a capitalised name (`Files.exists`).
+ * @param knownPackages The packages that start a chain as its package prefix, whatever the case of their names, matched
+ *                      against the leading names of the chain: a segment matches itself, `*` matches one segment, `**`
+ *                      any number of them.
+ * @param capitalisedReceiver The first member selected on a capitalised name (`IO.pure(x)`, `Files.exists`).
  * @param receiverMinLength A chain breaks after a receiver name at least this long; a shorter one keeps its first
  *                          selection on its line (`v.trim`), and that selection still counts towards `breakAtCount`.
  * @param inlineChains Whether a chain on the line of its `=` / `=>` breaks at `breakAtCount` selections too.
  * @param inFor Whether a chain in the enumerators of a `for` keeps the line breaks of its author.
- * @param forGuards Where a guard (`if ...`) of the enumerators of a `for` goes.
  * @param inCall Whether a chain in the arguments of a call keeps the line breaks of its author.
  * @param fieldPaths How a chain of field selections only, without any call (`config.server.http.port`), breaks.
  */
 final case class SelectorChainConfig(
   breakAtCount: Int,
-  namespacePath: ChainHeadPolicy,
-  knownNamespaces: List[String],
-  objectMember: ChainHeadPolicy,
+  packagePrefix: ChainHeadPolicy,
+  knownPackages: List[String],
+  capitalisedReceiver: ChainHeadPolicy,
   receiverMinLength: Int,
   inlineChains: InlineChainPolicy,
   inFor: NestedChainPolicy,
-  forGuards: GuardPolicy,
   inCall: NestedChainPolicy,
   fieldPaths: FieldPathPolicy,
 ) {
 
   /**
-   * The [[knownNamespaces]], parsed.
+   * The [[knownPackages]], parsed.
    */
-  lazy val namespacePatterns: List[NamespacePattern] =
-    knownNamespaces.map(NamespacePattern.parse)
+  lazy val packagePatterns: List[PackagePattern] =
+    knownPackages.map(PackagePattern.parse)
 
 }
 

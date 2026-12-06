@@ -13,7 +13,7 @@ import com.colofabrix.scala.dixtra.model.*
  * @param definitionSite The layout of the parameters of definitions: signatures.
  * @param callSite The layout of the arguments of calls.
  * @param alignment What aligns with what.
- * @param blankLines The blank lines at the edges of bodies, between alignment groups and before scaladoc.
+ * @param blankLines The blank lines at the edges of bodies, between definition groups and before scaladoc.
  * @param housekeeping The housekeeping of a whole file.
  * @param paths The files and directories to format.
  * @param compat213 Whether the output must also be valid Scala 2.13.
@@ -97,6 +97,7 @@ final case class Config(
       tryBody = body.tryBody,
       forBody = body.forBody,
       forYield = body.forYield,
+      forGuards = body.forGuards,
       whileBody = body.whileBody,
       semicolonStatements = SemicolonPolicy.Keep,
     )
@@ -125,13 +126,12 @@ object Config {
       selectorChain =
         SelectorChainConfig(
           breakAtCount = 3,
-          namespacePath = ChainHeadPolicy.Keep,
-          knownNamespaces = Nil,
-          objectMember = ChainHeadPolicy.AlwaysBreak,
+          packagePrefix = ChainHeadPolicy.Keep,
+          knownPackages = Nil,
+          capitalisedReceiver = ChainHeadPolicy.AlwaysJoin,
           receiverMinLength = 1,
-          inlineChains = InlineChainPolicy.BreakAtCount,
+          inlineChains = InlineChainPolicy.Keep,
           inFor = NestedChainPolicy.NeverBreak,
-          forGuards = GuardPolicy.AlwaysJoin,
           inCall = NestedChainPolicy.NeverBreak,
           fieldPaths = FieldPathPolicy.Keep,
         ),
@@ -155,6 +155,7 @@ object Config {
           tryBody = MultiBodyPolicy.BreakMixed,
           forBody = SingleBodyPolicy.Keep,
           forYield = YieldBodyPolicy.BreakComplex,
+          forGuards = GuardPolicy.AlwaysJoin,
           whileBody = SingleBodyPolicy.Keep,
           semicolonStatements = SemicolonPolicy.AlwaysBreak,
         ),
@@ -171,7 +172,7 @@ object Config {
         ),
       alignment =
         AlignmentConfig(
-          assignmentGroups = List(
+          definitionGroups = List(
             Set(DefinitionKind.Val, DefinitionKind.LazyVal, DefinitionKind.Var, DefinitionKind.Def),
           ),
           operators = List("=", "+=", "-=", "*=", "/=", ":=", "++=", "%", "%%", "%%%"),

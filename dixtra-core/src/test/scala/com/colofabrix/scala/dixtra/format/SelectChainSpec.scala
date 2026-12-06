@@ -1,6 +1,7 @@
 package com.colofabrix.scala.dixtra.format
 
 import com.colofabrix.scala.dixtra.Config
+import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.testkit.FormatMatchers
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -329,7 +330,7 @@ class SelectChainSpec extends AnyWordSpec with Matchers with FormatMatchers {
 
       val expected = input
 
-      input should formatTo(expected)
+      input should formatTo(expected, capitalisedReceiverBreaks)
     }
 
   }
@@ -369,7 +370,7 @@ class SelectChainSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |    .distinct
           |""".stripMargin
 
-      input should formatTo(expected)
+      input should formatTo(expected, capitalisedReceiverBreaks)
     }
 
     "treat a value path the same way" in {
@@ -390,7 +391,7 @@ class SelectChainSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |  }
           |""".stripMargin
 
-      input should formatTo(expected)
+      input should formatTo(expected, capitalisedReceiverBreaks)
     }
 
     "break everywhere when the author broke a line inside the path" in {
@@ -467,5 +468,9 @@ class SelectChainSpec extends AnyWordSpec with Matchers with FormatMatchers {
     }
 
   }
+
+  // The first member of a capitalised receiver breaking like any other selection.
+  private def capitalisedReceiverBreaks: Config =
+    withSelectorChain(_.copy(capitalisedReceiver = ChainHeadPolicy.AlwaysBreak))
 
 }

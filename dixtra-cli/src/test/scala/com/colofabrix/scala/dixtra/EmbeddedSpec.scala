@@ -104,6 +104,41 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
   }
 
+  "path-overrides that disagree" should {
+
+    "print a warning naming the globs, once, and format with the more specific one" in {
+      withTempDir { dir =>
+        val call = "def f =\n  compute(\n    firstArgument,\n    secondArgument,\n  )\n"
+        
+        val settings =
+          """path-overrides {
+            |  "**" { call-site.trailing-commas = always }
+            |  "legacy/**" { call-site.trailing-commas = never }
+            |}""".stripMargin
+
+        val conf = write(dir.resolve(ConfigCli.fileName), settings)
+        val a    = write(dir.resolve("legacy").resolve("A.scala"), call)
+        val b    = write(dir.resolve("legacy").resolve("B.scala"), call)
+
+        val expected =
+          (
+            List(
+              s"""warning: ${conf.toString}: call-site.trailing-commas is set to different values by """ +
+              """path-overrides."**" and path-overrides."legacy/**" for legacy/A.scala, path-overrides."legacy/**" wins""",
+            ),
+            call.replace("secondArgument,", "secondArgument"),
+            call.replace("secondArgument,", "secondArgument"),
+          )
+
+        val (_, _, err) = run("--max-column", "30", dir.toString)
+        val actual      = (err, read(a), read(b))
+
+        actual shouldBe expected
+      }
+    }
+
+  }
+
   "--changed-since" should {
 
     "process only the files changed since the ref, untracked ones included" in {

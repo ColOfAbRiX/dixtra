@@ -53,7 +53,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
-  "selector-chain.namespace-path" should {
+  "selector-chain.package-prefix" should {
 
     val oneLine  = "def f =\n  fs2.Stream.emits(xs).map(f).toList\n"
     val together = "def f =\n  fs2.Stream\n    .emits(xs)\n    .map(f)\n    .toList\n"
@@ -69,68 +69,68 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
         )
 
       table.foreach { (policy, input, expected) =>
-        input should formatTo(expected, chainHead(namespacePath = policy))
+        input should formatTo(expected, chainHead(packagePrefix = policy))
       }
     }
 
   }
 
-  "selector-chain.known-namespaces" should {
+  "selector-chain.known-packages" should {
 
     val guessed = "def f =\n  com.colofabrix.scala.Files.exists(path)\n"
     val deeper  = "def f =\n  com.colofabrix.scala.Files.exists(path).toString\n"
 
-    "keep the namespace of the longest pattern together, in place of the guess" in {
+    "keep the package of the longest pattern together, in place of the guess" in {
       val input    = "def f =\n  com.colofabrix.scala.model.path\n"
       val expected = "def f =\n  com.colofabrix\n    .scala\n    .model\n    .path\n"
-      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+      input should formatTo(expected, knownPackages("com.colofabrix"))
     }
 
     "replace the guess even when it keeps more together" in {
       val input    = guessed
       val expected = "def f =\n  com.colofabrix\n    .scala\n    .Files\n    .exists(path)\n"
-      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+      input should formatTo(expected, knownPackages("com.colofabrix"))
     }
 
-    "keep the guess when no namespace matches" in {
+    "keep the guess when no package matches" in {
       val input    = guessed
       val expected = "def f =\n  com.colofabrix.scala.Files.exists(path)\n"
-      input should formatTo(expected, knownNamespaces("org.example"))
+      input should formatTo(expected, knownPackages("org.example"))
     }
 
     "match one name with a star" in {
       val input    = deeper
       val expected = "def f =\n  com.colofabrix.scala\n    .Files\n    .exists(path)\n    .toString\n"
-      input should formatTo(expected, knownNamespaces("com.colofabrix.*"))
+      input should formatTo(expected, knownPackages("com.colofabrix.*"))
     }
 
     "match any number of names with a double star" in {
       val input    = deeper
       val expected = "def f =\n  com.colofabrix.scala\n    .Files\n    .exists(path)\n    .toString\n"
-      input should formatTo(expected, knownNamespaces("com.**.scala"))
+      input should formatTo(expected, knownPackages("com.**.scala"))
     }
 
-    "keep a capitalised namespace together" in {
+    "keep a capitalised package together" in {
       val input = "def f =\n  Beesight.detection.core.SpeedClipper.clip(x).drain\n"
       val expected =
         "def f =\n  Beesight.detection\n    .core\n    .SpeedClipper\n    .clip(x)\n    .drain\n"
-      input should formatTo(expected, knownNamespaces("Beesight.detection"))
+      input should formatTo(expected, knownPackages("Beesight.detection"))
     }
 
-    "not join a namespace the author broke inside" in {
+    "not join a package the author broke inside" in {
       val input    = "def f =\n  com\n    .colofabrix\n    .scala\n    .model\n"
       val expected = input
-      input should formatTo(expected, knownNamespaces("com.colofabrix"))
+      input should formatTo(expected, knownPackages("com.colofabrix"))
     }
 
-    "break the namespace with always-break" in {
+    "break the package with always-break" in {
       val input    = "def f =\n  com.colofabrix.scala.model\n"
       val expected = "def f =\n  com\n    .colofabrix\n    .scala\n    .model\n"
       val config =
         withSelectorChain(
           _.copy(
-            knownNamespaces = List("com.colofabrix"),
-            namespacePath = ChainHeadPolicy.AlwaysBreak,
+            knownPackages = List("com.colofabrix"),
+            packagePrefix = ChainHeadPolicy.AlwaysBreak,
             fieldPaths = FieldPathPolicy.BreakAtCount,
           ),
         )
@@ -139,7 +139,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
-  "selector-chain.object-member" should {
+  "selector-chain.capitalised-receiver" should {
 
     val oneLine  = "def f =\n  IO.pure(x).flatMap(f).map(g).void\n"
     val together = "def f =\n  IO.pure(x)\n    .flatMap(f)\n    .map(g)\n    .void\n"
@@ -155,20 +155,34 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
         )
 
       table.foreach { (policy, input, expected) =>
-        input should formatTo(expected, chainHead(objectMember = policy))
+        input should formatTo(expected, chainHead(capitalisedReceiver = policy))
       }
     }
 
-    "join the member to a namespace path" in {
+    "join the member to a package prefix" in {
       val input    = "def f =\n  fs2.Stream.emits(xs).map(f).filter(g).toList\n"
       val expected = "def f =\n  fs2.Stream.emits(xs)\n    .map(f)\n    .filter(g)\n    .toList\n"
-      input should formatTo(expected, chainHead(objectMember = ChainHeadPolicy.AlwaysJoin))
+      input should formatTo(expected, chainHead(capitalisedReceiver = ChainHeadPolicy.AlwaysJoin))
     }
 
     "not join a member to a lowercase receiver" in {
       val input    = "def f =\n  xs.map(f).filter(g).toList\n"
       val expected = "def f =\n  xs\n    .map(f)\n    .filter(g)\n    .toList\n"
-      input should formatTo(expected, chainHead(objectMember = ChainHeadPolicy.AlwaysJoin))
+      input should formatTo(expected, chainHead(capitalisedReceiver = ChainHeadPolicy.AlwaysJoin))
+    }
+
+    "not join a member to a known package that ends with a lowercase name" in {
+      val input    = "def f =\n  com.colofabrix.scala.model.path\n"
+      val expected = "def f =\n  com.colofabrix\n    .scala\n    .model\n    .path\n"
+      val config =
+        withSelectorChain(
+          _.copy(
+            knownPackages = List("com.colofabrix"),
+            capitalisedReceiver = ChainHeadPolicy.AlwaysJoin,
+            fieldPaths = FieldPathPolicy.BreakAtCount,
+          ),
+        )
+      input should formatTo(expected, config)
     }
 
   }
@@ -698,7 +712,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
-  "selector-chain.for-guards" should {
+  "body.for-guards" should {
 
     val apart  = "def f =\n  for\n    x <- xs\n         if x > 0\n  yield x\n"
     val joined = "def f =\n  for\n    x <- xs if x > 0\n  yield x\n"
@@ -913,7 +927,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       input should formatStablyTo(expected)
     }
 
-    "treat a path on this, super, a capitalised name or a namespace as a field path" in {
+    "treat a path on this, super, a capitalised name or a package as a field path" in {
       val table =
         List(
           "val x = this.state.count.value\n",
@@ -961,7 +975,14 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       val input    = "val x = v.server.http\n"
       val expected = "val x =\n  v.server\n    .http\n"
       val config =
-        withSelectorChain(_.copy(receiverMinLength = 3, fieldPaths = FieldPathPolicy.BreakAtCount, breakAtCount = 2))
+        withSelectorChain(
+          _.copy(
+            receiverMinLength = 3,
+            fieldPaths = FieldPathPolicy.BreakAtCount,
+            breakAtCount = 2,
+            inlineChains = InlineChainPolicy.BreakAtCount,
+          ),
+        )
       input should formatStablyTo(expected, config)
     }
 
@@ -1620,7 +1641,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
-  "alignment.assignment-groups" should {
+  "alignment.definition-groups" should {
 
     val input = "object A {\n  val a = 1\n  val bb = 2\n  def ccc = 3\n  def d = 4\n}\n"
 
@@ -1716,7 +1737,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
-  "blank-lines.between-alignment-groups" should {
+  "blank-lines.between-definition-groups" should {
 
     val adjacent  = "object A {\n  val a = 1\n  def b = 2\n}\n"
     val separated = "object A {\n  val a = 1\n\n  def b = 2\n}\n"
@@ -1770,10 +1791,10 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     withSelectorChain(_.copy(breakAtCount = count))
 
   private def groups(gs: Set[DefinitionKind]*): Config =
-    withAlignment(_.copy(assignmentGroups = gs.toList))
+    withAlignment(_.copy(definitionGroups = gs.toList))
 
   private def blankLines(policy: BlankLinePolicy, gs: Set[DefinitionKind]*): Config =
-    withBlankLines(_.copy(betweenAlignmentGroups = policy), groups(gs*))
+    withBlankLines(_.copy(betweenDefinitionGroups = policy), groups(gs*))
 
   private def operators(operators: String*): Config =
     withAlignment(_.copy(operators = operators.toList))
@@ -1791,17 +1812,17 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     Config.withMaxColumn(maxColumn).copy(overflow = OverflowConfig(trailingComment = policy))
 
   private def chainHead(
-    namespacePath: ChainHeadPolicy = ChainHeadPolicy.Keep,
-    objectMember: ChainHeadPolicy = ChainHeadPolicy.AlwaysBreak,
+    packagePrefix: ChainHeadPolicy = ChainHeadPolicy.Keep,
+    capitalisedReceiver: ChainHeadPolicy = ChainHeadPolicy.AlwaysBreak,
   ): Config =
-    withSelectorChain(_.copy(namespacePath = namespacePath, objectMember = objectMember))
+    withSelectorChain(_.copy(packagePrefix = packagePrefix, capitalisedReceiver = capitalisedReceiver))
 
   // The receiver settings only show on a chain that breaks, so field paths count towards `break-at-count` here.
   private def receiverMinLength(n: Int): Config =
     withSelectorChain(_.copy(receiverMinLength = n, fieldPaths = FieldPathPolicy.BreakAtCount))
 
-  private def knownNamespaces(namespaces: String*): Config =
-    withSelectorChain(_.copy(knownNamespaces = namespaces.toList, fieldPaths = FieldPathPolicy.BreakAtCount))
+  private def knownPackages(packages: String*): Config =
+    withSelectorChain(_.copy(knownPackages = packages.toList, fieldPaths = FieldPathPolicy.BreakAtCount))
 
   private def acrossComments(on: Boolean): Config =
     withAlignment(_.copy(acrossComments = on))
@@ -1814,8 +1835,12 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
   private def inlineChains(policy: InlineChainPolicy, count: Int): Config =
     withSelectorChain(_.copy(inlineChains = policy, breakAtCount = count))
 
+  // The field paths set to `policy`, a chain on the line of its `=` breaking at `break-at-count` selections too.
   private def fieldPaths(policy: FieldPathPolicy, maxColumn: Int = 120): Config =
-    withSelectorChain(_.copy(fieldPaths = policy), Config.withMaxColumn(maxColumn))
+    withSelectorChain(
+      _.copy(fieldPaths = policy, inlineChains = InlineChainPolicy.BreakAtCount),
+      Config.withMaxColumn(maxColumn),
+    )
 
   private def inCall(policy: NestedChainPolicy): Config =
     withSelectorChain(_.copy(inCall = policy))
@@ -1825,7 +1850,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   // The guards of the enumerators of a `for` set to `policy`.
   private def forGuards(policy: GuardPolicy, maxColumn: Int = 120): Config =
-    withSelectorChain(_.copy(forGuards = policy), Config.withMaxColumn(maxColumn))
+    withBody(_.copy(forGuards = policy), Config.withMaxColumn(maxColumn))
 
   // The edge blank lines of `construct` set to `policy`, its braces kept as written.
   private def edges(construct: Construct, policy: BlankLinePolicy): Config =

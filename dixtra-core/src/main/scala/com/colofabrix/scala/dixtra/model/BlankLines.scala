@@ -6,13 +6,14 @@ package com.colofabrix.scala.dixtra.model
  * @param bodyEdges The blank lines at the edges of the body of each construct: after its opening `{` (or its header,
  *                  braceless) and before its closing `}`. `keep` (the default for a construct not listed) makes the two
  *                  edges agree: a blank line at either edge means a blank line at both.
- * @param betweenAlignmentGroups The blank line between two adjacent one-line definitions of different alignment groups.
+ * @param betweenDefinitionGroups The blank line between two adjacent one-line definitions of different groups of
+ *                                [[AlignmentConfig.definitionGroups]].
  * @param beforeScaladoc The blank line before a scaladoc. At the start of a body, a scaladoc that wants one counts as a
  *                       blank line written at its opening edge, and the body edges decide.
  */
 final case class BlankLinesConfig(
   bodyEdges: Map[Construct, BlankLinePolicy],
-  betweenAlignmentGroups: BlankLinePolicy,
+  betweenDefinitionGroups: BlankLinePolicy,
   beforeScaladoc: ScaladocSpacing,
 ) {
 
@@ -64,7 +65,7 @@ object BlankLinesConfig {
         LambdaBody     -> Never,
         Package        -> Always,
       ),
-      betweenAlignmentGroups = Keep,
+      betweenDefinitionGroups = Keep,
       beforeScaladoc = ScaladocSpacing.Always,
     )
 
