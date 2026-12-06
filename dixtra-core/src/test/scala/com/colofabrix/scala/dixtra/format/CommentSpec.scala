@@ -1,5 +1,7 @@
 package com.colofabrix.scala.dixtra.format
 
+import com.colofabrix.scala.dixtra.*
+import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.testkit.FormatMatchers
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -294,6 +296,411 @@ class CommentSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |""".stripMargin
 
       input should formatTo(expected)
+    }
+
+  }
+
+
+  "an anonymous class whose body starts with a comment" should {
+
+    "format its body as an argument of an infix call" in {
+      val input =
+        """class S {
+          |  "x" should "y" in new HeaderScope {
+          |    // the standard font
+          |    val expected = Seq(
+          |      1, 2)
+          |    val parsed    =    parse(header)
+          |  }
+          |}
+          |""".stripMargin
+
+      val expected =
+        """class S {
+          |  "x" should "y" in new HeaderScope {
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |    val parsed = parse(header)
+          |  }
+          |}
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format its body as the value of a val" in {
+      val input =
+        """object A {
+          |  val x = new Foo {
+          |    // the standard font
+          |    val expected = Seq(
+          |      1, 2)
+          |  }
+          |}
+          |""".stripMargin
+
+      val expected =
+        """object A {
+          |  val x =
+          |    new Foo {
+          |      // the standard font
+          |      val expected =
+          |        Seq(
+          |          1,
+          |          2,
+          |        )
+          |    }
+          |}
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format its body as an argument of a call" in {
+      val input =
+        """object A {
+          |  f(new Foo {
+          |    // the standard font
+          |    val expected = Seq(
+          |      1, 2)
+          |  })
+          |}
+          |""".stripMargin
+
+      val expected =
+        """object A {
+          |  f(
+          |    new Foo {
+          |      // the standard font
+          |      val expected =
+          |        Seq(
+          |          1,
+          |          2,
+          |        )
+          |    },
+          |  )
+          |}
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format its body with compat213" in {
+      val input =
+        """class S {
+          |  "x" should "y" in new HeaderScope {
+          |    // the standard font
+          |    val expected = Seq(
+          |      1, 2)
+          |  }
+          |}
+          |""".stripMargin
+
+      val expected =
+        """class S {
+          |  "x" should "y" in new HeaderScope {
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |}
+          |""".stripMargin
+
+      val config = Config.default.copy(compat213 = true)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "format its body after a block comment" in {
+      val input =
+        """val x = new Foo {
+          |  /* the standard font */
+          |  val expected = Seq(
+          |    1, 2)
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo {
+          |    /* the standard font */
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format its body after a scaladoc" in {
+      val input =
+        """val x = new Foo {
+          |  /** The standard font. */
+          |  def expected = Seq(
+          |    1, 2)
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo {
+          |    /** The standard font. */
+          |    def expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format its body after several comments and a blank line" in {
+      val input =
+        """val x = new Foo {
+          |  // the standard font
+          |  /* with its header */
+          |
+          |  val expected = Seq(
+          |    1, 2)
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo {
+          |    // the standard font
+          |    /* with its header */
+          |
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "move a comment on the line of its brace below it, like a block" in {
+      val input =
+        """val x = new Foo { // the standard font
+          |  val expected = Seq(
+          |    1, 2)
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo {
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format a braceless body, putting it in braces" in {
+      val input =
+        """val x = new Foo:
+          |  // the standard font
+          |  val expected = Seq(
+          |    1, 2)
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo {
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+    "format a braced body, removing its braces with braces.new-anonymous = force-indent" in {
+      val input =
+        """val x = new Foo {
+          |  // the standard font
+          |  val expected = Seq(
+          |    1, 2)
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo:
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |""".stripMargin
+
+      val config = withBraces(Construct.NewAnonymous -> BracePolicy.ForceIndent)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "keep a self type in its header" in {
+      val input =
+        """val x = new Foo { self: Bar =>
+          |  // the standard font
+          |  val expected    =    1
+          |}
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  new Foo { self: Bar =>
+          |    // the standard font
+          |    val expected = 1
+          |  }
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+  }
+
+  "a block whose body starts with a comment" should {
+
+    "format its body as an argument of an infix call" in {
+      val input =
+        """class S {
+          |  "x" should "y" in {
+          |    // the standard font
+          |    val expected = Seq(
+          |      1, 2)
+          |  }
+          |}
+          |""".stripMargin
+
+      val expected =
+        """class S {
+          |  "x" should "y" in {
+          |    // the standard font
+          |    val expected =
+          |      Seq(
+          |        1,
+          |        2,
+          |      )
+          |  }
+          |}
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+  }
+
+  "a container whose body starts with a comment" should {
+
+    "get braces with braces.object = force-braces" in {
+      val input =
+        """object A:
+          |  // the members
+          |  val a = 1
+          |""".stripMargin
+
+      val expected =
+        """object A {
+          |  // the members
+          |  val a = 1
+          |}
+          |""".stripMargin
+
+      val config = withBraces(Construct.Object -> BracePolicy.ForceBraces)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "lose its braces with braces.object = force-indent" in {
+      val input =
+        """object A {
+          |  // the members
+          |  val a = 1
+          |}
+          |""".stripMargin
+
+      val expected =
+        """object A:
+          |  // the members
+          |  val a = 1
+          |""".stripMargin
+
+      val config = withBraces(Construct.Object -> BracePolicy.ForceIndent)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "get braces after with, with braces.given-instance = force-braces" in {
+      val input =
+        """given A: B with
+          |  // the members
+          |  def f = 1
+          |""".stripMargin
+
+      val expected =
+        """given A: B with {
+          |  // the members
+          |  def f = 1
+          |}
+          |""".stripMargin
+
+      val config = withBraces(Construct.GivenInstance -> BracePolicy.ForceBraces)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "keep its style with a comment on the line of its colon" in {
+      val input =
+        """object A: // the members
+          |  val a = 1
+          |""".stripMargin
+
+      val expected = input
+
+      val config = withBraces(Construct.Object -> BracePolicy.ForceBraces)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "keep its style with a comment on the line of its brace" in {
+      val input =
+        """object A { // the members
+          |  val a = 1
+          |}
+          |""".stripMargin
+
+      val expected = input
+
+      val config = withBraces(Construct.Object -> BracePolicy.ForceIndent)
+
+      input should formatStablyTo(expected, config)
     }
 
   }

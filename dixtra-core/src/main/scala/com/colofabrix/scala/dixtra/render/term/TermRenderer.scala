@@ -74,12 +74,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
         .body
         .stats
         .headOption
-        .flatMap { first =>
-          ctx
-            .tokensBetween(n.pos.start, first.pos.start)
-            .filterNot(_.is[Token.Whitespace])
-            .lastOption
-        }
+        .flatMap(first => ctx.previousSignificant(first.pos.start))
 
     val header = opener.map(o => ctx.slice(n.pos.start, o.start).trim)
     (opener, header) match {

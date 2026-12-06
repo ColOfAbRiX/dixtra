@@ -99,23 +99,16 @@ final class ContainerRenderer(
   // A braceless body (`object A:`, `given A: B with`) put in braces.
   private def addBraces(container: Tree, first: Stat, rendered: String, offset: Int => Int): Option[String] =
     val isGiven = container.is[Defn.Given]
-    val opener =
-      ctx
-        .tokensBetween(container.pos.start, first.pos.start)
-        .filterNot(_.is[Token.Whitespace])
-        .lastOption
-
-    def noCommentsBetween(from: Int, to: Int): Boolean =
-      ctx.commentsBetween(from, to).isEmpty
+    val opener  = ctx.previousSignificant(first.pos.start)
 
     opener.collect {
-      case colon: Token.Colon if !isGiven && noCommentsBetween(colon.end, first.pos.start) =>
+      case colon: Token.Colon if !isGiven && endsItsLine(colon, first) =>
         val at     = offset(colon.start)
         val head   = rendered.take(at).stripTrailing + " {"
         val body   = rendered.drop(at + 1) + "\n" + closing(container)
         val openIx = head.count(_ == '\n')
         edgeBlanks(container, head + body, openIx)
-      case kw: Token.KwWith if isGiven && noCommentsBetween(kw.end, first.pos.start) =>
+      case kw: Token.KwWith if isGiven && endsItsLine(kw, first) =>
         val at     = offset(kw.end)
         val head   = rendered.take(at) + " {"
         val body   = rendered.drop(at) + "\n" + closing(container)
@@ -139,7 +132,7 @@ final class ContainerRenderer(
         .split("\n", -1)
         .toList
 
-    val opensLine  = lines.headOption.exists(_.isBlank) && ctx.commentsBetween(open.end, first.pos.start).isEmpty
+    val opensLine  = lines.headOption.exists(_.isBlank) && endsItsLine(open, first)
     val closesLine = lines.lastOption.exists(_.trim == "}")
 
     val keyword =
@@ -152,6 +145,13 @@ final class ContainerRenderer(
       .filter(_ => opensLine && closesLine)
       .map(colon => before + colon + lines.dropRight(1).mkString("\n").stripTrailing)
       .map(braceless => leadingBlanks(container, braceless, before.count(_ == '\n')))
+
+  // True when no comment follows the body opener `opener` on its line: the comments before the first member `first`
+  // start on the lines below it, where they stay whatever the opener becomes.
+  private def endsItsLine(opener: Token, first: Stat): Boolean =
+    ctx
+      .commentsBetween(opener.end, first.pos.start)
+      .forall(comment => ctx.slice(opener.end, comment.start).contains('\n'))
 
   // The closing `}` of a container, on its own line at the container's indent.
   private def closing(container: Tree): String =
