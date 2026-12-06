@@ -900,7 +900,8 @@ extension (tTwo: String)
 
 **Default:** `force-indent`.
 
-The body of a for loop. The first body is written in braces, the second one braceless.
+The body of a for loop. The first body is written in braces, the second one braceless, and the third loop puts its
+enumerators in parentheses: they stay there while they fit on one line, unless the style is braceless.
 
 Before:
 
@@ -915,11 +916,17 @@ def loopTwo(): Unit =
   for x <- xs do
     a(x)
     b(x)
+
+def loopThree(): Unit =
+  for (x <- xs) {
+    a(x)
+    b(x)
+  }
 ```
 
 ### `braces.for = force-braces`
 
-In curly braces.
+In curly braces. Enumerators written in parentheses stay there while they fit on one line.
 
 ```scala
 def loopOne(): Unit =
@@ -934,6 +941,12 @@ def loopTwo(): Unit =
   for {
     x <- xs
   } {
+    a(x)
+    b(x)
+  }
+
+def loopThree(): Unit =
+  for (x <- xs) {
     a(x)
     b(x)
   }
@@ -962,6 +975,11 @@ def loopTwo(): Unit =
     a(x)
     b(x)
 
+def loopThree(): Unit =
+  for x <- xs do
+    a(x)
+    b(x)
+
 // With settings:
 //   max-column = 80
 //   braces.for = force-end
@@ -982,6 +1000,11 @@ def loopTwo(): Unit =
     a(x)
     b(x)
 
+def loopThree(): Unit =
+  for x <- xs do
+    a(x)
+    b(x)
+
 // With settings:
 //   max-column = 80
 //   braces.for = force-indent
@@ -989,7 +1012,8 @@ def loopTwo(): Unit =
 
 ### `braces.for = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+As the author wrote it: the first body keeps its braces, the second one stays braceless, and the third loop keeps its
+parentheses while its enumerators fit on one line.
 
 ```scala
 def loopOne(): Unit =
@@ -1002,6 +1026,12 @@ def loopTwo(): Unit =
   for x <- xs do
     a(x)
     b(x)
+
+def loopThree(): Unit =
+  for (x <- xs) {
+    a(x)
+    b(x)
+  }
 
 // With settings:
 //   max-column = 80

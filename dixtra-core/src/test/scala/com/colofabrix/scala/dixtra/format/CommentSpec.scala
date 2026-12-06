@@ -300,7 +300,6 @@ class CommentSpec extends AnyWordSpec with Matchers with FormatMatchers {
 
   }
 
-
   "an anonymous class whose body starts with a comment" should {
 
     "format its body as an argument of an infix call" in {

@@ -7,7 +7,8 @@
 * `selector-chain.field-paths`: how a chain of field selections only breaks
 * `selector-chain.known-namespaces`: the namespaces whose path starts a chain, instead of the guess
 * `compat213`: force the configuration Scala 2.13 needs
-* Fix: format an anonymous class (`new X { … }`) whose body starts with a comment, and restyle the braces of such a container body
+* Fix the parentheses of a multi-line `for` loop turning into braces: they stay while its enumerators fit on one line
+* Fix the bodies starting with a comment: an anonymous class (`new X { … }`) is formatted, a container gets its brace style
 
 ## v1.0.0-RC1
 

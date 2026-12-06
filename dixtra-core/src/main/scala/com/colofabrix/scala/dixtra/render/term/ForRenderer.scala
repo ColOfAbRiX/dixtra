@@ -59,8 +59,9 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
    * Render a `for` loop at the given indent: written on one line that fits in the syntax of its brace style, as
    * written; else braceless (`for x <- xs do`, or the enumerators one per line between `for` and `do`) with the body
    * placed by `body.for`, or in the braces syntax, by the brace style. In the braces syntax the body placed on its line
-   * puts the loop on one line without braces (`for (x <- xs) f(x)`), and below it the enumerators and the body are each
-   * in braces (`for { ... } { ... }`).
+   * puts the loop on one line without braces (`for (x <- xs) f(x)`). Below it, a loop written with parentheses keeps
+   * its enumerators on one line in them while they fit there (`for (x <- xs) { ... }`); otherwise the enumerators and
+   * the body are each in braces (`for { ... } { ... }`).
    */
   def renderFor(forLoop: Term.For, indent: Int): Doc =
     val inline = ctx.ownSourceDoc(forLoop)
@@ -77,19 +78,30 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
     if braces == braced && oneLine(forLoop, inline, indent, policy == SingleBodyPolicy.AlwaysBreak) then
       inline
     else if braces then
-      bracedLoop(forLoop, indent, policy)
+      bracedLoop(forLoop, indent, policy, kept)
     else
       bracelessLoop(forLoop, indent, policy, kept)
 
   // A `for` loop in the braces syntax: on one line without braces when its body goes on its line and it fits, else the
-  // enumerators and the body each in braces.
-  private def bracedLoop(forLoop: Term.For, indent: Int, policy: SingleBodyPolicy): Doc =
-    val body = terms.renderBody(BodyLayout.unwrapped(ctx, forLoop.body), indent + 2, forceExplode = false)
+  // body below the header. Enumerators the author wrote in parentheses stay on one line in them while they fit there;
+  // otherwise the enumerators and the body are each in braces. With `kept`, a body the author did not write in braces
+  // stays without them.
+  private def bracedLoop(forLoop: Term.For, indent: Int, policy: SingleBodyPolicy, kept: Boolean): Doc =
+    val body        = terms.renderBody(BodyLayout.unwrapped(ctx, forLoop.body), indent + 2, forceExplode = false)
+    val enumerators = enumeratorsOnLine(forLoop.enumsBlock, indent)
 
     val onLine =
-      enumeratorsOnLine(forLoop.enumsBlock, indent)
-        .map(enumerators => Doc.text("for (") ++ enumerators ++ Doc.text(") ") ++ body)
+      enumerators
+        .map(enums => Doc.text("for (") ++ enums ++ Doc.text(") ") ++ body)
         .filter(ctx.fits(_, indent))
+
+    val enumsInParens = enumsOpener(forLoop).exists(_.is[Token.LeftParen])
+
+    val parenthesised =
+      enumerators
+        .filter(_ => enumsInParens)
+        .map(enums => Doc.text("for (") ++ enums ++ Doc.text(")"))
+        .filter(header => ctx.fits(header ++ Doc.text(" {"), indent))
 
     val below  = BodyLayout.writtenBelow(ctx, forLoop.enumsBlock.pos.end, forLoop.body)
     val member = BodyLayout.Member(below, onLine.isDefined, BodyLayout.isSimple(ctx, forLoop.body))
@@ -97,15 +109,22 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
     onLine
       .filterNot(_ => BodyLayout.singleBelow(policy, member))
       .getOrElse {
-        val bracedBody = terms.bracedBody(forLoop.body, indent + 2, Construct.For)
+        val bracedBody = Doc.braced(terms.bracedBody(forLoop.body, indent + 2, Construct.For))
 
-        val opening =
-          Doc.text("for {") ++
-          enumeratorLines(forLoop.enumsBlock, indent) ++
-          Doc.Line ++
-          Doc.text("} ")
+        parenthesised match {
+          case Some(header) if kept && !BodyLayout.writtenInBraces(forLoop.body) =>
+            header ++ Doc.Nest(2, Doc.Line ++ body)
+          case Some(header) =>
+            header ++ Doc.text(" ") ++ bracedBody
+          case None =>
+            val opening =
+              Doc.text("for {") ++
+              enumeratorLines(forLoop.enumsBlock, indent) ++
+              Doc.Line ++
+              Doc.text("} ")
 
-        opening ++ Doc.braced(bracedBody)
+            opening ++ bracedBody
+        }
       }
 
   // A braceless `for` loop: `for x <- xs do` when its single enumerator fits there, else the enumerators one per line
