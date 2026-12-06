@@ -265,7 +265,10 @@ private[render] object BodyLayout {
        hasComments = comments.nonEmpty,
        onLine = onLine,
        braced = braced,
-       renderBelow = () => if authorBreak then onLine else terms.renderBody(body, indent, forceExplode = true),
+       renderBelow = () => {
+         val below = if authorBreak then onLine else terms.renderBody(body, indent, forceExplode = true)
+         if construct.isDefined then terms.withEndMarker(body, below, indent) else below
+       },
        simple = isSimple(ctx, body),
      )
 

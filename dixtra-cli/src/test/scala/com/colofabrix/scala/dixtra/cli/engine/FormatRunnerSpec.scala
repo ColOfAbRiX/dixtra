@@ -2,6 +2,7 @@ package com.colofabrix.scala.dixtra.cli.engine
 
 import cats.effect.unsafe.implicits.global
 import com.colofabrix.scala.dixtra.*
+import com.colofabrix.scala.dixtra.cli.config.ConfigCli
 import com.colofabrix.scala.dixtra.cli.files.FileResult
 import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.testkit.TempFiles.*
@@ -38,6 +39,16 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
   private def selecting(include: List[String], exclude: List[String]): FormatRunner =
     FormatRunner.withFormat(false, (_, source) => Dixtra.format(source, Config.default), PathsConfig(include, exclude))
+
+  // A runner in check mode with the configuration `settings`, written in `dir`.
+  private def configured(dir: Path, settings: String): FormatRunner =
+    val conf = write(dir.resolve(ConfigCli.fileName), settings)
+    ConfigCli
+      .loadFile(conf)
+      .fold(
+        errors => fail(errors.toList.mkString("; ")),
+        loaded => FormatRunner(loaded, None, check = true, ResultCache.disabled),
+      )
 
   // Formats normally, but throws on any source mentioning `boom`.
   private def explodingFormat(error: Throwable)(source: String): Either[FormatError, String] =
@@ -425,6 +436,85 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
         val expected = List(FileResult.Skipped(file, "scala 2"))
 
         val actual = runner(check = false).run(List(file)).unsafeRunSync()
+
+        actual shouldBe expected
+      }
+    }
+
+  }
+
+  "the runner with a configuration file" should {
+
+    "exclude the same files from the directory of the configuration and from a directory below it" in {
+      withTempDir { dir =>
+        val settings = """paths.excluded = ["src/main/scala/generated/**"]"""
+        val a        = write(dir.resolve("src/main/scala/A.scala"), unformatted)
+        val _        = write(dir.resolve("src/main/scala/generated/B.scala"), unformatted)
+        val runner   = configured(dir, settings)
+
+        val expected = (List(FileResult.WouldFormat(a)), List(FileResult.WouldFormat(a)))
+
+        val actual =
+          (
+            runner.run(List(dir)).unsafeRunSync(),
+            runner.run(List(dir.resolve("src/main/scala"))).unsafeRunSync(),
+          )
+
+        actual shouldBe expected
+      }
+    }
+
+    "include the same files from the directory of the configuration and from a directory below it" in {
+      withTempDir { dir =>
+        val settings = """paths.included = ["src/main/**"]"""
+        val a        = write(dir.resolve("src/main/scala/A.scala"), unformatted)
+        val _        = write(dir.resolve("src/test/scala/B.scala"), unformatted)
+        val runner   = configured(dir, settings)
+
+        val expected =
+          (List(FileResult.WouldFormat(a)), List(FileResult.WouldFormat(a)), List.empty[FileResult])
+
+        val actual =
+          (
+            runner.run(List(dir)).unsafeRunSync(),
+            runner.run(List(dir.resolve("src"))).unsafeRunSync(),
+            runner.run(List(dir.resolve("src/test/scala"))).unsafeRunSync(),
+          )
+
+        actual shouldBe expected
+      }
+    }
+
+    "match the globs from the directory of the configuration in nested directories" in {
+      withTempDir { dir =>
+        val settings = """paths { included = ["modules/**"], excluded = ["modules/core/src/legacy"] }"""
+        val a        = write(dir.resolve("modules/core/src/A.scala"), unformatted)
+        val _        = write(dir.resolve("modules/core/src/legacy/B.scala"), unformatted)
+        val _        = write(dir.resolve("modules/core/src/legacy/deep/C.scala"), unformatted)
+        val runner   = configured(dir, settings)
+
+        val expected = (List(FileResult.WouldFormat(a)), List(FileResult.WouldFormat(a)))
+
+        val actual =
+          (
+            runner.run(List(dir.resolve("modules"))).unsafeRunSync(),
+            runner.run(List(dir.resolve("modules/core/src"))).unsafeRunSync(),
+          )
+
+        actual shouldBe expected
+      }
+    }
+
+    "match the globs from the walked directory for the files outside the directory of the configuration" in {
+      withTempDir { dir =>
+        val settings = """paths.included = ["src/**"]"""
+        val a        = write(dir.resolve("project/src/A.scala"), unformatted)
+        val _        = write(dir.resolve("project/scripts/B.scala"), unformatted)
+        val runner   = configured(dir.resolve("conf"), settings)
+
+        val expected = List(FileResult.WouldFormat(a))
+
+        val actual = runner.run(List(dir.resolve("project"))).unsafeRunSync()
 
         actual shouldBe expected
       }

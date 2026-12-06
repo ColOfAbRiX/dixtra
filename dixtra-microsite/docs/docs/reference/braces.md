@@ -958,10 +958,6 @@ def loopThree(): Unit =
 
 ### `braces.for = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -969,16 +965,19 @@ def loopOne(): Unit =
   for x <- xs do
     a(x)
     b(x)
+  end for
 
 def loopTwo(): Unit =
   for x <- xs do
     a(x)
     b(x)
+  end for
 
 def loopThree(): Unit =
   for x <- xs do
     a(x)
     b(x)
+  end for
 
 // With settings:
 //   max-column = 80
@@ -1083,10 +1082,6 @@ def fzTwo =
 
 ### `braces.for-yield = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -1095,12 +1090,14 @@ def fyOne =
     x <- xs
   yield
     a(x)
+  end for
 
 def fzTwo =
   for
     x <- xs
   yield
     a(x)
+  end for
 
 // With settings:
 //   max-column = 80
@@ -1405,10 +1402,6 @@ def branchThree =
 
 ### `braces.if = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -1417,18 +1410,21 @@ def branchOne =
     a()
   else
     b()
+  end if
 
 def branchTwo =
   if c then
     a()
   else
     b()
+  end if
 
 def branchThree =
   if c then
     a()
   else
     b()
+  end if
 
 // With settings:
 //   max-column = 80
@@ -1804,10 +1800,6 @@ def nTwo(x: Int) =
 
 ### `braces.match = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -1815,11 +1807,13 @@ def mOne(x: Int) =
   x match
     case 1 => a
     case 2 => b
+  end match
 
 def nTwo(x: Int) =
   x match
     case 1 => a
     case 2 => b
+  end match
 
 // With settings:
 //   max-column = 80
@@ -1910,10 +1904,6 @@ val qTwo =
 
 ### `braces.new-anonymous = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -1921,11 +1911,13 @@ val rOne =
   new Runnable:
     def run(): Unit  = ()
     def stop(): Unit = ()
+  end new
 
 val qTwo =
   new Runnable:
     def run(): Unit  = ()
     def stop(): Unit = ()
+  end new
 
 // With settings:
 //   max-column = 80
@@ -2576,10 +2568,6 @@ def uTwo(): Unit =
 
 ### `braces.try = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -2589,6 +2577,7 @@ def tOne(): Unit =
     b()
   finally
     c()
+  end try
 
 def uTwo(): Unit =
   try
@@ -2596,6 +2585,7 @@ def uTwo(): Unit =
     b()
   finally
     c()
+  end try
 
 // With settings:
 //   max-column = 80
@@ -2888,10 +2878,6 @@ def stepTwo(): Unit =
 
 ### `braces.while = force-end`
 
-This construct has no `end` marker, so `force-end` is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 Braceless, closed by an `end` marker when it spans several lines.
 
 ```scala
@@ -2899,11 +2885,13 @@ def stepOne(): Unit =
   while c do
     step()
     more()
+  end while
 
 def stepTwo(): Unit =
   while c do
     step()
     more()
+  end while
 
 // With settings:
 //   max-column = 80

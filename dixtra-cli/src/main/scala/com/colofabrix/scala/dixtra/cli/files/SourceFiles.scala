@@ -14,7 +14,7 @@ import scala.util.matching.Regex
  * Discovers the Scala sources named by the CLI paths: a file is taken as is and a directory is walked recursively for
  * every `.scala` and `.sbt` file, listed in path order so that the result does not depend on the file system. Hidden
  * directories and `target` directories inside it are skipped, and the files are selected by include and exclude glob
- * patterns relative to it.
+ * patterns relative to an anchor: the directory of the configuration, or else the walked directory.
  */
 object SourceFiles {
 
@@ -22,9 +22,13 @@ object SourceFiles {
    * The source files of every input path, in input order, keeping inside each walked directory only the files selected
    * by `filter`. A file given explicitly is always kept. A path that cannot be expanded (for example an unreadable
    * directory) yields a failure instead.
+   *
+   * @param anchor The directory the globs of `filter` are relative to, or None for each walked directory. A file
+   *               outside the anchor is matched by its path relative to the walked directory.
    */
-  def discover(paths: List[Path], filter: PathsConfig): IO[List[Either[FileResult, Path]]] =
-    val selection = Selection(filter.included.map(globRegex), filter.excluded.map(globRegex))
+  def discover(paths: List[Path], filter: PathsConfig, anchor: Option[Path]): IO[List[Either[FileResult, Path]]] =
+    val absoluteAnchor = anchor.map(_.toAbsolutePath.normalize)
+    val selection      = Selection(filter.included.map(globRegex), filter.excluded.map(globRegex), absoluteAnchor)
     paths.flatTraverse(expand(_, selection))
 
   /**
@@ -34,8 +38,8 @@ object SourceFiles {
     val absolute = path.toAbsolutePath.normalize
     if Files.isDirectory(absolute) then Some(absolute) else Option(absolute.getParent)
 
-  // The compiled include and exclude patterns.
-  private final case class Selection(include: List[Regex], exclude: List[Regex])
+  // The compiled include and exclude patterns, and the absolute directory they are relative to.
+  private final case class Selection(include: List[Regex], exclude: List[Regex], anchor: Option[Path])
 
   private def expand(path: Path, selection: Selection): IO[List[Either[FileResult, Path]]] =
     IO
@@ -66,12 +70,15 @@ object SourceFiles {
       found.toList.sorted
     }
 
-  // A file whose path relative to the walked directory matches an include pattern, while neither it nor a directory
-  // above it matches an exclude one.
+  // A file whose path relative to the anchor (or the walked directory) matches an include pattern, while neither it nor
+  // a directory above it matches an exclude one.
   private def isSelected(directory: Path, file: Path, selection: Selection): Boolean =
+    val absoluteFile = file.toAbsolutePath.normalize
+    val insideAnchor = selection.anchor.filter(absoluteFile.startsWith)
+    val relativePath = insideAnchor.fold(directory.relativize(file))(_.relativize(absoluteFile))
+
     val segments =
-      directory
-        .relativize(file)
+      relativePath
         .iterator()
         .asScala
         .map(_.toString)

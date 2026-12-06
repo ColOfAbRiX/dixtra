@@ -7,7 +7,7 @@ import com.colofabrix.scala.dixtra.cli.config.ConfigInstances.given
 import com.colofabrix.scala.dixtra.cli.files.SourceFiles
 import com.typesafe.config.{ Config as HoconConfig, * }
 import java.nio.file.*
-import pureconfig.ConfigSource
+import pureconfig.{ ConfigSource, ConfigWriter }
 import scala.io.Source
 import scala.jdk.CollectionConverters.*
 import scala.util.*
@@ -82,6 +82,7 @@ private[cli] object ConfigLoading {
       (settings, unknown)        = knownOnly(resolved, defaults, "")
       (merged, versionWarnings) <- supported(settings.withFallback(defaults).resolve())
       base                      <- read(merged)
+      compatWarnings             = compat213Warnings(base, settings, merged, "")
       overrides                 <- entries.traverse((glob, written) => pathOverride(glob, written, settings, defaults))
       overrideWarnings           = overrides.flatMap(_._2)
     yield
@@ -89,7 +90,7 @@ private[cli] object ConfigLoading {
         base,
         settings.withoutPath(ConfigSchema.versionKey),
         overrides.map(_._1),
-        unknown ++ versionWarnings ++ overrideWarnings,
+        unknown ++ versionWarnings ++ compatWarnings ++ overrideWarnings,
         anchor,
       )
 
@@ -172,9 +173,11 @@ private[cli] object ConfigLoading {
       for
         resolved        <- ConfigAliases.resolve(written, eligible)
         (known, unknown) = knownOnly(resolved, eligible, s"$name.")
-        _               <- read(known.withFallback(settings).withFallback(defaults).resolve())
+        merged           = known.withFallback(settings).withFallback(defaults).resolve()
+        config          <- read(merged)
+        compatWarnings   = compat213Warnings(config, known, merged, s"$name.")
       yield
-        (PathOverride(glob, SourceFiles.globRegex(glob), known), unknown)
+        (PathOverride(glob, SourceFiles.globRegex(glob), known), unknown ++ compatWarnings)
 
     loaded.left.map(error => s"$name: $error")
 
@@ -233,6 +236,46 @@ private[cli] object ConfigLoading {
       }
 
     (keptSettings, warnings)
+
+  // A warning for each setting of `written` that `compat213` of `config` replaces with another value, its name after
+  // `prefix`; `merged` holds the resolved values of `written`.
+  private def compat213Warnings(
+    config: Config,
+    written: HoconConfig,
+    merged: HoconConfig,
+    prefix: String,
+  ): List[String] =
+    if !config.compat213 then
+      Nil
+    else
+      val asWritten = settingsOf(config)
+      val forced    = settingsOf(config.effective)
+
+      written
+        .entrySet()
+        .asScala
+        .toList
+        .map(_.getKey)
+        .sorted
+        .flatMap { key =>
+          val writtenValue = Try(asWritten.getValue(key).unwrapped).toOption
+          val forcedValue  = Try(forced.getValue(key).unwrapped).toOption
+          val line         = Try(ConfigAliases.line(merged.getValue(key))).getOrElse("")
+
+          (writtenValue, forcedValue) match {
+            case (Some(value), Some(forcedTo)) if value != forcedTo =>
+              List(s"$prefix$key = ${value.toString}$line is ignored: compat213 forces $key = ${forcedTo.toString}")
+            case _ =>
+              Nil
+          }
+        }
+
+  // `config` as HOCON settings, in the shape they are written.
+  private def settingsOf(config: Config): HoconConfig =
+    ConfigWriter[Config].to(config) match {
+      case written: ConfigObject => written.toConfig
+      case _                     => ConfigFactory.empty()
+    }
 
   // The configuration `merged` holds: its settings with their values, a key without one read as the default of the
   // schema.

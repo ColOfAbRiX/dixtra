@@ -4,7 +4,7 @@ import com.colofabrix.scala.dixtra.*
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.model.*
-import com.colofabrix.scala.dixtra.render.Alignment
+import com.colofabrix.scala.dixtra.render.{ Alignment, EndMarkers }
 import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
 import scala.meta.*
 import scala.meta.tokens.Token
@@ -48,6 +48,16 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
    */
   private[render] def bracedBlock(block: Term.Block, indent: Int, construct: Construct): Doc =
     Doc.braced(blocks.statements(block, indent, ctx.config.blankLines(construct)))
+
+  /**
+   * `doc`, the rendering of `body` at `indent` in an indented region of its own (below the separator of a definition, a
+   * case or a lambda), followed by the `end` marker the brace style of `body` asks for (see [[EndMarkers]]).
+   */
+  private[term] def withEndMarker(body: Term, doc: Doc, indent: Int): Doc =
+    Option
+      .unless(ctx.isParenthesized(body))(Render.render(doc, indent))
+      .flatMap(rendered => EndMarkers.marker(ctx, body, None, rendered))
+      .fold(doc)(end => doc ++ Doc.Line ++ Doc.text(end))
 
   /**
    * The content of a braced body of `construct` (the `if` branches, a loop body) at `indent`, with the blank lines at

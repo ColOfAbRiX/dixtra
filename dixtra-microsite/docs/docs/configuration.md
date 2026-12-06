@@ -64,7 +64,18 @@ def f = {
 }
 ```
 
-A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source that is Scala 2 is still rejected. The setting can be set in a [`path-overrides`](reference/path-overrides.md) entry, so only some files are formatted in compatibility mode.
+The settings it forces are:
+
+| Setting                                                                                            | Forced value   |
+| -------------------------------------------------------------------------------------------------- | -------------- |
+| `braces.package`, `braces.case-body`                                                               | `keep`         |
+| Every other construct of `braces`: `braces.class`, `braces.def`, `braces.if`, ...                  | `force-braces` |
+| `braces.single-expr.*`: `def`, `val`, `lazy-val`, `var`, `given-alias`, `lambda-body`, `case-body` | `keep`         |
+| `body.semicolon-statements`                                                                        | `keep`         |
+
+A configuration that sets one of them to another value gets a warning naming the setting, its value and the forced value, for example `braces.if = force-indent (line 2) is ignored: compat213 forces braces.if = force-braces`. A setting left to its default never warns.
+
+A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source that is Scala 2 is still rejected. The setting can be set in a [`path-overrides`](reference/path-overrides.md) entry, so only some files are formatted in compatibility mode; the settings of an entry with `compat213` are checked in the same way.
 
 ## The settings reference
 
@@ -88,7 +99,7 @@ The settings are split into one page per group. Each page lists the settings, th
 
 `path-overrides` gives some files other settings. Each key is a glob, with the syntax of `paths` (`*`, `**`, `?`), and its section holds the settings of the files it matches:
 
-```conf
+```confs
 path-overrides {
   "src/main/scala/legacy/**" { trailing-commas = never }
   "build.sbt" { housekeeping.enforce-eof = false }

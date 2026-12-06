@@ -159,7 +159,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
       if kept && BodyLayout.writtenInBraces(forLoop.body) then
         Doc.text(" ") ++ Doc.braced(terms.bracedBody(forLoop.body, indent + 2, Construct.For))
       else if BodyLayout.singleBelow(policy, member) then
-        Doc.Nest(2, Doc.Line ++ body)
+        Doc.Nest(2, Doc.Line ++ terms.withEndMarker(forLoop.body, body, indent + 2))
       else
         Doc.text(" ") ++ body
 

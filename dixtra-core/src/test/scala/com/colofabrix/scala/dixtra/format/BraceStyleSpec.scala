@@ -473,6 +473,118 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
 
   }
 
+  "the end markers of bodies" should {
+
+    "be written after an if that is the body of a def" in {
+      val input = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n"
+
+      val expected = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
+    }
+
+    "be written after a match that is the body of a val" in {
+      val input = "val v =\n  x match\n    case 1 => a\n    case _ => b\n"
+
+      val expected = "val v =\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd))
+    }
+
+    "be written before the end marker of the def they are the body of" in {
+      val input = "def f =\n  while c do\n    a()\n    b()\nend f\n"
+
+      val expected = "def f =\n  while c do\n    a()\n    b()\n  end while\nend f\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.While -> ForceEnd, Construct.Def -> ForceEnd))
+    }
+
+    "be written after a try that is the body of a def" in {
+      val input = "def f =\n  try\n    a()\n    b()\n  finally\n    c()\n"
+
+      val expected = "def f =\n  try\n    a()\n    b()\n  finally\n    c()\n  end try\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.Try -> ForceEnd))
+    }
+
+    "be written after an if that is the body of a case" in {
+      val input =
+        "def f =\n  x match\n    case 1 =>\n      if c then\n        a()\n        b()\n      else\n        d()\n    case _ =>\n      b\n"
+
+      val expected =
+        "def f =\n  x match\n    case 1 =>\n      if c then\n        a()\n        b()\n      else\n        d()\n      end if\n    case _ =>\n      b\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd, Construct.Match -> ForceIndent))
+    }
+
+    "be written after an if that is the body of a braceless lambda argument" in {
+      val input = "val g =\n  xs.map: x =>\n    if c then\n      a()\n      b()\n    else\n      d()\n"
+
+      val expected = "val g =\n  xs.map: x =>\n    if c then\n      a()\n      b()\n    else\n      d()\n    end if\n"
+
+      input should
+      formatStablyTo(expected, withBraces(Construct.If -> ForceEnd, Construct.LambdaArgument -> ForceIndent))
+    }
+
+    "be written after an if that is a branch of another if" in {
+      val input = "def f =\n  if a then\n    if b then\n      x()\n      y()\n    else\n      z()\n  else\n    w()\n"
+
+      val expected =
+        "def f =\n  if a then\n    if b then\n      x()\n      y()\n    else\n      z()\n    end if\n  else\n    w()\n  end if\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
+    }
+
+    "be written after a match that is the body of a for loop" in {
+      val input = "def f =\n  for x <- xs do\n    x match\n      case 1 => a\n      case _ => b\n"
+
+      val expected = "def f =\n  for x <- xs do\n    x match\n      case 1 => a\n      case _ => b\n    end match\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd))
+    }
+
+    "be written after a match that is the body of a while loop" in {
+      val input = "def f =\n  while c do\n    x match\n      case 1 => a\n      case _ => b\n"
+
+      val expected = "def f =\n  while c do\n    x match\n      case 1 => a\n      case _ => b\n    end match\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd, Construct.While -> ForceIndent))
+    }
+
+    "not be written after a body on one line" in {
+      val input = "def f =\n  if c then a() else d()\n"
+
+      val expected = input
+
+      input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
+    }
+
+    "not be written after a body in parentheses" in {
+      val input = "def f =\n  (x match\n    case 1 => a\n    case _ => b\n  )\n"
+
+      val expected = Dixtra.format(input, withBraces(Construct.Match -> ForceIndent)).getOrElse("")
+
+      input should formatTo(expected, withBraces(Construct.Match -> ForceEnd))
+    }
+
+    "not be written after an argument" in {
+      val input = "val r = f(x match\n  case 1 => a\n  case _ => b\n)\n"
+
+      val expected = Dixtra.format(input, withBraces(Construct.Match -> ForceIndent)).getOrElse("")
+
+      input should formatTo(expected, withBraces(Construct.Match -> ForceEnd))
+    }
+
+    "be removed with force-indent" in {
+      val input = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
+
+      val expected = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n"
+
+      input should formatStablyTo(expected, withBraces(Construct.If -> ForceIndent))
+    }
+
+  }
+
   "the braces of a construct set to keep" should {
 
     "stay in a for loop written with them" in {

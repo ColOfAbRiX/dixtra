@@ -37,7 +37,7 @@ private[term] final class ArgumentBlocks(
               case Term.Block(stats @ (_ :: _ :: _)) =>
                 blocks.statementsIn(arrowEnd, stats, block.pos.end, indent + 2, BlankLinePolicy.Never)
               case _ =>
-                BodyLayout.of(ctx, terms, arrowEnd, fn.body, indent + 2).below
+                terms.withEndMarker(fn.body, BodyLayout.of(ctx, terms, arrowEnd, fn.body, indent + 2).below, indent + 2)
             }
           Doc.text(": ") ++ header ++ Doc.Nest(2, Doc.Line ++ below)
         }

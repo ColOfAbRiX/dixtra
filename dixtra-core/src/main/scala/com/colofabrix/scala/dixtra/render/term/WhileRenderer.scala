@@ -73,7 +73,7 @@ private[term] final class WhileRenderer(ctx: RenderContext, terms: TermRenderer)
       if kept && BodyLayout.writtenInBraces(whileTerm.body) then
         head ++ Doc.text(" ") ++ Doc.braced(terms.bracedBody(whileTerm.body, indent + 2, Construct.While))
       else if BodyLayout.singleBelow(policy, member) then
-        head ++ Doc.Nest(2, Doc.Line ++ body)
+        head ++ Doc.Nest(2, Doc.Line ++ terms.withEndMarker(whileTerm.body, body, indent + 2))
       else
         onLine
 

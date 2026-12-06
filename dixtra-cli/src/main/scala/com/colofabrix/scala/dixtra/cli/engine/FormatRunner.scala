@@ -25,6 +25,7 @@ import java.nio.file.Path
  *               invalid configuration for it).
  * @param paths The files and directories to format inside the directories given (see
  *              [[com.colofabrix.scala.dixtra.cli.files.SourceFiles]]).
+ * @param anchor The directory the globs of `paths` are relative to, or None for each directory given.
  * @param settings The configuration of each file as text, for `cache`, or None for a file that is never cached.
  * @param cache The files that earlier runs found formatted.
  */
@@ -32,6 +33,7 @@ final class FormatRunner private (
   check: Boolean,
   format: Path => Either[String, String => Either[FormatError, String]],
   paths: PathsConfig,
+  anchor: Option[Path],
   settings: Path => Option[String],
   cache: ResultCache,
 ) {
@@ -47,7 +49,7 @@ final class FormatRunner private (
    */
   def run(inputs: List[Path], select: Path => Boolean): IO[List[FileResult]] =
     for
-      entries          <- SourceFiles.discover(inputs, paths)
+      entries          <- SourceFiles.discover(inputs, paths, anchor)
       (failures, files) = entries.partitionMap(identity)
       selected          = files.distinct.filter(select)
       completions      <- prepareAll(selected)
@@ -124,12 +126,12 @@ object FormatRunner {
   // A runner that formats files with `config` in the dialect of each file, selecting them with the configured paths;
   // with `check`, it never writes to disk.
   private[cli] def apply(config: Config, check: Boolean): FormatRunner =
-    new FormatRunner(check, path => Right(dixtra(config, path)), config.paths, _ => None, ResultCache.disabled)
+    new FormatRunner(check, path => Right(dixtra(config, path)), config.paths, None, _ => None, ResultCache.disabled)
 
   /**
    * A runner that formats each file with [[Dixtra.format]] in its dialect, with its configuration of `loaded` (see
-   * [[com.colofabrix.scala.dixtra.cli.config.LoadedConfig.configFor]]), selecting the files with the paths of `loaded`.
-   * A file whose configuration is invalid fails.
+   * [[com.colofabrix.scala.dixtra.cli.config.LoadedConfig.configFor]]), selecting the files with the paths of `loaded`,
+   * whose globs are relative to its anchor. A file whose configuration is invalid fails.
    *
    * @param loaded The configuration, with its overrides for some files.
    * @param maxColumn The maximum width given on the command line, over the one of every configuration.
@@ -150,6 +152,7 @@ object FormatRunner {
       check,
       path => effective(path).map(dixtra(_, path)),
       loaded.base.paths,
+      Some(loaded.anchor),
       path => effective(path).toOption.map(_.toString),
       cache,
     )
@@ -160,7 +163,7 @@ object FormatRunner {
 
   // A runner that formats every file found with `format`; with `check`, it never writes to disk.
   private[cli] def withFormat(check: Boolean, format: String => Either[FormatError, String]): FormatRunner =
-    new FormatRunner(check, _ => Right(format), PathsConfig.everything, _ => None, ResultCache.disabled)
+    new FormatRunner(check, _ => Right(format), PathsConfig.everything, None, _ => None, ResultCache.disabled)
 
   // A runner that formats every file found with `format`, except the ones that `cache` knows as formatted with the
   // configuration `settings`.
@@ -170,7 +173,7 @@ object FormatRunner {
     cache: ResultCache,
     settings: String,
   ): FormatRunner =
-    new FormatRunner(check, _ => Right(format), PathsConfig.everything, _ => Some(settings), cache)
+    new FormatRunner(check, _ => Right(format), PathsConfig.everything, None, _ => Some(settings), cache)
 
   // A runner that formats the files that `paths` selects with `format`, given the path and the contents of each file.
   private[cli] def withFormat(
@@ -178,6 +181,6 @@ object FormatRunner {
     format: (Path, String) => Either[FormatError, String],
     paths: PathsConfig,
   ): FormatRunner =
-    new FormatRunner(check, path => Right(format(path, _)), paths, _ => None, ResultCache.disabled)
+    new FormatRunner(check, path => Right(format(path, _)), paths, None, _ => None, ResultCache.disabled)
 
 }

@@ -158,14 +158,15 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
 
   // Each branch on its own line, one level in; an `else if` continues on the `else` line.
   private def plain(ifTerm: Term.If, branches: Branches, indent: Int): Doc =
-    val thenPart = branches.ifThen ++ Doc.Nest(2, Doc.Line ++ branches.thenDoc)
+    val thenBelow = terms.withEndMarker(ifTerm.thenp, branches.thenDoc, indent + 2)
+    val thenPart  = branches.ifThen ++ Doc.Nest(2, Doc.Line ++ thenBelow)
     if branches.elseKeyword.isEmpty then
       thenPart
     else
       val elseBranch =
         elseIf(ifTerm) match {
           case Some(nested) => Doc.text(" ") ++ layout(nested, indent, explode = true)
-          case None         => Doc.Nest(2, Doc.Line ++ branches.elseDoc)
+          case None         => Doc.Nest(2, Doc.Line ++ terms.withEndMarker(ifTerm.elsep, branches.elseDoc, indent + 2))
         }
       thenPart ++ Doc.Line ++ Doc.text("else") ++ elseBranch
 

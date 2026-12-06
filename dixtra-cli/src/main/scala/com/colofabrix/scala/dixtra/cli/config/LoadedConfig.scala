@@ -24,8 +24,8 @@ final case class PathOverride(glob: String, pattern: Regex, settings: HoconConfi
  * @param settings The settings written outside `path-overrides`, which the overrides are applied over.
  * @param overrides The `path-overrides` entries.
  * @param warnings What was ignored while loading, as the unknown keys.
- * @param anchor The directory the globs of the overrides are relative to: the one of the configuration file, or the
- *               working directory for a configuration given as a string.
+ * @param anchor The directory the globs of the overrides and of `paths` are relative to: the one of the configuration
+ *               file, or the working directory for a configuration given as a string.
  */
 final case class LoadedConfig(
   base: Config,

@@ -721,14 +721,111 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
   }
 
+  "compat213" should {
+
+    "not warn about the settings it forces when they keep their defaults" in {
+      val settings = "compat213 = true"
+      val expected = Validated.valid(List.empty[String])
+      val actual = warnings(settings)
+
+      actual shouldBe expected
+    }
+
+    "warn about each setting written with a value other than the one it forces" in {
+      val settings =
+        """compat213 = true
+          |braces.if = force-indent
+          |braces.package = force-indent
+          |braces.single-expr.def = force-indent
+          |body.semicolon-statements = always-break
+          |""".stripMargin
+
+      val expected =
+        Validated.valid(
+          List(
+            "body.semicolon-statements = always-break (line 5) is ignored: compat213 forces body.semicolon-statements = keep",
+            "braces.if = force-indent (line 2) is ignored: compat213 forces braces.if = force-braces",
+            "braces.package = force-indent (line 3) is ignored: compat213 forces braces.package = keep",
+            "braces.single-expr.def = force-indent (line 4) is ignored: compat213 forces braces.single-expr.def = keep",
+          ),
+        )
+
+      val actual = warnings(settings)
+
+      actual shouldBe expected
+    }
+
+    "warn about a setting written through an alias" in {
+      val settings = "compat213 = true\nif.braces = keep"
+
+      val expected =
+        Validated.valid(List("braces.if = keep (line 2) is ignored: compat213 forces braces.if = force-braces"))
+
+      val actual = warnings(settings)
+
+      actual shouldBe expected
+    }
+
+    "not warn about a setting written with the value it forces" in {
+      val settings =
+        "compat213 = true\nbraces.if = force-braces\nbraces.package = keep\nbody.semicolon-statements = keep"
+
+      val expected = Validated.valid(List.empty[String])
+
+      val actual = warnings(settings)
+
+      actual shouldBe expected
+    }
+
+    "not warn when it is false" in {
+      val settings = "braces.if = force-indent\nbody.semicolon-statements = always-break"
+      val expected = Validated.valid(List.empty[String])
+      val actual = warnings(settings)
+
+      actual shouldBe expected
+    }
+
+    "warn about a setting of a path override that it forces, set in the override or above it" in {
+      val settings =
+        """path-overrides {
+          |  "cross/**" { compat213 = true, braces.while = keep }
+          |}
+          |""".stripMargin
+
+      val inherited =
+        """compat213 = true
+          |path-overrides {
+          |  "legacy/**" { braces.match = force-indent }
+          |}
+          |""".stripMargin
+
+      val expected =
+        (
+          Validated.valid(
+            List(
+              "path-overrides.\"cross/**\".braces.while = keep (line 2) is ignored: compat213 forces braces.while = force-braces",
+            ),
+          ),
+          Validated.valid(
+            List(
+              "path-overrides.\"legacy/**\".braces.match = force-indent (line 3) is ignored: compat213 forces braces.match = force-braces",
+            ),
+          ),
+        )
+
+      val actual = (warnings(settings), warnings(inherited))
+
+      actual shouldBe expected
+    }
+
+  }
+
   "the configuration of a path" should {
 
     "be the defaults when no .dixtra.conf is above it" in {
       withTempDir { dir =>
         val source = write(dir.resolve("A.scala"), "object A\n")
-
         val expected = Validated.valid(ConfigCli.default.maxColumn)
-
         val actual = ConfigCli.discover(source).map(_.base.maxColumn)
 
         actual shouldBe expected
