@@ -3,7 +3,7 @@
 When a chain of selections (`a.b(x).c.d`) breaks, one selection per line.
 
 A chain always breaks when it does not fit, or when the author broke it before a dot.
-
+A chain always breaks when it does not fit. It also stays broken where the author broke it before a dot, except wherea `never-break` setting joins it while it fits: by default in the enumerators of a `for` ([`selector-chain.in-for`](#selector-chain-in-for)) and in the arguments of a call ([`selector-chain.in-call`](#selector-chain-in-c all)), and for the  field paths with [`selector-chain.field-paths = n ever-break`](#selector-chain-field-paths).
 A broken chain has its receiver on the first line and each selection below it, one level in.
 
 Which setting decides whether a chain that fits breaks depends on where the chain is, the first row that matches:

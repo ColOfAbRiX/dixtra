@@ -22,7 +22,7 @@ The lookup stops at the first configuration found: a `.dixtra.conf` in a subdire
 
 ## Replacing or overriding the configuration
 
-A file given with `--config-path` replaces the lookup: no `.dixtra.conf` is read at all, and the file applies to every file formatted. The sbt plugin has the same option, as `dixtraConfig`.
+A file given with `--config-path` replaces the lookup: no `.dixtra.conf` is read at all, and the file applies to every file formatted. The sbt plugin has the same option, as `dixtraConfig`, but no equivalent of `--config-override`.
 
 Settings given with `--config-override` apply over the configuration of each file, the `.dixtra.conf` found for it: a setting of the override beats the same setting of the `.dixtra.conf`, its `path-overrides` included. The two options cannot be given together.
 
@@ -33,21 +33,22 @@ dixtra format --config-override "max-column = 80, braces.style = allman" src
 
 ## The top-level settings
 
+| Setting           | Default | What it does                                                                                                                                                                                                                         |
 | Setting          | Default | What it does                                                                                                                                                                                                           |
-| ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config-version` | `1.0.0` | The version of the schema of the configuration. A configuration without it is read as the current version; one written for a later version, or for another major version, is rejected instead of being half understood |
+| `config-version` | `1.0.0` | The version of the schema of the configuration. See [configuration version](#configuration-version)                                                                                                                    |
 | `max-column`     | `120`   | The longest a line can be. A construct whose one-line form does not fit within this width breaks                                                                                                                       |
 | `compat213`      | `false` | Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3                                                                                              |
 
 ### Configuration version
 
-Dixtra follows [Semantic versioning](https://semver.org/) where given a version number `MAJOR.MINOR.PATCH` the:
+`config-version` is the version of the schema of the configuration, the settings and the values they take, not the version of Dixtra. It is a [semantic version](https://semver.org/), `MAJOR.MINOR.PATCH`, and Dixtra reads a configuration according to how its version compares with the version of the schema that Dixtra reads:
 
-* `MAJOR` version indicates incompatible API changes
-* `MINOR` version indicates new functionalities in a backward compatible manner
-* `PATCH` version indicates backward compatible bug fixes
+- **No version.** A configuration without `config-version` is read as the current version.
+- **Another major version.** The configuration is rejected, instead of being half understood.
+- **A newer minor version.** The configuration is read, with a warning to update Dixtra to read its newest settings.
+- **A newer patch version, or an older minor or patch version.** The configuration is read silently.
 
-A configuration written for a another minor or path version of the same major version is guaranteed to be backward compatible.
+A version that is not of the form `MAJOR.MINOR.PATCH` is rejected.
 
 ### Column width
 
@@ -101,19 +102,19 @@ The settings are split into one page per group. Each page lists the settings, th
 
 ```confs
 path-overrides {
-  "src/main/scala/legacy/**" { trailing-commas = never }
+  "src/main/scala/legacy/**" { definition-site.trailing-commas = never, call-site.trailing-commas = never }
   "build.sbt" { housekeeping.enforce-eof = false }
 }
 ```
 
 - **Globs** are relative to the directory of the configuration file that declares them, or to the working directory for `--config-override`. A file outside that directory never matches. A glob holding a `.` must be quoted, or HOCON reads the `.` as a section separator.
-- **Settings.** A section can set any setting or alias but `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
-- **Precedence.** A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside `path-overrides`, directly or through an alias.
-- **Conflicts.** Two matching globs that give a setting different values fail that file only, with the error `<setting> is set to different values by path-overrides."<glob>" and path-overrides."<glob>"`. An invalid value in an override fails the whole configuration.
+- **Settings.** A section can set any setting but `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
+- **Precedence.** A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside `path-overrides`.
+- **Conflicts.** When two matching globs give a setting different values, the most specific glob wins: the one with more literal path segments, those without `*` or `?` (`src/test/**` has two, `**/test/**` one); on a tie, the one written later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole configuration.
 
 The details of the globs are in [path overrides](reference/path-overrides.md).
 
-# Ignoring the formatting
+## Ignoring the formatting
 
 The code between a `dixtra: off` comment and a `dixtra: on` comment stays exactly as written:
 

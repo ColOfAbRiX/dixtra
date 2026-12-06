@@ -41,22 +41,29 @@ Requirements:
 
 ## The VS Code extension
 
-`sbt dixtraVsCode/vscodePackage` builds the extension of `dixtra-vscode/` (see
-[The VS Code extension](vscode.md) for what it does).
+The extension of `dixtra-vscode/` (see [The VS Code extension](vscode.md) for what it does) is published as one
+`.vsix` per platform, each bundling only the executable of its platform:
 
-Requirements:
+| Task                                  | Package                                                                |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `sbt dixtraVsCode/vscodePackageLinux` | `dixtra-vscode-linux-x64-<version>.vsix`                               |
+| `sbt dixtraVsCode/vscodePackageWin`   | `dixtra-vscode-win32-x64-<version>.vsix`                               |
+| `sbt dixtraVsCode/vscodePackageMac`   | `dixtra-vscode-darwin-arm64-<version>.vsix`                            |
+| `sbt dixtraVsCode/vscodePackage`      | `dixtra-vscode-<version>.vsix`, bundling every executable in `dist/`   |
 
-- `GRAALVM_HOME` pointing to a GraalVM installation (GraalVM Community 25 or later);
-- on Windows, the Visual Studio C++ build tools (the "Desktop development with C++" workload). If `native-image`
-  doesn't find them, start sbt from an "x64 Native Tools Command Prompt", or after running `vcvars64.bat`.
+A package takes the executable of its platform from `dist/<platform>/`. When it is missing, the task first builds the
+native image of the machine it runs on, with the requirements of [the command line tool](#the-command-line-tool): a
+machine packages its own platform, and the others only when their executables are put in `dist/` first. The release
+workflow builds each executable on its own platform, then packages the three `.vsix` files.
 
-Everything it produces lands in `dist/`:
+Everything lands in `dist/`:
 
 ```text
 dist/
-├── dixtra-vscode-<version>.vsix   the extension, installable with code --install-extension
-├── win32-x64/dixtra.exe            the executable bundled with the extension
-└── linux-x64/dixtra                built, but not bundled for now
+├── dixtra-vscode-<platform>-<version>.vsix   the extension of one platform
+├── linux-x64/dixtra                           the executables bundled with the extensions
+├── win32-x64/dixtra.exe
+└── darwin-arm64/dixtra
 ```
 
-Install it with `code --install-extension dist/dixtra-vscode-<version>.vsix` or through the UI interface.
+Install it with `code --install-extension dist/dixtra-vscode-<platform>-<version>.vsix` or through the UI.

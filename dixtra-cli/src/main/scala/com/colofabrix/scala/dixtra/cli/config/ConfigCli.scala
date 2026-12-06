@@ -19,7 +19,8 @@ import scala.annotation.tailrec
  * applied over either.
  *
  * A configuration states the version of its schema in `config-version`, a semantic version (`1.0.0`). One without it is
- * read as the current version; one with another major version, or written for a later version, is rejected.
+ * read as the current version. One with another major version is rejected, one with a newer minor version is read with
+ * a warning to update dixtra, and one with a newer patch version is read silently.
  */
 object ConfigCli {
 

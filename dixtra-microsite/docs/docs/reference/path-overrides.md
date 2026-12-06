@@ -3,7 +3,7 @@
 
 Other settings for some of the files. The default is `path-overrides {}`: no file gets other settings.
 
-Each key is a glob, as those of [`paths`](paths.md), relative to the directory of the configuration file that declares it, or to the working directory for `--config-override`. Its section sets any setting or alias, except `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
+Each key is a glob, as those of [`paths`](paths.md), relative to the directory of the configuration file that declares it, or to the working directory for `--config-override`. Its section sets any setting, except `paths`, `config-version` and `path-overrides`: those are ignored with a warning, as unknown settings are.
 
 ```conf
 path-overrides {
@@ -22,8 +22,8 @@ path-overrides {
 ## The rules
 
 - **Globs** are relative to the directory of the configuration file that declares them. A file outside that directory never matches. A glob holding a `.` must be quoted, or HOCON reads the `.` as a section separator.
-- **Precedence.** A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside `path-overrides`, directly or through an alias.
-- **Conflicts.** Two matching globs that give a setting different values fail that file only, with the error `<setting> is set to different values by path-overrides."<glob>" and path-overrides."<glob>"`. An invalid value in an override fails the whole configuration.
+- **Precedence.** A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside `path-overrides`.
+- **Conflicts.** When two matching globs give a setting different values, the most specific glob wins: the one with more literal path segments, those without `*` or `?` (`src/test/**` has two, `**/test/**` one); on a tie, the one written later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole configuration.
 
 ## An example
 

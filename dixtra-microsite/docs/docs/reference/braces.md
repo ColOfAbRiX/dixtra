@@ -2943,7 +2943,7 @@ def stepTwo(): Unit =
 
 **Default:** `force-indent`.
 
-The braces around a body that is a single expression, after the `=` of a definition or the `=>` of a lambda or of a case. A body of several statements follows the setting of its construct above: `braces.<construct> = force-braces` puts a body over several lines in braces (a body on one line never gets them), `force-indent` removes them, `keep` leaves them as written. The constructs are `case-body`, `def`, `given-alias`, `lambda-body`, `lazy-val`, `val` and `var`.
+The braces around a body that is a single expression, after the `=` of a definition or the `=>` of a lambda or of a case. These settings apply only to such a body: a body of several statements follows `braces.<construct>` above. `braces.single-expr.<construct> = force-braces` puts a body over several lines in braces (a body on one line never gets them), `force-indent` removes them, `keep` leaves them as written; `force-end` is rejected. The constructs are `case-body`, `def`, `given-alias`, `lambda-body`, `lazy-val`, `val` and `var`.
 
 ## `braces.single-expr.case-body`
 
