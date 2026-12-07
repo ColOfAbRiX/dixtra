@@ -164,7 +164,7 @@
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>sbt publishLocal                    </span><span class="comment"># publish the three artifacts to the local Ivy repository
 </span><span>sbt test                            </span><span class="comment"># the tests of the formatter and the command line
 </span><span>sbt sbtDixtra/scripted              </span><span class="comment"># the tests of the plugin
-</span><span>sbt </span><span class="string-literal">&quot;run --check dixtra-core/src&quot;</span><span>   </span><span class="comment"># the command line from the build</span></code></pre>
+</span><span>sbt </span><span class="string-literal">&quot;run check dixtra-core/src&quot;</span><span>     </span><span class="comment"># the command line from the build</span></code></pre>
         
         <h2 id="the-sbt-plugin" class="section"><a class="anchor-link left" href="#the-sbt-plugin"><i class="icofont-laika link">&#xef71;</i></a>The sbt plugin</h2>
         <p>To build and deploy the sbt plugin locally, run:</p>
@@ -182,20 +182,45 @@
         </ul>
         
         <h2 id="the-vs-code-extension" class="section"><a class="anchor-link left" href="#the-vs-code-extension"><i class="icofont-laika link">&#xef71;</i></a>The VS Code extension</h2>
-        <p><code>sbt dixtraVsCode/vscodePackage</code> builds the extension of <code>dixtra-vscode/</code> (see
-        <a href="vscode.html">The VS Code extension</a> for what it does).</p>
-        <p>Requirements:</p>
-        <ul>
-          <li><code>GRAALVM_HOME</code> pointing to a GraalVM installation (GraalVM Community 25 or later);</li>
-          <li>on Windows, the Visual Studio C++ build tools (the &quot;Desktop development with C++&quot; workload). If <code>native-image</code>
-          doesn&#39;t find them, start sbt from an &quot;x64 Native Tools Command Prompt&quot;, or after running <code>vcvars64.bat</code>.</li>
-        </ul>
-        <p>Everything it produces lands in <code>dist/</code>:</p>
+        <p>The extension of <code>dixtra-vscode/</code> (see <a href="vscode.html">The VS Code extension</a> for what it does) is published as one
+        <code>.vsix</code> per platform, each bundling only the executable of its platform:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Package</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sbt dixtraVsCode/vscodePackageLinux</code></td>
+              <td><code>dixtra-vscode-linux-x64-&lt;version&gt;.vsix</code></td>
+            </tr>
+            <tr>
+              <td><code>sbt dixtraVsCode/vscodePackageWin</code></td>
+              <td><code>dixtra-vscode-win32-x64-&lt;version&gt;.vsix</code></td>
+            </tr>
+            <tr>
+              <td><code>sbt dixtraVsCode/vscodePackageMac</code></td>
+              <td><code>dixtra-vscode-darwin-arm64-&lt;version&gt;.vsix</code></td>
+            </tr>
+            <tr>
+              <td><code>sbt dixtraVsCode/vscodePackage</code></td>
+              <td><code>dixtra-vscode-&lt;version&gt;.vsix</code>, bundling every executable in <code>dist/</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>A package takes the executable of its platform from <code>dist/&lt;platform&gt;/</code>. When it is missing, the task first builds the
+        native image of the machine it runs on, with the requirements of <a href="#the-command-line-tool">the command line tool</a>: a
+        machine packages its own platform, and the others only when their executables are put in <code>dist/</code> first. The release
+        workflow builds each executable on its own platform, then packages the three <code>.vsix</code> files.</p>
+        <p>Everything lands in <code>dist/</code>:</p>
         <pre class="keep-together pdf epub"><code class="text">dist/
-├── dixtra-vscode-&lt;version&gt;.vsix   the extension, installable with code --install-extension
-├── win32-x64/dixtra.exe            the executable bundled with the extension
-└── linux-x64/dixtra                built, but not bundled for now</code></pre>
-        <p>Install it with <code>code --install-extension dist/dixtra-vscode-&lt;version&gt;.vsix</code> or through the UI interface.</p>
+├── dixtra-vscode-&lt;platform&gt;-&lt;version&gt;.vsix   the extension of one platform
+├── linux-x64/dixtra                           the executables bundled with the extensions
+├── win32-x64/dixtra.exe
+└── darwin-arm64/dixtra</code></pre>
+        <p>Install it with <code>code --install-extension dist/dixtra-vscode-&lt;platform&gt;-&lt;version&gt;.vsix</code> or through the UI.</p>
 
         
 <hr class="footer-rule"/>

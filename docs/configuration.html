@@ -113,11 +113,12 @@
 
   <ul class="nav-list">
     <li class="level1 nav-leaf"><a href="#which-file-applies">Which file applies</a></li>
-    <li class="level1 nav-leaf"><a href="#replacing-the-configuration">Replacing the configuration</a></li>
+    <li class="level1 nav-leaf"><a href="#replacing-or-overriding-the-configuration">Replacing or overriding the configuration</a></li>
     <li class="level1 nav-leaf"><a href="#the-top-level-settings">The top-level settings</a></li>
     <li class="level1 nav-leaf"><a href="#the-settings-reference">The settings reference</a></li>
     <li class="level1 nav-leaf"><a href="#settings-for-some-files">Settings for some files</a></li>
     <li class="level1 nav-leaf"><a href="#ignoring-the-formatting">Ignoring the formatting</a></li>
+    <li class="level1 nav-leaf"><a href="#disabling-dixtra-for-a-subproject">Disabling Dixtra for a subproject</a></li>
   </ul>
 
   <p class="footer"></p>
@@ -140,48 +141,28 @@ paths.excluded = [&quot;**/generated/**&quot;]</code></pre>
         <p>For each file it formats, Dixtra uses the nearest <code>.dixtra.conf</code> in the directory of the file, or in a directory above it. Without one, it uses the defaults.</p>
         <p>The lookup stops at the first configuration found: a <code>.dixtra.conf</code> in a subdirectory does not inherit the one of the directory above it. Put the settings that apply to a whole project in the configuration of its root, and the ones that apply to a subtree in the configuration of that subtree.</p>
         
-        <h2 id="replacing-the-configuration" class="section"><a class="anchor-link left" href="#replacing-the-configuration"><i class="icofont-laika link">&#xef71;</i></a>Replacing the configuration</h2>
-        <p>A file given with <code>--config-path</code>, or text given with <code>--config-string</code>, replaces the lookup: no <code>.dixtra.conf</code> is read at all.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --config-string </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src
-dixtra --config-path build/.dixtra.conf src</span></code></pre>
-        <p>The same options exist in the sbt plugin, as <code>dixtraConfig</code>.</p>
+        <h2 id="replacing-or-overriding-the-configuration" class="section"><a class="anchor-link left" href="#replacing-or-overriding-the-configuration"><i class="icofont-laika link">&#xef71;</i></a>Replacing or overriding the configuration</h2>
+        <p>A file given with <code>--config-path</code> replaces the lookup: no <code>.dixtra.conf</code> is read at all, and the file applies to every file formatted. The sbt plugin has the same option, as <code>dixtraConfig</code>, but no equivalent of <code>--config-override</code>.</p>
+        <p>Settings given with <code>--config-override</code> apply over the configuration of each file, the <code>.dixtra.conf</code> found for it: a setting of the override beats the same setting of the <code>.dixtra.conf</code>, its <code>path-overrides</code> included. The two options cannot be given together.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format --config-path build/.dixtra.conf src
+dixtra format --config-override </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src</span></code></pre>
         
         <h2 id="the-top-level-settings" class="section"><a class="anchor-link left" href="#the-top-level-settings"><i class="icofont-laika link">&#xef71;</i></a>The top-level settings</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Setting</th>
-              <th>Default</th>
-              <th>What it does</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>config-version</code></td>
-              <td><code>1.0.0</code></td>
-              <td>The version of the schema of the configuration. A configuration without it is read as the current version; one written for a later version, or for another major version, is rejected instead of being half understood</td>
-            </tr>
-            <tr>
-              <td><code>max-column</code></td>
-              <td><code>120</code></td>
-              <td>The longest a line can be. A construct whose one-line form does not fit within this width breaks</td>
-            </tr>
-            <tr>
-              <td><code>compat213</code></td>
-              <td><code>false</code></td>
-              <td>Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3</td>
-            </tr>
-          </tbody>
-        </table>
+        <p>| Setting           | Default | What it does                                                                                                                                                                                                                         |
+        | Setting          | Default | What it does                                                                                                                                                                                                           |
+        | <code>config-version</code> | <code>1.0.0</code> | The version of the schema of the configuration. See <a href="#configuration-version">configuration version</a>                                                                                                                    |
+        | <code>max-column</code>     | <code>120</code>   | The longest a line can be. A construct whose one-line form does not fit within this width breaks                                                                                                                       |
+        | <code>compat213</code>      | <code>false</code> | Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3                                                                                              |</p>
         
         <h3 id="configuration-version" class="section"><a class="anchor-link left" href="#configuration-version"><i class="icofont-laika link">&#xef71;</i></a>Configuration version</h3>
-        <p>Dixtra follows <a href="https://semver.org/">Semantic versioning</a> where given a version number <code>MAJOR.MINOR.PATCH</code> the:</p>
+        <p><code>config-version</code> is the version of the schema of the configuration, the settings and the values they take, not the version of Dixtra. It is a <a href="https://semver.org/">semantic version</a>, <code>MAJOR.MINOR.PATCH</code>, and Dixtra reads a configuration according to how its version compares with the version of the schema that Dixtra reads:</p>
         <ul>
-          <li><code>MAJOR</code> version indicates incompatible API changes</li>
-          <li><code>MINOR</code> version indicates new functionalities in a backward compatible manner</li>
-          <li><code>PATCH</code> version indicates backward compatible bug fixes</li>
+          <li><strong>No version.</strong> A configuration without <code>config-version</code> is read as the current version.</li>
+          <li><strong>Another major version.</strong> The configuration is rejected, instead of being half understood.</li>
+          <li><strong>A newer minor version.</strong> The configuration is read, with a warning to update Dixtra to read its newest settings.</li>
+          <li><strong>A newer patch version, or an older minor or patch version.</strong> The configuration is read silently.</li>
         </ul>
-        <p>A configuration written for a another minor or path version of the same major version is guaranteed to be backward compatible.</p>
+        <p>A version that is not of the form <code>MAJOR.MINOR.PATCH</code> is rejected.</p>
         
         <h3 id="column-width" class="section"><a class="anchor-link left" href="#column-width"><i class="icofont-laika link">&#xef71;</i></a>Column width</h3>
         <p>This settings ensure that no line will exceed this width.</p>
@@ -192,7 +173,35 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
   </span><span class="identifier">a</span><span>()
   </span><span class="identifier">b</span><span>()
 }</span></code></pre>
-        <p>A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source that is Scala 2 is still rejected. The setting can be set in a <a href="reference/path-overrides.html"><code>path-overrides</code></a> entry, so only some files are formatted in compatibility mode.</p>
+        <p>The settings it forces are:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Forced value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>braces.package</code>, <code>braces.case-body</code></td>
+              <td><code>keep</code></td>
+            </tr>
+            <tr>
+              <td>Every other construct of <code>braces</code>: <code>braces.class</code>, <code>braces.def</code>, <code>braces.if</code>, ...</td>
+              <td><code>force-braces</code></td>
+            </tr>
+            <tr>
+              <td><code>braces.single-expr.*</code>: <code>def</code>, <code>val</code>, <code>lazy-val</code>, <code>var</code>, <code>given-alias</code>, <code>lambda-body</code>, <code>case-body</code></td>
+              <td><code>keep</code></td>
+            </tr>
+            <tr>
+              <td><code>body.semicolon-statements</code></td>
+              <td><code>keep</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>A configuration that sets one of them to another value gets a warning naming the setting, its value and the forced value, for example <code>braces.if = force-indent (line 2) is ignored: compat213 forces braces.if = force-braces</code>. A setting left to its default never warns.</p>
+        <p>A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source that is Scala 2 is still rejected. The setting can be set in a <a href="reference/path-overrides.html"><code>path-overrides</code></a> entry, so only some files are formatted in compatibility mode; the settings of an entry with <code>compat213</code> are checked in the same way.</p>
         
         <h2 id="the-settings-reference" class="section"><a class="anchor-link left" href="#the-settings-reference"><i class="icofont-laika link">&#xef71;</i></a>The settings reference</h2>
         <p>The settings are split into one page per group. Each page lists the settings, their defaults and an example for every value they take.</p>
@@ -253,19 +262,19 @@ dixtra --config-path build/.dixtra.conf src</span></code></pre>
         
         <h2 id="settings-for-some-files" class="section"><a class="anchor-link left" href="#settings-for-some-files"><i class="icofont-laika link">&#xef71;</i></a>Settings for some files</h2>
         <p><code>path-overrides</code> gives some files other settings. Each key is a glob, with the syntax of <code>paths</code> (<code>*</code>, <code>**</code>, <code>?</code>), and its section holds the settings of the files it matches:</p>
-        <pre class="keep-together pdf epub"><code class="conf">path-overrides {
-  &quot;src/main/scala/legacy/**&quot; { trailing-commas = never }
+        <pre class="keep-together pdf epub"><code class="confs">path-overrides {
+  &quot;src/main/scala/legacy/**&quot; { definition-site.trailing-commas = never, call-site.trailing-commas = never }
   &quot;build.sbt&quot; { housekeeping.enforce-eof = false }
 }</code></pre>
         <ul>
-          <li><strong>Globs</strong> are relative to the directory of the configuration file that declares them, or to the working directory for <code>--config-string</code>. A file outside that directory never matches. A glob holding a <code>.</code> must be quoted, or HOCON reads the <code>.</code> as a section separator.</li>
-          <li><strong>Settings.</strong> A section can set any setting or alias but <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with a warning, as unknown settings are.</li>
-          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside <code>path-overrides</code>, directly or through an alias.</li>
-          <li><strong>Conflicts.</strong> Two matching globs that give a setting different values fail that file only, with the error <code>&lt;setting&gt; is set to different values by path-overrides.&quot;&lt;glob&gt;&quot; and path-overrides.&quot;&lt;glob&gt;&quot;</code>. An invalid value in an override fails the whole configuration.</li>
+          <li><strong>Globs</strong> are relative to the directory of the configuration file that declares them, or to the working directory for <code>--config-override</code>. A file outside that directory never matches. A glob holding a <code>.</code> must be quoted, or HOCON reads the <code>.</code> as a section separator.</li>
+          <li><strong>Settings.</strong> A section can set any setting but <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with a warning, as unknown settings are.</li>
+          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside <code>path-overrides</code>.</li>
+          <li><strong>Conflicts.</strong> When two matching globs give a setting different values, the most specific glob wins: the one with more literal path segments, those without <code>*</code> or <code>?</code> (<code>src/test/**</code> has two, <code>**/test/**</code> one); on a tie, the one written later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole configuration.</li>
         </ul>
         <p>The details of the globs are in <a href="reference/path-overrides.html">path overrides</a>.</p>
         
-        <h1 id="ignoring-the-formatting" class="section"><a class="anchor-link left" href="#ignoring-the-formatting"><i class="icofont-laika link">&#xef71;</i></a>Ignoring the formatting</h1>
+        <h2 id="ignoring-the-formatting" class="section"><a class="anchor-link left" href="#ignoring-the-formatting"><i class="icofont-laika link">&#xef71;</i></a>Ignoring the formatting</h2>
         <p>The code between a <code>dixtra: off</code> comment and a <code>dixtra: on</code> comment stays exactly as written:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">Matrices</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>

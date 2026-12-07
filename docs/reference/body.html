@@ -130,6 +130,7 @@
     <li class="level1 nav-leaf"><a href="#body-try"><code>body.try</code></a></li>
     <li class="level1 nav-leaf"><a href="#body-for"><code>body.for</code></a></li>
     <li class="level1 nav-leaf"><a href="#body-for-yield"><code>body.for-yield</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-for-guards"><code>body.for-guards</code></a></li>
     <li class="level1 nav-leaf"><a href="#body-while"><code>body.while</code></a></li>
     <li class="level1 nav-leaf"><a href="#body-semicolon-statements"><code>body.semicolon-statements</code></a></li>
   </ul>
@@ -1148,6 +1149,73 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   body.for-yield = break-complex</span></code></pre>
+        
+        <h2 id="body-for-guards" class="section"><a class="anchor-link left" href="#body-for-guards"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards</code></h2>
+        <p><strong>Default:</strong> <code>always-join</code>.</p>
+        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. </p>
+        <p>A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span></code></pre>
+        
+        <h3 id="body-for-guards-always-join" class="section"><a class="anchor-link left" href="#body-for-guards-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-join</code></h3>
+        <p>The guard goes after the enumerator before it when the line still fits:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = always-join</span></code></pre>
+        
+        <h3 id="body-for-guards-keep" class="section"><a class="anchor-link left" href="#body-for-guards-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = keep</code></h3>
+        <p>The guard stays where the author wrote it:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = keep</span></code></pre>
+        
+        <h3 id="body-for-guards-always-break" class="section"><a class="anchor-link left" href="#body-for-guards-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-break</code></h3>
+        <p>The guard goes on a line of its own, even when it fits after its enumerator:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = always-break</span></code></pre>
         
         <h2 id="body-while" class="section"><a class="anchor-link left" href="#body-while"><i class="icofont-laika link">&#xef71;</i></a><code>body.while</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>

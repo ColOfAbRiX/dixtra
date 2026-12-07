@@ -124,7 +124,7 @@
 
         <h1 id="the-vs-code-extension" class="title">The VS Code extension</h1>
         <p>The extension formats the document of the editor with Dixtra when you run <strong>Format Document</strong> (<code>Shift+Alt+F</code>).</p>
-        <p>A document with unsaved changes is saved first, and Dixtra runs on the file on disk, so the nearest <code>.dixtra.conf</code> and its <code>path-overrides</code> apply as in the command line.</p>
+        <p>A document with unsaved changes is saved first, and Dixtra runs <code>dixtra format</code> on the file on disk, so the nearest <code>.dixtra.conf</code> and its <code>path-overrides</code> apply as in the command line. A file that the <code>paths</code> of its configuration exclude is left as it is.</p>
         
         <h2 id="install" class="section"><a class="anchor-link left" href="#install"><i class="icofont-laika link">&#xef71;</i></a>Install</h2>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>code --install-extension dixtra-vscode-&lt;platform&gt;-&lt;version&gt;.vsix</span></code></pre>
@@ -149,7 +149,7 @@
             <tr>
               <td><code>dixtra.arguments</code></td>
               <td><code>[]</code></td>
-              <td>Extra arguments, e.g. <code>[&quot;--max-column&quot;, &quot;100&quot;]</code></td>
+              <td>Extra arguments of <code>dixtra format</code>, e.g. <code>[&quot;--max-column&quot;, &quot;100&quot;]</code></td>
             </tr>
           </tbody>
         </table>

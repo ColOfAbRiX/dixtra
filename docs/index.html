@@ -113,7 +113,7 @@
 
   <ul class="nav-list">
     <li class="level1 nav-leaf"><a href="#design-principles">Design Principles</a></li>
-    <li class="level1 nav-leaf"><a href="#three-ways-to-use-it">Three ways to use it</a></li>
+    <li class="level1 nav-leaf"><a href="#ways-to-use-it">Ways to use it</a></li>
     <li class="level1 nav-leaf"><a href="#where-to-go-next">Where to go next</a></li>
   </ul>
 
@@ -132,7 +132,7 @@
         <p>These are the principles used to develop and design Dixtra:</p>
         
         <h3 id="format-visual-features" class="section"><a class="anchor-link left" href="#format-visual-features"><i class="icofont-laika link">&#xef71;</i></a>Format visual features</h3>
-        <p>Dixtra targers visual features for formattings:</p>
+        <p>Dixtra formats visual features:</p>
         <ul>
           <li>alignment blocks</li>
           <li>blank lines</li>
@@ -145,31 +145,34 @@
         <p>and as such they are formatted as a unit. For example, a definition site with multiple parameter groups
         will uniformly format the parameters.</p>
         
-        <h3 id="consistency-across-formattings" class="section"><a class="anchor-link left" href="#consistency-across-formattings"><i class="icofont-laika link">&#xef71;</i></a>Consistency across formattings</h3>
-        <p>The same visual feature must format the same, everywhere in the code. For example, if a selector chain
-        breaks after 3 selectors, it always does so.</p>
+        <h3 id="consistency-across-the-code" class="section"><a class="anchor-link left" href="#consistency-across-the-code"><i class="icofont-laika link">&#xef71;</i></a>Consistency across the code</h3>
+        <p>The same visual feature must format the same, everywhere in the code. For example, a selector chain that is a
+        whole body breaks at 3 selections wherever it is. The settings can make exceptions on purpose: by default a chain in
+        the enumerators of a <code>for</code> or in the arguments of a call breaks only when it does not fit, and so does a path of field
+        selections like <code>config.server.port</code>.</p>
         
         <h3 id="one-concept-per-line" class="section"><a class="anchor-link left" href="#one-concept-per-line"><i class="icofont-laika link">&#xef71;</i></a>One concept per line</h3>
         <p>Strongly favour having one &quot;concept&quot; per line. This can be a selector chain, the name of a function, a
         member, a parameter and more. Scala allows so much flexibility that the code can become easily unreadable.</p>
         
-        <h3 id="optinionated" class="section"><a class="anchor-link left" href="#optinionated"><i class="icofont-laika link">&#xef71;</i></a>Optinionated</h3>
+        <h3 id="opinionated" class="section"><a class="anchor-link left" href="#opinionated"><i class="icofont-laika link">&#xef71;</i></a>Opinionated</h3>
         <p>Ultimately, this is a personal project aimed at solving long standing frustrations with the existing formatters
-        and, as such, it strongly favours my views on stlyling.</p>
+        and, as such, it strongly favours my views on styling.</p>
         
-        <h2 id="three-ways-to-use-it" class="section"><a class="anchor-link left" href="#three-ways-to-use-it"><i class="icofont-laika link">&#xef71;</i></a>Three ways to use it</h2>
+        <h2 id="ways-to-use-it" class="section"><a class="anchor-link left" href="#ways-to-use-it"><i class="icofont-laika link">&#xef71;</i></a>Ways to use it</h2>
         <ul>
-          <li>The sbt plugin, for a project that builds with sbt 2.</li>
-          <li>The command line, <code>dixtra</code>, for any project, and for the files that are not part of a build.</li>
-          <li>The VS Code extension, to format the file that is open in the editor.</li>
+          <li><a href="sbt-plugin.html">The sbt plugin</a>, for a project that builds with sbt 2.</li>
+          <li><a href="command-line.html">The command line</a>, <code>dixtra</code>, for any project, and for the files that are not part of a build.</li>
+          <li><a href="vscode.html">The VS Code extension</a>, to format the file that is open in the editor.</li>
+          <li><a href="library.html">The library</a>, <code>dixtra-core</code>, to format code from a program.</li>
         </ul>
-        <p>All three run the same formatter, with the same configuration.</p>
+        <p>All of them run the same formatter. The sbt plugin, the command line and the VS Code extension read the same
+        configuration files.</p>
         
         <h2 id="where-to-go-next" class="section"><a class="anchor-link left" href="#where-to-go-next"><i class="icofont-laika link">&#xef71;</i></a>Where to go next</h2>
         <ul>
-          <li><a href="usage.html">Setup</a>: install Dixtra and format something.</li>
-          <li><a href="usage.html">Using Dixtra</a>: format, check, and format only what changed.</li>
-          <li><a href="configuration.html">Configuration</a>: the <code>.dixtra.conf</code> file, and the <a href="configuration.html">settings reference</a> with an example for every value.</li>
+          <li><a href="usage.html">Setup</a>: install Dixtra, then format and check a project.</li>
+          <li><a href="configuration.html">Configuration</a>: the <code>.dixtra.conf</code> file, and the <a href="configuration.html#the-settings-reference">settings reference</a> with an example for every value.</li>
           <li><a href="rules.html">Rules and limitations</a>: the rules that have no setting, and what Dixtra cannot parse yet.</li>
           <li><a href="building.html">Building from source</a>: build the formatter, the command line, the sbt plugin and the VS Code extension.</li>
         </ul>

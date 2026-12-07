@@ -112,7 +112,7 @@
   <p class="header"><a href="#">Alignment</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#alignment-assignment-groups-1"><code>alignment.assignment-groups</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-definition-groups-1"><code>alignment.definition-groups</code></a></li>
     <li class="level1 nav-leaf"><a href="#alignment-operators-1"><code>alignment.operators</code></a></li>
     <li class="level1 nav-leaf"><a href="#alignment-arrows-cases"><code>alignment.arrows.cases</code></a></li>
     <li class="level1 nav-leaf"><a href="#alignment-arrows-pairs"><code>alignment.arrows.pairs</code></a></li>
@@ -135,16 +135,18 @@
         <p>Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of aligned items.</p>
         <p>An item that would not fit once aligned breaks instead, and the items before and after it align separately.</p>
         
-        <h2 id="alignment-assignment-groups-1" class="section"><a class="anchor-link left" href="#alignment-assignment-groups-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.assignment-groups</code></h2>
+        <h2 id="alignment-definition-groups-1" class="section"><a class="anchor-link left" href="#alignment-definition-groups-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups</code></h2>
         <p><strong>Default:</strong> <code>[[val, lazy-val, var, def]]</code>.</p>
-        <p>The groups of keywords whose adjacent one-line definitions align their <code>=</code>. The keywords are <code>val</code>, <code>lazy-val</code>, <code>var</code>, <code>def</code>, <code>given-alias</code> and <code>type-def</code>. A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.</p>
+        <p>The groups of definition keywords whose adjacent one-line definitions align their <code>=</code>. </p>
+        <p>The keywords are <code>val</code>, <code>lazy-val</code>, <code>var</code>, <code>def</code>, <code>given-alias</code> and <code>type-def</code>. </p>
+        <p>A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span> = </span><span class="number-literal">2</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> = </span><span class="number-literal">3</span><span>
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">dddd</span><span> = </span><span class="number-literal">4</span></code></pre>
         
-        <h3 id="alignment-assignment-groups-val-lazy-val-var-def" class="section"><a class="anchor-link left" href="#alignment-assignment-groups-val-lazy-val-var-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.assignment-groups = [[val, lazy-val, var, def]]</code></h3>
+        <h3 id="alignment-definition-groups-val-lazy-val-var-def" class="section"><a class="anchor-link left" href="#alignment-definition-groups-val-lazy-val-var-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups = [[val, lazy-val, var, def]]</code></h3>
         <p>All four keywords are in one group, so the three definitions align their <code>=</code>:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span>    = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span>   = </span><span class="number-literal">2</span><span>
@@ -153,9 +155,9 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, lazy-val, var, def]]</span></code></pre>
+//   alignment.definition-groups = [[val, lazy-val, var, def]]</span></code></pre>
         
-        <h3 id="alignment-assignment-groups-val-var-def" class="section"><a class="anchor-link left" href="#alignment-assignment-groups-val-var-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.assignment-groups = [[val, var], [def]]</code></h3>
+        <h3 id="alignment-definition-groups-val-var-def" class="section"><a class="anchor-link left" href="#alignment-definition-groups-val-var-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups = [[val, var], [def]]</code></h3>
         <p>The <code>def</code> is in a group of its own, so it aligns with neither <code>val</code> nor <code>var</code>:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span>  = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span> = </span><span class="number-literal">2</span><span>
@@ -164,9 +166,9 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, var], [def]]</span></code></pre>
+//   alignment.definition-groups = [[val, var], [def]]</span></code></pre>
         
-        <h3 id="alignment-assignment-groups-val-def" class="section"><a class="anchor-link left" href="#alignment-assignment-groups-val-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.assignment-groups = [[val, def]]</code></h3>
+        <h3 id="alignment-definition-groups-val-def" class="section"><a class="anchor-link left" href="#alignment-definition-groups-val-def"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups = [[val, def]]</code></h3>
         <p>The <code>var</code> is in no group, so it never aligns and ends the groups around it:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span> = </span><span class="number-literal">2</span><span>
@@ -175,9 +177,9 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.assignment-groups = [[val, def]]</span></code></pre>
+//   alignment.definition-groups = [[val, def]]</span></code></pre>
         
-        <h3 id="alignment-assignment-groups-2" class="section"><a class="anchor-link left" href="#alignment-assignment-groups-2"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.assignment-groups = []</code></h3>
+        <h3 id="alignment-definition-groups-2" class="section"><a class="anchor-link left" href="#alignment-definition-groups-2"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups = []</code></h3>
         <p>No keyword is in a group, so no definition aligns:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span> = </span><span class="number-literal">2</span><span>
@@ -187,7 +189,7 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.assignment-groups = []</span></code></pre>
+//   alignment.definition-groups = []</span></code></pre>
         
         <h2 id="alignment-operators-1" class="section"><a class="anchor-link left" href="#alignment-operators-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators</code></h2>
         <p><strong>Default:</strong> <code>[&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code>.</p>

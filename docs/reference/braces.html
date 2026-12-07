@@ -851,9 +851,10 @@
         
         <h2 id="braces-for" class="section"><a class="anchor-link left" href="#braces-for"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a for loop. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a for loop. The first body is written in braces, the second one braceless, and the third loop puts its
+        enumerators in parentheses: they stay there while they fit on one line, unless the style is braceless.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
@@ -862,10 +863,16 @@
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">loopTwo</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
-    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)</span></code></pre>
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">loopThree</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> (</span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>) {
+    </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  }</span></code></pre>
         
         <h3 id="braces-for-force-braces" class="section"><a class="anchor-link left" href="#braces-for-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>In curly braces. Enumerators written in parentheses stay there while they fit on one line.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> {
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -878,6 +885,12 @@
   </span><span class="keyword">for</span><span> {
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
   } {
+    </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  }
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">loopThree</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> (</span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>) {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
   }
@@ -887,18 +900,24 @@
 //   braces.for = force-braces</span></code></pre>
         
         <h3 id="braces-for-force-end" class="section"><a class="anchor-link left" href="#braces-for-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="identifier">end</span><span> </span><span class="keyword">for</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">loopTwo</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="identifier">end</span><span> </span><span class="keyword">for</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">loopThree</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="identifier">end</span><span> </span><span class="keyword">for</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -916,12 +935,18 @@
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
 
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">loopThree</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   braces.for = force-indent</span></code></pre>
         
         <h3 id="braces-for-keep" class="section"><a class="anchor-link left" href="#braces-for-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless, and the third loop keeps its
+        parentheses while its enumerators fit on one line.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -932,6 +957,12 @@
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
     </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">loopThree</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> (</span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>) {
+    </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+    </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)
+  }
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -971,20 +1002,20 @@
 //   braces.for-yield = force-braces</span></code></pre>
         
         <h3 id="braces-for-yield-force-end" class="section"><a class="anchor-link left" href="#braces-for-yield-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span>
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
   </span><span class="keyword">yield</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="identifier">end</span><span> </span><span class="keyword">for</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">fzTwo</span><span> =
   </span><span class="keyword">for</span><span>
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
   </span><span class="keyword">yield</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="identifier">end</span><span> </span><span class="keyword">for</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -1225,26 +1256,27 @@
 //   braces.if = force-braces</span></code></pre>
         
         <h3 id="braces-if-force-end" class="section"><a class="anchor-link left" href="#braces-if-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
     </span><span class="identifier">a</span><span>()
   </span><span class="keyword">else</span><span>
     </span><span class="identifier">b</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">if</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">branchTwo</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
     </span><span class="identifier">a</span><span>()
   </span><span class="keyword">else</span><span>
     </span><span class="identifier">b</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">if</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">branchThree</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
     </span><span class="identifier">a</span><span>()
   </span><span class="keyword">else</span><span>
     </span><span class="identifier">b</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">if</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -1540,18 +1572,18 @@
 //   braces.match = force-braces</span></code></pre>
         
         <h3 id="braces-match-force-end" class="section"><a class="anchor-link left" href="#braces-match-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">2</span><span> =&gt; </span><span class="identifier">b</span><span>
+  </span><span class="identifier">end</span><span> </span><span class="keyword">match</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">nTwo</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">2</span><span> =&gt; </span><span class="identifier">b</span><span>
+  </span><span class="identifier">end</span><span> </span><span class="keyword">match</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -1622,18 +1654,18 @@
 //   braces.new-anonymous = force-braces</span></code></pre>
         
         <h3 id="braces-new-anonymous-force-end" class="section"><a class="anchor-link left" href="#braces-new-anonymous-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span>:
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">stop</span><span>(): </span><span class="type-name">Unit</span><span> = ()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">new</span><span>
 
 </span><span class="keyword">val</span><span> </span><span class="identifier">qTwo</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span>:
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">stop</span><span>(): </span><span class="type-name">Unit</span><span> = ()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">new</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -2136,8 +2168,6 @@
 //   braces.try = force-braces</span></code></pre>
         
         <h3 id="braces-try-force-end" class="section"><a class="anchor-link left" href="#braces-try-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span>
@@ -2145,6 +2175,7 @@
     </span><span class="identifier">b</span><span>()
   </span><span class="keyword">finally</span><span>
     </span><span class="identifier">c</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">try</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">uTwo</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span>
@@ -2152,6 +2183,7 @@
     </span><span class="identifier">b</span><span>()
   </span><span class="keyword">finally</span><span>
     </span><span class="identifier">c</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">try</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -2380,18 +2412,18 @@
 //   braces.while = force-braces</span></code></pre>
         
         <h3 id="braces-while-force-end" class="section"><a class="anchor-link left" href="#braces-while-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while = force-end</code></h3>
-        <p>This construct has no <code>end</code> marker, so <code>force-end</code> is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">step</span><span>()
     </span><span class="identifier">more</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">while</span><span>
 
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">stepTwo</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">step</span><span>()
     </span><span class="identifier">more</span><span>()
+  </span><span class="identifier">end</span><span> </span><span class="keyword">while</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -2432,7 +2464,7 @@
         
         <h2 id="braces-single-expr-construct" class="section"><a class="anchor-link left" href="#braces-single-expr-construct"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.&lt;construct&gt;</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The braces around a body that is a single expression, after the <code>=</code> of a definition or the <code>=&gt;</code> of a lambda or of a case. A body of several statements follows the setting of its construct above: <code>braces.&lt;construct&gt; = force-braces</code> puts a body over several lines in braces (a body on one line never gets them), <code>force-indent</code> removes them, <code>keep</code> leaves them as written. The constructs are <code>case-body</code>, <code>def</code>, <code>given-alias</code>, <code>lambda-body</code>, <code>lazy-val</code>, <code>val</code> and <code>var</code>.</p>
+        <p>The braces around a body that is a single expression, after the <code>=</code> of a definition or the <code>=&gt;</code> of a lambda or of a case. These settings apply only to such a body: a body of several statements follows <code>braces.&lt;construct&gt;</code> above. <code>braces.single-expr.&lt;construct&gt; = force-braces</code> puts a body over several lines in braces (a body on one line never gets them), <code>force-indent</code> removes them, <code>keep</code> leaves them as written; <code>force-end</code> is rejected. The constructs are <code>case-body</code>, <code>def</code>, <code>given-alias</code>, <code>lambda-body</code>, <code>lazy-val</code>, <code>val</code> and <code>var</code>.</p>
         
         <h2 id="braces-single-expr-case-body" class="section"><a class="anchor-link left" href="#braces-single-expr-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.case-body</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>

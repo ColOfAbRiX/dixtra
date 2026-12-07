@@ -124,65 +124,96 @@
       <main class="content">
 
         <h1 id="the-command-line" class="title">The command line</h1>
-        <p>The command line is <code>dixtra</code>. It formats the files and the directories you give it, with the same formatter and the same configuration as the sbt plugin.</p>
-        <pre class="keep-together pdf epub"><code class="text">dixtra [--config-string &lt;hocon&gt; | --config-path &lt;file&gt;] 
-       [--max-column &lt;n&gt;]
-       [--check]
-       [--validate]
-       [--changed-since &lt;ref&gt;]
-       [--quiet] &lt;path&gt;...</code></pre>
+        <p>The command line is <code>dixtra</code>. It formats the files and the directories you give it, with the same formatter and the same configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:</p>
+        <pre class="keep-together pdf epub"><code class="text">dixtra format   [--config-override &lt;hocon&gt; | --config-path &lt;file&gt;]
+                [--max-column &lt;n&gt;] [--changed-since &lt;ref&gt;] [--quiet] &lt;path&gt;...
+dixtra check    [--config-override &lt;hocon&gt; | --config-path &lt;file&gt;]
+                [--max-column &lt;n&gt;] [--changed-since &lt;ref&gt;] [--quiet] &lt;path&gt;...
+dixtra validate [--config-path &lt;file&gt;] &lt;path&gt;...
+dixtra --version
+dixtra --help</code></pre>
+        <table>
+          <thead>
+            <tr>
+              <th>Subcommand</th>
+              <th>What it does</th>
+              <th>sbt tasks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>dixtra format</code></td>
+              <td>Formats the files in place</td>
+              <td><code>dixtraFormat*</code></td>
+            </tr>
+            <tr>
+              <td><code>dixtra check</code></td>
+              <td>Reports the files that are not formatted, without writing them</td>
+              <td><code>dixtraCheck*</code></td>
+            </tr>
+            <tr>
+              <td><code>dixtra validate</code></td>
+              <td>Validates the configurations of the paths, formatting nothing</td>
+              <td><code>dixtraValidate</code></td>
+            </tr>
+          </tbody>
+        </table>
         
         <h2 id="options" class="section"><a class="anchor-link left" href="#options"><i class="icofont-laika link">&#xef71;</i></a>Options</h2>
         <table>
           <thead>
             <tr>
               <th>Option</th>
+              <th>Subcommands</th>
               <th>What it does</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>&lt;path&gt;...</code></td>
-              <td>Files and directories to format. At least one is required</td>
-            </tr>
-            <tr>
-              <td><code>--check</code>, <code>-c</code></td>
-              <td>Report the files that are not formatted, without writing them</td>
-            </tr>
-            <tr>
-              <td><code>--validate</code></td>
-              <td>Validate the <code>.dixtra.conf</code> files under the paths, formatting nothing</td>
-            </tr>
-            <tr>
-              <td><code>--max-column &lt;n&gt;</code>, <code>-w &lt;n&gt;</code></td>
-              <td>The longest a line can be, over every <code>max-column</code> of the configuration</td>
-            </tr>
-            <tr>
-              <td><code>--config-string &lt;hocon&gt;</code></td>
-              <td>The configuration, as HOCON text, instead of the <code>.dixtra.conf</code> files</td>
+              <td>all</td>
+              <td>Files and directories to work on. At least one is required</td>
             </tr>
             <tr>
               <td><code>--config-path &lt;file&gt;</code></td>
-              <td>The configuration file to use, instead of the <code>.dixtra.conf</code> files</td>
+              <td>all</td>
+              <td>The configuration file to use, instead of the nearest <code>.dixtra.conf</code></td>
+            </tr>
+            <tr>
+              <td><code>--config-override &lt;hocon&gt;</code></td>
+              <td><code>format</code>, <code>check</code></td>
+              <td>Settings, as HOCON text, over the configuration of each file</td>
+            </tr>
+            <tr>
+              <td><code>--max-column &lt;n&gt;</code>, <code>-w &lt;n&gt;</code></td>
+              <td><code>format</code>, <code>check</code></td>
+              <td>The longest a line can be, over every <code>max-column</code> of the configuration</td>
             </tr>
             <tr>
               <td><code>--changed-since &lt;ref&gt;</code></td>
+              <td><code>format</code>, <code>check</code></td>
               <td>Only the files changed since a git ref</td>
             </tr>
             <tr>
               <td><code>--quiet</code>, <code>-q</code></td>
+              <td><code>format</code>, <code>check</code></td>
               <td>List only the files that change or fail, not the unchanged ones</td>
             </tr>
             <tr>
               <td><code>--version</code>, <code>-v</code></td>
+              <td></td>
               <td>Print the version</td>
             </tr>
             <tr>
               <td><code>--help</code></td>
-              <td>Print the usage</td>
+              <td>all</td>
+              <td>Print the usage, of the command line or of a subcommand</td>
             </tr>
           </tbody>
         </table>
+        <p>An option given to a subcommand that does not take it is rejected, and so is <code>--config-override</code> given with <code>--config-path</code>: write the overriding settings in the configuration file instead.</p>
+        <p>Each file is formatted with the nearest <code>.dixtra.conf</code> in its directory or in a directory above it, so a <code>.dixtra.conf</code> in a subdirectory of a directory given applies to the files below it. A file is formatted only when the <a href="reference/paths.html"><code>paths</code></a> of its configuration select it, also when it is given explicitly.</p>
+        <p><code>dixtra validate</code> validates the <code>.dixtra.conf</code> files under each path, and the one at or above each path that formatting it would use, each of them once.</p>
         
         <h2 id="exit-codes" class="section"><a class="anchor-link left" href="#exit-codes"><i class="icofont-laika link">&#xef71;</i></a>Exit codes</h2>
         <table>
@@ -195,32 +226,39 @@
           <tbody>
             <tr>
               <td>0</td>
-              <td>Everything was formatted, or everything was already formatted</td>
+              <td>Success: everything was formatted or already formatted, or every configuration is valid</td>
             </tr>
             <tr>
               <td>1</td>
-              <td>A file failed, or a file would change in <code>--check</code> mode, or a configuration has a problem in <code>--validate</code> mode</td>
+              <td><code>dixtra check</code> found files that would be reformatted</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>The options are invalid</td>
+              <td>The command line is invalid: an unknown subcommand or option, or an invalid value</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>A failure: a file could not be parsed or formatted, or a configuration is invalid</td>
             </tr>
           </tbody>
         </table>
+        <p>A run that both finds files to reformat and fails exits with 3.</p>
         
         <h2 id="examples" class="section"><a class="anchor-link left" href="#examples"><i class="icofont-laika link">&#xef71;</i></a>Examples</h2>
         <p>Format the sources of a project:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra src</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format src</span></code></pre>
         <p>Check that the sources are formatted, and fail when they are not:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --check src</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra check src</span></code></pre>
         <p>Validate every configuration of a project without formatting anything, reporting the problems of all of them:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --validate .</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra validate .</span></code></pre>
         <p>Format only the files that changed since a branch:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --changed-since origin/main src</span></code></pre>
-        <p>Format with a configuration that is not on the disk:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra --config-string </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format --changed-since origin/main src</span></code></pre>
+        <p>Format the files git reports as changed; the ones the configuration excludes are left alone:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format </span><span class="substitution">$(git diff --name-only)</span></code></pre>
+        <p>Format with some settings changed over the configuration on the disk:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format --config-override </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src</span></code></pre>
         <p>Format the build files of an sbt project:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra build.sbt project</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format build.sbt project</span></code></pre>
 
         
 <hr class="footer-rule"/>

@@ -115,12 +115,11 @@
     <li class="level1 nav-leaf"><a href="#selector-chain-inline-chains"><code>selector-chain.inline-chains</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-break-at-count"><code>selector-chain.break-at-count</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a></li>
-    <li class="level1 nav-leaf"><a href="#selector-chain-for-guards"><code>selector-chain.for-guards</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-in-call"><code>selector-chain.in-call</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-field-paths"><code>selector-chain.field-paths</code></a></li>
-    <li class="level1 nav-leaf"><a href="#selector-chain-namespace-path"><code>selector-chain.namespace-path</code></a></li>
-    <li class="level1 nav-leaf"><a href="#selector-chain-known-namespaces"><code>selector-chain.known-namespaces</code></a></li>
-    <li class="level1 nav-leaf"><a href="#selector-chain-object-member"><code>selector-chain.object-member</code></a></li>
+    <li class="level1 nav-leaf"><a href="#selector-chain-package-prefix"><code>selector-chain.package-prefix</code></a></li>
+    <li class="level1 nav-leaf"><a href="#selector-chain-known-packages"><code>selector-chain.known-packages</code></a></li>
+    <li class="level1 nav-leaf"><a href="#selector-chain-capitalised-receiver"><code>selector-chain.capitalised-receiver</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-receiver-min-length"><code>selector-chain.receiver-min-length</code></a></li>
   </ul>
 
@@ -132,11 +131,54 @@
 
         <h1 id="selector-chains" class="title">Selector chains</h1>
         <p>When a chain of selections (<code>a.b(x).c.d</code>) breaks, one selection per line.</p>
-        <p>A chain always breaks when it does not fit, or when the author broke it before a dot.</p>
-        <p>A broken chain has its receiver on the first line and each selection below it, one level in.</p>
+        <p>A chain always breaks when it does not fit, or when the author broke it before a dot.
+        A chain always breaks when it does not fit. It also stays broken where the author broke it before a dot, except wherea <code>never-break</code> setting joins it while it fits: by default in the enumerators of a <code>for</code> (<a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a>) and in the arguments of a call (<a href="#selector-chain-in-call"><code>selector-chain.in-call</code></a>(#selector-chain-in-c all)), and for the  field paths with <a href="#selector-chain-field-paths"><code>selector-chain.field-paths = n ever-break</code></a>.
+        A broken chain has its receiver on the first line and each selection below it, one level in.</p>
+        <p>Which setting decides whether a chain that fits breaks depends on where the chain is, the first row that matches:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Where the chain is</th>
+              <th>What decides</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>An argument of a call or a constructor, a tuple element</td>
+              <td><code>selector-chain.in-call</code></td>
+            </tr>
+            <tr>
+              <td>An enumerator of a <code>for</code> (a generator, a guard, a <code>y = ...</code>)</td>
+              <td><code>selector-chain.in-for</code></td>
+            </tr>
+            <tr>
+              <td>A field path (<code>config.server.port</code>)</td>
+              <td><code>selector-chain.field-paths</code></td>
+            </tr>
+            <tr>
+              <td>The body after the <code>=</code> of a definition or an assignment, or after the <code>=&gt;</code> of a lambda, written or put below it</td>
+              <td><code>selector-chain.break-at-count</code></td>
+            </tr>
+            <tr>
+              <td>Any other body (on the line of its <code>=</code> or <code>=&gt;</code>, after <code>then</code>, <code>else</code>, <code>do</code>, <code>yield</code> or the <code>=&gt;</code> of a case), or a statement of a block</td>
+              <td><code>selector-chain.inline-chains</code>: with <code>break-at-count</code> it breaks from <code>selector-chain.break-at-count</code> selections, with <code>keep</code> it stays on one line</td>
+            </tr>
+            <tr>
+              <td>Anywhere else: an operand, a condition, a qualifier</td>
+              <td>Nothing: it breaks only when it does not fit or the author broke it</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Wherever it is, a chain of two or more selections breaks when it does not fit, and a chain the author broke before a dot stays broken, unless <code>selector-chain.in-call</code>, <code>selector-chain.in-for</code> or <code>selector-chain.field-paths</code> is <code>never-break</code> there and joins it while it fits.</p>
+        <p>The receiver decides where the first break goes, and which selections count towards <code>selector-chain.break-at-count</code>:</p>
+        <ul>
+          <li><code>selector-chain.package-prefix</code> and <code>selector-chain.known-packages</code>: a package prefix (<code>java.nio.file.Files</code>) stays together as the receiver, and its selections do not count.</li>
+          <li><code>selector-chain.capitalised-receiver</code>: the first member of a capitalised name, the root of the chain or the end of its package prefix (<code>IO.pure(x)</code>, <code>Files.exists(p)</code>), stays with the receiver, and does not count.</li>
+          <li><code>selector-chain.receiver-min-length</code>: the first selection of a root name shorter than it (<code>v.trim</code>) stays with the receiver, and counts.</li>
+        </ul>
         
         <h2 id="selector-chain-inline-chains" class="section"><a class="anchor-link left" href="#selector-chain-inline-chains"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.inline-chains</code></h2>
-        <p><strong>Default:</strong> <code>break-at-count</code>.</p>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
         <p>Whether a chain on the line of its <code>=</code> or <code>=&gt;</code> breaks at <code>selector-chain.break-at-count</code> selections too.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">y</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span> + </span><span class="number-literal">1</span><span>).</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span> &gt; </span><span class="number-literal">0</span><span>).</span><span class="identifier">sum</span><span>
@@ -176,7 +218,8 @@
         <p><strong>Default:</strong> <code>3</code>.</p>
         <p>How many selections make a chain that is a whole body break, even when it fits. The receiver does not count, and the value is at least 2.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">paid</span><span>).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">amount</span><span>).</span><span class="identifier">sum</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">paid</span><span>).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">amount</span><span>).</span><span class="identifier">sum</span></code></pre>
         
         <h3 id="selector-chain-break-at-count-3" class="section"><a class="anchor-link left" href="#selector-chain-break-at-count-3"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.break-at-count = 3</code></h3>
         <p>Three selections break the chain:</p>
@@ -192,7 +235,8 @@
         
         <h3 id="selector-chain-break-at-count-4" class="section"><a class="anchor-link left" href="#selector-chain-break-at-count-4"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.break-at-count = 4</code></h3>
         <p>Three selections stay on one line, and only four break it:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">paid</span><span>).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">amount</span><span>).</span><span class="identifier">sum</span><span>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">paid</span><span>).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">amount</span><span>).</span><span class="identifier">sum</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -232,72 +276,6 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   selector-chain.in-for = keep</span></code></pre>
-        
-        <h2 id="selector-chain-for-guards" class="section"><a class="anchor-link left" href="#selector-chain-for-guards"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.for-guards</code></h2>
-        <p><strong>Default:</strong> <code>always-join</code>.</p>
-        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-    </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span></code></pre>
-        
-        <h3 id="selector-chain-for-guards-always-join" class="section"><a class="anchor-link left" href="#selector-chain-for-guards-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.for-guards = always-join</code></h3>
-        <p>The guard goes after the enumerator before it when the line still fits:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   selector-chain.for-guards = always-join</span></code></pre>
-        
-        <h3 id="selector-chain-for-guards-keep" class="section"><a class="anchor-link left" href="#selector-chain-for-guards-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.for-guards = keep</code></h3>
-        <p>The guard stays where the author wrote it:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   selector-chain.for-guards = keep</span></code></pre>
-        
-        <h3 id="selector-chain-for-guards-always-break" class="section"><a class="anchor-link left" href="#selector-chain-for-guards-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.for-guards = always-break</code></h3>
-        <p>The guard goes on a line of its own, even when it fits after its enumerator:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   selector-chain.for-guards = always-break</span></code></pre>
         
         <h2 id="selector-chain-in-call" class="section"><a class="anchor-link left" href="#selector-chain-in-call"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.in-call</code></h2>
         <p><strong>Default:</strong> <code>never-break</code>.</p>
@@ -341,16 +319,19 @@
         <p>How a chain of field selections only breaks. A field path selects names one after the other on a name, <code>this</code> or a placeholder (<code>config.server.http.port</code>, <code>_.server.port</code>), with no call anywhere: a single argument clause, type argument, operator or lambda (<code>config.server.http.url()</code>) makes it a chain like any other.</p>
         <p>In the enumerators of a <code>for</code> and in the arguments of a call, <code>selector-chain.in-for</code> and <code>selector-chain.in-call</code> decide instead. A field path always breaks when it does not fit.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> = </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> =
+  </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">host</span><span> = </span><span class="identifier">config</span><span>
   .</span><span class="identifier">server</span><span>
   .</span><span class="identifier">http</span><span>
   .</span><span class="identifier">host</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">url</span><span> = </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">url</span><span>()</span></code></pre>
+</span><span class="keyword">val</span><span> </span><span class="identifier">url</span><span> =
+  </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">url</span><span>()</span></code></pre>
         
         <h3 id="selector-chain-field-paths-never-break" class="section"><a class="anchor-link left" href="#selector-chain-field-paths-never-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.field-paths = never-break</code></h3>
         <p>On one line while it fits, even when the author broke it:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> = </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> =
+  </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">host</span><span> = </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">host</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">url</span><span> =
   </span><span class="identifier">config</span><span>
@@ -364,7 +345,8 @@
         
         <h3 id="selector-chain-field-paths-keep" class="section"><a class="anchor-link left" href="#selector-chain-field-paths-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.field-paths = keep</code></h3>
         <p>It never breaks at <code>selector-chain.break-at-count</code> selections, and stays broken where the author broke it:</p>
-        <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> = </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
+        <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> =
+  </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">host</span><span> =
   </span><span class="identifier">config</span><span>
     .</span><span class="identifier">server</span><span>
@@ -402,21 +384,21 @@
 //   max-column = 80
 //   selector-chain.field-paths = break-at-count</span></code></pre>
         
-        <h2 id="selector-chain-namespace-path" class="section"><a class="anchor-link left" href="#selector-chain-namespace-path"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.namespace-path</code></h2>
+        <h2 id="selector-chain-package-prefix" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>Whether a package path at the start of a chain stays together as its receiver. A package path is the run of lowercase names up to the first capitalised one: <code>java.nio.file.Files</code>.</p>
+        <p>Whether a package prefix at the start of a chain stays together as its receiver. A package prefix is the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>), or the leading names that <code>selector-chain.known-packages</code> matches.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>.</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
   .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
   .</span><span class="identifier">toString</span><span>
-  
+
 </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>
   .</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
   .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
   .</span><span class="identifier">toString</span></code></pre>
         
-        <h3 id="selector-chain-namespace-path-always-join" class="section"><a class="anchor-link left" href="#selector-chain-namespace-path-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.namespace-path = always-join</code></h3>
-        <p>Always, even when the author broke the line inside the path:</p>
+        <h3 id="selector-chain-package-prefix-always-join" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix = always-join</code></h3>
+        <p>Always, even when the author broke the line inside the prefix:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>.</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
     .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
@@ -429,10 +411,11 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.namespace-path = always-join</span></code></pre>
+//   selector-chain.package-prefix = always-join
+//   selector-chain.capitalised-receiver = always-break</span></code></pre>
         
-        <h3 id="selector-chain-namespace-path-keep" class="section"><a class="anchor-link left" href="#selector-chain-namespace-path-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.namespace-path = keep</code></h3>
-        <p>As <code>always-join</code>, unless the author broke the line inside the path. The first chain joins its path, and the second, broken inside the path, breaks like any other selection:</p>
+        <h3 id="selector-chain-package-prefix-keep" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix = keep</code></h3>
+        <p>As <code>always-join</code>, unless the author broke the line inside the prefix. The first chain joins its prefix, and the second, broken inside the prefix, breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>.</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
     .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
@@ -448,10 +431,11 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.namespace-path = keep</span></code></pre>
+//   selector-chain.package-prefix = keep
+//   selector-chain.capitalised-receiver = always-break</span></code></pre>
         
-        <h3 id="selector-chain-namespace-path-always-break" class="section"><a class="anchor-link left" href="#selector-chain-namespace-path-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.namespace-path = always-break</code></h3>
-        <p>The path breaks like any other selection:</p>
+        <h3 id="selector-chain-package-prefix-always-break" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix = always-break</code></h3>
+        <p>The prefix breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="identifier">java</span><span>
     .</span><span class="identifier">nio</span><span>
@@ -470,15 +454,16 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.namespace-path = always-break</span></code></pre>
+//   selector-chain.package-prefix = always-break
+//   selector-chain.capitalised-receiver = always-break</span></code></pre>
         
-        <h2 id="selector-chain-known-namespaces" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces</code></h2>
+        <h2 id="selector-chain-known-packages" class="section"><a class="anchor-link left" href="#selector-chain-known-packages"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-packages</code></h2>
         <p><strong>Default:</strong> <code>[]</code>.</p>
-        <p>The namespaces whose path starts a chain.</p>
-        <p>The path of a chain is a guess: the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>).</p>
-        <p>A namespace listed here replaces the guess for the chains whose leading names it matches, whatever the case of those names.</p>
-        <p>Each entry is a namespace of dotted segments: a segment matches itself, <code>*</code> matches one name and <code>**</code> any number of them.</p>
-        <p>A chain that matches no namespace keeps the guess.</p>
+        <p>The packages that start a chain as its package prefix.</p>
+        <p>The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>).</p>
+        <p>A package listed here replaces the guess for the chains whose leading names it matches, whatever the case of those names.</p>
+        <p>Each entry is a package of dotted segments: a segment matches itself, <code>*</code> matches one name and <code>**</code> any number of them.</p>
+        <p>A chain that matches no package keeps the guess.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
   </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>.</span><span class="type-name">Files</span><span>.</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>).</span><span class="identifier">toString</span><span>
@@ -486,7 +471,7 @@
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> =
   </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">model</span><span>.</span><span class="type-name">Types</span><span>.</span><span class="identifier">read</span><span>(</span><span class="identifier">x</span><span>).</span><span class="identifier">toList</span></code></pre>
         
-        <h3 id="selector-chain-known-namespaces-com-colofabrix-1" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-colofabrix-1"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.colofabrix]</code></h3>
+        <h3 id="selector-chain-known-packages-com-colofabrix-1" class="section"><a class="anchor-link left" href="#selector-chain-known-packages-com-colofabrix-1"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-packages = [com.colofabrix]</code></h3>
         <p>The matched names stay together as the receiver, the selections after them break:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
   </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>
@@ -504,10 +489,10 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.known-namespaces = [com.colofabrix]</span></code></pre>
+//   selector-chain.known-packages = [com.colofabrix]</span></code></pre>
         
-        <h3 id="selector-chain-known-namespaces-com-colofabrix-2" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-colofabrix-2"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.colofabrix.*]</code></h3>
-        <p>One name follows the namespace, and the selections after it break:</p>
+        <h3 id="selector-chain-known-packages-com-colofabrix-2" class="section"><a class="anchor-link left" href="#selector-chain-known-packages-com-colofabrix-2"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-packages = [com.colofabrix.*]</code></h3>
+        <p>One name follows the package, and the selections after it break:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
   </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>
     .</span><span class="type-name">Files</span><span>
@@ -522,10 +507,10 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.known-namespaces = [com.colofabrix.*]</span></code></pre>
+//   selector-chain.known-packages = [com.colofabrix.*]</span></code></pre>
         
-        <h3 id="selector-chain-known-namespaces-com-scala" class="section"><a class="anchor-link left" href="#selector-chain-known-namespaces-com-scala"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-namespaces = [com.**.scala]</code></h3>
-        <p>Any number of names follow the namespace, and a chain whose leading names do not reach a <code>scala</code> segment keeps the guess:</p>
+        <h3 id="selector-chain-known-packages-com-scala" class="section"><a class="anchor-link left" href="#selector-chain-known-packages-com-scala"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-packages = [com.**.scala]</code></h3>
+        <p>Any number of names follow the package, and a chain whose leading names do not reach a <code>scala</code> segment keeps the guess:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
   </span><span class="identifier">com</span><span>.</span><span class="identifier">colofabrix</span><span>.</span><span class="identifier">scala</span><span>
     .</span><span class="type-name">Files</span><span>
@@ -537,21 +522,21 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.known-namespaces = [com.**.scala]</span></code></pre>
+//   selector-chain.known-packages = [com.**.scala]</span></code></pre>
         
-        <h2 id="selector-chain-object-member" class="section"><a class="anchor-link left" href="#selector-chain-object-member"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.object-member</code></h2>
-        <p><strong>Default:</strong> <code>always-break</code>.</p>
+        <h2 id="selector-chain-capitalised-receiver" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver</code></h2>
+        <p><strong>Default:</strong> <code>always-join</code>.</p>
         <p>Whether the first member selected on a capitalised name stays with it as the receiver.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
   .</span><span class="identifier">map</span><span>(</span><span class="identifier">f</span><span>)
   .</span><span class="identifier">flatMap</span><span>(</span><span class="identifier">g</span><span>)
-  
+
 </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="type-name">IO</span><span>
   .</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
   .</span><span class="identifier">map</span><span>(</span><span class="identifier">f</span><span>)</span></code></pre>
         
-        <h3 id="selector-chain-object-member-always-join" class="section"><a class="anchor-link left" href="#selector-chain-object-member-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.object-member = always-join</code></h3>
+        <h3 id="selector-chain-capitalised-receiver-always-join" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver = always-join</code></h3>
         <p>Always, even when the author broke the line before its dot:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
@@ -564,9 +549,9 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.object-member = always-join</span></code></pre>
+//   selector-chain.capitalised-receiver = always-join</span></code></pre>
         
-        <h3 id="selector-chain-object-member-keep" class="section"><a class="anchor-link left" href="#selector-chain-object-member-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.object-member = keep</code></h3>
+        <h3 id="selector-chain-capitalised-receiver-keep" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver = keep</code></h3>
         <p>As <code>always-join</code>, unless the author broke the line before its dot. The first chain joins its member, and the second, broken before it, breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
@@ -580,9 +565,9 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.object-member = keep</span></code></pre>
+//   selector-chain.capitalised-receiver = keep</span></code></pre>
         
-        <h3 id="selector-chain-object-member-always-break" class="section"><a class="anchor-link left" href="#selector-chain-object-member-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.object-member = always-break</code></h3>
+        <h3 id="selector-chain-capitalised-receiver-always-break" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver = always-break</code></h3>
         <p>The member breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="type-name">IO</span><span>
@@ -597,14 +582,16 @@
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   selector-chain.object-member = always-break</span></code></pre>
+//   selector-chain.capitalised-receiver = always-break</span></code></pre>
         
         <h2 id="selector-chain-receiver-min-length" class="section"><a class="anchor-link left" href="#selector-chain-receiver-min-length"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.receiver-min-length</code></h2>
         <p><strong>Default:</strong> <code>1</code>.</p>
         <p>The shortest receiver name a chain breaks after. The value is at least 1. A shorter receiver keeps its first selection on its line, and that selection still counts towards <code>selector-chain.break-at-count</code>.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="identifier">v</span><span>.</span><span class="identifier">trim</span><span>.</span><span class="identifier">split</span><span>(</span><span class="string-literal">&quot;,&quot;</span><span>).</span><span class="identifier">nonEmpty</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="identifier">values</span><span>.</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">trim</span><span>).</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">nonEmpty</span><span>).</span><span class="identifier">size</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
+  </span><span class="identifier">v</span><span>.</span><span class="identifier">trim</span><span>.</span><span class="identifier">split</span><span>(</span><span class="string-literal">&quot;,&quot;</span><span>).</span><span class="identifier">nonEmpty</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> =
+  </span><span class="identifier">values</span><span>.</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">trim</span><span>).</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">nonEmpty</span><span>).</span><span class="identifier">size</span></code></pre>
         
         <h3 id="selector-chain-receiver-min-length-1" class="section"><a class="anchor-link left" href="#selector-chain-receiver-min-length-1"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.receiver-min-length = 1</code></h3>
         <p>Every receiver breaks after its name:</p>

@@ -124,7 +124,7 @@
 
         <h1 id="path-overrides" class="title">Path overrides</h1>
         <p>Other settings for some of the files. The default is <code>path-overrides {}</code>: no file gets other settings.</p>
-        <p>Each key is a glob, as those of <a href="paths.html"><code>paths</code></a>, relative to the directory of the configuration file that declares it, or to the working directory for <code>--config-string</code>. Its section sets any setting or alias, except <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with a warning, as unknown settings are.</p>
+        <p>Each key is a glob, as those of <a href="paths.html"><code>paths</code></a>, relative to the directory of the configuration file that declares it, or to the working directory for <code>--config-override</code>. Its section sets any setting, except <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with a warning, as unknown settings are.</p>
         <pre class="keep-together pdf epub"><code class="conf">path-overrides {
   &quot;path/to/file_1&quot; {
     call-site.trailing-commas = never
@@ -140,8 +140,8 @@
         <h2 id="the-rules" class="section"><a class="anchor-link left" href="#the-rules"><i class="icofont-laika link">&#xef71;</i></a>The rules</h2>
         <ul>
           <li><strong>Globs</strong> are relative to the directory of the configuration file that declares them. A file outside that directory never matches. A glob holding a <code>.</code> must be quoted, or HOCON reads the <code>.</code> as a section separator.</li>
-          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside <code>path-overrides</code>, directly or through an alias.</li>
-          <li><strong>Conflicts.</strong> Two matching globs that give a setting different values fail that file only, with the error <code>&lt;setting&gt; is set to different values by path-overrides.&quot;&lt;glob&gt;&quot; and path-overrides.&quot;&lt;glob&gt;&quot;</code>. An invalid value in an override fails the whole configuration.</li>
+          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside <code>path-overrides</code>.</li>
+          <li><strong>Conflicts.</strong> When two matching globs give a setting different values, the most specific glob wins: the one with more literal path segments, those without <code>*</code> or <code>?</code> (<code>src/test/**</code> has two, <code>**/test/**</code> one); on a tie, the one written later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole configuration.</li>
         </ul>
         
         <h2 id="an-example" class="section"><a class="anchor-link left" href="#an-example"><i class="icofont-laika link">&#xef71;</i></a>An example</h2>
