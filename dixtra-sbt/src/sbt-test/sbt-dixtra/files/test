@@ -2,8 +2,8 @@
 > dixtraFormatOnly src/main/scala/generated/G.scala
 $ must-mirror src/main/scala/generated/G.scala changes/G.scala
 
-# A check that finds files to format names the task that formats them
-> checkNamesFormat
+# A check that finds files to format says so
+> checkNotFormatted
 
 # Each file gets the nearest .dixtra.conf, also in a subdirectory of a source directory
 > dixtraFormat

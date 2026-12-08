@@ -28,19 +28,24 @@ and check that they are formatted:
 sbt dixtraCheckAll
 ```
 
-Dixtra formats the code it understands and copies the rest, so the first run rarely fails: it reports the files it could not format, and the ones it could not parse.
+Dixtra formats the code it understands and copies the rest, so the first run rarely fails: it reports the files it could
+not format, and the ones it could not parse.
 
 ## The VS Code extension
 
 The extension formats the document of the editor with Dixtra when you run **Format Document** (`Shift+Alt+F`).
 
-Install it with `code --install-extension dixtra-vscode-<platform>-<version>.vsix`, from the [releases](https://github.com/ColOfAbRiX/dixtra/releases) page, or from the VS Code marketplace when it is published there. It is described in [the VS Code extension](vscode.md).
+Install it with `code --install-extension dixtra-vscode-<platform>-<version>.vsix`, from the
+[releases](https://github.com/ColOfAbRiX/dixtra/releases) page, or from the VS Code marketplace when it is published
+there. It is described in [the VS Code extension](vscode.md).
 
 ## The command line
 
-The command line is a single executable, `dixtra`. It formats the files you give it, whatever they are, and it is the same formatter the plugin and the extension use.
+The command line is a single executable, `dixtra`. It formats the files you give it, whatever they are, and it is the
+same formatter the plugin and the extension use.
 
-Download the executable for your platform from the [releases](https://github.com/ColOfAbRiX/dixtra/releases) page, and put it on your path:
+Download the executable for your platform from the [releases](https://github.com/ColOfAbRiX/dixtra/releases) page, and
+put it on your path:
 
 ```text
 linux-x64    dixtra-linux-x64

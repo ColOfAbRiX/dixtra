@@ -3,11 +3,13 @@ package com.colofabrix.scala.dixtra
 import cats.data.*
 import cats.effect.*
 import cats.syntax.all.*
+import com.colofabrix.scala.declinio.IODeclineApp
 import com.colofabrix.scala.dixtra.cli.*
 import com.colofabrix.scala.dixtra.cli.config.*
 import com.colofabrix.scala.dixtra.cli.engine.*
 import com.colofabrix.scala.dixtra.cli.files.*
-import com.monovore.decline.Help
+import com.colofabrix.scala.dixtra.model.PathsConfig
+import com.monovore.decline.Opts
 import java.nio.file.*
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
@@ -17,25 +19,25 @@ import scala.util.Using
  *
  * `dixtra format` formats Scala files and/or whole directories in place, `dixtra check` verifies them without writing,
  * and `dixtra validate` validates the configurations instead (see [[com.colofabrix.scala.dixtra.cli.CliParser]]). The
- * exit code is one of [[com.colofabrix.scala.dixtra.cli.ExitCodes]].
+ * exit code is one of [[com.colofabrix.scala.dixtra.cli.ExitCodes]]. Argument parsing is provided by decline via the
+ * declinio Cats Effect integration.
  */
-object Main extends IOApp {
+object Main extends IODeclineApp[CliCommand] {
 
-  override def run(args: List[String]): IO[ExitCode] =
-    CliParser.parse(args) match {
-      case Left(help) =>
-        val printer    = CliReport.Printer.console
-        val printUsage = if help.errors.isEmpty then printer.out else printer.err
-        printUsage(help.toString).as(usageExitCode(help))
-      case Right(command) =>
-        program(command, CliReport.Printer.console, ResultCache.userFile(command.paths))
-    }
+  override def name: String =
+    "dixtra"
 
-  /**
-   * The exit code of a command line that printed its usage `help`: a success for `--help`, a usage error otherwise.
-   */
-  def usageExitCode(help: Help): ExitCode =
-    if help.errors.isEmpty then ExitCodes.success else ExitCodes.usage
+  override def header: String =
+    "Opinionated formatter for Scala 3."
+
+  override def version: String =
+    BuildInfo.version
+
+  override def options: Opts[CliCommand] =
+    CliParser.options
+
+  override def runWithConfig(command: CliCommand): IO[ExitCode] =
+    program(command, CliReport.Printer.console, ResultCache.userFile(command.paths))
 
   /**
    * Run `command`, reporting each file with `printer`, and return the exit code. The files found formatted are
@@ -47,7 +49,6 @@ object Main extends IOApp {
       case CliCommand.Format(options)   => format(options, check = false, printer, cacheFile)
       case CliCommand.Check(options)    => format(options, check = true, printer, cacheFile)
       case CliCommand.Validate(options) => validate(options, printer)
-      case CliCommand.Version           => printer.out(BuildInfo.version).as(ExitCodes.success)
     }
 
   // Every problem of every configuration of the paths, accumulated, then one summary and the exit code - no file is
@@ -138,53 +139,65 @@ object Main extends IOApp {
     if commandLineErrors.nonEmpty then
       commandLineErrors.traverse_(error => printer.err(s"failed: $error")).as(ExitCodes.failure)
     else
-      formatPaths(options, check, printer, cacheFile)
+      formatFiles(options, check, printer, cacheFile)
 
-  // Each file is formatted with the nearest `.dixtra.conf` above it, or the configuration given with `--config-path`,
-  // and the settings of `--config-override` over either; with `--changed-since`, only the files changed in git are.
-  private def formatPaths(
+  // The files of the paths, formatted by configuration; with `--changed-since`, only the files changed in git are.
+  private def formatFiles(
     options: FormatOptions,
     check: Boolean,
     printer: CliReport.Printer,
     cacheFile: Option[Path],
   ): IO[ExitCode] =
     for
-      discovered <- options.paths.traverse(path => SourceFiles.discover(List(path)).map(path -> _))
-      files       = discovered.flatMap(_._2.collect { case Right(file) => file.path })
-      configOf   <- ConfigResolver.resolve(files, options.configPath, options.configOverride)
-      warnings    = files.flatMap(file => configOf(file).toList.flatMap(_.warnings)).distinct
-      _          <- warnings.traverse_(warning => printer.err(s"warning: $warning"))
-      cache      <- cacheFile.fold(IO.pure(ResultCache.disabled))(file => ResultCache.load(file))
-      runner      = FormatRunner(configOf, options.maxColumn, check, cache)
-      results    <- discovered.flatTraverse((path, entries) => formatPath(options, path, entries, runner))
-      conflicts   = overrideWarnings(configOf, results)
-      _          <- conflicts.traverse_(warning => printer.err(s"warning: $warning"))
-      _          <- cacheFile.traverse_(file => saveCache(cache, file, printer))
-      code       <- CliReport.emit(results, check, options.quiet, printer)
+      discov ered          <- SourceFiles.discover(options.paths, PathsConfig.everythin g, None)
+      (unreadable, files)    = discovered.partitionMap(identity)
+      groups                <- IO.blocking(configGroups(options, files))
+      (gitFailures, select) <- selection(options)
+      warnings               = groups.flatMap(_._1.toList.flatMap(_.warnings)).distinct
+      _                     <- warnings.traverse_(warning => printer.err(s"warning: $warning"))
+      cache                 <- cacheFile.fold(IO.pure(ResultCache.disabled))(file => ResultCache.load(file))
+      results               <- groups.flatTraverse(
+                                 (loaded, group) => formatGroup(options, check, cache, select, loaded, group, printer),
+                               )
+      _                     <- cacheFile.traverse_(file => saveCache(cache, file, printer))
+      code                  <- CliReport.emit(unreadable ++ gitFailures ++ results, check, options.quiet, printer)
     yield code
 
-  // The warnings about the settings that two matching `path-overrides` set differently for the files of `results`, from
-  // the configuration of each file.
-  private def overrideWarnings(
-    configOf: Path => ValidatedNel[String, ConfigLayers],
-    results: List[FileResult],
-  ): List[String] =
-    val files =
-      results.map {
-        case FileResult.Unchanged(path)   => path
-        case FileResult.Formatted(path)   => path
-        case FileResult.WouldFormat(path) => path
-        case FileResult.Skipped(path, _)  => path
-        case FileResult.Failed(path, _)   => path
-      }
+  // The files grouped by their configuration: the one of `--config-path` for all of them, or else the nearest
+  // `.dixtra.conf` of each, with the settings of `--config-override` over it.
+  private def configGroups(
+    options: FormatOptions,
+    files: List[Path],
+  ): List[(ValidatedNel[String, LoadedConfig], List[Path])] =
+    val grouped = options.configPath.fold(ConfigCli.byNearest(files))(config => List(config -> files))
 
-    val layered = files.flatMap(file => configOf(file).toOption.map(_ -> file))
+    grouped.map { (loaded, group) =>
+      val overridden = options.configOverride.fold(loaded)(upper => (loaded, upper).tupled.andThen(_.overriddenBy(_)))
+      overridden -> group
+    }
 
-    layered
-      .map(_._1)
-      .distinct
-      .flatMap(layers => layers.overrideWarnings(layered.collect { case (other, file) if other eq layers => file }))
-      .distinct
+  // The files of one configuration, then the warnings about the settings that two of its matching `path-overrides` set
+  // differently for them. An invalid configuration fails its first file, naming the configuration.
+  private def formatGroup(
+    options: FormatOptions,
+    check: Boolean,
+    cache: ResultCache,
+    select: Path => Boolean,
+    loaded: ValidatedNel[String, LoadedConfig],
+    files: List[Path],
+    printer: CliReport.Printer,
+  ): IO[List[FileResult]] =
+    loaded match {
+      case Validated.Invalid(errors) =>
+        IO.pure(files.headOption.toList.map(FileResult.Failed(_, errors.toList.mkString("; "))))
+      case Validated.Valid(config) =>
+        for
+          results <- FormatRunner(config, options.maxColumn, check, cache).run(files, select)
+          _       <- config
+                       .overrideWarnings(files.filter(select))
+                       .traverse_(warning => printer.err(s"warning: $warning"))
+        yield results
+    }
 
   // A cache that cannot be written only costs the next run its time: it is a warning.
   private def saveCache(cache: ResultCache, file: Path, printer: CliReport.Printer): IO[Unit] =
@@ -192,23 +205,20 @@ object Main extends IOApp {
       .save(file)
       .handleErrorWith(e => printer.err(s"warning: the cache file ${file.toString} cannot be written: ${e.getMessage}"))
 
-  // The files found from `path`, all of them or with `--changed-since` the ones changed in git.
-  private def formatPath(
-    options: FormatOptions,
-    path: Path,
-    entries: List[Either[FileResult, SourceFiles.SourceFile]],
-    runner: FormatRunner,
-  ): IO[List[FileResult]] =
-    selection(options, path).flatMap {
-      case Left(error)   => IO.pure(List(FileResult.Failed(path, error)))
-      case Right(select) => runner.runDiscovered(entries, select)
-    }
-
-  // The files of `path` to process: all of them, or with `--changed-since` the ones changed in git.
-  private def selection(options: FormatOptions, path: Path): IO[Either[String, Path => Boolean]] =
+  // The files to process: all of them, or with `--changed-since` the ones changed in git in the repository of a path,
+  // and a failure for each path whose repository git cannot read.
+  private def selection(options: FormatOptions): IO[(List[FileResult], Path => Boolean)] =
     options.changedSince match {
-      case None      => IO.pure(Right(_ => true))
-      case Some(ref) => GitChanges.selector(ref, path)
+      case None =>
+        IO.pure((Nil, _ => true))
+      case Some(ref) =>
+        options
+          .paths
+          .traverse(path => GitChanges.selector(ref, path).map(_.leftMap(FileResult.Failed(path, _))))
+          .map { selectors =>
+            val (failures, changed) = selectors.partitionMap(identity)
+            (failures, file => changed.exists(_(file)))
+          }
     }
 
 }

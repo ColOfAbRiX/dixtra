@@ -3,7 +3,8 @@
 
 What lines up in columns.
 
-Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of aligned items.
+Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of
+aligned items.
 
 An item that would not fit once aligned breaks instead, and the items before and after it align separately.
 
@@ -11,7 +12,9 @@ An item that would not fit once aligned breaks instead, and the items before and
 
 **Default:** `[[val, lazy-val, var, def]]`.
 
-The groups of definition keywords whose adjacent one-line definitions align their `=`. 
+The groups of definition keywords whose adjacent one-line definitions align their `=`. The keywords are `val`,
+`lazy-val`, `var`, `def`, `given-alias` and `type-def`. A keyword is in at most one group, and a keyword in no group
+never aligns and ends the groups around it.
 
 The keywords are `val`, `lazy-val`, `var`, `def`, `given-alias` and `type-def`. 
 
@@ -87,7 +90,8 @@ def dddd = 4
 //   alignment.definition-groups = []
 ```
 
-## `alignment.operators`
+The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
+laid out one per line. The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
 
 **Default:** `["=", "+=", "-=", "*=", "/=", ":=", "++=", "%", "%%", "%%%"]`.
 
@@ -364,7 +368,8 @@ val c =
 //   alignment.named-arguments = false
 ```
 
-## `alignment.trailing-comments`
+Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A
+line without a trailing comment ends the group.
 
 **Default:** `false`.
 
@@ -406,7 +411,8 @@ def run(): Unit =
 //   alignment.trailing-comments = false
 ```
 
-## `alignment.across-comments`
+Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements,
+cases and list elements. A blank line still ends a group, and the enumerators of a `for` always align across comments.
 
 **Default:** `false`.
 
@@ -448,7 +454,8 @@ val bbb = 2
 //   alignment.across-comments = false
 ```
 
-## `alignment.scaladoc.tags`
+Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the
+start of their description.
 
 **Default:** `false`.
 

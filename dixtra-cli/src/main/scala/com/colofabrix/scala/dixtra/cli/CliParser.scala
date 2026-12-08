@@ -7,7 +7,7 @@ import com.monovore.decline.*
 import java.nio.file.Path
 
 /**
- * Decline definitions of the dixtra CLI: the subcommands `format`, `check` and `validate`, and `--version`.
+ * Decline definitions of the dixtra CLI: the subcommands `format`, `check` and `validate`.
  *
  * `format` and `check` take one or more file or directory paths, an optional configuration file or overriding settings
  * (see [[com.colofabrix.scala.dixtra.cli.config.ConfigCli]]), an optional `--max-column` width (which must be a
@@ -16,18 +16,6 @@ import java.nio.file.Path
  * optional configuration file only.
  */
 object CliParser {
-
-  /**
-   * The name of the command line.
-   */
-  val name: String =
-    "dixtra"
-
-  /**
-   * The description of the command line.
-   */
-  val header: String =
-    "Opinionated formatter for Scala 3."
 
   private val paths: Opts[List[Path]] =
     Opts
@@ -82,27 +70,10 @@ object CliParser {
       validateOptions.map(CliCommand.Validate.apply),
     )
 
-  private val version: Opts[CliCommand] =
-    Opts
-      .flag("version", "Print the version number and exit.", "v")
-      .as(CliCommand.Version)
-
   /**
-   * The combined CLI options: a subcommand, or `--version`.
+   * The combined CLI options: one of the subcommands.
    */
   val options: Opts[CliCommand] =
-    version orElse Opts.subcommands(format, check, validate)
-
-  /**
-   * The command line.
-   */
-  val command: Command[CliCommand] =
-    Command(name, header)(options)
-
-  /**
-   * The command of `args`, or the usage to print: with errors for invalid arguments, without for `--help`.
-   */
-  def parse(args: List[String]): Either[Help, CliCommand] =
-    command.parse(args)
+    Opts.subcommands(format, check, validate)
 
 }

@@ -1,6 +1,7 @@
 # The command line
 
-The command line is `dixtra`. It formats the files and the directories you give it, with the same formatter and the same configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:
+The command line is `dixtra`. It formats the files and the directories you give it, with the same formatter and the same
+configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:
 
 ```text
 dixtra format   [--config-override <hocon> | --config-path <file>]
@@ -31,22 +32,25 @@ dixtra --help
 | `--version`, `-v`            |                      | Print the version                                                              |
 | `--help`                     | all                  | Print the usage, of the command line or of a subcommand                        |
 
-An option given to a subcommand that does not take it is rejected, and so is `--config-override` given with `--config-path`: write the overriding settings in the configuration file instead.
+An option given to a subcommand that does not take it is rejected, and so is `--config-override` given with
+`--config-path`: write the overriding settings in the configuration file instead.
 
-Each file is formatted with the nearest `.dixtra.conf` in its directory or in a directory above it, so a `.dixtra.conf` in a subdirectory of a directory given applies to the files below it. A file is formatted only when the [`paths`](reference/paths.md) of its configuration select it, also when it is given explicitly.
+Each file is formatted with the nearest `.dixtra.conf` in its directory or in a directory above it, so a `.dixtra.conf`
+in a subdirectory of a directory given applies to the files below it. A file is formatted only when the
+[`paths`](reference/paths.md) of its configuration select it, also when it is given explicitly.
 
-`dixtra validate` validates the `.dixtra.conf` files under each path, and the one at or above each path that formatting it would use, each of them once.
+`dixtra validate` validates the `.dixtra.conf` files under each path, and the one at or above each path that formatting
+it would use, each of them once.
 
 ## Exit codes
 
-| Code | When                                                                                    |
-| ---- | --------------------------------------------------------------------------------------- |
-| 0    | Success: everything was formatted or already formatted, or every configuration is valid |
-| 1    | `dixtra check` found files that would be reformatted                                    |
-| 2    | The command line is invalid: an unknown subcommand or option, or an invalid value       |
-| 3    | A failure: a file could not be parsed or formatted, or a configuration is invalid       |
+| Code | When                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------ |
+| 0    | Success: everything was formatted or already formatted, or every configuration is valid                |
+| 1    | `dixtra check` found files that would be reformatted, or the command line is invalid (with its usage) |
+| 2    | A failure: a file could not be parsed or formatted, or a configuration is invalid                      |
 
-A run that both finds files to reformat and fails exits with 3.
+A run that both finds files to reformat and fails exits with 2.
 
 ## Examples
 

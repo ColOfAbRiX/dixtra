@@ -110,7 +110,7 @@ class CliReportSpec extends AnyWordSpec with Matchers {
     }
 
     "fail with the failure code when a file failed" in {
-      val expected = ExitCode(3)
+      val expected = ExitCode(2)
       val actual   = exitCode(List(formatted, failed), check = false)
       actual shouldBe expected
     }
@@ -132,7 +132,7 @@ class CliReportSpec extends AnyWordSpec with Matchers {
     }
 
     "fail with the failure code when a file failed, even if another would change" in {
-      val expected = ExitCode(3)
+      val expected = ExitCode(2)
       val actual   = exitCode(List(wouldFormat, failed), check = true)
       actual shouldBe expected
     }

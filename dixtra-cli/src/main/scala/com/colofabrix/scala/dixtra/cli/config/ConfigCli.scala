@@ -105,6 +105,33 @@ object ConfigCli {
   def nearest(path: Path): Option[Path] =
     nearestFile(SourceFiles.directoryOf(path))
 
+  /**
+   * `files` grouped by their configuration, in the order of their first file: the nearest `.dixtra.conf` of each, or
+   * the defaults when there is none. Each directory is looked up once, and each configuration file is loaded once.
+   */
+  def byNearest(files: List[Path]): List[(ValidatedNel[String, LoadedConfig], List[Path])] =
+    val nearestOf =
+      files
+        .flatMap(SourceFiles.directoryOf)
+        .distinct
+        .map(directory => directory -> nearestFile(Some(directory)))
+        .toMap
+
+    val configFile =
+      (file: Path) =>
+        SourceFiles
+          .directoryOf(file)
+          .flatMap(nearestOf.get)
+          .flatten
+    val defaults = Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(workingDirectory))
+
+    files
+      .map(configFile)
+      .distinct
+      .map { found =>
+        found.fold(defaults)(loadFile) -> files.filter(configFile(_) == found)
+      }
+
   @tailrec
   private def nearestFile(dir: Option[Path]): Option[Path] =
     dir match {

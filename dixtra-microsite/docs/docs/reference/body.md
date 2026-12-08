@@ -1,11 +1,19 @@
 
 # Bodies
 
-Where each body goes relative to the separator before it: on its line, or below it one level in. The separators are the `=` of a definition, the `=>` of a lambda or of a case, the `then` and the `else` of an if/else, the `do` of a loop.
+Where each body goes relative to the separator before it: on its line, or below it one level in. The separators are the
+`=` of a definition, the `=>` of a lambda or of a case, the `then` and the `else` of an if/else, the `do` of a loop.
 
-A construct with a single body (a definition, a lambda, a loop) takes `keep`, `always-join` or `always-break`. The bodies of a construct with several of them (the branches of an if/else, the cases of a match, the bodies of a try) are one group, never one by one: either every body is on the line of its separator, or every body is below it, and it takes `join-mixed`, `break-mixed`, `always-join` or `always-break`. A group where some bodies are inline and some others are on a new line is _mixed_.
+A construct with a single body (a definition, a lambda, a loop) takes `keep`, `always-join` or `always-break`. The
+bodies of a construct with several of them (the branches of an if/else, the cases of a match, the bodies of a try) are
+one group, never one by one: either every body is on the line of its separator, or every body is below it, and it takes
+`join-mixed`, `break-mixed`, `always-join` or `always-break`. A group where some bodies are inline and some others are
+on a new line is _mixed_.
 
-Whatever the setting: a body goes below its separator when it cannot be joined on its line, and in a group such a body puts every body of the group below its separator. The settings move bodies only relative to their separators: an `else` written on its own line stays on its own line, and every `case` is on its own line. With braces (see [braces](braces.md)), a body below its separator is in braces, and a construct whose bodies are on their lines has none.
+Whatever the setting: a body goes below its separator when it cannot be joined on its line, and in a group such a body
+puts every body of the group below its separator. The settings move bodies only relative to their separators: an `else`
+written on its own line stays on its own line, and every `case` is on its own line. With braces (see
+[braces](braces.md)), a body below its separator is in braces, and a construct whose bodies are on their lines has none.
 
 ## `body.def`
 
@@ -666,7 +674,8 @@ def run(): Unit =
 
 **Default:** `keep`.
 
-The `{` or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test block.
+The `{` or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test
+block.
 
 Before:
 
@@ -730,7 +739,8 @@ def suite(): Unit =
 
 **Default:** `keep`.
 
-The `{` or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test blocks.
+The `{` or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test
+blocks.
 
 Before:
 
@@ -794,7 +804,8 @@ def suite(): Unit =
 
 **Default:** `break-mixed`.
 
-The `then` and the `else` of an if/else. The branches of an `else if` chain are one group with those of the outer if/else.
+The `then` and the `else` of an if/else. The branches of an `else if` chain are one group with those of the outer
+if/else.
 
 Before:
 
@@ -1355,7 +1366,8 @@ def b =
 
 **Default:** `always-join`.
 
-Where a guard (`if ...`) of the enumerators of a `for` goes. 
+Where a guard (`if ...`) of the enumerators of a `for` goes. A guard goes on its own line when it does not fit after the
+enumerator before it, whatever the setting, and a comment between the two keeps it there too.
 
 A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.
 

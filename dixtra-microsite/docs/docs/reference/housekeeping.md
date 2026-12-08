@@ -3,16 +3,19 @@
 
 The housekeeping of a whole file, applied after the other formatting.
 
-These settings change bytes that a code block cannot show: the spaces at the end of a line, the line break at the end of the file, the line break between the lines. They are described here rather than shown.
+These settings change bytes that a code block cannot show: the spaces at the end of a line, the line break at the end of
+the file, the line break between the lines. They are described here rather than shown.
 
 ## `housekeeping.trim-trailing-whitespace`
 
 **Default:** `true`.
 
-Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always stay.
+Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always
+stay.
 
 - `housekeeping.trim-trailing-whitespace = true` - removed.
-- `housekeeping.trim-trailing-whitespace = false` - kept, though the layout of comments still trims the end of a comment.
+- `housekeeping.trim-trailing-whitespace = false` - kept, though the layout of comments still trims the end of a
+  comment.
 
 ## `housekeeping.enforce-eof`
 
@@ -20,7 +23,8 @@ Whether the spaces and the tabs at the end of each line are removed. The spaces 
 
 Whether the file ends with exactly one line break (standard Unix EOF).
 
-- `housekeeping.enforce-eof = true` - a missing line break at the end of the file is added, and the blank lines at its end are removed.
+- `housekeeping.enforce-eof = true` - a missing line break at the end of the file is added, and the blank lines at its
+  end are removed.
 - `housekeeping.enforce-eof = false` - the end of the file stays as written.
 
 ## `housekeeping.line-ending`

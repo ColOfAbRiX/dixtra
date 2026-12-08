@@ -9,7 +9,8 @@ A trailing `{ ... }` argument (`foldLeft(z) { (acc, x) => ... }`) is not a group
 
 **Default:** `always`.
 
-Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A list on one line never has one.
+Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
+list on one line never has one.
 
 Before:
 
@@ -145,7 +146,8 @@ val r =
 
 ### `call-site.groups-break = last-first`
 
-Only the last group breaks while the groups before it fit on the line of the call. When the author broke a leading group, every group breaks:
+Only the last group breaks while the groups before it fit on the line of the call. When the author broke a leading
+group, every group breaks:
 
 ```scala
 val e =
@@ -167,7 +169,9 @@ val r =
 
 ### `call-site.groups-break = independent`
 
-Each group decides for itself, as in a call with one group: it breaks when the author broke it or it does not fit from where it starts. A leading group that fits stays inline, and a last group that fits stays inline even after a broken one:
+Each group decides for itself, as in a call with one group: it breaks when the author broke it or it does not fit from
+where it starts. A leading group that fits stays inline, and a last group that fits stays inline even after a broken
+one:
 
 ```scala
 val e =

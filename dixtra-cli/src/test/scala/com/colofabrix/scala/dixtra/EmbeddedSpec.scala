@@ -53,11 +53,11 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "return 3 when a file cannot be formatted" in {
+    "return 2 when a file cannot be formatted" in {
       withTempDir { dir =>
         val file = write(dir.resolve("Broken.scala"), "object Broken {\n")
 
-        val expected = (3, List("1 file: 1 failed"), true)
+        val expected = (2, List("1 file: 1 failed"), true)
 
         val (code, out, err) = run("check", file.toString)
         val actual           = (code, out, err.exists(_.startsWith(s"failed: ${file.toString}")))
@@ -66,11 +66,11 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "return 3 for an invalid --config-override, before reading any file" in {
+    "return 2 for an invalid --config-override, before reading any file" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), unformatted)
 
-        val expected = (3, Nil, 1, unformatted)
+        val expected = (2, Nil, 1, unformatted)
 
         val (code, out, err) = run("format", "--config-override", "max-column = wide", file.toString)
         val actual           = (code, out, err.count(_.startsWith("failed: --config-override: ")), read(file))
@@ -79,17 +79,17 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "return 0 and the usage on the standard output for --help" in {
-      val expected = (0, true, Nil)
+    "return 0 and the usage for --help" in {
+      val expected = (0, Nil, true)
 
       val (code, out, err) = run("--help")
-      val actual           = (code, out.exists(_.contains("validate")), err)
+      val actual           = (code, out, err.exists(_.contains("validate")))
 
       actual shouldBe expected
     }
 
-    "return 2 and the usage for invalid arguments" in {
-      val expected = (2, Nil, true)
+    "return 1 and the usage for invalid arguments" in {
+      val expected = (1, Nil, true)
 
       val (code, out, err) = run("format", "--max-column", "0", "A.scala")
       val actual           = (code, out, err.exists(_.contains("--max-column must be a positive integer")))
@@ -248,7 +248,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
     "fail outside a git repository" in {
       withTempDir { dir =>
-        val _ = write(dir.resolve("A.scala"), unformatted)
+        val expected = (2, true)
 
         val expected = (3, true)
 

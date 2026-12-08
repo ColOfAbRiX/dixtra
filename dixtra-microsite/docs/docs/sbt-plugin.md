@@ -47,13 +47,19 @@ The check tasks fail the build when a file is not formatted, which is what a CI 
 sbt dixtraCheckAll
 ```
 
-The message of a failed task tells the two causes apart: `some files are not formatted; run <task> to format them` names the task that formats them, while `some files could not be checked, or a configuration is invalid` points at the problems listed above it, which formatting does not fix.
+The message of a failed task tells the two causes apart:
+`some files are not formatted; the dixtraFormat* tasks format them` is fixed by formatting, while
+`some files could not be checked, or a configuration is invalid` points at the problems listed above it, which
+formatting does not fix.
 
-The tasks run the [command line](command-line.md) inside sbt: `dixtraFormat*` run `dixtra format`, `dixtraCheck*` run`dixtra check`, and `dixtraValidate` runs `dixtra validate`. Each file gets the nearest `.dixtra.conf`, and a file the`paths` of its configuration exclude is not formatted, also when given to `dixtraFormatOnly`.
+The tasks run the [command line](command-line.md) inside sbt: `dixtraFormat*` run `dixtra format`, `dixtraCheck*` run
+`dixtra check`, and `dixtraValidate` runs `dixtra validate`. Each file gets the nearest `.dixtra.conf`, and a file the
+`paths` of its configuration exclude is not formatted, also when given to `dixtraFormatOnly`.
 
 ## Only the files that changed
 
-Formatting a whole project on every save is wasteful when only a few files changed. Both the plugin and the command line can restrict the work to the files that changed since a git ref:
+Formatting a whole project on every save is wasteful when only a few files changed. Both the plugin and the command line
+can restrict the work to the files that changed since a git ref:
 
 ```scala
 // build.sbt
@@ -64,4 +70,5 @@ dixtraChangedSince := Some("origin/main")
 dixtra format --changed-since origin/main src
 ```
 
-A file counts as changed when it was committed since the ref, has uncommitted changes, or is new and not ignored by git. With `HEAD`, only the uncommitted changes count.
+A file counts as changed when it was committed since the ref, has uncommitted changes, or is new and not ignored by git.
+With `HEAD`, only the uncommitted changes count.

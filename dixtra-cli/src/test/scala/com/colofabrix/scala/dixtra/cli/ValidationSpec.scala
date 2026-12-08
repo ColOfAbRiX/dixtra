@@ -70,7 +70,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
           errLines.count(_.startsWith("warning: ")),
           errLines.exists(_.contains("one")) && errLines.exists(_.contains("two")),
         )
-      val expected = (ExitCode(3), List("2 configs: 0 valid, 2 invalid"), 1, 1, true)
+      val expected = (ExitCode(2), List("2 configs: 0 valid, 2 invalid"), 1, 1, true)
 
       actual shouldBe expected
     }
@@ -81,7 +81,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       val actual = validate(options(List(missing)))
       val expected =
         (
-          ExitCode(3),
+          ExitCode(2),
           List("1 config: 0 valid, 1 invalid"),
           List(s"error: ${missing.toString}: no such file or directory"),
         )
@@ -103,7 +103,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
           errLines.size,
           errLines.forall(_.startsWith(s"error: ${conf.toAbsolutePath.normalize.toString}")),
         )
-      val expected = (ExitCode(3), List("2 configs: 1 valid, 1 invalid"), 1, true)
+      val expected = (ExitCode(2), List("2 configs: 1 valid, 1 invalid"), 1, true)
 
       actual shouldBe expected
     }
@@ -126,7 +126,7 @@ class ValidationSpec extends AnyWordSpec with Matchers {
 
       val (code, outLines, errLines) = validate(options(List(root), Some(commandConfig)))
       val actual                     = (code, outLines, errLines.exists(_.contains("unknown setting")))
-      val expected                   = (ExitCode(3), List("1 config: 0 valid, 1 invalid"), true)
+      val expected                   = (ExitCode(2), List("1 config: 0 valid, 1 invalid"), true)
 
       actual shouldBe expected
     }

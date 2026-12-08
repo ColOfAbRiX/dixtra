@@ -1,6 +1,8 @@
 ---
 name: Component versioning
-description: Check the version of each dixtra component (core, cli, sbt, configuration, vscode), determine the changes since the last release, propose a semver bump per component, ask the user, and update the version references of the main build.
+description: Check the version of each dixtra component (core, cli, sbt, configuration, vscode), determine the changes
+since the last release, propose a semver bump per component, ask the user, and update the version references of the main
+build.
 ---
 
 # Component versioning

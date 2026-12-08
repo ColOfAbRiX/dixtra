@@ -5,7 +5,7 @@ import com.colofabrix.scala.dixtra.cli.config.LoadedConfig
 import java.nio.file.Path
 
 /**
- * A command of the dixtra CLI: one subcommand with its options, or the version.
+ * A command of the dixtra CLI: one subcommand with its options.
  */
 enum CliCommand {
 
@@ -25,11 +25,6 @@ enum CliCommand {
   case Validate(options: ValidateOptions)
 
   /**
-   * `dixtra --version`: print the version.
-   */
-  case Version
-
-  /**
    * The paths the command works on.
    */
   def paths: List[Path] =
@@ -37,7 +32,6 @@ enum CliCommand {
       case Format(options)   => options.paths
       case Check(options)    => options.paths
       case Validate(options) => options.paths
-      case Version           => Nil
     }
 
 }

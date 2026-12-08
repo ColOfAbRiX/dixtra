@@ -12,14 +12,14 @@ class MainSpec extends AnyWordSpec with Matchers {
 
   "Main.run" should {
 
-    "exit with the usage code when no subcommand is supplied" in {
-      val expected = ExitCode(2)
+    "exit with an error when no subcommand is supplied" in {
+      val expected = ExitCode.Error
       val actual   = Main.run(List.empty).unsafeRunSync()
       actual shouldBe expected
     }
 
-    "exit with the usage code when a subcommand has no paths" in {
-      val expected = ExitCode(2)
+    "exit with an error when a subcommand has no paths" in {
+      val expected = ExitCode.Error
       val actual   = Main.run(List("format")).unsafeRunSync()
       actual shouldBe expected
     }
@@ -36,8 +36,8 @@ class MainSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "exit with the usage code when --max-column is not positive" in {
-      val expected = ExitCode(2)
+    "exit with an error when --max-column is not positive" in {
+      val expected = ExitCode.Error
       val actual   = Main.run(List("format", "--max-column", "0", "x.scala")).unsafeRunSync()
       actual shouldBe expected
     }

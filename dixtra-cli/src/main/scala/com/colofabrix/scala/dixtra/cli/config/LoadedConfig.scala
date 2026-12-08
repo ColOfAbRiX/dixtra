@@ -96,19 +96,22 @@ final case class LoadedConfig(
       }
 
   /**
-   * The overrides whose glob matches the path of `file` relative to the anchor.
+   * This configuration with the settings of `upper` over all of its own, its `path-overrides` included: the settings of
+   * `--config-override` over the configuration of a file. The `path-overrides` of `upper` are ignored, with a warning.
    */
-  def matchingOverrides(file: Path): List[PathOverride] =
+  def overriddenBy(upper: LoadedConfig): ValidatedNel[String, LoadedConfig] =
+    val layered = upper.settings.withFallback(settings)
+    val lifted  = overrides.map(entry => entry.copy(settings = upper.settings.withFallback(entry.settings)))
+    val ignored = Option.when(upper.overrides.nonEmpty)(s"--config-override: ${ConfigSchema.overridesKey} is ignored")
+
+    ConfigLoading
+      .overridden(layered, Nil)
+      .map(overriddenBase => copy(overriddenBase, layered, lifted, warnings ++ upper.warnings ++ ignored))
+
+  private def matchingOverrides(file: Path): List[PathOverride] =
     relative(file).fold(List.empty[PathOverride]) { path =>
       overrides.filter(_.pattern.matches(path))
     }
-
-  /**
-   * The written settings of `file`, without the defaults: the ones outside `path-overrides` with the settings of every
-   * matching override over them.
-   */
-  def settingsFor(file: Path): HoconConfig =
-    ConfigLoading.merged(settings, matchingOverrides(file))
 
   // The path of `file` relative to the anchor, with `/` between directories, when `file` is inside it.
   private def relative(file: Path): Option[String] =

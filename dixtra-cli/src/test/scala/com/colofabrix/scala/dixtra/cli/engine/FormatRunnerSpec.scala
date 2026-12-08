@@ -40,13 +40,16 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
   private def selecting(include: List[String], exclude: List[String]): FormatRunner =
     FormatRunner.withFormat(false, (_, source) => Dixtra.format(source, Config.default), PathsConfig(include, exclude))
 
+  // A runner with the paths `include` and `exclude` of a configuration whose globs are relative to `anchor`.
   private def anchoredAt(anchor: Path, include: List[String], exclude: List[String]): FormatRunner =
-    FormatRunner.withFormat(
-      false,
-      (_, source) => Dixtra.format(source, Config.default),
-      PathsConfig(include, exclude),
-      Some(anchor),
-    )
+    val globs    = (patterns: List[String]) => patterns.map(glob => s"\"$glob\"").mkString("[", ", ", "]")
+    val settings = s"paths.included = ${globs(include)}, paths.excluded = ${globs(exclude)}"
+    ConfigCli
+      .load(settings, anchor)
+      .fold(
+        errors => fail(errors.toList.mkString("; ")),
+        loaded => FormatRunner(loaded, None, check = false, ResultCache.disabled),
+      )
 
   // A runner in check mode with the configuration `settings`, written in `dir`.
   private def configured(dir: Path, settings: String): FormatRunner =

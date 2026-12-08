@@ -14,8 +14,7 @@ import scala.collection.concurrent.TrieMap
  * was built with, so that the plugin and the cli are released independently) when a task runs and loads it in a class
  * loader of its own, so that dixtra runs on its own Scala version whatever the version of sbt. It runs the dixtra
  * command line (`dixtra format`, `dixtra check` or `dixtra validate`), and so reads the nearest `.dixtra.conf` of each
- * file unless `dixtraConfig` names a configuration file. The exit code of the command line tells a check that found
- * files to format apart from a failure, and the message of a failed task says which of the two it is.
+ * file unless `dixtraConfig` names a configuration file.
  *
  * `dixtraFormat` and `dixtraCheck` work on the sources of a configuration (`Compile` by default, `Test / dixtraFormat`
  * for the tests); a custom configuration gets them with `inConfig(MyConfig)(DixtraPlugin.configSettings)`.
@@ -72,24 +71,11 @@ object DixtraPlugin extends AutoPlugin {
   private val dixtraOnCompileFormat =
     taskKey[Unit]("Format the sources before compiling, if dixtraOnCompile")
 
-  // What a run does with the files: rewrite them, report the ones that are not formatted (naming the task that formats
-  // them), or validate the configurations without touching any file.
+  // What a run does with the files: rewrite them, report the ones that are not formatted, or validate the
+  // configurations without touching any file.
   private enum Mode {
-    case Format
-    case Check(formatTask: String)
-    case Validate
+    case Format, Check, Validate
   }
-
-  private val formatMode   = Def.setting[Mode](Mode.Format)
-  private val validateMode = Def.setting[Mode](Mode.Validate)
-
-  // A check whose files the task `task` of the project formats, e.g. `dixtraCore / dixtraFormatAll`.
-  private def checkFixedBy(task: String): Def.Initialize[Mode] =
-    Def.setting[Mode](Mode.Check(s"${thisProjectRef.value.project} / $task"))
-
-  // A check whose files the `dixtraFormat` of the configuration formats, e.g. `dixtraCore / Test / dixtraFormat`.
-  private val checkOfConfiguration =
-    Def.setting[Mode](Mode.Check(s"${thisProjectRef.value.project} / ${configuration.value.id} / dixtraFormat"))
 
   // What a run that fails does: fail the task, or only log a warning.
   private enum OnFailure {
@@ -126,15 +112,13 @@ object DixtraPlugin extends AutoPlugin {
    */
   lazy val configSettings: Seq[Setting[?]] =
     Seq(
-      dixtraFormat := Def.uncached(dixtraTask(formatMode, sourceDirectories, projectAndConfig, OnFailure.Fail).value),
-      dixtraCheck := Def.uncached(
-        dixtraTask(checkOfConfiguration, sourceDirectories, projectAndConfig, OnFailure.Fail).value,
-      ),
+      dixtraFormat := Def.uncached(dixtraTask(Mode.Format, sourceDirectories, projectAndConfig, OnFailure.Fail).value),
+      dixtraCheck  := Def.uncached(dixtraTask(Mode.Check, sourceDirectories, projectAndConfig, OnFailure.Fail).value),
       dixtraOnCompileFormat := Def.uncached {
         Def
           .taskIf {
             if dixtraOnCompile.value then
-              dixtraTask(formatMode, sourceDirectories, projectAndConfig, OnFailure.Warn).value
+              dixtraTask(Mode.Format, sourceDirectories, projectAndConfig, OnFailure.Warn).value
             else
               ()
           }
@@ -151,19 +135,19 @@ object DixtraPlugin extends AutoPlugin {
         dixtraChangedSince := None,
         dixtraOnCompile    := false,
         dixtraFormatAll := Def.uncached(
-          dixtraTask(formatMode, allSourcesAndBuild, projectId, OnFailure.Fail).value,
+          dixtraTask(Mode.Format, allSourcesAndBuild, projectId, OnFailure.Fail).value,
         ),
         dixtraCheckAll := Def.uncached(
-          dixtraTask(checkFixedBy("dixtraFormatAll"), allSourcesAndBuild, projectId, OnFailure.Fail).value,
+          dixtraTask(Mode.Check, allSourcesAndBuild, projectId, OnFailure.Fail).value,
         ),
         dixtraValidate := Def.uncached(
-          dixtraTask(validateMode, projectRoot, projectId, OnFailure.Fail).value,
+          dixtraTask(Mode.Validate, projectRoot, projectId, OnFailure.Fail).value,
         ),
         dixtraFormatSbt := Def.uncached(
-          dixtraTask(formatMode, buildDefinition, projectId, OnFailure.Fail).value,
+          dixtraTask(Mode.Format, buildDefinition, projectId, OnFailure.Fail).value,
         ),
         dixtraCheckSbt := Def.uncached(
-          dixtraTask(checkFixedBy("dixtraFormatSbt"), buildDefinition, projectId, OnFailure.Fail).value,
+          dixtraTask(Mode.Check, buildDefinition, projectId, OnFailure.Fail).value,
         ),
         dixtraClasspath := Def.uncached {
           val module = BuildInfo.organization % s"${BuildInfo.dixtraModule}_3" % dixtraVersion.value
@@ -190,23 +174,15 @@ object DixtraPlugin extends AutoPlugin {
 
   // Run dixtra in `mode` on `paths`, with the settings of the task's scope, logging the run as `label`.
   private def dixtraTask(
-    mode: Def.Initialize[Mode],
+    mode: Mode,
     paths: Def.Initialize[Seq[File]],
     label: Def.Initialize[String],
     onFailure: OnFailure,
   ): Def.Initialize[Task[Unit]] =
     Def.task {
       Def.uncached {
-        val args = arguments(mode.value, dixtraConfig.value, dixtraChangedSince.value, paths.value)
-        run(
-          dixtraClasspath.value,
-          args,
-          cacheFile(streams.value),
-          mode.value,
-          onFailure,
-          label.value,
-          streams.value.log,
-        )
+        val args = arguments(mode, dixtraConfig.value, dixtraChangedSince.value, paths.value)
+        run(dixtraClasspath.value, args, cacheFile(streams.value), mode, onFailure, label.value, streams.value.log)
       }
     }
 
@@ -237,7 +213,7 @@ object DixtraPlugin extends AutoPlugin {
       val subcommand =
         mode match {
           case Mode.Format   => "format"
-          case Mode.Check(_) => "check"
+          case Mode.Check    => "check"
           case Mode.Validate => "validate"
         }
 
@@ -255,8 +231,7 @@ object DixtraPlugin extends AutoPlugin {
 
   // Run dixtra with `args` on behalf of `label`, remembering the files found formatted in `cacheFile`, failing the task
   // or only logging a warning when the run fails. The failure is a message only: the files at fault are already logged.
-  // The exit codes are the ones of the dixtra command line: 1 when a check found files to format, 2 for a command line
-  // it rejects, 3 for a failure.
+  // A check exits with 1 when it found files to format, and any run with 2 when it failed.
   @SuppressWarnings(Array("org.wartremover.warts.Throw"))
   private def run(
     classpath: Seq[File],
@@ -269,26 +244,20 @@ object DixtraPlugin extends AutoPlugin {
   ): Unit =
     if args.nonEmpty then
       val code = invoke(classpath, args, cacheFile, label, log)
-      (code, onFailure) match {
-        case (0, _)              => ()
-        case (_, OnFailure.Warn) => log.warn(failureMessage(code, mode))
-        case (_, OnFailure.Fail) => throw new MessageOnlyException(failureMessage(code, mode))
+      (code, onFailure, mode) match {
+        case (0, _, _) =>
+          ()
+        case (_, OnFailure.Warn, _) =>
+          log.warn("dixtra: some files could not be formatted")
+        case (1, OnFailure.Fail, Mode.Check) =>
+          throw new MessageOnlyException("dixtra: some files are not formatted; the dixtraFormat* tasks format them")
+        case (_, OnFailure.Fail, Mode.Check) =>
+          throw new MessageOnlyException("dixtra: some files could not be checked, or a configuration is invalid")
+        case (_, OnFailure.Fail, Mode.Format) =>
+          throw new MessageOnlyException("dixtra: some files could not be formatted, or a configuration is invalid")
+        case (_, OnFailure.Fail, Mode.Validate) =>
+          throw new MessageOnlyException("dixtra: some configurations are invalid; the problems are listed above")
       }
-
-  // What went wrong in a run in `mode` that ended with the exit code `code`.
-  private def failureMessage(code: Int, mode: Mode): String =
-    (code, mode) match {
-      case (1, Mode.Check(formatTask)) =>
-        s"dixtra: some files are not formatted; run `$formatTask` to format them"
-      case (2, _) =>
-        "dixtra: the command line was rejected, its usage is above; is dixtraVersion one this plugin supports?"
-      case (_, Mode.Validate) =>
-        "dixtra: some configurations are invalid; the problems are listed above"
-      case (_, Mode.Check(_)) =>
-        "dixtra: some files could not be checked, or a configuration is invalid; the problems are listed above"
-      case (_, Mode.Format) =>
-        "dixtra: some files could not be formatted, or a configuration is invalid; the problems are listed above"
-    }
 
   // Call `Embedded.run` of dixtra in its own class loader, whose parent is the platform class loader so that nothing of
   // sbt (its Scala library first) is visible to dixtra.

@@ -1,15 +1,20 @@
 
 # Braces
 
-Whether each construct writes its body in braces, braceless with an `end` marker, or braceless, and where the braces go. The [configuration](../configuration.md) page explains how to write the settings.
+Whether each construct writes its body in braces, braceless with an `end` marker, or braceless, and where the braces go.
+The [configuration](../configuration.md) page explains how to write the settings.
 
-`braces.<construct> = force-end` is rejected by the constructs that have no `end` marker: the blocks given as arguments, the case bodies, the lambdas and the tests. A `for`, a `while` or an `if` written on one line that fits stays as it is, and a case class or an object without a body never gets braces.
+`braces.<construct> = force-end` is rejected by the constructs that have no `end` marker: the blocks given as arguments,
+the case bodies, the lambdas and the tests. A `for`, a `while` or an `if` written on one line that fits stays as it is,
+and a case class or an object without a body never gets braces.
 
 ## `braces.style`
 
 **Default:** `1tbs`.
 
-Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument (`xs.map { x => ... }`) and of a body after `=>` stay where they are. See [Indentation Style](https://en.wikipedia.org/wiki/Indentation_style).
+Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument
+(`xs.map { x => ... }`) and of a body after `=>` stay where they are. See [Indentation
+Style](https://en.wikipedia.org/wiki/Indentation_style).
 
 Before:
 
@@ -84,7 +89,8 @@ def f =
 
 **Default:** `keep`.
 
-Whether the single selector of an `import` or of an `export` is in braces. The selectors keep their spelling (`_` / `*`, `=>` / `as`), and an import with several selectors always keeps its braces.
+Whether the single selector of an `import` or of an `export` is in braces. The selectors keep their spelling (`_` / `*`,
+`=>` / `as`), and an import with several selectors always keeps its braces.
 
 Before:
 
@@ -236,7 +242,8 @@ abstract class Two:
 
 **Default:** `force-braces`.
 
-The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no
+`end` marker, so it rejects `force-end`.
 
 Before:
 
@@ -320,7 +327,8 @@ def blTwo(): Unit =
 
 **Default:** `force-indent`.
 
-The body of a case. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The body of a case. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects
+`force-end`.
 
 Before:
 
@@ -1493,7 +1501,8 @@ def branchThree =
 
 **Default:** `force-braces`.
 
-The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no `end`
+marker, so it rejects `force-end`.
 
 Before:
 
@@ -1583,7 +1592,8 @@ def lbTwo(): Unit =
 
 **Default:** `keep`.
 
-The body of any other lambda. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The body of any other lambda. The first body is written in braces, the second one braceless. It has no `end` marker, so
+it rejects `force-end`.
 
 Before:
 
@@ -2255,7 +2265,8 @@ package object ppTwo:
 
 **Default:** `force-braces`.
 
-The block of a test case. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The block of a test case. The first body is written in braces, the second one braceless. It has no `end` marker, so it
+rejects `force-end`.
 
 Before:
 
@@ -2339,7 +2350,8 @@ def tdTwo(): Unit =
 
 **Default:** `force-braces`.
 
-The block of a group of tests. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects `force-end`.
+The block of a group of tests. The first body is written in braces, the second one braceless. It has no `end` marker, so
+it rejects `force-end`.
 
 Before:
 
@@ -2943,7 +2955,11 @@ def stepTwo(): Unit =
 
 **Default:** `force-indent`.
 
-The braces around a body that is a single expression, after the `=` of a definition or the `=>` of a lambda or of a case. These settings apply only to such a body: a body of several statements follows `braces.<construct>` above. `braces.single-expr.<construct> = force-braces` puts a body over several lines in braces (a body on one line never gets them), `force-indent` removes them, `keep` leaves them as written; `force-end` is rejected. The constructs are `case-body`, `def`, `given-alias`, `lambda-body`, `lazy-val`, `val` and `var`.
+The braces around a body that is a single expression, after the `=` of a definition or the `=>` of a lambda or of a
+case. These settings apply only to such a body: a body of several statements follows `braces.<construct>` above.
+`braces.single-expr.<construct> = force-braces` puts a body over several lines in braces (a body on one line never gets
+them), `force-indent` removes them, `keep` leaves them as written; `force-end` is rejected. The constructs are
+`case-body`, `def`, `given-alias`, `lambda-body`, `lazy-val`, `val` and `var`.
 
 ## `braces.single-expr.case-body`
 

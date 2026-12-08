@@ -1,9 +1,10 @@
 package com.colofabrix.scala.dixtra
 
-import cats.effect.IO
+import cats.effect.{ ExitCode, IO }
 import cats.effect.unsafe.implicits.global
 import com.colofabrix.scala.dixtra.cli.*
 import com.colofabrix.scala.dixtra.cli.engine.ResultCache
+import com.monovore.decline.Command
 import java.nio.file.*
 import java.util.function.Consumer
 
@@ -21,7 +22,7 @@ object Embedded {
    * @param out Receives the line of each processed file.
    * @param err Receives the warnings, the failures and the usage errors.
    * @return The exit code (see [[com.colofabrix.scala.dixtra.cli.ExitCodes]]): 0 on success, 1 when `check` found files
-   *         that would be reformatted, 2 for an invalid command line, 3 when a file could not be formatted or a
+   *         that would be reformatted or the command line is invalid, 2 when a file could not be formatted or a
    *         configuration is invalid.
    */
   def run(args: Array[String], out: Consumer[String], err: Consumer[String]): Int =
@@ -36,7 +37,7 @@ object Embedded {
    * @param err Receives the warnings, the failures and the usage errors.
    * @param cacheFile The file of the files found formatted, or `null`.
    * @return The exit code (see [[com.colofabrix.scala.dixtra.cli.ExitCodes]]): 0 on success, 1 when `check` found files
-   *         that would be reformatted, 2 for an invalid command line, 3 when a file could not be formatted or a
+   *         that would be reformatted or the command line is invalid, 2 when a file could not be formatted or a
    *         configuration is invalid.
    */
   @SuppressWarnings(Array("org.wartremover.warts.Null"))
@@ -49,11 +50,10 @@ object Embedded {
     err: Consumer[String],
     cacheFile: CliCommand => Option[Path],
   ): Int =
-    CliParser.parse(args.toList) match {
+    Command(Main.name, Main.header)(CliParser.options).parse(args.toList) match {
       case Left(help) =>
-        val printUsage = if help.errors.isEmpty then out else err
-        printUsage.accept(help.toString)
-        Main.usageExitCode(help).code
+        err.accept(help.toString)
+        if help.errors.isEmpty then ExitCode.Success.code else ExitCode.Error.code
       case Right(command) =>
         val printer = CliReport.Printer(line => IO(out.accept(line)), line => IO(err.accept(line)))
         Main

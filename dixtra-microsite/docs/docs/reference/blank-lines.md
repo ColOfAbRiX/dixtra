@@ -3,21 +3,29 @@
 
 Where blank lines go, beyond the ones the author wrote between statements.
 
-Some rules have no setting: a run of blank lines always becomes one; a method after another statement always gets a blank line before it, and before its annotations and comments; the blank lines between the imports are always removed, so the groups of imports are not supported.
+Some rules have no setting: a run of blank lines always becomes one; a method after another statement always gets a
+blank line before it, and before its annotations and comments; the blank lines between the imports are always removed,
+so the groups of imports are not supported.
 
 ## The edges of the bodies
 
-The edges are after the opening `{` (or after the header, without braces) and before the closing `}`; a body without braces has no closing edge. For `package`, the edge is the blank line after the package clause.
+The edges are after the opening `{` (or after the header, without braces) and before the closing `}`; a body without
+braces has no closing edge. For `package`, the edge is the blank line after the package clause.
 
-By default the containers and the test blocks keep the blank lines the author wrote, the package clause is followed by one, and the other bodies never have any. `blank-lines.body-edges.test-case` and `blank-lines.body-edges.test-group` tell the tests from the groups of tests, so a configuration can give a blank line after a group's `{` and none after a case's `{`.
+By default the containers and the test blocks keep the blank lines the author wrote, the package clause is followed by
+one, and the other bodies never have any. `blank-lines.body-edges.test-case` and `blank-lines.body-edges.test-group`
+tell the tests from the groups of tests, so a configuration can give a blank line after a group's `{` and none after a
+case's `{`.
 
-A test case is a test block that holds no other test block; a group is one that holds them. See [bodies](body.md) for the difference.
+A test case is a test block that holds no other test block; a group is one that holds them. See [bodies](body.md) for
+the difference.
 
 ## `blank-lines.body-edges.abstract-class`
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an abstract class. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of an abstract class. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -37,7 +45,8 @@ abstract class Two {
 
 ### `blank-lines.body-edges.abstract-class = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 abstract class One {
@@ -105,7 +114,8 @@ abstract class Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a block given as an argument. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a block given as an argument. The first body has no blank line at its edges,
+and the second one has both.
 
 Before:
 
@@ -127,7 +137,8 @@ def fTwo(): Unit =
 
 ### `blank-lines.body-edges.block-argument = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(): Unit =
@@ -201,7 +212,8 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a case. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a case. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -227,7 +239,8 @@ def fTwo(x: Int) = x match {
 
 ### `blank-lines.body-edges.case-body = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(x: Int) =
@@ -316,7 +329,8 @@ def fTwo(x: Int) =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a case class. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a case class. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -336,7 +350,8 @@ case class Two(x: Int) {
 
 ### `blank-lines.body-edges.case-class = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 case class One(x: Int) {
@@ -404,7 +419,8 @@ case class Two(x: Int) {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a class. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a class. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -424,7 +440,8 @@ class Two {
 
 ### `blank-lines.body-edges.class = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 class One {
@@ -492,7 +509,8 @@ class Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `def`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `def`. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -512,7 +530,8 @@ def fTwo = {
 
 ### `blank-lines.body-edges.def = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne = {
@@ -583,7 +602,8 @@ def fTwo = {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an enum. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of an enum. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -603,7 +623,8 @@ enum Two {
 
 ### `blank-lines.body-edges.enum = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 enum One {
@@ -671,7 +692,8 @@ enum Two {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an `extension`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of an `extension`. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -691,7 +713,8 @@ extension (y: Int) {
 
 ### `blank-lines.body-edges.extension = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 extension (x: Int) {
@@ -759,7 +782,8 @@ extension (y: Int) {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `for` loop. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `for` loop. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -781,7 +805,8 @@ def fTwo(): Unit =
 
 ### `blank-lines.body-edges.for = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(): Unit =
@@ -870,7 +895,8 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a for-comprehension. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a for-comprehension. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -892,7 +918,8 @@ def fTwo =
 
 ### `blank-lines.body-edges.for-yield = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne =
@@ -981,7 +1008,8 @@ def fTwo =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a given alias. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a given alias. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -1001,7 +1029,8 @@ given intOrderTwo: Ordering[Int] = {
 
 ### `blank-lines.body-edges.given-alias = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 given intOrderOne: Ordering[Int] = {
@@ -1069,7 +1098,8 @@ given intOrderTwo: Ordering[Int] = {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a given instance. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a given instance. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -1089,7 +1119,8 @@ given intOrdTwo: Ordering[Int] with {
 
 ### `blank-lines.body-edges.given-instance = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 given intOrdOne: Ordering[Int] with {
@@ -1157,7 +1188,8 @@ given intOrdTwo: Ordering[Int] with {
 
 **Default:** `never`.
 
-The blank lines at the edges of the branches of an if/else. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the branches of an if/else. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -1187,7 +1219,8 @@ def fTwo =
 
 ### `blank-lines.body-edges.if = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne =
@@ -1288,7 +1321,8 @@ def fTwo =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a lambda given in braces. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a lambda given in braces. The first body has no blank line at its edges, and
+the second one has both.
 
 Before:
 
@@ -1309,7 +1343,8 @@ def fTwo(): Unit =
 
 ### `blank-lines.body-edges.lambda-argument = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(): Unit =
@@ -1383,7 +1418,8 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of any other lambda. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of any other lambda. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -1403,7 +1439,8 @@ val gTwo: Int => Unit = x => {
 
 ### `blank-lines.body-edges.lambda-body = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 val gOne: Int => Unit =
@@ -1477,7 +1514,8 @@ val gTwo: Int => Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `lazy val`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `lazy val`. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -1497,7 +1535,8 @@ lazy val vTwo = {
 
 ### `blank-lines.body-edges.lazy-val = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 lazy val vOne = {
@@ -1568,7 +1607,8 @@ lazy val vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the cases of a `match`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the cases of a `match`. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -1592,7 +1632,8 @@ def fTwo(x: Int) = x match {
 
 ### `blank-lines.body-edges.match = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(x: Int) =
@@ -1684,7 +1725,8 @@ def fTwo(x: Int) =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a new anonymous class. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a new anonymous class. The first body has no blank line at its edges, and
+the second one has both.
 
 Before:
 
@@ -1704,7 +1746,8 @@ val rTwo = new Runnable {
 
 ### `blank-lines.body-edges.new-anonymous = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 val rOne =
@@ -1778,7 +1821,8 @@ val rTwo =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an object. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of an object. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -1798,7 +1842,8 @@ object Two {
 
 ### `blank-lines.body-edges.object = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 object One {
@@ -1866,7 +1911,8 @@ object Two {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a test case. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a test case. The first body has no blank line at its edges, and the second
+one has both.
 
 Before:
 
@@ -1888,7 +1934,8 @@ def sTwo(): Unit =
 
 ### `blank-lines.body-edges.test-case = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def sOne(): Unit =
@@ -1962,7 +2009,8 @@ def sTwo(): Unit =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a group of tests. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a group of tests. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -1984,7 +2032,8 @@ def sTwo(): Unit =
 
 ### `blank-lines.body-edges.test-group = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def sOne(): Unit =
@@ -2058,7 +2107,8 @@ def sTwo(): Unit =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a trait. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a trait. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -2078,7 +2128,8 @@ trait Two {
 
 ### `blank-lines.body-edges.trait = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 trait One {
@@ -2146,7 +2197,8 @@ trait Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the bodies of a try. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the bodies of a try. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -2176,7 +2228,8 @@ def fTwo(): Unit =
 
 ### `blank-lines.body-edges.try = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(): Unit =
@@ -2274,7 +2327,8 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `val`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `val`. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -2294,7 +2348,8 @@ val vTwo = {
 
 ### `blank-lines.body-edges.val = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 val vOne = {
@@ -2365,7 +2420,8 @@ val vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `var`. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `var`. The first body has no blank line at its edges, and the second one
+has both.
 
 Before:
 
@@ -2385,7 +2441,8 @@ var vTwo = {
 
 ### `blank-lines.body-edges.var = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 var vOne = {
@@ -2456,7 +2513,8 @@ var vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `while` loop. The first body has no blank line at its edges, and the second one has both.
+The blank lines at the edges of the body of a `while` loop. The first body has no blank line at its edges, and the
+second one has both.
 
 Before:
 
@@ -2478,7 +2536,8 @@ def fTwo(): Unit =
 
 ### `blank-lines.body-edges.while = keep`
 
-A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
 
 ```scala
 def fOne(): Unit =
@@ -2552,7 +2611,9 @@ def fTwo(): Unit =
 
 **Default:** `keep`.
 
-The blank line between two adjacent one-line definitions of different definition groups (see [`alignment.definition-groups`](alignment.md)). The examples are with `alignment.definition-groups = [[val], [def]]`, so a `val` and a `def` are two groups.
+The blank line between two adjacent one-line definitions of different definition groups (see
+[`alignment.definition-groups`](alignment.md)). The examples are with `alignment.definition-groups = [[val], [def]]`, so
+a `val` and a `def` are two groups.
 
 Before:
 
@@ -2622,7 +2683,9 @@ def d = 4
 
 **Default:** `always`.
 
-The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge, and `blank-lines.body-edges` decides.
+The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an
+enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge,
+and `blank-lines.body-edges` decides.
 
 Before:
 
@@ -2672,7 +2735,8 @@ def f = 6
 
 ### `blank-lines.before-scaladoc = always-multiline`
 
-As `always`, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at the start of a body:
+As `always`, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at
+the start of a body:
 
 ```scala
 def a = 1

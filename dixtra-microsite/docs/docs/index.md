@@ -3,8 +3,10 @@
 
 Dixtra is an opinionated formatter for Scala 3. Its primary goal is visual consistency and clarity across constructs.
 
-Other Scala formatters let you tune typographic details: where the parentheses go, how the indentation works, when a comma is written.
-Dixtra treats the code as having _visual features_ that must be formatted as a unit, and gives you fewer settings, so that the result is consistent by construction.
+Other Scala formatters let you tune typographic details: where the parentheses go, how the indentation works, when a
+comma is written.
+Dixtra treats the code as having _visual features_ that must be formatted as a unit, and gives you fewer settings, so
+that the result is consistent by construction.
 
 ## Design Principles
 
@@ -55,6 +57,7 @@ configuration files.
 ## Where to go next
 
 - [Setup](usage.md): install Dixtra, then format and check a project.
-- [Configuration](configuration.md): the `.dixtra.conf` file, and the [settings reference](configuration.md#the-settings-reference) with an example for every value.
+- [Configuration](configuration.md): the `.dixtra.conf` file, and the [settings
+  reference](configuration.md#the-settings-reference) with an example for every value.
 - [Rules and limitations](rules.md): the rules that have no setting, and what Dixtra cannot parse yet.
 - [Building from source](building.md): build the formatter, the command line, the sbt plugin and the VS Code extension.

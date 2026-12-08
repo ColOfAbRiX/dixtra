@@ -11,7 +11,7 @@ import org.scalatest.wordspec.AnyWordSpec
 class CliParserSpec extends AnyWordSpec with Matchers {
 
   private def parse(args: String*): Either[Help, CliCommand] =
-    CliParser.parse(args.toList)
+    Command("dixtra", "")(CliParser.options).parse(args.toList)
 
   private def errorsOf(args: String*): List[String] =
     parse(args*)
@@ -48,12 +48,6 @@ class CliParserSpec extends AnyWordSpec with Matchers {
     "parse validate with its paths" in {
       val expected = Right(CliCommand.Validate(ValidateOptions(List(Paths.get("."), Paths.get("sub")), None)))
       val actual   = parse("validate", ".", "sub")
-      actual shouldBe expected
-    }
-
-    "parse the version flag without a subcommand" in {
-      val expected = Right(CliCommand.Version)
-      val actual   = parse("--version")
       actual shouldBe expected
     }
 

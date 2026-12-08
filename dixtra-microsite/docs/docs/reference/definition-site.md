@@ -1,7 +1,8 @@
 
 # Definition sites
 
-The layout of the names where they are declared: the parameters and the type parameters of `def`s and of class constructors, and the selectors of an `import` or of an `export`.
+The layout of the names where they are declared: the parameters and the type parameters of `def`s and of class
+constructors, and the selectors of an `import` or of an `export`.
 
 A signature that does not fit breaks one parameter per line, and every group of parameters breaks with it.
 
@@ -9,7 +10,8 @@ A signature that does not fit breaks one parameter per line, and every group of 
 
 **Default:** `always`.
 
-Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A list on one line never has one.
+Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
+list on one line never has one.
 
 Before:
 
@@ -97,4 +99,5 @@ def f[A](
 //   definition-site.groups-separator = previous-group
 ```
 
-A `using` or an `implicit` keyword is placed like a parameter: on a line of its own when its group opens at the end of a line, and on the `)(` line with `definition-site.groups-separator = next-group`.
+A `using` or an `implicit` keyword is placed like a parameter: on a line of its own when its group opens at the end of a
+line, and on the `)(` line with `definition-site.groups-separator = next-group`.
