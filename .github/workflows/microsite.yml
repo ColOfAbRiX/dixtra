@@ -1,22 +1,24 @@
 name: Build and publish the documentation microsite
 
+# The published site documents the latest release, not main: a release tag rebuilds and republishes it, and a pull
+# request only builds it. `workflow_dispatch` republishes from an explicit ref (a documentation fix merged to main,
+# for instance), and labels the pages with the release the checked out commit belongs to.
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag or commit to publish the documentation from (default: the ref of the run)"
+        required: false
+        default: ""
   push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/microsite.yml"
-      - "dixtra-microsite/**"
-      - "dixtra-core/src/main/**"
-      - "dixtra-cli/src/main/**"
-      - "project/**"
-      - "build.sbt"
+    tags:
+      - "v*"
   pull_request:
     branches:
       - main
     paths:
       - ".github/workflows/microsite.yml"
+      - ".github/scripts/**"
       - "dixtra-microsite/**"
       - "dixtra-core/src/main/**"
       - "dixtra-cli/src/main/**"
@@ -36,6 +38,33 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+          # A manual run labels the pages with the release the commit belongs to, which `git describe` resolves:
+          # the clone needs the full history and every tag.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve the version of the release the documentation belongs to
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            tag="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+            if [ -z "$tag" ]; then
+              echo "no release tag reaches the checked out commit: the documentation has no version to name"
+              exit 1
+            fi
+            version="${tag#v}"
+          fi
+          echo "the documentation is published as $version"
+          echo "DIXTRA_DOCS_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Check that the documentation names the version of the release
+        if: github.event_name != 'pull_request'
+        run: bash .github/scripts/check-docs-version.sh "$DIXTRA_DOCS_VERSION"
 
       - name: Cache the sbt boot and the coursier caches
         uses: actions/cache@v6
@@ -70,6 +99,25 @@ jobs:
         run: |
           cd dixtra-microsite
           sbt --no-global site
+
+      # The check above reads the markdown; this one reads what Laika actually rendered, so a page that drops the
+      # version on the way through the renderer fails the run instead of publishing another version. The tags are
+      # stripped because the syntax highlighter wraps the version in its own `<span>`.
+      - name: Check the version in the built site
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          site="dixtra-microsite/target/docs/site"
+          names_version() {
+            sed 's/<[^>]*>//g' "$1" | grep -F -- "$DIXTRA_DOCS_VERSION" > /dev/null
+          }
+          for page in index.html docs/usage.html docs/sbt-plugin.html docs/library.html; do
+            if ! names_version "$site/$page"; then
+              echo "$page does not name the version $DIXTRA_DOCS_VERSION"
+              exit 1
+            fi
+          done
+          echo "the built site names the version $DIXTRA_DOCS_VERSION"
 
       - name: Publish the microsite
         if: github.event_name != 'pull_request'

@@ -24,6 +24,10 @@ jobs:
             exit 1
           fi
 
+      - name: Check that the documentation names the version of the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: bash .github/scripts/check-docs-version.sh "${GITHUB_REF_NAME#v}"
+
       - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
