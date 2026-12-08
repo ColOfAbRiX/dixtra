@@ -3,7 +3,6 @@ package com.colofabrix.scala.dixtra.normalize
 import com.colofabrix.scala.dixtra.normalize.SourceEdits.Edit
 import com.colofabrix.scala.dixtra.normalize.comments.*
 import scala.meta.tokens.Token
-import scala.util.control.NonFatal
 
 /**
  * Comment normalisation: comments reflowed to the maximum line width and scaladoc in the javadoc layout.
@@ -27,22 +26,13 @@ object CommentNormalizer {
    * Normalise the comments of `source` for the given maximum line width.
    */
   def normalize(source: String, maxColumn: Int, alignTags: Boolean): String =
-    try {
-      SourceEdits
-        .tokens(source)
-        .fold(source) { tokens =>
-          val text     = new CommentSource(source)
-          val comments = tokens.collect { case c: Token.Comment => c }
+    SourceEdits.edited(source) { tokens =>
+      val text     = new CommentSource(source)
+      val comments = tokens.collect { case c: Token.Comment => c }
 
-          val edits =
-            LineComments.edits(text, comments, maxColumn) ++
-            BlockComments.edits(text, comments, maxColumn, alignTags) ++
-            docGaps(text, comments)
-
-          SourceEdits.applyEdits(source, edits)
-        }
-    } catch {
-      case NonFatal(_) => source
+      LineComments.edits(text, comments, maxColumn) ++
+      BlockComments.edits(text, comments, maxColumn, alignTags) ++
+      docGaps(text, comments)
     }
 
   // The blank lines between a scaladoc and the definition after it, unless what follows is not a definition.

@@ -2,7 +2,7 @@ package com.colofabrix.scala.dixtra.properties
 
 import com.colofabrix.scala.dixtra.cli.config.ConfigCli
 import com.colofabrix.scala.dixtra.testkit.FormatMatchers
-import java.nio.charset.StandardCharsets
+import com.colofabrix.scala.dixtra.testkit.TempFiles
 import java.nio.file.*
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -21,9 +21,6 @@ class GoldenSpec extends AnyWordSpec with Matchers with FormatMatchers {
   private val cases: List[Path] =
     Using.resource(Files.list(root))(_.iterator().asScala.filter(Files.isDirectory(_)).toList.sorted)
 
-  private def read(path: Path): String =
-    new String(Files.readAllBytes(path), StandardCharsets.UTF_8)
-
   "the golden fixtures" should {
 
     "exist" in {
@@ -37,13 +34,13 @@ class GoldenSpec extends AnyWordSpec with Matchers with FormatMatchers {
 
       s"format $name as expected" in {
         val config   = ConfigCli.fromFile(dir.resolve(ConfigCli.fileName)).getOrElse(fail(s"invalid $name config"))
-        val expected = read(dir.resolve("expected.scala.txt"))
-        read(dir.resolve("input.scala.txt")) should formatTo(expected, config)
+        val expected = TempFiles.read(dir.resolve("expected.scala.txt"))
+        TempFiles.read(dir.resolve("input.scala.txt")) should formatTo(expected, config)
       }
 
       s"be idempotent for $name" in {
         val config   = ConfigCli.fromFile(dir.resolve(ConfigCli.fileName)).getOrElse(fail(s"invalid $name config"))
-        val expected = read(dir.resolve("expected.scala.txt"))
+        val expected = TempFiles.read(dir.resolve("expected.scala.txt"))
         expected should formatTo(expected, config)
       }
     }

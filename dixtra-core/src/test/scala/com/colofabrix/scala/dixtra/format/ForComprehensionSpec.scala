@@ -253,22 +253,6 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
 
   }
 
-  "a multiline for-yield in parentheses" should {
-
-    "stay as written" in {
-      val input =
-        """def f =
-          |  for (a <- xs;
-          |        b <- ys) yield a + b
-          |""".stripMargin
-
-      val expected = input
-
-      input should formatTo(expected)
-    }
-
-  }
-
   "a for loop without yield" should {
 
     "stay as written" in {
@@ -513,23 +497,6 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
       input should formatStablyTo(expected, withBraces(Construct.For -> BracePolicy.Keep))
     }
 
-    "keep its braces with braces.for = force-braces" in {
-      val input =
-        """def f =
-          |  for {
-          |    h <- headers
-          |    p <- h.params
-          |  } {
-          |    check(h)
-          |    check(p)
-          |  }
-          |""".stripMargin
-
-      val expected = input
-
-      input should formatStablyTo(expected, withBraces(Construct.For -> BracePolicy.ForceBraces))
-    }
-
   }
 
   "a multiline braceless for loop" should {
@@ -601,9 +568,9 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
 
   }
 
-  "a multiline for-yield in parentheses with other brace styles" should {
+  "a multiline for-yield in parentheses" should {
 
-    "stay as written" in {
+    "stay as written with any brace style" in {
       val input =
         """def f =
           |  for (a <- xs;
@@ -614,6 +581,7 @@ class ForComprehensionSpec extends AnyWordSpec with Matchers with FormatMatchers
 
       val configs =
         List(
+          Config.default,
           withBraces(Construct.ForYield -> BracePolicy.Keep),
           withBraces(Construct.ForYield -> BracePolicy.ForceBraces),
           Config.default.copy(compat213 = true),

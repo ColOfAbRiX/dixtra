@@ -130,17 +130,12 @@ object Equivalence {
 
   // The structure of `equivalent` as text, for a leaf compared with a node.
   private def canonical(tree: Tree): String =
-    tree match {
-      case Term.Block(stats) if stats.exists(_.is[Term.EndMarker]) =>
-        canonical(Term.Block(stats.filterNot(_.is[Term.EndMarker])))
-      case Term.Block((single: Term) :: Nil) =>
-        canonical(single)
+    unwrapped(tree) match {
       case leaf if leaf.children.isEmpty =>
         leaf.structure
       case node =>
         val withoutMarkers   = node.children.filterNot(_.is[Term.EndMarker])
         val renderedChildren = withoutMarkers.map(canonical).mkString("(", ", ", ")")
-
         node.productPrefix + renderedChildren
     }
 
@@ -169,7 +164,6 @@ object Equivalence {
       .flatMap(_.split("\\s+").toList)
       .filter { word =>
         val allStars = word.forall(_ == '*')
-
         word.nonEmpty && !allStars
       }
 

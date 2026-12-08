@@ -1417,6 +1417,27 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       input should formatTo(expected, namedArguments(true))
     }
 
+    "leave a lone named argument among positional ones unaligned" in {
+      val input =
+        """val c = MyCaseClass(
+          |  aaa,
+          |  name = 123,
+          |  bbb,
+          |)
+          |""".stripMargin
+
+      val expected =
+        """val c =
+          |  MyCaseClass(
+          |    aaa,
+          |    name = 123,
+          |    bbb,
+          |  )
+          |""".stripMargin
+
+      input should formatStablyTo(expected, namedArguments(true))
+    }
+
   }
 
   "alignment.trailing-comments" should {

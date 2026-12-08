@@ -1,7 +1,7 @@
 package com.colofabrix.scala.dixtra.properties
 
 import com.colofabrix.scala.dixtra.Dixtra
-import java.nio.charset.StandardCharsets
+import com.colofabrix.scala.dixtra.testkit.TempFiles
 import java.nio.file.*
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -27,7 +27,7 @@ class SelfFormatSpec extends AnyWordSpec with Matchers {
           .filter(path => path.toString.endsWith(".scala") && Files.isRegularFile(path))
           .toList
           .sorted
-          .map(path => (path, new String(Files.readAllBytes(path), StandardCharsets.UTF_8)))
+          .map(path => (path, TempFiles.read(path)))
       }
     }
 

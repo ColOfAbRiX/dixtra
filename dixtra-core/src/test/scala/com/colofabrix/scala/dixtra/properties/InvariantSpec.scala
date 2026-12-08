@@ -52,45 +52,29 @@ class InvariantSpec extends AnyWordSpec with Matchers {
       "def someLongFunctionName(parameterOne: Int)(using contextOne: Ctx, contextTwo: Ctx2): Int = 1\n",
     )
 
-  private val config = Config.default
+  private val config = 
+    Config.default
 
   "the formatter" should {
+    
+    val layoutChecks =
+      List(
+        "produce no lonely close-then-open delimiter lines" -> LayoutProperties.lonelyDelimiterViolations,
+        "never leave a partially broken select chain"       -> LayoutProperties.partialBreakViolations,
+        "put a newline after = when the RHS is multiline"   -> LayoutProperties.newlineAfterEqViolations,
+      )
 
-    "produce no lonely close-then-open delimiter lines" in {
-      corpus.foreach { src =>
-        Dixtra.format(src, config) match {
-          case Right(out) =>
-            val expected = true
-            val actual   = LayoutProperties.lonelyDelimiterViolations(out).isEmpty
-            actual shouldBe expected
-          case Left(err) =>
-            fail(s"parse/format failed for:\n$src\nerror: ${err.getMessage}")
-        }
-      }
-    }
-
-    "never leave a partially broken select chain" in {
-      corpus.foreach { src =>
-        Dixtra.format(src, config) match {
-          case Right(out) =>
-            val expected = true
-            val actual   = LayoutProperties.partialBreakViolations(out).isEmpty
-            actual shouldBe expected
-          case Left(err) =>
-            fail(s"parse/format failed for:\n$src\nerror: ${err.getMessage}")
-        }
-      }
-    }
-
-    "put a newline after = when the RHS is multiline" in {
-      corpus.foreach { src =>
-        Dixtra.format(src, config) match {
-          case Right(out) =>
-            val expected = true
-            val actual   = LayoutProperties.newlineAfterEqViolations(out).isEmpty
-            actual shouldBe expected
-          case Left(err) =>
-            fail(s"parse/format failed for:\n$src\nerror: ${err.getMessage}")
+    layoutChecks.foreach { (name, violations) =>
+      name in {
+        corpus.foreach { src =>
+          Dixtra.format(src, config) match {
+            case Right(out) =>
+              val expected = true
+              val actual   = violations(out).isEmpty
+              actual shouldBe expected
+            case Left(err) =>
+              fail(s"parse/format failed for:\n$src\nerror: ${err.getMessage}")
+          }
         }
       }
     }

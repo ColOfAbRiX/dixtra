@@ -31,7 +31,8 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
 
   // An operand of a flattened operation, with the parentheses of the argument clause around it (as in `a + (b)`).
   private final case class Operand(term: Term, open: String, close: String) {
-    def doc(at: Int): Doc = Doc.text(open) ++ applications.operand(term, at) ++ Doc.text(close)
+    def doc(at: Int): Doc = 
+      Doc.text(open) ++ applications.operand(term, at) ++ Doc.text(close)
 
     // A `{ ... }` operand, which opens on the line of its operator.
     def braced: Boolean =
@@ -130,6 +131,7 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
 
             val at   = if shifted then indent + 2 else indent
             val base = if shifted then operand.doc(at) else cached
+
             val doc =
               trailer match {
                 case Some(width) if isChain(operand) && !ctx.fitsWidth(ctx.endColumn(base, at), width) =>
@@ -248,13 +250,13 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
         }
     }
 
-  // The first operand and the (operator, operand) pairs after it of an operation whose operators are all from
-  // `operators`, flattening the operations from the list nested in its operands in source order (`"a" %% "b" % "1"`, A
-  // plainly written operation from `operators`: not parenthesised and without comments in its gaps.
+  // A plainly written operation from `operators`: not parenthesised and without comments in its gaps.
   private def plainOperation(infix: Term.ApplyInfix, operators: Set[String]): Boolean =
     operators(infix.op.value) && !ctx.isParenthesized(infix) && !ctx.hasGapComments(infix)
 
-  // and `deps += "a" % "b"`); None for any other term.
+  // The first operand and the (operator, operand) pairs after it of an operation whose operators are all from
+  // `operators`, flattening the operations from the list nested in its operands in source order (`"a" %% "b" % "1"` and
+  // `deps += "a" % "b"`); None for any other term.
   private def columns(term: Term, indent: Int, operators: Set[String]): Option[(Doc, List[(Doc, Doc)])] =
     term match {
       case infix: Term.ApplyInfix if plainOperation(infix, operators) =>
@@ -303,25 +305,25 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
   private def run(infix: Term.ApplyInfix, arg: Term, indent: Int): List[Doc] =
     val left =
       infix.lhs match {
-        case inner: Term.ApplyInfix if sameRun(infix, inner) =>
-          operation(inner) match {
-            case Some(innerArg) => run(inner, innerArg, indent)
-            case None           => List(applications.operand(inner, indent))
-          }
+        case inner: Term.ApplyInfix =>
+          sameRun(infix, inner).fold(List(applications.operand(inner, indent)))(run(inner, _, indent))
         case lhs =>
           List(applications.operand(lhs, indent))
       }
 
     left :+ rhs(infix, arg, indent)
 
-  private def sameRun(outer: Term.ApplyInfix, inner: Term.ApplyInfix): Boolean =
-    val unbroken =
-      operation(inner).exists { arg =>
+  // The argument of `inner` when it continues the run of `outer`: the same operator, not parenthesised, and written
+  // without a line break around its operator.
+  private def sameRun(outer: Term.ApplyInfix, inner: Term.ApplyInfix): Option[Term] =
+    operation(inner)
+      .filter { arg =>
         val breaks = authorBreaks(inner, arg)
         !breaks.before && !breaks.after
       }
-
-    inner.op.value == outer.op.value && !ctx.isParenthesized(inner) && unbroken
+      .filter { _ =>
+        inner.op.value == outer.op.value && !ctx.isParenthesized(inner)
+      }
 
   // The parentheses of the argument clause around `arg` (as in `a + (b * c)`), which belong to the clause rather than
   // to the argument; None when the clause holds anything else around the argument.

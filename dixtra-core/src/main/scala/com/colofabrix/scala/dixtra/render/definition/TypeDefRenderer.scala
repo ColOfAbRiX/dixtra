@@ -3,7 +3,7 @@ package com.colofabrix.scala.dixtra.render.definition
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.model.*
-import com.colofabrix.scala.dixtra.render.Alignment
+import com.colofabrix.scala.dixtra.render.{ Alignment, Syntax }
 import com.colofabrix.scala.dixtra.render.context.RenderContext
 import scala.meta.*
 import scala.meta.tokens.Token
@@ -28,8 +28,7 @@ private[render] final class TypeDefRenderer(ctx: RenderContext) {
     val indent = ctx.lineIndentOf(t.pos.start)
 
     for
-      name <- nameDoc(t)
-              if ctx.commentsBetween(t.pos.start, t.pos.end).isEmpty
+      name <- nameDoc(t) if ctx.commentsBetween(t.pos.start, t.pos.end).isEmpty
       lead  = name ++ Alignment.padding(padTo, Render.flatWidth(name)) ++ Doc.text(" =")
       doc  <- bodyDoc(t, lead, indent, below)
     yield doc
@@ -98,18 +97,7 @@ private[render] final class TypeDefRenderer(ctx: RenderContext) {
 
   // The tokens of `operator` among `tokens` at depth 0, outside parentheses and brackets.
   private def topLevelOperators(tokens: List[Token], operator: String): List[Token] =
-    val depths =
-      tokens.scanLeft(0) { (depth, token) =>
-        token match {
-          case _: Token.LeftParen | _: Token.LeftBracket   => depth + 1
-          case _: Token.RightParen | _: Token.RightBracket => depth - 1
-          case _                                           => depth
-        }
-      }
-
-    tokens
-      .zip(depths)
-      .collect { case (token, 0) if token.text == operator => token }
+    Syntax.topLevel(tokens).filter(_.text == operator)
 
   // The operands of an operation joined by `separator`, each operator at the end of the line of its left operand.
   private def joined(operation: Operation, separator: Doc): Doc =

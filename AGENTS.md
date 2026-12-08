@@ -8,15 +8,15 @@ Scala 3. For the contributor workflow (issues, PRs, code of conduct) see
 
 Multi-module sbt 2 build from the root `build.sbt`:
 
-| Module          | Directory           | Role                                                                                     |
-|-----------------|---------------------|------------------------------------------------------------------------------------------|
-| `dixtra` (root) | `.`                 | Aggregates the modules; `run` delegates to the CLI.                                      |
-| `dixtraCore`    | `dixtra-core/`      | The formatter: parsing (scalameta), rules, rendering, settings. No I/O.                  |
-| `dixtraCli`     | `dixtra-cli/`       | Config files, file discovery, reports, on top of core. Builds as a GraalVM native image. |
-| `sbtDixtra`     | `dixtra-sbt/`       | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader.                |
-| `dixtraVsCode`  | `dixtra-vscode/`    | VS Code extension, built with npm.                                                       |
-| `dixtraBench`   | `dixtra-bench/`     | JMH benchmarks over a frozen corpus. Not published.                                      |
-| -               | `dixtra-microsite/` | Documentation site. **Separate sbt 1.x build** (Laika), not aggregated by the root.      |
+| Module          | Directory           | Role                                                                       |
+|-----------------|---------------------|----------------------------------------------------------------------------|
+| `dixtra` (root) | `.`                 | Aggregates the modules; `run` delegates to the CLI.                        |
+| `dixtraCore`    | `dixtra-core/`      | The formatter: parsing (scalameta), rules, rendering, settings. No I/O.    |
+| `dixtraCli`     | `dixtra-cli/`       | Config files, file discovery, reports. Builds as a GraalVM native image.   |
+| `sbtDixtra`     | `dixtra-sbt/`       | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader.  |
+| `dixtraVsCode`  | `dixtra-vscode/`    | VS Code extension, built with npm.                                         |
+| `dixtraBench`   | `dixtra-bench/`     | JMH benchmarks over a frozen corpus. Not published.                        |
+| -               | `dixtra-microsite/` | Docs site (Laika). **Separate sbt 1.x build**, not aggregated by the root. |
 
 - Front-ends (`cli`, `sbt`, `vscode`, `bench`) depend on `core`, never the reverse. `core`
   stays free of I/O.

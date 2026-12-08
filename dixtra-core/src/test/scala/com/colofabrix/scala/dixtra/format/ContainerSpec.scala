@@ -1,5 +1,6 @@
 package com.colofabrix.scala.dixtra.format
 
+import com.colofabrix.scala.dixtra.Config
 import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.testkit.FormatMatchers
 import org.scalatest.matchers.should.Matchers
@@ -150,21 +151,6 @@ class ContainerSpec extends AnyWordSpec with Matchers with FormatMatchers {
 
   "container padding with multiple members" should {
 
-    "keep both blanks when both are present" in {
-      val input =
-        """class A {
-          |
-          |  def f() = 1
-          |
-          |  def g() = 2
-          |
-          |}""".stripMargin
-
-      val expected = input
-
-      input should formatTo(expected)
-    }
-
     "add a trailing blank when only the leading blank is present" in {
       val input =
         """class A {
@@ -183,7 +169,7 @@ class ContainerSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |
           |}""".stripMargin
 
-      input should formatTo(expected)
+      input should formatStablyTo(expected)
     }
 
     "add the leading blank when only the trailing blank is written" in {
@@ -338,5 +324,29 @@ class ContainerSpec extends AnyWordSpec with Matchers with FormatMatchers {
     }
 
   }
+
+  "a container whose brace style changes" should {
+
+    "get the edge blank lines of a braced body when braces are added" in {
+      val input    = "object A:\n  val x = 1\n"
+      val expected = "object A {\n\n  val x = 1\n\n}\n"
+      val config   = restyled(Construct.Object, BracePolicy.ForceBraces, BlankLinePolicy.Always)
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "get the leading blank line of a braceless body when braces are removed" in {
+      val input    = "object A {\n  val x = 1\n}\n"
+      val expected = "object A:\n\n  val x = 1\n"
+      val config   = restyled(Construct.Object, BracePolicy.ForceIndent, BlankLinePolicy.Always)
+
+      input should formatStablyTo(expected, config)
+    }
+
+  }
+
+  // `construct` restyled by `braces`, with `edges` blank lines at the edges of its body.
+  private def restyled(construct: Construct, braces: BracePolicy, edges: BlankLinePolicy): Config =
+    withBlankLines(b => b.copy(bodyEdges = b.bodyEdges + (construct -> edges)), withBraces(construct -> braces))
 
 }

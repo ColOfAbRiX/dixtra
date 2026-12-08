@@ -53,10 +53,27 @@ private[dixtra] object SourceEdits {
     !comment.startsWith("/***")
 
   /**
+   * `source` with the edits `edits` computes from its Scala 3 tokens applied; `source` unchanged when it cannot be
+   * tokenised or computing the edits fails.
+   */
+  def edited(source: String)(edits: Vector[Token] => List[Edit]): String =
+    try {
+      tokens(source).fold(source)(all => applyEdits(source, edits(all)))
+    } catch {
+      case NonFatal(_) => source
+    }
+
+  /**
    * The Scala 3 tokens of `source`, or None when it cannot be tokenised.
    */
   def tokens(source: String): Option[Vector[Token]] =
-    given Dialect = SourceDialect.scala
+    tokens(source, SourceDialect.scala)
+
+  /**
+   * The tokens of `source` in `dialect`, or None when it cannot be tokenised.
+   */
+  def tokens(source: String, dialect: Dialect): Option[Vector[Token]] =
+    given Dialect = dialect
     try {
       source
         .tokenize

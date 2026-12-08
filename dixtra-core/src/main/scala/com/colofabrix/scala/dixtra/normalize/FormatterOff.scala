@@ -2,7 +2,6 @@ package com.colofabrix.scala.dixtra.normalize
 
 import scala.meta.*
 import scala.meta.tokens.Token
-import scala.util.control.NonFatal
 
 /**
  * The regions of a file that dixtra leaves as the author wrote them: from a comment `// dixtra: off` to the next
@@ -52,36 +51,27 @@ object FormatterOff {
   // The regions of `source`: from the end of each `off` marker to the start of the `on` marker after it, or to the end
   // of the source. None when the source cannot be tokenised.
   private def regions(source: String, dialect: Dialect): Option[List[(Int, Int)]] =
-    tokens(source, dialect).map { all =>
-      val markers =
-        all
-          .collect { case comment: Token.Comment => comment }
-          .flatMap { comment =>
-            comment.text.trim match {
-              case Marker(state) => Some((state.toLowerCase == "off", comment))
-              case _             => None
+    SourceEdits
+      .tokens(source, dialect)
+      .map { all =>
+        val markers =
+          all
+            .collect { case comment: Token.Comment => comment }
+            .flatMap { comment =>
+              comment.text.trim match {
+                case Marker(state) => Some((state.toLowerCase == "off", comment))
+                case _             => None
+              }
             }
+
+        val (closed, open) =
+          markers.foldLeft((List.empty[(Int, Int)], Option.empty[Int])) {
+            case ((acc, None), (true, comment))         => (acc, Some(comment.end))
+            case ((acc, Some(start)), (false, comment)) => (acc :+ (start -> comment.start), None)
+            case (state, _)                             => state
           }
 
-      val (closed, open) =
-        markers.foldLeft((List.empty[(Int, Int)], Option.empty[Int])) {
-          case ((acc, None), (true, comment))         => (acc, Some(comment.end))
-          case ((acc, Some(start)), (false, comment)) => (acc :+ (start -> comment.start), None)
-          case (state, _)                             => state
-        }
-
-      closed ++ open.map(_ -> source.length)
-    }
-
-  private def tokens(source: String, dialect: Dialect): Option[Vector[Token]] =
-    given Dialect = dialect
-    try {
-      source
-        .tokenize
-        .toOption
-        .map(_.toVector)
-    } catch {
-      case NonFatal(_) => None
-    }
+        closed ++ open.map(_ -> source.length)
+      }
 
 }

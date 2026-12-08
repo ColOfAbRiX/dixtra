@@ -4,7 +4,6 @@ import com.colofabrix.scala.dixtra.model.TrailingOverflow
 import com.colofabrix.scala.dixtra.normalize.SourceEdits.Edit
 import scala.meta.*
 import scala.meta.tokens.Token
-import scala.util.control.NonFatal
 
 /**
  * Trailing comments: the one-line comments at the end of a line of code.
@@ -37,8 +36,8 @@ object TrailingCommentNormalizer {
             .flatMap { trailing =>
               val lineAbove = trailing.lineStart - 1
               val above     = source.slice(SourceEdits.lineStart(source, lineAbove), lineAbove.max(0)).trim
-
               val separator = if trailing.lineStart > 0 && above.startsWith("//") then trailing.indent + "//\n" else ""
+              
               List(
                 Edit(trailing.lineStart, trailing.lineStart, separator + trailing.indent + trailing.text + "\n"),
                 Edit(trailing.codeEnd, trailing.end, ""),
@@ -80,15 +79,7 @@ object TrailingCommentNormalizer {
 
   // The edits of `change` applied to `source`, given its trailing comments.
   private def edited(source: String)(change: List[Trailing] => List[Edit]): String =
-    try {
-      SourceEdits
-        .tokens(source)
-        .fold(source) { tokens =>
-          SourceEdits.applyEdits(source, change(trailings(source, tokens)))
-        }
-    } catch {
-      case NonFatal(_) => source
-    }
+    SourceEdits.edited(source)(tokens => change(trailings(source, tokens)))
 
   // The trailing comments of `source`: a one-line comment with only whitespace after it on its line, after code that
   // ends on its line.
@@ -140,7 +131,8 @@ object TrailingCommentNormalizer {
     else
       val column = run.map(_.codeWidth).foldLeft(0)(math.max) + 1
 
-      def fits(trailing: Trailing): Boolean = column + trailing.end - trailing.start <= maxColumn
+      def fits(trailing: Trailing): Boolean = 
+        column + trailing.end - trailing.start <= maxColumn
 
       if run.forall(fits) then
         run.map { trailing =>

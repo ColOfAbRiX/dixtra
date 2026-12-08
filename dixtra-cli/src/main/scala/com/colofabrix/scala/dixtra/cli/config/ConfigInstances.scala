@@ -14,7 +14,7 @@ import pureconfig.generic.scala3.HintsAwareConfigWriterDerivation.deriveWriter
  */
 object ConfigInstances {
 
-  //  ConfigReader Instances  //
+  //  ConfigReader Instances, and both reader and writer for the keyed settings  //
 
   // `compat213` would be read as `compat-213`, since the field mapping splits at the digits: keep the name as written.
   given ProductHint[Config] =
@@ -56,22 +56,22 @@ object ConfigInstances {
   given ConfigReader[CallSiteConfig] =
     deriveReader[CallSiteConfig]
 
-  given ConfigReader[SingleBodyPolicy] =
+  given ConfigConvert[SingleBodyPolicy] =
     keyed(SingleBodyPolicy.values.toList)(_.key)
 
-  given ConfigReader[SemicolonPolicy] =
+  given ConfigConvert[SemicolonPolicy] =
     keyed(SemicolonPolicy.values.toList)(_.key)
 
-  given ConfigReader[YieldBodyPolicy] =
+  given ConfigConvert[YieldBodyPolicy] =
     keyed(YieldBodyPolicy.values.toList)(_.key)
 
-  given ConfigReader[MultiBodyPolicy] =
+  given ConfigConvert[MultiBodyPolicy] =
     keyed(MultiBodyPolicy.values.toList)(_.key)
 
-  given ConfigReader[GroupsSeparator] =
+  given ConfigConvert[GroupsSeparator] =
     keyed(GroupsSeparator.values.toList)(_.key)
 
-  given ConfigReader[GroupsBreak] =
+  given ConfigConvert[GroupsBreak] =
     keyed(GroupsBreak.values.toList)(_.key)
 
   given ProductHint[AlignmentConfig] =
@@ -95,28 +95,28 @@ object ConfigInstances {
   given ConfigReader[ScaladocAlignmentConfig] =
     deriveReader[ScaladocAlignmentConfig]
 
-  given ConfigReader[ChainHeadPolicy] =
+  given ConfigConvert[ChainHeadPolicy] =
     keyed(ChainHeadPolicy.values.toList)(_.key)
 
-  given ConfigReader[InlineChainPolicy] =
+  given ConfigConvert[InlineChainPolicy] =
     keyed(InlineChainPolicy.values.toList)(_.key)
 
-  given ConfigReader[NestedChainPolicy] =
+  given ConfigConvert[NestedChainPolicy] =
     keyed(NestedChainPolicy.values.toList)(_.key)
 
-  given ConfigReader[FieldPathPolicy] =
+  given ConfigConvert[FieldPathPolicy] =
     keyed(FieldPathPolicy.values.toList)(_.key)
 
-  given ConfigReader[GuardPolicy] =
+  given ConfigConvert[GuardPolicy] =
     keyed(GuardPolicy.values.toList)(_.key)
 
-  given ConfigReader[BracePolicy] =
+  given ConfigConvert[BracePolicy] =
     keyed(BracePolicy.values.toList)(_.key)
 
-  given ConfigReader[DefinitionKind] =
+  given ConfigConvert[DefinitionKind] =
     keyed(DefinitionKind.values.toList)(_.key)
 
-  given ConfigReader[TrailingOverflow] =
+  given ConfigConvert[TrailingOverflow] =
     keyed(TrailingOverflow.values.toList)(_.key)
 
   given ProductHint[OverflowConfig] =
@@ -125,7 +125,7 @@ object ConfigInstances {
   given ConfigReader[OverflowConfig] =
     deriveReader[OverflowConfig]
 
-  given ConfigReader[TrailingCommas] =
+  given ConfigConvert[TrailingCommas] =
     keyed(TrailingCommas.values.toList)(_.key)
 
   given ProductHint[HousekeepingConfig] =
@@ -134,19 +134,19 @@ object ConfigInstances {
   given ConfigReader[HousekeepingConfig] =
     deriveReader[HousekeepingConfig]
 
-  given ConfigReader[LineEnding] =
+  given ConfigConvert[LineEnding] =
     keyed(LineEnding.values.toList)(_.key)
 
-  given ConfigReader[ScaladocSpacing] =
+  given ConfigConvert[ScaladocSpacing] =
     keyed(ScaladocSpacing.values.toList)(_.key)
 
-  given ConfigReader[BlankLinePolicy] =
+  given ConfigConvert[BlankLinePolicy] =
     keyed(BlankLinePolicy.values.toList)(_.key)
 
-  given ConfigReader[BracesStyle] =
+  given ConfigConvert[BracesStyle] =
     keyed(BracesStyle.values.toList)(_.key)
 
-  given ConfigReader[ImportBraces] =
+  given ConfigConvert[ImportBraces] =
     keyed(ImportBraces.values.toList)(_.key)
 
   given ConfigReader[BraceConfig] =
@@ -252,6 +252,7 @@ object ConfigInstances {
     deriveReader[AlignmentConfig].emap { alignment =>
       val all        = alignment.definitionGroups.flatMap(_.toList)
       val duplicated = all.diff(all.distinct).distinct
+
       if duplicated.nonEmpty then
         Left(cannotConvert(duplicated.map(_.key).mkString(", "), "a keyword can be in only one definition group"))
       else if alignment.operators.exists(_.isBlank) then
@@ -265,72 +266,10 @@ object ConfigInstances {
 
   //  ConfigWriter Instances  //
 
-  // The settings written as the key of their case, like those read
-
-  given ConfigWriter[SingleBodyPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[YieldBodyPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[SemicolonPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[MultiBodyPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[GroupsSeparator] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[GroupsBreak] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[ChainHeadPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[InlineChainPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[NestedChainPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[FieldPathPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[GuardPolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[BracePolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[DefinitionKind] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[TrailingOverflow] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[TrailingCommas] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[LineEnding] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[ScaladocSpacing] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[BlankLinePolicy] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[BracesStyle] =
-    keyedWriter(_.key)
-
-  given ConfigWriter[ImportBraces] =
-    keyedWriter(_.key)
-
   given ConfigWriter[Map[Construct, BlankLinePolicy]] =
-    ConfigWriter[Map[String, BlankLinePolicy]].contramap(
-      edges => edges.map((construct, policy) => construct.key -> policy),
-    )
+    ConfigWriter[Map[String, BlankLinePolicy]].contramap { edges =>
+      edges.map((construct, policy) => construct.key -> policy)
+    }
 
   // The brace settings as one section, the style, the import braces and the single-expression braces beside the policy
   // of each construct: the shape the reader expects
@@ -390,15 +329,15 @@ object ConfigInstances {
   given ConfigWriter[Config] =
     deriveWriter[Config]
 
-  private def keyedWriter[A](key: A => String): ConfigWriter[A] =
-    ConfigWriter[String].contramap(key)
-
-  private def keyed[A](values: List[A])(key: A => String): ConfigReader[A] =
-    ConfigReader[String].emap { written =>
-      values
-        .find(key(_) == written)
-        .toRight(cannotConvert(written, s"expected one of ${values.map(key).mkString(", ")}"))
-    }
+  // The setting read and written as the key of its case.
+  private def keyed[A](values: List[A])(key: A => String): ConfigConvert[A] =
+    ConfigConvert[String].xemap(
+      written =>
+        values
+          .find(key(_) == written)
+          .toRight(cannotConvert(written, s"expected one of ${values.map(key).mkString(", ")}")),
+      key,
+    )
 
   private def unknownConstruct(key: String): FailureReason =
     cannotConvert(key, s"unknown construct, expected one of ${Construct.values.map(_.key).mkString(", ")}")

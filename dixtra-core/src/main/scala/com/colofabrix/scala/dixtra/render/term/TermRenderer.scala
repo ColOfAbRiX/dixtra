@@ -86,6 +86,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
   private def newAnonymous(n: Term.NewAnonymous, indent: Int): Doc =
     val templ  = n.templ
     val inline = ctx.ownSourceDoc(n)
+
     val opener =
       templ
         .body
@@ -94,11 +95,13 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
         .flatMap(first => ctx.previousSignificant(first.pos.start))
 
     val header = opener.map(o => ctx.slice(n.pos.start, o.start).trim)
+    
     (opener, header) match {
       case _ if !n.pos.text.contains('\n') && ctx.fits(inline, indent) =>
         inline
       case (Some(o @ (_: Token.LeftBrace | _: Token.Colon)), Some(h))
           if !h.contains('\n') && templ.body.selfOpt.isEmpty && templ.earlyClause.isEmpty =>
+
         val braced  = o.is[Token.LeftBrace]
         val bodyEnd = if braced then n.pos.end - 1 else n.pos.end
         val members =
@@ -108,6 +111,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
           Doc.text(h + " {") ++ Doc.Nest(2, Doc.Line ++ members(edges)) ++ Doc.Line ++ Doc.text("}")
         else
           Doc.text(h + ":") ++ Doc.Nest(2, Doc.Line ++ members(BlankLinePolicy.Never))
+      
       case _ =>
         inline
     }
@@ -271,14 +275,20 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
   private def unpaddedStatement(stat: Stat, operation: OperatorStatement, indent: Int): Option[Doc] =
     operation match {
       case definition: OperatorStatement.Definition =>
-        val infix = definition.infix
-        val rhs   = render(infix, indent, forceExplode = false)
-        for
-          nameWidth <- Render.flatWidth(definitionHeader(definition))
-          oneLine   <- Option.when(ctx.slice(definition.eq.end, ctx.span(infix).start).trim.isEmpty)(nameWidth)
-          _         <- Option.when(!ctx.slice(stat.pos.start, definition.eq.start).contains('\n'))(oneLine)
-        yield
-          definitionHeader(definition) ++ Doc.text(" = ") ++ rhs
+        val header     = definitionHeader(definition)
+        val flatHeader = Render.flatWidth(header).isDefined
+
+        val rhsOnEqLine =
+          ctx
+            .slice(definition.eq.end, ctx.span(definition.infix).start)
+            .trim
+            .isEmpty
+            
+        val headerOnLine = !ctx.slice(stat.pos.start, definition.eq.start).contains('\n')
+
+        Option.when(flatHeader && rhsOnEqLine && headerOnLine) {
+          header ++ Doc.text(" = ") ++ render(definition.infix, indent, forceExplode = false)
+        }
       case other =>
         Some(render(other.term, indent, forceExplode = false))
     }
@@ -309,15 +319,14 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
     operators: Set[String],
     pads: List[Int],
   ): Option[Doc] =
+    val header = definitionHeader(definition)
+
     for
-      headerWidth <- Render.flatWidth(definitionHeader(definition))
+      headerWidth <- Render.flatWidth(header)
       headerPad   <- pads.headOption
-      infixPads   <- Option.when(pads.nonEmpty)(pads.drop(1))
-      rhs         <- paddedInfixColumns(definition.infix, indent, operators, infixPads)
+      rhs         <- paddedInfixColumns(definition.infix, indent, operators, pads.drop(1))
     yield
-      val header = definitionHeader(definition)
-      val target = headerWidth + headerPad
-      header ++ Alignment.padding(Some(target), Some(headerWidth)) ++ Doc.text(" = ") ++ rhs
+      header ++ Alignment.padding(Some(headerWidth + headerPad), Some(headerWidth)) ++ Doc.text(" = ") ++ rhs
 
   // The name and the only argument of a call `name(a op b)` written as `name(` + argument + `)`, when the argument is
   // an operation from `operators`.

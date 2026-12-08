@@ -28,23 +28,7 @@ class BlankLineSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |val b = 2
           |""".stripMargin
 
-      input should formatTo(expected)
-    }
-
-  }
-
-  "a single blank line between statements" should {
-
-    "be preserved" in {
-      val input =
-        """val a = 1
-          |
-          |val b = 2
-          |""".stripMargin
-
-      val expected = input
-
-      input should formatTo(expected)
+      input should formatStablyTo(expected)
     }
 
   }

@@ -19,18 +19,6 @@ import scala.util.*
 private[cli] object ConfigLoading {
 
   /**
-   * Parse a HOCON file of overrides over the defaults: the configuration of a file no override matches.
-   */
-  def fromFile(path: Path): ValidatedNel[String, Config] =
-    loadFile(path).map(_.base)
-
-  /**
-   * Parse a HOCON string of overrides over the defaults: the configuration of a file no override matches.
-   */
-  def fromString(configString: String): ValidatedNel[String, Config] =
-    load(configString, workingDirectory).map(_.base)
-
-  /**
    * Load a HOCON file of overrides over the defaults, the globs of its `path-overrides` relative to its directory. Its
    * errors and warnings name the file.
    */
@@ -48,14 +36,7 @@ private[cli] object ConfigLoading {
       )
       .bimap(
         _.map(error => s"${path.toString}: $error"),
-        loaded =>
-          LoadedConfig(
-            base = loaded.base,
-            settings = loaded.settings,
-            overrides = loaded.overrides,
-            warnings = loaded.warnings.map(warning => s"${path.toString}: $warning"),
-            anchor = loaded.anchor,
-          ),
+        loaded => loaded.copy(warnings = loaded.warnings.map(warning => s"${path.toString}: $warning")),
       )
 
   /**

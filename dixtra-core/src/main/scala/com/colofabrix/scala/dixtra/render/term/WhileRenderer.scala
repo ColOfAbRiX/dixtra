@@ -50,28 +50,30 @@ private[term] final class WhileRenderer(ctx: RenderContext, terms: TermRenderer)
       !whileTerm.pos.text.contains('\n') &&
       inlineFits
 
+    val below = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr).end, whileTerm.body)
+
+    def bracedBody: Doc =
+      Doc.braced(terms.bracedBody(whileTerm.body, indent + 2, Construct.While))
+
     if asWritten || !Render.isFlat(cond) then
       inline
     else if braces then
       val body   = terms.renderBody(BodyLayout.unwrapped(ctx, whileTerm.body), indent + 2, forceExplode = false)
       val onLine = Doc.text("while (") ++ cond ++ Doc.text(") ") ++ body
-      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr).end, whileTerm.body)
       val member = BodyLayout.Member(below, ctx.fits(onLine, indent), BodyLayout.isSimple(ctx, whileTerm.body))
 
       if BodyLayout.singleBelow(policy, member) then
-        val opening = Doc.text("while (") ++ cond ++ Doc.text(") ")
-        opening ++ Doc.braced(terms.bracedBody(whileTerm.body, indent + 2, Construct.While))
+        Doc.text("while (") ++ cond ++ Doc.text(") ") ++ bracedBody
       else
         onLine
     else
       val body   = terms.renderBody(whileTerm.body, indent + 2, forceExplode = false)
       val head   = Doc.text("while ") ++ cond ++ Doc.text(" do")
       val onLine = head ++ Doc.text(" ") ++ body
-      val below  = BodyLayout.writtenBelow(ctx, ctx.span(whileTerm.expr).end, whileTerm.body)
       val member = BodyLayout.Member(below, ctx.fits(onLine, indent), BodyLayout.isSimple(ctx, whileTerm.body))
 
       if kept && BodyLayout.writtenInBraces(whileTerm.body) then
-        head ++ Doc.text(" ") ++ Doc.braced(terms.bracedBody(whileTerm.body, indent + 2, Construct.While))
+        head ++ Doc.text(" ") ++ bracedBody
       else if BodyLayout.singleBelow(policy, member) then
         head ++ Doc.Nest(2, Doc.Line ++ terms.withEndMarker(whileTerm.body, body, indent + 2))
       else

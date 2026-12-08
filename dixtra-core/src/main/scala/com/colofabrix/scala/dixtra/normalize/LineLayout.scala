@@ -69,26 +69,14 @@ private[normalize] object LineLayout {
         .filter(t => t.text.nonEmpty && !t.is[Token.Whitespace])
         .map(t => (t.is[Token.Comment], lineOf(t.start), lineOf(math.max(t.start, t.end - 1))))
 
-    val inside = BitSet.fromSpecific(spans.iterator.flatMap((_, first, last) => first + 1 to last))
+    // The lines that the spans `of` touch.
+    def linesOf(of: Vector[(Boolean, Int, Int)]): BitSet =
+      BitSet.fromSpecific(of.iterator.flatMap((_, first, last) => first to last))
 
-    val commented =
-      BitSet.fromSpecific(
-        spans
-          .iterator
-          .flatMap(
-            (isComment, first, last) =>
-              if isComment then first to last else Nil,
-          ),
-      )
-    val coded =
-      BitSet.fromSpecific(
-        spans
-          .iterator
-          .flatMap(
-            (isComment, first, last) =>
-              if isComment then Nil else first to last,
-          ),
-      )
+    val inside           = BitSet.fromSpecific(spans.iterator.flatMap((_, first, last) => first + 1 to last))
+    val (comments, code) = spans.partition((isComment, _, _) => isComment)
+    val commented        = linesOf(comments)
+    val coded            = linesOf(code)
 
     LineLayout(
       lines,

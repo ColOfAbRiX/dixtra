@@ -1,5 +1,6 @@
 package com.colofabrix.scala.dixtra.render
 
+import com.colofabrix.scala.dixtra.model.{ BlankLinePolicy, ScaladocSpacing }
 import com.colofabrix.scala.dixtra.render.context.RenderContext
 import com.colofabrix.scala.dixtra.render.definition.*
 import com.colofabrix.scala.dixtra.verify.Equivalence
@@ -77,7 +78,6 @@ final class ContainerRenderer(
 
     val wanted = Constructs.of(container).map(ctx.usesBraces(_, brace.isDefined))
 
-    val hasBody = first.isDefined
     val noSelf =
       templ
         .body
@@ -86,14 +86,12 @@ final class ContainerRenderer(
 
     val noEarly     = templ.earlyClause.isEmpty
     val wantsChange = wanted.exists(_ != brace.isDefined)
-
-    val eligible = hasBody && noSelf && noEarly && wantsChange
+    val eligible    = noSelf && noEarly && wantsChange
 
     (brace, first) match {
-      case _ if !eligible           => None
-      case (None, Some(stat))       => addBraces(container, stat, rendered, offset)
-      case (Some(open), Some(stat)) => removeBraces(container, stat, open, rendered, offset)
-      case _                        => None
+      case (None, Some(stat)) if eligible       => addBraces(container, stat, rendered, offset)
+      case (Some(open), Some(stat)) if eligible => removeBraces(container, stat, open, rendered, offset)
+      case _                                    => None
     }
 
   // A braceless body (`object A:`, `given A: B with`) put in braces.
@@ -107,13 +105,13 @@ final class ContainerRenderer(
         val head   = rendered.take(at).stripTrailing + " {"
         val body   = rendered.drop(at + 1) + "\n" + closing(container)
         val openIx = head.count(_ == '\n')
-        edgeBlanks(container, head + body, openIx)
+        edgeBlanks(container, head + body, openIx)(EdgeBlankLines.braced)
       case kw: Token.KwWith if isGiven && endsItsLine(kw, first) =>
         val at     = offset(kw.end)
         val head   = rendered.take(at) + " {"
         val body   = rendered.drop(at) + "\n" + closing(container)
         val openIx = head.count(_ == '\n')
-        edgeBlanks(container, head + body, openIx)
+        edgeBlanks(container, head + body, openIx)(EdgeBlankLines.braced)
     }
 
   // A braced body made braceless, when `{` ends the header line and `}` stands on its own line.
@@ -126,6 +124,7 @@ final class ContainerRenderer(
   ): Option[String] =
     val at     = offset(open.start)
     val before = rendered.take(at).stripTrailing
+    
     val lines =
       rendered
         .drop(at + 1)
@@ -144,7 +143,7 @@ final class ContainerRenderer(
     keyword
       .filter(_ => opensLine && closesLine)
       .map(colon => before + colon + lines.dropRight(1).mkString("\n").stripTrailing)
-      .map(braceless => leadingBlanks(container, braceless, before.count(_ == '\n')))
+      .map(braceless => edgeBlanks(container, braceless, before.count(_ == '\n'))(EdgeBlankLines.leading))
 
   // True when no comment follows the body opener `opener` on its line: the comments before the first member `first`
   // start on the lines below it, where they stay whatever the opener becomes.
@@ -187,7 +186,7 @@ final class ContainerRenderer(
 
     brace match {
       case Some(open) =>
-        edgeBlanks(container, rendered, linesBefore(selfArrow.getOrElse(open).start))
+        edgeBlanks(container, rendered, linesBefore(selfArrow.getOrElse(open).start))(EdgeBlankLines.braced)
       case None =>
         def opensBody(opener: Token): Boolean =
           opener.is[Token.Colon] || opener.is[Token.KwWith]
@@ -206,7 +205,7 @@ final class ContainerRenderer(
           .filter(opensBody)
           .map(opener => linesBefore(opener.start))
           .filter(lineEndsWithOpener)
-          .map(leadingBlanks(container, rendered, _))
+          .map(openIdx => edgeBlanks(container, rendered, openIdx)(EdgeBlankLines.leading))
           .getOrElse(rendered)
     }
 
@@ -234,33 +233,18 @@ final class ContainerRenderer(
       .collectFirst { case t: Token.LeftBrace => t }
       .filter(_ => closesContainer)
 
-  // The blank lines at the edges of a braced container body, whose `{` ends line `openIdx` of `rendered`, by the policy
-  // of the container's construct.
-  private def edgeBlanks(container: Tree, rendered: String, openIdx: Int): String =
+  // The blank lines at the edges of a container body opened by the end of line `openIdx` of `rendered`, applied by
+  // `edges` (`EdgeBlankLines.braced` or `.leading` for a braceless body) with the policy of the container's construct.
+  private def edgeBlanks(
+    container: Tree,
+    rendered: String,
+    openIdx: Int,
+  )(edges: (String, Int, BlankLinePolicy, ScaladocSpacing) => String,
+  ): String =
     Constructs
       .of(container)
-      .map { construct =>
-        EdgeBlankLines.braced(
-          rendered,
-          openIdx,
-          ctx.config.blankLines(construct),
-          ctx.config.blankLines.beforeScaladoc,
-        )
-      }
-      .getOrElse(rendered)
-
-  // The blank line at the top of a braceless container body, opened by the end of line `openIdx` of `rendered`, by the
-  // policy of the container's construct.
-  private def leadingBlanks(container: Tree, rendered: String, openIdx: Int): String =
-    Constructs
-      .of(container)
-      .map { construct =>
-        EdgeBlankLines.leading(
-          rendered,
-          openIdx,
-          ctx.config.blankLines(construct),
-          ctx.config.blankLines.beforeScaladoc,
-        )
+      .map { construct => 
+        edges(rendered, openIdx, ctx.config.blankLines(construct), ctx.config.blankLines.beforeScaladoc)
       }
       .getOrElse(rendered)
 

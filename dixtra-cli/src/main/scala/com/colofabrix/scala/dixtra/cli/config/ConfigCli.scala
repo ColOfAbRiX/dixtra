@@ -71,7 +71,7 @@ object ConfigCli {
         help = "Settings in HOCON format, over the configuration of each file",
         metavar = "hocon",
       )
-      .map(load(_, workingDirectory))
+      .map(load(_, ConfigLoading.workingDirectory))
       .orNone
 
   /**
@@ -88,16 +88,13 @@ object ConfigCli {
           options.validNel
       }
 
-  private def workingDirectory: Path =
-    ConfigLoading.workingDirectory
-
   /**
    * The configuration for `path`: the nearest `.dixtra.conf` in its directory or any parent directory, or the defaults
    * when there is none.
    */
   def discover(path: Path): ValidatedNel[String, LoadedConfig] =
     nearestFile(SourceFiles.directoryOf(path))
-      .fold(Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(workingDirectory)))(loadFile)
+      .fold(Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(ConfigLoading.workingDirectory)))(loadFile)
 
   /**
    * The nearest `.dixtra.conf` of `path`: in its directory or in any parent directory.
@@ -123,7 +120,8 @@ object ConfigCli {
           .directoryOf(file)
           .flatMap(nearestOf.get)
           .flatten
-    val defaults = Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(workingDirectory))
+          
+    val defaults = Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(ConfigLoading.workingDirectory))
 
     files
       .map(configFile)
@@ -142,11 +140,11 @@ object ConfigCli {
 
   // Parse a HOCON file of overrides over the defaults: the configuration of a file no override matches.
   private[dixtra] def fromFile(path: Path): ValidatedNel[String, Config] =
-    ConfigLoading.fromFile(path)
+    loadFile(path).map(_.base)
 
   // Parse a HOCON string of overrides over the defaults: the configuration of a file no override matches.
   private[dixtra] def fromString(configString: String): ValidatedNel[String, Config] =
-    ConfigLoading.fromString(configString)
+    load(configString, ConfigLoading.workingDirectory).map(_.base)
 
   /**
    * Load a HOCON file of overrides over the defaults, the globs of its `path-overrides` relative to its directory. Its
@@ -166,12 +164,5 @@ object ConfigCli {
   // doesn't have neither fails nor warns.
   private[cli] def load(configString: String, anchor: Path, refs: HoconConfig): ValidatedNel[String, LoadedConfig] =
     ConfigLoading.load(configString, anchor, refs)
-
-  /**
-   * The configuration of the files that `matching` overrides match, over `settings`. A setting given different values
-   * by two of them takes the value of the most specific one.
-   */
-  private[cli] def overridden(settings: HoconConfig, matching: List[PathOverride]): ValidatedNel[String, Config] =
-    ConfigLoading.overridden(settings, matching)
 
 }

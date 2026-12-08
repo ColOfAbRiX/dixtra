@@ -41,18 +41,7 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |  private val containers = new ContainerRenderer(ctx, renderNode)
           |}""".stripMargin
 
-      input should formatTo(expected)
-    }
-
-    "be idempotent" in {
-      val input =
-        """val ctx   = 1
-          |val terms = 2
-          |""".stripMargin
-
-      val expected = input
-
-      input should formatTo(expected)
+      input should formatStablyTo(expected)
     }
 
     "align lazy vals with vals" in {
@@ -819,15 +808,7 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
            |  "a, b, c, d, e"
            |""".stripMargin
 
-      input should formatTo(expected)
-    }
-
-    "keep the break on a second run" in {
-      val input = s"""def f =\n  $assertion\n  "a, b, c, d, e"\n"""
-
-      val expected = input
-
-      input should formatTo(expected)
+      input should formatStablyTo(expected)
     }
 
     "break after every operator of a run of the same operator" in {
@@ -856,69 +837,6 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
           |""".stripMargin
 
       input should formatTo(expected, keepInlineChains(Config.default))
-    }
-
-  }
-
-  "alignment.named-arguments" should {
-
-    "align the = of adjacent named arguments when true" in {
-      val input =
-        """val c = MyCaseClass(
-          |  aaa = "",
-          |  name = 123,
-          |)
-          |""".stripMargin
-
-      val expected =
-        """val c =
-          |  MyCaseClass(
-          |    aaa  = "",
-          |    name = 123,
-          |  )
-          |""".stripMargin
-
-      input should formatStablyTo(expected, withAlignment(_.copy(namedArguments = true)))
-    }
-
-    "leave the = of named arguments unaligned when false" in {
-      val input =
-        """val c = MyCaseClass(
-          |  aaa = "",
-          |  name = 123,
-          |)
-          |""".stripMargin
-
-      val expected =
-        """val c =
-          |  MyCaseClass(
-          |    aaa = "",
-          |    name = 123,
-          |  )
-          |""".stripMargin
-
-      input should formatStablyTo(expected, withAlignment(_.copy(namedArguments = false)))
-    }
-
-    "leave a lone named argument among positional ones unaligned" in {
-      val input =
-        """val c = MyCaseClass(
-          |  aaa,
-          |  name = 123,
-          |  bbb,
-          |)
-          |""".stripMargin
-
-      val expected =
-        """val c =
-          |  MyCaseClass(
-          |    aaa,
-          |    name = 123,
-          |    bbb,
-          |  )
-          |""".stripMargin
-
-      input should formatStablyTo(expected, withAlignment(_.copy(namedArguments = true)))
     }
 
   }

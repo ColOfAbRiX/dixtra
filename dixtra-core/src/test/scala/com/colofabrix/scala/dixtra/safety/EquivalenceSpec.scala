@@ -56,6 +56,12 @@ class EquivalenceSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
+    "reject a name replaced by an expression" in {
+      val expected = false
+      val actual   = equivalent("val x = a\n", "val x = a + b\n")
+      actual shouldBe expected
+    }
+
     "reject unwrapping a block that changes the precedence" in {
       val expected = false
       val actual   = equivalent("val x = { a + b } * c\n", "val x = a + b * c\n")

@@ -4,7 +4,7 @@ import cats.data.*
 import com.colofabrix.scala.dixtra.*
 import com.colofabrix.scala.dixtra.model.*
 import com.colofabrix.scala.dixtra.testkit.TempFiles.*
-import com.typesafe.config.ConfigFactory
+import com.typesafe.config.{ Config as HoconConfig, ConfigFactory }
 import java.nio.file.Paths
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -32,10 +32,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
     "be the default configuration when read from the schema alone" in {
       val expected = Validated.valid((Config.default, Nil))
 
-      val actual =
-        ConfigCli
-          .load("", Paths.get("").toAbsolutePath, ConfigFactory.empty())
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings("", ConfigFactory.empty())
 
       actual shouldBe expected
     }
@@ -48,10 +45,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       val refs     = ConfigCli.references.withoutPath("max-column")
       val expected = Validated.valid((Config.default, Nil))
 
-      val actual =
-        ConfigCli
-          .load("", Paths.get("").toAbsolutePath, refs)
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings("", refs)
 
       actual shouldBe expected
     }
@@ -60,10 +54,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       val refs     = ConfigCli.references.withoutPath("max-column")
       val expected = Validated.valid((Config.withMaxColumn(80), Nil))
 
-      val actual =
-        ConfigCli
-          .load("max-column = 80", Paths.get("").toAbsolutePath, refs)
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings("max-column = 80", refs)
 
       actual shouldBe expected
     }
@@ -84,10 +75,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       val refs     = ConfigCli.references.withoutPath("config-version")
       val expected = Validated.valid((Config.default, Nil))
 
-      val actual =
-        ConfigCli
-          .load("", Paths.get("").toAbsolutePath, refs)
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings("", refs)
 
       actual shouldBe expected
     }
@@ -448,6 +436,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
           .configVersion
           .split("\\.")
           .toList
+
       val newerMinor = s"$major.${minor.toInt + 1}.$patch"
 
       val expected =
@@ -460,10 +449,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
           ),
         )
 
-      val actual =
-        ConfigCli
-          .load(s"config-version = \"$newerMinor\"", Paths.get("").toAbsolutePath, ConfigCli.references)
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings(s"config-version = \"$newerMinor\"", ConfigCli.references)
 
       actual shouldBe expected
     }
@@ -478,10 +464,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
       val newerPatch = s"$major.$minor.${patch.toInt + 1}"
       val expected   = Validated.valid((Config.default, Nil))
 
-      val actual =
-        ConfigCli
-          .load(s"config-version = \"$newerPatch\"", Paths.get("").toAbsolutePath, ConfigCli.references)
-          .map(loaded => (loaded.base, loaded.warnings))
+      val actual = baseAndWarnings(s"config-version = \"$newerPatch\"", ConfigCli.references)
 
       actual shouldBe expected
     }
@@ -551,9 +534,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       table.foreach { (setting, key) =>
         val expected = Validated.valid(List(s"unknown setting $key (line 1), ignored"))
-
         val actual = warnings(setting)
-
         actual shouldBe expected
       }
     }
@@ -572,9 +553,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       table.foreach { setting =>
         val expected = true
-
         val actual = ConfigCli.fromString(setting).isInvalid
-
         actual shouldBe expected
       }
     }
@@ -727,9 +706,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
     "be named with its file" in {
       withTempDir { dir =>
         val conf = write(dir.resolve(ConfigCli.fileName), "max-colum = 60")
-
         val expected = Validated.valid(List(s"${conf.toString}: unknown setting max-colum (line 1), ignored"))
-
         val actual = ConfigCli.loadFile(conf).map(_.warnings)
 
         actual shouldBe expected
@@ -879,5 +856,9 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
   // The warnings of loading `settings`
   private def warnings(settings: String): ValidatedNel[String, List[String]] =
     ConfigCli.load(settings, Paths.get("").toAbsolutePath).map(_.warnings)
+
+  // The configuration and the warnings of loading `settings` over `refs`
+  private def baseAndWarnings(settings: String, refs: HoconConfig): ValidatedNel[String, (Config, List[String])] =
+    ConfigCli.load(settings, Paths.get("").toAbsolutePath, refs).map(loaded => (loaded.base, loaded.warnings))
 
 }

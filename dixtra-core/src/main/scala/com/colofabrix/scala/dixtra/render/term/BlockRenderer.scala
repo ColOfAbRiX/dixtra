@@ -42,9 +42,7 @@ private[term] final class BlockRenderer(
         ctx.ownSourceDoc(block)
       case (stat: Term) :: Nil if comments.isEmpty =>
         terms.render(stat, indent, forceExplode)
-      case (_: Term) :: Nil =>
-        statements(block, indent, BlankLinePolicy.Never)
-      case _ :: Nil =>
+      case stat :: Nil if !stat.is[Term] =>
         Doc.Standalone(statements(block, indent, BlankLinePolicy.Never))
       case _ =>
         statements(block, indent, BlankLinePolicy.Never)
@@ -55,9 +53,7 @@ private[term] final class BlockRenderer(
    * block decided by `edges`.
    */
   def statements(block: Term.Block, indent: Int, edges: BlankLinePolicy): Doc =
-    val paired   = EndMarkers.pair(ctx, block.stats)
-    val comments = StatementComments.of(ctx, block.pos.start, paired.map(_.stat), block.pos.end)
-    comments.withEdgeBlanks(edges).lines(renderStats(paired, indent))
+    statementsIn(block.pos.start, block.stats, block.pos.end, indent, edges)
 
   /**
    * The statements of a block without braces, one per line, with the blank line at their opening edge decided by
@@ -92,12 +88,12 @@ private[term] final class BlockRenderer(
       .map { case ((EndMarkers.Paired(stat, marker), definition), assignment) =>
         val doc =
           (stat, definition, assignment) match {
-            case (_: Term, _, Some(assignment)) => assignment
-            case (term: Term, _, None)          => terms.render(term, indent, forceExplode = false)
-            case (_, _, Some(assignment))       => assignment
-            case (_, Some(definition), _)       => definition
-            case (other, None, _)               => ctx.sourceDoc(other)
+            case (_, _, Some(assignment)) => assignment
+            case (term: Term, _, None)    => terms.render(term, indent, forceExplode = false)
+            case (_, Some(definition), _) => definition
+            case (other, None, _)         => ctx.sourceDoc(other)
           }
+          
         EndMarkers
           .marker(ctx, stat, marker, Render.render(doc, indent))
           .fold(doc)(end => doc ++ Doc.Line ++ Doc.text(end))

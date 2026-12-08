@@ -16,10 +16,6 @@ The groups of definition keywords whose adjacent one-line definitions align thei
 `lazy-val`, `var`, `def`, `given-alias` and `type-def`. A keyword is in at most one group, and a keyword in no group
 never aligns and ends the groups around it.
 
-The keywords are `val`, `lazy-val`, `var`, `def`, `given-alias` and `type-def`. 
-
-A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.
-
 Before:
 
 ```scala
@@ -90,12 +86,12 @@ def dddd = 4
 //   alignment.definition-groups = []
 ```
 
-The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
-laid out one per line. The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
+## `alignment.operators`
 
 **Default:** `["=", "+=", "-=", "*=", "/=", ":=", "++=", "%", "%%", "%%%"]`.
 
-The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list laid out one per line. The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
+The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
+laid out one per line. The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
 
 Before:
 
@@ -368,12 +364,12 @@ val c =
 //   alignment.named-arguments = false
 ```
 
-Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A
-line without a trailing comment ends the group.
+## `alignment.trailing-comments`
 
 **Default:** `false`.
 
-Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A line without a trailing comment ends the group.
+Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A
+line without a trailing comment ends the group.
 
 Before:
 
@@ -411,12 +407,12 @@ def run(): Unit =
 //   alignment.trailing-comments = false
 ```
 
-Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements,
-cases and list elements. A blank line still ends a group, and the enumerators of a `for` always align across comments.
+## `alignment.across-comments`
 
 **Default:** `false`.
 
-Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements, cases and list elements. A blank line still ends a group, and the enumerators of a `for` always align across comments.
+Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements,
+cases and list elements. A blank line still ends a group, and the enumerators of a `for` always align across comments.
 
 Before:
 
@@ -454,12 +450,12 @@ val bbb = 2
 //   alignment.across-comments = false
 ```
 
-Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the
-start of their description.
+## `alignment.scaladoc.tags`
 
 **Default:** `false`.
 
-Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the start of their description.
+Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the
+start of their description.
 
 Before:
 

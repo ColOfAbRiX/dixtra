@@ -64,7 +64,7 @@ final case class LoadedConfig(
     if matching.isEmpty then
       Validated.valid(base)
     else
-      combined.getOrElseUpdate(matching.map(_.glob), ConfigCli.overridden(settings, matching))
+      combined.getOrElseUpdate(matching.map(_.glob), ConfigLoading.overridden(settings, matching))
 
   /**
    * This configuration with the settings of `upper` over all of its own, its `path-overrides` included: the settings of

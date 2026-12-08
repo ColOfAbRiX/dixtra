@@ -353,7 +353,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
     "fail outside a git repository" in {
       withTempDir { dir =>
-        val expected = (3, true)
+        val expected = (2, true)
 
         val (code, _, err) = run("format", "--changed-since", "HEAD", dir.toString)
         val actual         = (code, err.exists(_.startsWith(s"failed: ${dir.toString}")))

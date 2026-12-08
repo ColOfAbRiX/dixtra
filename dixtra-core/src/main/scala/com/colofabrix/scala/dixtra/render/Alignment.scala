@@ -60,7 +60,10 @@ private[render] object Alignment {
     width: T => Option[Int],
     fitsAt: (T, Int) => Boolean,
   ): List[Option[Int]] =
-    aligned(items, adjacency[T](ctx, grouping))(eligible, width, fitsAt)
+    val indexed = items.toVector
+    settledRuns(indexed, item => eligible(item) && width(item).isDefined, adjacency[T](ctx, grouping)) { group =>
+      settle(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
+    }
 
   /**
    * What the alignment of a group decides for one of the items in it (see [[groupedTargets]]).
@@ -94,21 +97,13 @@ private[render] object Alignment {
     width: T => Option[Int],
     fitsAt: (T, Int) => Boolean,
   ): List[Option[Placement]] =
-    val indexed    = items.toVector
-    val candidates = indexed.map(item => eligible(item) && width(item).isDefined)
-    val adjacency  = (prev: T, next: T) => sameGroup(prev, next) && adjacent(ctx, prev, next)
+    val indexed   = items.toVector
+    val candidate = (item: T) => eligible(item) && width(item).isDefined
+    val adjacency = (prev: T, next: T) => sameGroup(prev, next) && adjacent(ctx, prev, next)
 
-    val settled =
-      runs(indexed, candidates, adjacency)
-        .flatMap { group =>
-          split(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
-        }
-        .toMap
-
-    indexed
-      .indices
-      .toList
-      .map(settled.get)
+    settledRuns(indexed, candidate, adjacency) { group =>
+      split(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
+    }
 
   /**
    * Column by column alignment of items with several separators, like the operators of `"org" %% "lib" % "1.0"`: the
@@ -131,20 +126,12 @@ private[render] object Alignment {
     segments: T => Option[List[Int]],
     fitsAt: (T, List[Int]) => Boolean,
   ): List[Option[List[Int]]] =
-    val indexed    = items.toVector
-    val candidates = indexed.map(item => eligible(item) && segments(item).exists(_.nonEmpty))
+    val indexed   = items.toVector
+    val candidate = (item: T) => eligible(item) && segments(item).exists(_.nonEmpty)
 
-    val settled =
-      runs(indexed, candidates, adjacency[T](ctx, grouping))
-        .flatMap { group =>
-          settleColumns(group, i => segments(indexed(i)).getOrElse(Nil), (i, p) => fitsAt(indexed(i), p))
-        }
-        .toMap
-
-    indexed
-      .indices
-      .toList
-      .map(settled.get)
+    settledRuns(indexed, candidate, adjacency[T](ctx, grouping)) { group =>
+      settleColumns(group, i => segments(indexed(i)).getOrElse(Nil), (i, p) => fitsAt(indexed(i), p))
+    }
 
   private def adjacency[T <: Tree](ctx: RenderContext, grouping: Grouping): (T, T) => Boolean =
     grouping match {
@@ -152,22 +139,17 @@ private[render] object Alignment {
       case Grouping.ListElements => (prev, next) => listAdjacent(ctx, prev, next)
     }
 
-  private def aligned[T <: Tree](
-    items: List[T],
+  // What `settleRun` decides for each item, settling each run of adjacent candidates (by their indexes), or None for an
+  // item left out of every run.
+  private def settledRuns[T <: Tree, R](
+    indexed: Vector[T],
+    candidate: T => Boolean,
     adjacent: (T, T) => Boolean,
-  )(eligible: T => Boolean,
-    width: T => Option[Int],
-    fitsAt: (T, Int) => Boolean,
-  ): List[Option[Int]] =
-    val indexed    = items.toVector
-    val candidates = indexed.map(item => eligible(item) && width(item).isDefined)
-    val groups     = runs(indexed, candidates, adjacent)
-
+  )(settleRun: List[Int] => List[(Int, R)],
+  ): List[Option[R]] =
     val settled =
-      groups
-        .flatMap { group =>
-          settle(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
-        }
+      runs(indexed, indexed.map(candidate), adjacent)
+        .flatMap(settleRun)
         .toMap
 
     indexed
@@ -213,8 +195,14 @@ private[render] object Alignment {
     if ctx.config.alignment.acrossComments then
       // Each comment becomes one character, so only the blank lines stay blank
       val comments = ctx.commentsBetween(prevEnd, nextStart)
+      
       val lines =
-        comments.foldRight(gap)((c, g) => g.patch(c.start - prevEnd, "c", c.end - c.start)).split("\n", -1)
+        comments
+          .foldRight(gap) { (c, g) => 
+            g.patch(c.start - prevEnd, "c", c.end - c.start)
+          }
+          .split("\n", -1)
+
       val onlyBlanksBetween = lines.length >= 2 && lines.drop(1).dropRight(1).forall(_.trim.nonEmpty)
 
       onlyBlanksBetween

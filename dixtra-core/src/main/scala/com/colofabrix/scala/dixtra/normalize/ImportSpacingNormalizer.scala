@@ -3,7 +3,6 @@ package com.colofabrix.scala.dixtra.normalize
 import com.colofabrix.scala.dixtra.normalize.SourceEdits.Edit
 import scala.meta.*
 import scala.meta.tokens.Token
-import scala.util.control.NonFatal
 
 /**
  * The blank lines between imports: always removed.
@@ -20,15 +19,7 @@ object ImportSpacingNormalizer {
    * `source` without the blank lines between its imports.
    */
   def normalize(source: String): String =
-    try {
-      SourceEdits
-        .tokens(source)
-        .fold(source) { tokens =>
-          SourceEdits.applyEdits(source, edits(source, tokens))
-        }
-    } catch {
-      case NonFatal(_) => source
-    }
+    SourceEdits.edited(source)(edits(source, _))
 
   private def edits(source: String, tokens: Vector[Token]): List[Edit] =
     tokens

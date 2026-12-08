@@ -40,15 +40,11 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
         case Some(_: Token.LeftParen) =>
           inline
         case opener =>
-          val enumLines = enumeratorLines(forYield.enumsBlock, indent)
-          if ctx.usesBraces(Construct.ForYield, opener.isDefined) then
-            val opening = Doc.text("for {") ++ enumLines ++ Doc.Line ++ Doc.text("} yield")
+          val enumLines     = enumeratorLines(forYield.enumsBlock, indent)
+          val braces        = ctx.usesBraces(Construct.ForYield, opener.isDefined)
+          val (open, close) = if braces then ("for {", "} yield") else ("for", "yield")
 
-            opening ++ yieldPart(forYield, indent, true)
-          else
-            val opening = Doc.text("for") ++ enumLines ++ Doc.Line ++ Doc.text("yield")
-
-            opening ++ yieldPart(forYield, indent, false)
+          Doc.text(open) ++ enumLines ++ Doc.Line ++ Doc.text(close) ++ yieldPart(forYield, indent, braces)
       }
 
   // A loop written on one line that fits there, which stays as written.
@@ -187,7 +183,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
             val separator =
               if index == 0 then
                 Doc.Empty
-              else if isGuard(current) then
+              else if current.is[Enumerator.Guard] then
                 Doc.text(" ")
               else
                 Doc.text("; ")
@@ -254,27 +250,17 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
         .config
         .body
         .forGuards
+        
     val noComments = ctx.commentsBetween(ctx.span(prev).end, ctx.span(next).start).isEmpty
 
     val joined =
       policy match {
         case GuardPolicy.AlwaysJoin  => true
-        case GuardPolicy.Keep        => sameLine(prev, next)
+        case GuardPolicy.Keep        => !ctx.slice(ctx.span(prev).end, ctx.span(next).start).contains('\n')
         case GuardPolicy.AlwaysBreak => false
       }
 
     noComments && joined
-
-  private def isGuard(enumeratorTree: Enumerator): Boolean =
-    enumeratorTree match {
-      case _: Enumerator.Guard => true
-      case _                   => false
-    }
-
-  private def sameLine(prev: Enumerator, next: Enumerator): Boolean =
-    val prevEnd   = ctx.span(prev).end
-    val nextStart = ctx.span(next).start
-    !ctx.slice(prevEnd, nextStart).contains('\n') && ctx.commentsBetween(prevEnd, nextStart).isEmpty
 
   // An enumerator with its trailing guards, which stay on its line while it fits; a guard that does not fit goes on its
   // own line, aligned like one.
@@ -296,7 +282,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
         val headerDoc = Doc.text(head.pattern) ++ pad ++ Doc.text(head.operator + " ")
         val rendered  = Doc.Nest(col, terms.render(term, indent + col, forceExplode = false))
         headerDoc ++ rendered
-      case (None, Some(col), Some(term)) if isGuard(enumeratorTree) =>
+      case (None, Some(col), Some(term)) if enumeratorTree.is[Enumerator.Guard] =>
         val start    = ctx.span(term).start
         val leading  = Doc.text(" " * col) ++ ctx.trimmedSourceDoc(enumeratorTree.pos.start, start) ++ Doc.text(" ")
         val rendered = Doc.Nest(col, terms.render(term, indent + col, forceExplode = false))

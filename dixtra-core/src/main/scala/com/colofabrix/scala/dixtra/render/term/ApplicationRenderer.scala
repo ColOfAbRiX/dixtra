@@ -29,9 +29,11 @@ private[term] final class ApplicationRenderer(
   caseClauses: CaseClauseRenderer,
 ) {
 
-  private val argumentBlocks = new ArgumentBlocks(ctx, terms, blocks, caseClauses)
+  private val argumentBlocks = 
+    new ArgumentBlocks(ctx, terms, blocks, caseClauses)
 
-  private val argumentAlignment = new ArgumentAlignment(ctx, terms, operand)
+  private val argumentAlignment = 
+    new ArgumentAlignment(ctx, terms, operand)
 
   /**
    * Render `fun` applied to `argClause`, starting at `indent`.
@@ -83,6 +85,14 @@ private[term] final class ApplicationRenderer(
       case _                                                             => true
     }
 
+  // The argument groups on one line, as written.
+  private def onOneLine(groups: List[(Term.ArgClause, List[Term], CommentedList)]): Doc =
+    Doc.concat(
+      groups.map { (clause, args, comments) =>
+        ClauseGroups.Group("", Syntax.clauseKeyword(clause.mod), args.map(arg => ctx.sourceDoc(arg)), comments).inline
+      },
+    )
+
   // Whether a group breaks its line: a comment forces a break, or its clause was written over several lines.
   private def breaksLayout(clause: Term.ArgClause, comments: CommentedList): Boolean =
     comments.forcesBreak || clause.pos.text.contains('\n')
@@ -90,22 +100,8 @@ private[term] final class ApplicationRenderer(
   // Whether the groups before the last stay on the line of the call: written on one line, without a comment that forces
   // a break, and fitting with the `(` of the last group.
   private def leadingStay(leading: List[(Term.ArgClause, List[Term], CommentedList)], column: Int): Boolean =
-    val onLine =
-      Doc.concat(
-        leading.map { (clause, args, comments) =>
-          ClauseGroups
-            .Group(
-              "",
-              Syntax.clauseKeyword(clause.mod),
-              args.map(arg => ctx.sourceDoc(arg)),
-              comments,
-            )
-            .inline
-        },
-      )
-
     val writtenPlain  = !leading.exists((clause, _, comments) => breaksLayout(clause, comments))
-    val fitsWithParen = ctx.fits(onLine ++ Doc.text("("), column)
+    val fitsWithParen = ctx.fits(onOneLine(leading) ++ Doc.text("("), column)
 
     writtenPlain && fitsWithParen
 
@@ -125,12 +121,7 @@ private[term] final class ApplicationRenderer(
         (clause, args, CommentedList.of(ctx, clause.pos.start, args, clause.pos.end, commas))
       }
 
-    val inline =
-      Doc.concat(
-        groups.map { (clause, args, comments) =>
-          ClauseGroups.Group("", Syntax.clauseKeyword(clause.mod), args.map(arg => ctx.sourceDoc(arg)), comments).inline
-        },
-      )
+    val inline = onOneLine(groups)
 
     val forcedBreak    = groups.exists((clause, _, comments) => breaksLayout(clause, comments))
     val doesNotFit     = !ctx.fits(inline, column)
@@ -185,8 +176,7 @@ private[term] final class ApplicationRenderer(
         }
         ._2
 
-    val arrangedDoc = ClauseGroups.arranged(Doc.Empty, arrangements, separator, indent)
-    arrangedDoc
+    ClauseGroups.arranged(Doc.Empty, arrangements, separator, indent)
 
   /**
    * The document of an argument group and the layout it takes: on one line, broken, or as the author wrote it.
@@ -213,6 +203,7 @@ private[term] final class ApplicationRenderer(
             .pos
             .text
             .contains('\n')
+            
         val fitsInline = ctx.fits(inline, column)
 
         if args.isEmpty && comments.isEmpty then
@@ -225,7 +216,7 @@ private[term] final class ApplicationRenderer(
         else
           val layout  = ClauseGroups.broken(Doc.Empty, List(group), ctx.config.callSite.groupsSeparator, indent, false)
           val example = if layout.open then layout.doc ++ Doc.Line ++ Doc.text(")") else layout.doc
-          (example, ClauseGroups.Broken(group, keywordAsParameter = false))
+          (example, ClauseGroups.Broken(group))
     }
 
   /**
@@ -233,11 +224,7 @@ private[term] final class ApplicationRenderer(
    * `{ case ... }` keeps its braces, because significant indentation is not valid there.
    */
   def operand(term: Term, indent: Int): Doc =
-    term match {
-      case block: Term.Block if !ctx.isParenthesized(block)     => argumentBlocks.braceBlock(block, indent, indent)
-      case pf: Term.PartialFunction if !ctx.isParenthesized(pf) => argumentBlocks.braceBlock(pf, indent, indent)
-      case _                                                    => terms.render(term, indent, forceExplode = false)
-    }
+    braced(term, indent, indent).getOrElse(terms.render(term, indent, forceExplode = false))
 
   /**
    * A `{ ... }` block or `{ case ... }` that keeps its braces, starting at `column` on a line indented at `indent`;

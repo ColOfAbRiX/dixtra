@@ -38,9 +38,7 @@ private[term] final class AssignRenderer(ctx: RenderContext, terms: TermRenderer
   private def layout(assign: Term.Assign, indent: Int, padTo: Option[Int], suffix: Int, policy: SingleBodyPolicy): Doc =
     ctx.equalsBefore(ctx.span(assign.lhs).end, ctx.span(assign.rhs).start) match {
       case Some(eq) =>
-        val lhs    = ctx.sourceDoc(assign.lhs)
-        val lead   = lhs ++ Alignment.padding(padTo, Render.flatWidth(lhs)) ++ Doc.text(" =")
-        val column = ctx.columnAfter(lead, indent) + 1
+        val (lead, column) = leadOf(assign, padTo, indent)
 
         bracedValue(assign, indent, column) match {
           case Some(braced) =>
@@ -53,27 +51,23 @@ private[term] final class AssignRenderer(ctx: RenderContext, terms: TermRenderer
         ctx.ownSourceDoc(assign)
     }
 
-  /**
-   * Render a named argument `name = value` at the given indent. An application,
-   * constructor or tuple over several lines that ends with its closing bracket
-   * (`Test(\n  a = 1,\n)`), or an exploded select chain (`xs\n  .map(f)`), stays
-   * on the `=` line when its first line fits there, its lines indented from the argument, unless `body.named-argument`
-   * puts it below (`always-break`, or `keep` when the author wrote it below); any other value is rendered like an
-   * assignment.
-   */
-  def renderArgument(assign: Term.Assign, indent: Int): Doc =
-    renderArgument(assign, indent, None)
+  // `lhs =`, its `lhs` padded to `padTo` columns, and the column after it where the value starts.
+  private def leadOf(assign: Term.Assign, padTo: Option[Int], indent: Int): (Doc, Int) =
+    val lhs  = ctx.sourceDoc(assign.lhs)
+    val lead = lhs ++ Alignment.padding(padTo, Render.flatWidth(lhs)) ++ Doc.text(" =")
+    (lead, ctx.columnAfter(lead, indent) + 1)
 
   /**
-   * Render a named argument `name = value` at the given indent, with `name`
-   * padded to `padTo` columns when aligned.
+   * Render a named argument `name = value` at the given indent, with `name` padded to `padTo` columns when aligned. An
+   * application, constructor or tuple over several lines that ends with its closing bracket (`Test(\n  a = 1,\n)`), or
+   * an exploded select chain (`xs\n  .map(f)`), stays on the `=` line when its first line fits there, its lines
+   * indented from the argument, unless `body.named-argument` puts it below (`always-break`, or `keep` when the author
+   * wrote it below); any other value is rendered like an assignment.
    */
   def renderArgument(assign: Term.Assign, indent: Int, padTo: Option[Int]): Doc =
     ctx.equalsBefore(ctx.span(assign.lhs).end, ctx.span(assign.rhs).start) match {
       case Some(eq) if hangsFromEq(assign, eq) =>
-        val lhs    = ctx.sourceDoc(assign.lhs)
-        val lead   = lhs ++ Alignment.padding(padTo, Render.flatWidth(lhs)) ++ Doc.text(" =")
-        val column = ctx.columnAfter(lead, indent) + 1
+        val (lead, column) = leadOf(assign, padTo, indent)
 
         // A newline after `=` is an author signal for the value, as below a definition's `=`
         val broken = ctx.slice(eq.end, ctx.span(assign.rhs).start).contains('\n')

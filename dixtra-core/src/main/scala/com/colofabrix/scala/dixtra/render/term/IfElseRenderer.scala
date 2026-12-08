@@ -46,19 +46,21 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
         .body
         .ifBody
 
+    def exploded: Doc =
+      if braces then withBraces(ifTerm, branches, indent) 
+      else plain(ifTerm, branches, indent)
+
     if ctx.hasGapComments(ifTerm) then
       if braces then ctx.ownSourceDoc(ifTerm) else commented(ifTerm, branches, indent)
     else if explode then
-      if braces then withBraces(ifTerm, branches, indent) else plain(ifTerm, branches, indent)
+      exploded
     else
       val sameLine = !elsesOnOwnLines(ifTerm)
       val onLines  = branchesOnLines(ifTerm, indent, sameLine).filter(ctx.linesFit(_, indent))
       val members  = simpleMembers(ifTerm, onLines.isDefined)
       onLines
         .filterNot(_ => BodyLayout.groupBelow(policy, members))
-        .getOrElse {
-          if braces then withBraces(ifTerm, branches, indent) else plain(ifTerm, branches, indent)
-        }
+        .getOrElse(exploded)
 
   // Whether the if/else uses braces, and its `if (cond)` / `if cond then` part. With `braces.if = keep` the header stays
   // in the form the author wrote; the braces of the body follow the author's braces.
@@ -85,15 +87,12 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
   private def chain(ifTerm: Term.If): List[Term.If] =
     ifTerm :: elseIf(ifTerm).toList.flatMap(chain)
 
- // Whether the author wrote an `else` of the chain on a line of its own.
+  // Whether the author wrote an `else` of the chain on a line of its own.
   private def elsesOnOwnLines(ifTerm: Term.If): Boolean =
     chain(ifTerm).exists { link =>
-      val breakBeforeElse =
-        elseKeyword(link).exists { kw =>
-          ctx.slice(ctx.span(link.thenp).end, kw.start).contains('\n')
-        }
-
-      breakBeforeElse
+      elseKeyword(link).exists { kw =>
+        ctx.slice(ctx.span(link.thenp).end, kw.start).contains('\n')
+      }
     }
 
   // The branches of the chain as members of their group, `fits` telling whether they can be on the lines of their
@@ -150,16 +149,13 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
     lazy val thenDoc: Doc = terms.renderBody(ifTerm.thenp, indent + 2, forceExplode = false)
     lazy val elseDoc: Doc = terms.renderBody(ifTerm.elsep, indent + 2, forceExplode = false)
 
-    lazy val inline: Doc =
-      if elseKeyword.isDefined then ifThen ++ Doc.text(" ") ++ thenDoc ++ Doc.text(" else ") ++ elseDoc
-      else ifThen ++ Doc.text(" ") ++ thenDoc
-
   }
 
   // Each branch on its own line, one level in; an `else if` continues on the `else` line.
   private def plain(ifTerm: Term.If, branches: Branches, indent: Int): Doc =
     val thenBelow = terms.withEndMarker(ifTerm.thenp, branches.thenDoc, indent + 2)
     val thenPart  = branches.ifThen ++ Doc.Nest(2, Doc.Line ++ thenBelow)
+    
     if branches.elseKeyword.isEmpty then
       thenPart
     else

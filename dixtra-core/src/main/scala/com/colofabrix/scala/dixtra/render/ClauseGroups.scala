@@ -38,57 +38,25 @@ private[render] object ClauseGroups {
    * How a group is laid out by the caller that decides it: on one line with its own parentheses, broken with its
    * parentheses around it, or kept as the author wrote it.
    */
-  sealed trait Arrangement {
-
-    /**
-     * The document of the group, without the closing delimiter of a broken group: the caller glues the `)(` of the next
-     * group to it.
-     *
-     * @param closes True when the closing delimiter follows the last element of the group on its line.
-     */
-    def render(closes: Boolean): Doc
-
-  }
+  sealed trait Arrangement
 
   /**
    * A group on one line, with its own parentheses.
    */
-  final case class OnOneLine(value: Doc) extends Arrangement {
-    def render(closes: Boolean): Doc = value
-  }
+  final case class OnOneLine(value: Doc) extends Arrangement
 
   /**
-   * A group broken with its elements on their own lines, its opening parenthesis written and its closing one not: the
-   * caller writes it, glued to the next group when the separator asks for it.
+   * A group broken with its elements on their own lines, its `(` keyword after the `(`; the caller writes its closing
+   * parenthesis, glued to the next group when the separator asks for it.
    *
    * @param group The group: its keyword and its elements, with their comments.
-   * @param keywordAsParameter True when the keyword of the group goes on a line of its own, like a parameter of a
-   *                           definition; else it stays after the `(`.
    */
-  final case class Broken(group: Group, keywordAsParameter: Boolean) extends Arrangement {
-
-    /**
-     * The document of the group, its elements one per line, without the comma after the last one when `closes`: the
-     * closing delimiter then follows that element on its line.
-     */
-    def render(closes: Boolean): Doc =
-      val opening = Doc.text(group.opening + "(")
-      val content =
-        if keywordAsParameter then
-          keywordOnOwnLine(group, closes)
-        else
-          openContent(group, closes)
-
-      opening ++ content
-
-  }
+  final case class Broken(group: Group) extends Arrangement
 
   /**
    * A group kept as the author wrote it: it closes itself and cannot host a glued `)(`.
    */
-  final case class AsWritten(value: Doc) extends Arrangement {
-    def render(closes: Boolean): Doc = value
-  }
+  final case class AsWritten(value: Doc) extends Arrangement
 
   /**
    * The groups after `lead`, broken, on lines indented at `baseIndent`. With `keywordAsParameter` (a definition) the
@@ -228,9 +196,13 @@ private[render] object ClauseGroups {
           case broken: Broken =>
             (doc, run :+ broken)
 
-          case other =>
+          case OnOneLine(value) =>
             val closed = if run.isEmpty then doc else doc ++ closeBroken(run)
-            (closed ++ other.render(closes = false), Nil)
+            (closed ++ value, Nil)
+
+          case AsWritten(value) =>
+            val closed = if run.isEmpty then doc else doc ++ closeBroken(run)
+            (closed ++ value, Nil)
         }
       }
 

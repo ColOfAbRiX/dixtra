@@ -154,7 +154,7 @@ object MethodSpacingNormalizer {
       .lines
       .indices
       .filter { i =>
-        val documented = kindOf(layout, i).isDefined && oneLiner(layout, i) && documentedAt(layout, i)
+        val documented = documentedAt(layout, i) && oneLiner(layout, i)
 
         val followedByStatement =
           layout

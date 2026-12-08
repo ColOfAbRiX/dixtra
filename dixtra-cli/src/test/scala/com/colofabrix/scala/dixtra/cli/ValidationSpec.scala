@@ -1,10 +1,11 @@
 package com.colofabrix.scala.dixtra.cli
 
-import cats.data.ValidatedNel
 import cats.effect.{ ExitCode, IO }
 import cats.effect.unsafe.implicits.global
 import com.colofabrix.scala.dixtra.Main
-import com.colofabrix.scala.dixtra.cli.config.{ ConfigCli, LoadedConfig }
+import com.colofabrix.scala.dixtra.cli.config.ConfigCli
+import com.colofabrix.scala.dixtra.testkit.TempFiles
+import com.colofabrix.scala.dixtra.testkit.TempFiles.withTempDir
 import java.nio.file.{ Files, Path }
 import scala.collection.mutable.ListBuffer
 import org.scalatest.matchers.should.Matchers
@@ -17,13 +18,8 @@ import org.scalatest.wordspec.AnyWordSpec
  */
 class ValidationSpec extends AnyWordSpec with Matchers {
 
-  private def directory(): Path =
-    Files.createTempDirectory("dixtra-validation")
-
   private def write(root: Path, relative: String, content: String): Path =
-    val file = root.resolve(relative)
-    Files.createDirectories(file.getParent)
-    Files.writeString(file, content)
+    TempFiles.write(root.resolve(relative), content)
 
   private def validate(options: ValidateOptions): (ExitCode, List[String], List[String]) =
     val outLines = ListBuffer.empty[String]
@@ -32,18 +28,13 @@ class ValidationSpec extends AnyWordSpec with Matchers {
     val code     = Main.program(CliCommand.Validate(options), printer, None).unsafeRunSync()
     (code, outLines.toList, errLines.toList)
 
-  private def options(paths: List[Path], config: Option[ValidatedNel[String, LoadedConfig]] = None): ValidateOptions =
-    ValidateOptions(paths, config)
-
   "the validation of the configurations under a path" should {
-
-    "report every configuration under it as valid, leaving the sources alone" in {
-      val root   = directory()
+    "report every configuration under it as valid, leaving the sources alone" in withTempDir { root =>
       val source = write(root, "src/Main.scala", "object Main {\n  val x    = 1\n}\n")
       val _      = write(root, ".dixtra.conf", "config-version = 1.0.0\n")
       val _      = write(root, "module/.dixtra.conf", "config-version = 1.0.0\nmax-column = 100\n")
 
-      val (code, outLines, errLines) = validate(options(List(root)))
+      val (code, outLines, errLines) = validate(ValidateOptions(List(root), None))
       val actual                     = (code, outLines, errLines, Files.readString(source))
       val expected =
         (
@@ -56,12 +47,11 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "accumulate the problems of every configuration and fail at the end" in {
-      val root = directory()
-      val _    = write(root, "one/.dixtra.conf", "max-colum = 900\n")
-      val _    = write(root, "two/.dixtra.conf", "{{{\n")
+    "accumulate the problems of every configuration and fail at the end" in withTempDir { root =>
+      val _ = write(root, "one/.dixtra.conf", "max-colum = 900\n")
+      val _ = write(root, "two/.dixtra.conf", "{{{\n")
 
-      val (code, outLines, errLines) = validate(options(List(root)))
+      val (code, outLines, errLines) = validate(ValidateOptions(List(root), None))
       val actual =
         (
           code,
@@ -75,10 +65,10 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "fail on a path that is neither a directory nor a file" in {
-      val missing = directory().resolve("absent")
+    "fail on a path that is neither a directory nor a file" in withTempDir { root =>
+      val missing = root.resolve("absent")
 
-      val actual = validate(options(List(missing)))
+      val actual = validate(ValidateOptions(List(missing), None))
       val expected =
         (
           ExitCode(2),
@@ -89,13 +79,12 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "validate the configuration above a path, which formatting it would use, once" in {
-      val root   = directory()
+    "validate the configuration above a path, which formatting it would use, once" in withTempDir { root =>
       val module = root.resolve("module")
       val conf   = write(root, ".dixtra.conf", "{{{\n")
       val _      = write(root, "module/src/.dixtra.conf", "config-version = 1.0.0\n")
 
-      val (code, outLines, errLines) = validate(options(List(module, module.resolve("src"), conf)))
+      val (code, outLines, errLines) = validate(ValidateOptions(List(module, module.resolve("src"), conf), None))
       val actual =
         (
           code,
@@ -108,29 +97,26 @@ class ValidationSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "skip the configurations inside a target directory" in {
-      val root   = directory()
+    "skip the configurations inside a target directory" in withTempDir { root =>
       val unused = write(root, "module/target/.dixtra.conf", "{{{\n")
 
-      val (code, outLines, errLines) = validate(options(List(root)))
+      val (code, outLines, errLines) = validate(ValidateOptions(List(root), None))
       val actual                     = (code, outLines, errLines, Files.exists(unused))
       val expected                   = (ExitCode.Success, List.empty[String], List.empty[String], true)
 
       actual shouldBe expected
     }
 
-    "validate the configuration given on the command line instead of the ones under the paths" in {
-      val root          = directory()
+    "validate the configuration given on the command line instead of the ones under the paths" in withTempDir { root =>
       val _             = write(root, ".dixtra.conf", "{{{\n")
       val commandConfig = ConfigCli.load("max-colum = 900\n", root)
 
-      val (code, outLines, errLines) = validate(options(List(root), Some(commandConfig)))
+      val (code, outLines, errLines) = validate(ValidateOptions(List(root), Some(commandConfig)))
       val actual                     = (code, outLines, errLines.exists(_.contains("unknown setting")))
       val expected                   = (ExitCode(2), List("1 config: 0 valid, 1 invalid"), true)
 
       actual shouldBe expected
     }
-
   }
 
 }

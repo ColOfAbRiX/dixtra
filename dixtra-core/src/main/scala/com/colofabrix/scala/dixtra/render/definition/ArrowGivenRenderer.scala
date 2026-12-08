@@ -47,23 +47,8 @@ private[definition] final class ArrowGivenRenderer(ctx: RenderContext, terms: Te
       .headOption
       .exists { first =>
         val tokens = ctx.tokensBetween(first.pos.start, givenAlias.decltpe.pos.start)
-        topLevelArrow(tokens.toList)
+        Syntax.topLevel(tokens.toList).exists(_.is[Token.RightArrow])
       }
-
-  // Whether a `=>` appears among `tokens` at depth 0, outside parentheses and brackets.
-  private def topLevelArrow(tokens: List[Token]): Boolean =
-    val depths =
-      tokens.scanLeft(0) { (depth, token) =>
-        token match {
-          case _: Token.LeftParen | _: Token.LeftBracket   => depth + 1
-          case _: Token.RightParen | _: Token.RightBracket => depth - 1
-          case _                                           => depth
-        }
-      }
-
-    tokens
-      .zip(depths)
-      .exists { (token, depth) => token.is[Token.RightArrow] && depth == 0 }
 
   // The text before the parameters: the modifiers and `given` as written, then ` name:` for a named one.
   private def leadDoc(givenAlias: Defn.GivenAlias): Option[Doc] =
