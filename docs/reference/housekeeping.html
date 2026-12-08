@@ -125,21 +125,25 @@
 
         <h1 id="housekeeping" class="title">Housekeeping</h1>
         <p>The housekeeping of a whole file, applied after the other formatting.</p>
-        <p>These settings change bytes that a code block cannot show: the spaces at the end of a line, the line break at the end of the file, the line break between the lines. They are described here rather than shown.</p>
+        <p>These settings change bytes that a code block cannot show: the spaces at the end of a line, the line break at the end of
+        the file, the line break between the lines. They are described here rather than shown.</p>
         
         <h2 id="housekeeping-trim-trailing-whitespace" class="section"><a class="anchor-link left" href="#housekeeping-trim-trailing-whitespace"><i class="icofont-laika link">&#xef71;</i></a><code>housekeeping.trim-trailing-whitespace</code></h2>
         <p><strong>Default:</strong> <code>true</code>.</p>
-        <p>Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always stay.</p>
+        <p>Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always
+        stay.</p>
         <ul>
           <li><code>housekeeping.trim-trailing-whitespace = true</code> - removed.</li>
-          <li><code>housekeeping.trim-trailing-whitespace = false</code> - kept, though the layout of comments still trims the end of a comment.</li>
+          <li><code>housekeeping.trim-trailing-whitespace = false</code> - kept, though the layout of comments still trims the end of a
+          comment.</li>
         </ul>
         
         <h2 id="housekeeping-enforce-eof" class="section"><a class="anchor-link left" href="#housekeeping-enforce-eof"><i class="icofont-laika link">&#xef71;</i></a><code>housekeeping.enforce-eof</code></h2>
         <p><strong>Default:</strong> <code>true</code>.</p>
         <p>Whether the file ends with exactly one line break (standard Unix EOF).</p>
         <ul>
-          <li><code>housekeeping.enforce-eof = true</code> - a missing line break at the end of the file is added, and the blank lines at its end are removed.</li>
+          <li><code>housekeeping.enforce-eof = true</code> - a missing line break at the end of the file is added, and the blank lines at its
+          end are removed.</li>
           <li><code>housekeeping.enforce-eof = false</code> - the end of the file stays as written.</li>
         </ul>
         

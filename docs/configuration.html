@@ -128,22 +128,31 @@
       <main class="content">
 
         <h1 id="configuration" class="title">Configuration</h1>
-        <p>Dixtra gets its configuration from <code>.dixtra.conf</code> files, written in <a href="https://github.com/lightbend/config/blob/master/HOCON.md">HOCON</a>, the format of the reference configuration of the command line.</p>
+        <p>Dixtra gets its configuration from <code>.dixtra.conf</code> files, written in
+        <a href="https://github.com/lightbend/config/blob/master/HOCON.md">HOCON</a>, the format of the reference configuration of the
+        command line.</p>
         <pre class="keep-together pdf epub"><code class="conf">config-version = 1.0.0
 
 max-column = 100
 
 braces { style = stroustrup, if = force-braces }
 paths.excluded = [&quot;**/generated/**&quot;]</code></pre>
-        <p>A project overrides only the settings it changes. Every setting that is not written keeps its default, listed with an example for every value in the <a href="#the-settings-reference">settings reference</a>.</p>
+        <p>A project overrides only the settings it changes. Every setting that is not written keeps its default, listed with an
+        example for every value in the <a href="#the-settings-reference">settings reference</a>.</p>
         
         <h2 id="which-file-applies" class="section"><a class="anchor-link left" href="#which-file-applies"><i class="icofont-laika link">&#xef71;</i></a>Which file applies</h2>
-        <p>For each file it formats, Dixtra uses the nearest <code>.dixtra.conf</code> in the directory of the file, or in a directory above it. Without one, it uses the defaults.</p>
-        <p>The lookup stops at the first configuration found: a <code>.dixtra.conf</code> in a subdirectory does not inherit the one of the directory above it. Put the settings that apply to a whole project in the configuration of its root, and the ones that apply to a subtree in the configuration of that subtree.</p>
+        <p>For each file it formats, Dixtra uses the nearest <code>.dixtra.conf</code> in the directory of the file, or in a directory above
+        it. Without one, it uses the defaults.</p>
+        <p>The lookup stops at the first configuration found: a <code>.dixtra.conf</code> in a subdirectory does not inherit the one of the
+        directory above it. Put the settings that apply to a whole project in the configuration of its root, and the ones that
+        apply to a subtree in the configuration of that subtree.</p>
         
         <h2 id="replacing-or-overriding-the-configuration" class="section"><a class="anchor-link left" href="#replacing-or-overriding-the-configuration"><i class="icofont-laika link">&#xef71;</i></a>Replacing or overriding the configuration</h2>
-        <p>A file given with <code>--config-path</code> replaces the lookup: no <code>.dixtra.conf</code> is read at all, and the file applies to every file formatted. The sbt plugin has the same option, as <code>dixtraConfig</code>, but no equivalent of <code>--config-override</code>.</p>
-        <p>Settings given with <code>--config-override</code> apply over the configuration of each file, the <code>.dixtra.conf</code> found for it: a setting of the override beats the same setting of the <code>.dixtra.conf</code>, its <code>path-overrides</code> included. The two options cannot be given together.</p>
+        <p>A file given with <code>--config-path</code> replaces the lookup: no <code>.dixtra.conf</code> is read at all, and the file applies to every
+        file formatted. The sbt plugin has the same option, as <code>dixtraConfig</code>, but no equivalent of <code>--config-override</code>.</p>
+        <p>Settings given with <code>--config-override</code> apply over the configuration of each file, the <code>.dixtra.conf</code> found for it: a
+        setting of the override beats the same setting of the <code>.dixtra.conf</code>, its <code>path-overrides</code> included. The override cannot
+        have <code>path-overrides</code> of its own: they are ignored with a warning. The two options cannot be given together.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format --config-path build/.dixtra.conf src
 dixtra format --config-override </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src</span></code></pre>
         
@@ -155,7 +164,9 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
         | <code>compat213</code>      | <code>false</code> | Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3                                                                                              |</p>
         
         <h3 id="configuration-version" class="section"><a class="anchor-link left" href="#configuration-version"><i class="icofont-laika link">&#xef71;</i></a>Configuration version</h3>
-        <p><code>config-version</code> is the version of the schema of the configuration, the settings and the values they take, not the version of Dixtra. It is a <a href="https://semver.org/">semantic version</a>, <code>MAJOR.MINOR.PATCH</code>, and Dixtra reads a configuration according to how its version compares with the version of the schema that Dixtra reads:</p>
+        <p><code>config-version</code> is the version of the schema of the configuration, the settings and the values they take, not the
+        version of Dixtra. It is a <a href="https://semver.org/">semantic version</a>, <code>MAJOR.MINOR.PATCH</code>, and Dixtra reads a
+        configuration according to how its version compares with the version of the schema that Dixtra reads:</p>
         <ul>
           <li><strong>No version.</strong> A configuration without <code>config-version</code> is read as the current version.</li>
           <li><strong>Another major version.</strong> The configuration is rejected, instead of being half understood.</li>
@@ -168,7 +179,9 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
         <p>This settings ensure that no line will exceed this width.</p>
         
         <h3 id="scala-2-13-compatibility" class="section"><a class="anchor-link left" href="#scala-2-13-compatibility"><i class="icofont-laika link">&#xef71;</i></a>Scala 2.13 compatibility</h3>
-        <p><code>compat213</code> keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and Scala 3. When it is <code>true</code>, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the configuration says; every other setting keeps its value:</p>
+        <p><code>compat213</code> keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and
+        Scala 3. When it is <code>true</code>, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the
+        configuration says; every other setting keeps its value:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = {
   </span><span class="identifier">a</span><span>()
   </span><span class="identifier">b</span><span>()
@@ -200,11 +213,17 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
             </tr>
           </tbody>
         </table>
-        <p>A configuration that sets one of them to another value gets a warning naming the setting, its value and the forced value, for example <code>braces.if = force-indent (line 2) is ignored: compat213 forces braces.if = force-braces</code>. A setting left to its default never warns.</p>
-        <p>A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source that is Scala 2 is still rejected. The setting can be set in a <a href="reference/path-overrides.html"><code>path-overrides</code></a> entry, so only some files are formatted in compatibility mode; the settings of an entry with <code>compat213</code> are checked in the same way.</p>
+        <p>A configuration that sets one of them to another value gets a warning naming the setting, its value and the forced
+        value, for example <code>braces.if = force-indent (line 2) is ignored: compat213 forces braces.if = force-braces</code>. A setting
+        left to its default never warns.</p>
+        <p>A source that is valid only in Scala 3 is still formatted, but the setting does not make it valid Scala 2.13. A source
+        that is Scala 2 is still rejected. The setting can be set in a <a href="reference/path-overrides.html"><code>path-overrides</code></a> entry, so
+        only some files are formatted in compatibility mode; the settings of an entry with <code>compat213</code> are checked in the same
+        way.</p>
         
         <h2 id="the-settings-reference" class="section"><a class="anchor-link left" href="#the-settings-reference"><i class="icofont-laika link">&#xef71;</i></a>The settings reference</h2>
-        <p>The settings are split into one page per group. Each page lists the settings, their defaults and an example for every value they take.</p>
+        <p>The settings are split into one page per group. Each page lists the settings, their defaults and an example for every
+        value they take.</p>
         <table>
           <thead>
             <tr>
@@ -261,16 +280,23 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
         </table>
         
         <h2 id="settings-for-some-files" class="section"><a class="anchor-link left" href="#settings-for-some-files"><i class="icofont-laika link">&#xef71;</i></a>Settings for some files</h2>
-        <p><code>path-overrides</code> gives some files other settings. Each key is a glob, with the syntax of <code>paths</code> (<code>*</code>, <code>**</code>, <code>?</code>), and its section holds the settings of the files it matches:</p>
+        <p><code>path-overrides</code> gives some files other settings. Each key is a glob, with the syntax of <code>paths</code> (<code>*</code>, <code>**</code>, <code>?</code>), and
+        its section holds the settings of the files it matches:</p>
         <pre class="keep-together pdf epub"><code class="confs">path-overrides {
   &quot;src/main/scala/legacy/**&quot; { definition-site.trailing-commas = never, call-site.trailing-commas = never }
   &quot;build.sbt&quot; { housekeeping.enforce-eof = false }
 }</code></pre>
         <ul>
-          <li><strong>Globs</strong> are relative to the directory of the configuration file that declares them, or to the working directory for <code>--config-override</code>. A file outside that directory never matches. A glob holding a <code>.</code> must be quoted, or HOCON reads the <code>.</code> as a section separator.</li>
-          <li><strong>Settings.</strong> A section can set any setting but <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with a warning, as unknown settings are.</li>
-          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting in an override beats the same setting written outside <code>path-overrides</code>.</li>
-          <li><strong>Conflicts.</strong> When two matching globs give a setting different values, the most specific glob wins: the one with more literal path segments, those without <code>*</code> or <code>?</code> (<code>src/test/**</code> has two, <code>**/test/**</code> one); on a tie, the one written later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole configuration.</li>
+          <li><strong>Globs</strong> are relative to the directory of the configuration file that declares them. A file outside that directory
+          never matches. A glob holding a <code>.</code> must be quoted, or HOCON reads the <code>.</code> as a section separator.</li>
+          <li><strong>Settings.</strong> A section can set any setting but <code>paths</code>, <code>config-version</code> and <code>path-overrides</code>: those are ignored with
+          a warning, as unknown settings are.</li>
+          <li><strong>Precedence.</strong> A file gets the settings of every glob its path matches, over the rest of the configuration: a setting
+          in an override beats the same setting written outside <code>path-overrides</code>.</li>
+          <li><strong>Conflicts.</strong> When two matching globs give a setting different values, the most specific glob wins: the one with more
+          literal path segments, those without <code>*</code> or <code>?</code> (<code>src/test/**</code> has two, <code>**/test/**</code> one); on a tie, the one written
+          later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole
+          configuration.</li>
         </ul>
         <p>The details of the globs are in <a href="reference/path-overrides.html">path overrides</a>.</p>
         
@@ -287,18 +313,21 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
   </span><span class="comment">// dixtra: on
 </span><span>}</span></code></pre>
         <ul>
-          <li><strong>Unclosed regions.</strong> Without a <code>dixtra: on</code>, the region runs to the end of the file. A <code>// dixtra: off</code> at the top of a file leaves the whole file as written.</li>
+          <li><strong>Unclosed regions.</strong> Without a <code>dixtra: on</code>, the region runs to the end of the file. A <code>// dixtra: off</code> at the top of
+          a file leaves the whole file as written.</li>
           <li><strong>Nesting.</strong> An <code>off</code> inside a region, or an <code>on</code> outside one, does nothing.</li>
           <li><strong>The markers themselves</strong> are laid out like any other comment. Only the code between them is protected.</li>
         </ul>
         
         <h2 id="disabling-dixtra-for-a-subproject" class="section"><a class="anchor-link left" href="#disabling-dixtra-for-a-subproject"><i class="icofont-laika link">&#xef71;</i></a>Disabling Dixtra for a subproject</h2>
-        <p>The <code>dixtra: off</code> markers protect regions of one file. To leave the sources and build files of a whole sbt subproject as written, turn the plugin off for that subproject:</p>
+        <p>The <code>dixtra: off</code> markers protect regions of one file. To leave the sources and build files of a whole sbt subproject as
+        written, turn the plugin off for that subproject:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">myProject</span><span> = 
   </span><span class="identifier">project</span><span>
     .</span><span class="identifier">in</span><span>(</span><span class="identifier">file</span><span>(</span><span class="string-literal">&quot;myProject&quot;</span><span>))
     .</span><span class="identifier">disablePlugins</span><span>(</span><span class="type-name">DixtraPlugin</span><span>)</span></code></pre>
-        <p>The plugin then adds nothing to the subproject: its sources are not formatted on compile, and none of the <code>dixtraFormat*</code> or <code>dixtraCheck*</code> tasks run for it.</p>
+        <p>The plugin then adds nothing to the subproject: its sources are not formatted on compile, and none of the
+        <code>dixtraFormat*</code> or <code>dixtraCheck*</code> tasks run for it.</p>
 
         
 <hr class="footer-rule"/>

@@ -124,11 +124,19 @@
 
         <h1 id="paths" class="title">Paths</h1>
         <p>The files to format inside the directories given to Dixtra.</p>
-        <p>The patterns are globs relative to the directory of the configuration file that declares them, as those of <a href="path-overrides.html"><code>path-overrides</code></a>, or to the working directory for <code>--config-override</code> and without a configuration file. They use <code>/</code> between directories: <code>*</code> matches within a directory name, <code>**</code> across directories, <code>?</code> matches one character.</p>
-        <p>The same configuration selects the same files whether Dixtra is given the directory of the configuration or a directory below it, as the sbt plugin does with <code>src/main/scala</code>: <code>paths.excluded = [&quot;src/main/scala/generated/**&quot;]</code> skips the same files both ways. A file outside the directory of the configuration is matched by its path relative to the directory being formatted.</p>
-        <p>A file is formatted when it matches a <code>paths.included</code> pattern and neither it nor a directory above it matches a <code>paths.excluded</code> pattern. </p>
+        <p>The patterns are globs relative to the directory of the configuration file that declares them, as those of
+        <a href="path-overrides.html"><code>path-overrides</code></a>, or to the working directory without a configuration file. They use <code>/</code> between
+        directories: <code>*</code> matches within a directory name, <code>**</code> across directories, <code>?</code> matches one character.</p>
+        <p>The same configuration selects the same files whether Dixtra is given the directory of the configuration or a directory
+        below it, as the sbt plugin does with <code>src/main/scala</code>: <code>paths.excluded = [&quot;src/main/scala/generated/**&quot;]</code> skips the
+        same files both ways.</p>
+        <p>A file outside the directory of the configuration, as with a <code>--config-path</code> or <code>dixtraConfig</code>
+        file elsewhere, is matched from the working directory instead; a file outside both is always formatted.</p>
+        <p>A file is formatted when it matches a <code>paths.included</code> pattern and neither it nor a directory above it matches a
+        <code>paths.excluded</code> pattern.</p>
         <p>The hidden directories (<code>.git</code>, <code>.metals</code>, ...) and the <code>target</code> directories are always skipped.</p>
-        <p>A file given explicitly, as with <code>dixtra format $(git diff --name-only)</code> or <code>dixtraFormatOnly</code>, is selected the same way, its path relative to the directory of its configuration file. One given explicitly outside that directory is always formatted.</p>
+        <p>A file given explicitly, as with <code>dixtra format $(git diff --name-only)</code> or <code>dixtraFormatOnly</code>, is selected the same
+        way.</p>
         
         <h2 id="paths-included" class="section"><a class="anchor-link left" href="#paths-included"><i class="icofont-laika link">&#xef71;</i></a><code>paths.included</code></h2>
         <p><strong>Default:</strong> <code>[&quot;**&quot;]</code>.</p>
@@ -142,7 +150,8 @@
   included = [&quot;src/**&quot;]
   excluded = [&quot;**/generated/**&quot;, &quot;legacy/*.scala&quot;]
 }</code></pre>
-        <p>With that configuration, only the files below <code>src</code> are formatted, and the directories named <code>generated</code> and the Scala files directly in <code>legacy</code> are skipped.</p>
+        <p>With that configuration, only the files below <code>src</code> are formatted, and the directories named <code>generated</code> and the Scala
+        files directly in <code>legacy</code> are skipped.</p>
 
         
 <hr class="footer-rule"/>

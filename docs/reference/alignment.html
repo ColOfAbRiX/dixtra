@@ -132,14 +132,15 @@
 
         <h1 id="alignment" class="title">Alignment</h1>
         <p>What lines up in columns.</p>
-        <p>Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of aligned items.</p>
+        <p>Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of
+        aligned items.</p>
         <p>An item that would not fit once aligned breaks instead, and the items before and after it align separately.</p>
         
         <h2 id="alignment-definition-groups-1" class="section"><a class="anchor-link left" href="#alignment-definition-groups-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups</code></h2>
         <p><strong>Default:</strong> <code>[[val, lazy-val, var, def]]</code>.</p>
-        <p>The groups of definition keywords whose adjacent one-line definitions align their <code>=</code>. </p>
-        <p>The keywords are <code>val</code>, <code>lazy-val</code>, <code>var</code>, <code>def</code>, <code>given-alias</code> and <code>type-def</code>. </p>
-        <p>A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.</p>
+        <p>The groups of definition keywords whose adjacent one-line definitions align their <code>=</code>. The keywords are <code>val</code>,
+        <code>lazy-val</code>, <code>var</code>, <code>def</code>, <code>given-alias</code> and <code>type-def</code>. A keyword is in at most one group, and a keyword in no group
+        never aligns and ends the groups around it.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">var</span><span> </span><span class="identifier">bb</span><span> = </span><span class="number-literal">2</span><span>
@@ -193,7 +194,8 @@
         
         <h2 id="alignment-operators-1" class="section"><a class="anchor-link left" href="#alignment-operators-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators</code></h2>
         <p><strong>Default:</strong> <code>[&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code>.</p>
-        <p>The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list laid out one per line. The named arguments follow <a href="#alignment-named-arguments"><code>alignment.named-arguments</code></a> instead.</p>
+        <p>The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
+        laid out one per line. The named arguments follow <a href="#alignment-named-arguments"><code>alignment.named-arguments</code></a> instead.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
@@ -386,7 +388,8 @@
         
         <h2 id="alignment-trailing-comments" class="section"><a class="anchor-link left" href="#alignment-trailing-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments</code></h2>
         <p><strong>Default:</strong> <code>false</code>.</p>
-        <p>Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A line without a trailing comment ends the group.</p>
+        <p>Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A
+        line without a trailing comment ends the group.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>) </span><span class="comment">// one
@@ -414,7 +417,8 @@
         
         <h2 id="alignment-across-comments" class="section"><a class="anchor-link left" href="#alignment-across-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments</code></h2>
         <p><strong>Default:</strong> <code>false</code>.</p>
-        <p>Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements, cases and list elements. A blank line still ends a group, and the enumerators of a <code>for</code> always align across comments.</p>
+        <p>Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements,
+        cases and list elements. A blank line still ends a group, and the enumerators of a <code>for</code> always align across comments.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="comment">// note
@@ -442,7 +446,8 @@
         
         <h2 id="alignment-scaladoc-tags" class="section"><a class="anchor-link left" href="#alignment-scaladoc-tags"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.scaladoc.tags</code></h2>
         <p><strong>Default:</strong> <code>false</code>.</p>
-        <p>Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the start of their description.</p>
+        <p>Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the
+        start of their description.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="comment">/**
  * @param source The source text.

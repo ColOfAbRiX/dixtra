@@ -124,12 +124,17 @@
 
         <h1 id="the-vs-code-extension" class="title">The VS Code extension</h1>
         <p>The extension formats the document of the editor with Dixtra when you run <strong>Format Document</strong> (<code>Shift+Alt+F</code>).</p>
-        <p>A document with unsaved changes is saved first, and Dixtra runs <code>dixtra format</code> on the file on disk, so the nearest <code>.dixtra.conf</code> and its <code>path-overrides</code> apply as in the command line. A file that the <code>paths</code> of its configuration exclude is left as it is.</p>
+        <p>A document with unsaved changes is saved first, and Dixtra runs <code>dixtra format</code> on the file on disk, so the nearest
+        <code>.dixtra.conf</code> and its <code>path-overrides</code> apply as in the command line. A file that the <code>paths</code> of its configuration
+        exclude is left as it is.</p>
         
         <h2 id="install" class="section"><a class="anchor-link left" href="#install"><i class="icofont-laika link">&#xef71;</i></a>Install</h2>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>code --install-extension dixtra-vscode-&lt;platform&gt;-&lt;version&gt;.vsix</span></code></pre>
-        <p>The <a href="https://github.com/ColOfAbRiX/dixtra/releases">releases</a> page holds one package per platform: <code>dixtra-vscode-linux-x64-&lt;version&gt;.vsix</code>, <code>dixtra-vscode-win32-x64-&lt;version&gt;.vsix</code> and <code>dixtra-vscode-darwin-arm64-&lt;version&gt;.vsix</code>.</p>
-        <p>The extension bundles the Dixtra executable, so no <code>PATH</code> setup is needed. When VS Code asks, pick Dixtra as the default formatter for the Scala files.</p>
+        <p>The <a href="https://github.com/ColOfAbRiX/dixtra/releases">releases</a> page holds one package per platform:
+        <code>dixtra-vscode-linux-x64-&lt;version&gt;.vsix</code>, <code>dixtra-vscode-win32-x64-&lt;version&gt;.vsix</code> and
+        <code>dixtra-vscode-darwin-arm64-&lt;version&gt;.vsix</code>.</p>
+        <p>The extension bundles the Dixtra executable, so no <code>PATH</code> setup is needed. When VS Code asks, pick Dixtra as the default
+        formatter for the Scala files.</p>
         
         <h2 id="settings" class="section"><a class="anchor-link left" href="#settings"><i class="icofont-laika link">&#xef71;</i></a>Settings</h2>
         <table>

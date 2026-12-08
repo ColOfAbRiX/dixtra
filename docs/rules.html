@@ -143,9 +143,10 @@
         <h2 id="when-dixtra-cannot-format-a-file" class="section"><a class="anchor-link left" href="#when-dixtra-cannot-format-a-file"><i class="icofont-laika link">&#xef71;</i></a>When Dixtra cannot format a file</h2>
         <p>A file is reported, and left as it is, when:</p>
         <ul>
-          <li>it is not valid Scala 3, or it is Scala 2: Dixtra rejects it with the error of the parser;</li>
+          <li>it is not valid Scala 3: Dixtra rejects it with the error of the parser (a Scala 2 file is skipped, with a warning);</li>
           <li>it holds a construct that Dixtra does not parse yet;</li>
-          <li>the formatted result would not be equivalent to the input, which signals a bug in the formatter: the file is left untouched and the error is reported.</li>
+          <li>the formatted result would not be equivalent to the input, which signals a bug in the formatter: the file is left
+          untouched and the error is reported.</li>
         </ul>
 
         

@@ -129,7 +129,8 @@
         
         <h2 id="call-site-trailing-commas" class="section"><a class="anchor-link left" href="#call-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas</code></h2>
         <p><strong>Default:</strong> <code>always</code>.</p>
-        <p>Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A list on one line never has one.</p>
+        <p>Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
+        list on one line never has one.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> = </span><span class="identifier">compute</span><span>(
   </span><span class="identifier">firstArgument</span><span>,
@@ -228,7 +229,8 @@
 //   call-site.groups-break = break-all</span></code></pre>
         
         <h3 id="call-site-groups-break-last-first" class="section"><a class="anchor-link left" href="#call-site-groups-break-last-first"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-break = last-first</code></h3>
-        <p>Only the last group breaks while the groups before it fit on the line of the call. When the author broke a leading group, every group breaks:</p>
+        <p>Only the last group breaks while the groups before it fit on the line of the call. When the author broke a leading
+        group, every group breaks:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">e</span><span> =
   </span><span class="type-name">Option</span><span>.</span><span class="identifier">when</span><span>(</span><span class="identifier">condition</span><span>)(
     </span><span class="identifier">computeValue</span><span>(</span><span class="identifier">argument</span><span>),
@@ -246,7 +248,9 @@
 //   call-site.groups-break = last-first</span></code></pre>
         
         <h3 id="call-site-groups-break-independent" class="section"><a class="anchor-link left" href="#call-site-groups-break-independent"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-break = independent</code></h3>
-        <p>Each group decides for itself, as in a call with one group: it breaks when the author broke it or it does not fit from where it starts. A leading group that fits stays inline, and a last group that fits stays inline even after a broken one:</p>
+        <p>Each group decides for itself, as in a call with one group: it breaks when the author broke it or it does not fit from
+        where it starts. A leading group that fits stays inline, and a last group that fits stays inline even after a broken
+        one:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">e</span><span> =
   </span><span class="type-name">Option</span><span>.</span><span class="identifier">when</span><span>(</span><span class="identifier">condition</span><span>)(
     </span><span class="identifier">computeValue</span><span>(</span><span class="identifier">argument</span><span>),

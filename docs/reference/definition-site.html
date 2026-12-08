@@ -123,12 +123,14 @@
       <main class="content">
 
         <h1 id="definition-sites" class="title">Definition sites</h1>
-        <p>The layout of the names where they are declared: the parameters and the type parameters of <code>def</code>s and of class constructors, and the selectors of an <code>import</code> or of an <code>export</code>.</p>
+        <p>The layout of the names where they are declared: the parameters and the type parameters of <code>def</code>s and of class
+        constructors, and the selectors of an <code>import</code> or of an <code>export</code>.</p>
         <p>A signature that does not fit breaks one parameter per line, and every group of parameters breaks with it.</p>
         
         <h2 id="definition-site-trailing-commas" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas</code></h2>
         <p><strong>Default:</strong> <code>always</code>.</p>
-        <p>Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A list on one line never has one.</p>
+        <p>Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
+        list on one line never has one.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>, </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>, </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span></code></pre>
         
@@ -189,7 +191,8 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   definition-site.groups-separator = previous-group</span></code></pre>
-        <p>A <code>using</code> or an <code>implicit</code> keyword is placed like a parameter: on a line of its own when its group opens at the end of a line, and on the <code>)(</code> line with <code>definition-site.groups-separator = next-group</code>.</p>
+        <p>A <code>using</code> or an <code>implicit</code> keyword is placed like a parameter: on a line of its own when its group opens at the end of a
+        line, and on the <code>)(</code> line with <code>definition-site.groups-separator = next-group</code>.</p>
 
         
 <hr class="footer-rule"/>

@@ -159,12 +159,17 @@
       <main class="content">
 
         <h1 id="braces" class="title">Braces</h1>
-        <p>Whether each construct writes its body in braces, braceless with an <code>end</code> marker, or braceless, and where the braces go. The <a href="../configuration.html">configuration</a> page explains how to write the settings.</p>
-        <p><code>braces.&lt;construct&gt; = force-end</code> is rejected by the constructs that have no <code>end</code> marker: the blocks given as arguments, the case bodies, the lambdas and the tests. A <code>for</code>, a <code>while</code> or an <code>if</code> written on one line that fits stays as it is, and a case class or an object without a body never gets braces.</p>
+        <p>Whether each construct writes its body in braces, braceless with an <code>end</code> marker, or braceless, and where the braces go.
+        The <a href="../configuration.html">configuration</a> page explains how to write the settings.</p>
+        <p><code>braces.&lt;construct&gt; = force-end</code> is rejected by the constructs that have no <code>end</code> marker: the blocks given as arguments,
+        the case bodies, the lambdas and the tests. A <code>for</code>, a <code>while</code> or an <code>if</code> written on one line that fits stays as it is,
+        and a case class or an object without a body never gets braces.</p>
         
         <h2 id="braces-style" class="section"><a class="anchor-link left" href="#braces-style"><i class="icofont-laika link">&#xef71;</i></a><code>braces.style</code></h2>
         <p><strong>Default:</strong> <code>1tbs</code>.</p>
-        <p>Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument (<code>xs.map { x =&gt; ... }</code>) and of a body after <code>=&gt;</code> stay where they are. See <a href="https://en.wikipedia.org/wiki/Indentation_style">Indentation Style</a>.</p>
+        <p>Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument
+        (<code>xs.map { x =&gt; ... }</code>) and of a body after <code>=&gt;</code> stay where they are. See <a href="https://en.wikipedia.org/wiki/Indentation_style">Indentation
+        Style</a>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> {
@@ -221,7 +226,8 @@
         
         <h2 id="braces-imports" class="section"><a class="anchor-link left" href="#braces-imports"><i class="icofont-laika link">&#xef71;</i></a><code>braces.imports</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>Whether the single selector of an <code>import</code> or of an <code>export</code> is in braces. The selectors keep their spelling (<code>_</code> / <code>*</code>, <code>=&gt;</code> / <code>as</code>), and an import with several selectors always keeps its braces.</p>
+        <p>Whether the single selector of an <code>import</code> or of an <code>export</code> is in braces. The selectors keep their spelling (<code>_</code> / <code>*</code>,
+        <code>=&gt;</code> / <code>as</code>), and an import with several selectors always keeps its braces.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">a</span><span>.</span><span class="type-name">B</span><span>
 </span><span class="keyword">import</span><span> </span><span class="identifier">c</span><span>.{ </span><span class="type-name">D</span><span> }
@@ -333,7 +339,8 @@
         
         <h2 id="braces-block-argument" class="section"><a class="anchor-link left" href="#braces-block-argument"><i class="icofont-laika link">&#xef71;</i></a><code>braces.block-argument</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no
+        <code>end</code> marker, so it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bkOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span> {
@@ -399,7 +406,8 @@
         
         <h2 id="braces-case-body" class="section"><a class="anchor-link left" href="#braces-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-body</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The body of a case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects
+        <code>force-end</code>.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">cbOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
@@ -1334,7 +1342,8 @@
         
         <h2 id="braces-lambda-argument" class="section"><a class="anchor-link left" href="#braces-lambda-argument"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-argument</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no <code>end</code>
+        marker, so it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
@@ -1383,7 +1392,8 @@
 //   braces.lambda-argument = force-indent</span></code></pre>
         
         <h3 id="braces-lambda-argument-keep" class="section"><a class="anchor-link left" href="#braces-lambda-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-argument = keep</code></h3>
-        <p>A lambda over several lines is always written in braces, so this value is written like <code>force-braces</code>.</p>
+        <p>The first lambda is already in braces and the second, in parentheses, is not a lambda given in braces, so here this
+        value is written like <code>force-braces</code>.</p>
         <p>&lt;!-- same-output-as: force-braces --&gt;</p>
         <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
@@ -1404,7 +1414,8 @@
         
         <h2 id="braces-lambda-body" class="section"><a class="anchor-link left" href="#braces-lambda-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-body</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The body of any other lambda. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The body of any other lambda. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so
+        it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">lbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> = </span><span class="identifier">x</span><span> =&gt; {
   </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1780,67 +1791,61 @@
         
         <h2 id="braces-package" class="section"><a class="anchor-link left" href="#braces-package"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>A package clause. The first body is written in braces, the second one braceless.</p>
+        <p>The package clause of a file that has a single one, without nested package clauses: a file with several keeps them
+        as written.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">aOne</span><span> {
-  </span><span class="keyword">object</span><span> </span><span class="type-name">C</span><span>
-}
-
-</span><span class="keyword">package</span><span> </span><span class="identifier">cTwo</span><span>:
-  </span><span class="keyword">object</span><span> </span><span class="type-name">E</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span> {
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+}</span></code></pre>
         
         <h3 id="braces-package-force-braces" class="section"><a class="anchor-link left" href="#braces-package-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package = force-braces</code></h3>
-        <p>A <code>package</code> clause is always written braceless, so this value is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
         <p>In curly braces.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">aOne</span><span> {
-  </span><span class="keyword">object</span><span> </span><span class="type-name">C</span><span>
-}
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span> {
 
-</span><span class="keyword">package</span><span> </span><span class="identifier">cTwo</span><span>:
-  </span><span class="keyword">object</span><span> </span><span class="type-name">E</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+
+}
 
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   braces.package = force-braces</span></code></pre>
         
         <h3 id="braces-package-force-end" class="section"><a class="anchor-link left" href="#braces-package-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">aOne</span><span> {
-  </span><span class="keyword">object</span><span> </span><span class="type-name">C</span><span>
-}
+        <p>A package clause has no <code>end</code> marker this way, so this value is written like <code>force-indent</code>.</p>
+        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
+        <p>Without braces: the members follow the <code>package</code> line, one level out.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>
 
-</span><span class="keyword">package</span><span> </span><span class="identifier">cTwo</span><span>:
-  </span><span class="keyword">object</span><span> </span><span class="type-name">E</span><span>
-</span><span class="identifier">end</span><span> </span><span class="identifier">cTwo</span><span>
+</span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+</span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   braces.package = force-end</span></code></pre>
         
         <h3 id="braces-package-force-indent" class="section"><a class="anchor-link left" href="#braces-package-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">aOne</span><span> {
-  </span><span class="keyword">object</span><span> </span><span class="type-name">C</span><span>
-}
+        <p>Without braces: the members follow the <code>package</code> line, one level out.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>
 
-</span><span class="keyword">package</span><span> </span><span class="identifier">cTwo</span><span>:
-  </span><span class="keyword">object</span><span> </span><span class="type-name">E</span><span>
+</span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+</span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   braces.package = force-indent</span></code></pre>
         
         <h3 id="braces-package-keep" class="section"><a class="anchor-link left" href="#braces-package-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package = keep</code></h3>
-        <p>A <code>package</code> clause is always written braceless, so this value is written like <code>force-indent</code>.</p>
-        <p>&lt;!-- same-output-as: force-indent --&gt;</p>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">aOne</span><span> {
-  </span><span class="keyword">object</span><span> </span><span class="type-name">C</span><span>
-}
+        <p>The package clause here is written in braces, so this value is written like <code>force-braces</code>.</p>
+        <p>&lt;!-- same-output-as: force-braces --&gt;</p>
+        <p>As the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span> {
 
-</span><span class="keyword">package</span><span> </span><span class="identifier">cTwo</span><span>:
-  </span><span class="keyword">object</span><span> </span><span class="type-name">E</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+
+}
 
 </span><span class="comment">// With settings:
 //   max-column = 80
@@ -1922,7 +1927,8 @@
         
         <h2 id="braces-test-case" class="section"><a class="anchor-link left" href="#braces-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-case</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of a test case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The block of a test case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it
+        rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tcOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
@@ -1988,7 +1994,8 @@
         
         <h2 id="braces-test-group" class="section"><a class="anchor-link left" href="#braces-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-group</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of a group of tests. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects <code>force-end</code>.</p>
+        <p>The block of a group of tests. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so
+        it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tgOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">describe</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
@@ -2464,7 +2471,11 @@
         
         <h2 id="braces-single-expr-construct" class="section"><a class="anchor-link left" href="#braces-single-expr-construct"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.&lt;construct&gt;</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The braces around a body that is a single expression, after the <code>=</code> of a definition or the <code>=&gt;</code> of a lambda or of a case. These settings apply only to such a body: a body of several statements follows <code>braces.&lt;construct&gt;</code> above. <code>braces.single-expr.&lt;construct&gt; = force-braces</code> puts a body over several lines in braces (a body on one line never gets them), <code>force-indent</code> removes them, <code>keep</code> leaves them as written; <code>force-end</code> is rejected. The constructs are <code>case-body</code>, <code>def</code>, <code>given-alias</code>, <code>lambda-body</code>, <code>lazy-val</code>, <code>val</code> and <code>var</code>.</p>
+        <p>The braces around a body that is a single expression, after the <code>=</code> of a definition or the <code>=&gt;</code> of a lambda or of a
+        case. These settings apply only to such a body: a body of several statements follows <code>braces.&lt;construct&gt;</code> above.
+        <code>braces.single-expr.&lt;construct&gt; = force-braces</code> puts a body over several lines in braces (a body on one line never gets
+        them), <code>force-indent</code> removes them, <code>keep</code> leaves them as written; <code>force-end</code> is rejected. The constructs are
+        <code>case-body</code>, <code>def</code>, <code>given-alias</code>, <code>lambda-body</code>, <code>lazy-val</code>, <code>val</code> and <code>var</code>.</p>
         
         <h2 id="braces-single-expr-case-body" class="section"><a class="anchor-link left" href="#braces-single-expr-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.case-body</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>

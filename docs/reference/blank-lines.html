@@ -132,6 +132,8 @@
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-match"><code>blank-lines.body-edges.match</code></a></li>
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-new-anonymous"><code>blank-lines.body-edges.new-anonymous</code></a></li>
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-object"><code>blank-lines.body-edges.object</code></a></li>
+    <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-package"><code>blank-lines.body-edges.package</code></a></li>
+    <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-package-object"><code>blank-lines.body-edges.package-object</code></a></li>
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-test-case"><code>blank-lines.body-edges.test-case</code></a></li>
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-test-group"><code>blank-lines.body-edges.test-group</code></a></li>
     <li class="level1 nav-leaf"><a href="#blank-lines-body-edges-trait"><code>blank-lines.body-edges.trait</code></a></li>
@@ -151,16 +153,24 @@
 
         <h1 id="blank-lines" class="title">Blank lines</h1>
         <p>Where blank lines go, beyond the ones the author wrote between statements.</p>
-        <p>Some rules have no setting: a run of blank lines always becomes one; a method after another statement always gets a blank line before it, and before its annotations and comments; the blank lines between the imports are always removed, so the groups of imports are not supported.</p>
+        <p>Some rules have no setting: a run of blank lines always becomes one; a method after another statement always gets a
+        blank line before it, and before its annotations and comments; the blank lines between the imports are always removed,
+        so the groups of imports are not supported.</p>
         
         <h2 id="the-edges-of-the-bodies" class="section"><a class="anchor-link left" href="#the-edges-of-the-bodies"><i class="icofont-laika link">&#xef71;</i></a>The edges of the bodies</h2>
-        <p>The edges are after the opening <code>{</code> (or after the header, without braces) and before the closing <code>}</code>; a body without braces has no closing edge. For <code>package</code>, the edge is the blank line after the package clause.</p>
-        <p>By default the containers and the test blocks keep the blank lines the author wrote, the package clause is followed by one, and the other bodies never have any. <code>blank-lines.body-edges.test-case</code> and <code>blank-lines.body-edges.test-group</code> tell the tests from the groups of tests, so a configuration can give a blank line after a group&#39;s <code>{</code> and none after a case&#39;s <code>{</code>.</p>
-        <p>A test case is a test block that holds no other test block; a group is one that holds them. See <a href="body.html">bodies</a> for the difference.</p>
+        <p>The edges are after the opening <code>{</code> (or after the header, without braces) and before the closing <code>}</code>; a body without
+        braces has no closing edge. For <code>package</code>, the edge is the blank line after the package clause.</p>
+        <p>By default the containers and the test blocks keep the blank lines the author wrote, the package clause is followed by
+        one, and the other bodies never have any. <code>blank-lines.body-edges.test-case</code> and <code>blank-lines.body-edges.test-group</code>
+        tell the tests from the groups of tests, so a configuration can give a blank line after a group&#39;s <code>{</code> and none after a
+        case&#39;s <code>{</code>.</p>
+        <p>A test case is a test block that holds no other test block; a group is one that holds them. See <a href="body.html">bodies</a> for
+        the difference.</p>
         
         <h2 id="blank-lines-body-edges-abstract-class" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-abstract-class"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.abstract-class</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of an abstract class. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of an abstract class. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
@@ -175,7 +185,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-abstract-class-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-abstract-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.abstract-class = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -230,7 +241,8 @@
         
         <h2 id="blank-lines-body-edges-block-argument" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-block-argument"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.block-argument</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a block given as an argument. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a block given as an argument. The first body has no blank line at its edges,
+        and the second one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span> {
@@ -247,7 +259,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-block-argument-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-block-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.block-argument = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span> {
     </span><span class="identifier">open</span><span>()
@@ -308,7 +321,8 @@
         
         <h2 id="blank-lines-body-edges-case-body" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.case-body</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a case. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a case. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -329,7 +343,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-case-body-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-case-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.case-body = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -405,7 +420,8 @@
         
         <h2 id="blank-lines-body-edges-case-class" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-case-class"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.case-class</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a case class. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a case class. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
@@ -420,7 +436,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-case-class-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-case-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.case-class = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span><span>
@@ -475,7 +492,8 @@
         
         <h2 id="blank-lines-body-edges-class" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-class"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.class</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a class. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a class. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
@@ -490,7 +508,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-class-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.class = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -545,7 +564,8 @@
         
         <h2 id="blank-lines-body-edges-def" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-def"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.def</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>def</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>def</code>. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -560,7 +580,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-def-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.def = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -618,7 +639,8 @@
         
         <h2 id="blank-lines-body-edges-enum" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-enum"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.enum</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of an enum. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of an enum. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
@@ -633,7 +655,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-enum-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-enum-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.enum = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span><span>
@@ -688,7 +711,8 @@
         
         <h2 id="blank-lines-body-edges-extension" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-extension"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.extension</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of an <code>extension</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of an <code>extension</code>. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">twiceOne</span><span> = </span><span class="identifier">x</span><span> * </span><span class="number-literal">2</span><span>
@@ -703,7 +727,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-extension-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-extension-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.extension = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">twiceOne</span><span>  = </span><span class="identifier">x</span><span> * </span><span class="number-literal">2</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">thriceOne</span><span> = </span><span class="identifier">x</span><span> * </span><span class="number-literal">3</span><span>
@@ -758,7 +783,8 @@
         
         <h2 id="blank-lines-body-edges-for" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-for"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.for</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>for</code> loop. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>for</code> loop. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> {
@@ -775,7 +801,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-for-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-for-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.for = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> {
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -851,7 +878,8 @@
         
         <h2 id="blank-lines-body-edges-for-yield" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-for-yield"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.for-yield</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a for-comprehension. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a for-comprehension. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">yield</span><span> {
@@ -868,7 +896,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-for-yield-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-for-yield-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.for-yield = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> =
   </span><span class="keyword">for</span><span> {
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -944,7 +973,8 @@
         
         <h2 id="blank-lines-body-edges-given-alias" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-given-alias"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.given-alias</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a given alias. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a given alias. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -959,7 +989,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-given-alias-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-given-alias-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.given-alias = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
@@ -1014,7 +1045,8 @@
         
         <h2 id="blank-lines-body-edges-given-instance" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-given-instance"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.given-instance</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a given instance. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a given instance. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrdOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">y</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="number-literal">0</span><span>
@@ -1029,7 +1061,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-given-instance-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-given-instance-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.given-instance = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrdOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">y</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="number-literal">0</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span>                   = </span><span class="number-literal">1</span><span>
@@ -1084,7 +1117,8 @@
         
         <h2 id="blank-lines-body-edges-if" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-if"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.if</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the branches of an if/else. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the branches of an if/else. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> {
@@ -1109,7 +1143,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-if-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-if-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.if = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span> =
   </span><span class="keyword">if</span><span> (</span><span class="identifier">c</span><span>) {
     </span><span class="identifier">a</span><span>()
@@ -1197,7 +1232,8 @@
         
         <h2 id="blank-lines-body-edges-lambda-argument" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lambda-argument"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lambda-argument</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a lambda given in braces. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a lambda given in braces. The first body has no blank line at its edges, and
+        the second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
@@ -1213,7 +1249,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-lambda-argument-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lambda-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lambda-argument = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1274,7 +1311,8 @@
         
         <h2 id="blank-lines-body-edges-lambda-body" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lambda-body"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lambda-body</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of any other lambda. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of any other lambda. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">gOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> = </span><span class="identifier">x</span><span> =&gt; {
   </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1289,7 +1327,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-lambda-body-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lambda-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lambda-body = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">gOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">x</span><span> =&gt; {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1350,7 +1389,8 @@
         
         <h2 id="blank-lines-body-edges-lazy-val" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lazy-val"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lazy-val</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>lazy val</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>lazy val</code>. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -1365,7 +1405,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-lazy-val-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-lazy-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.lazy-val = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -1423,7 +1464,8 @@
         
         <h2 id="blank-lines-body-edges-match" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-match"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.match</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the cases of a <code>match</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the cases of a <code>match</code>. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt;
@@ -1442,7 +1484,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-match-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-match-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.match = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt;
@@ -1521,7 +1564,8 @@
         
         <h2 id="blank-lines-body-edges-new-anonymous" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-new-anonymous"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.new-anonymous</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a new anonymous class. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a new anonymous class. The first body has no blank line at its edges, and
+        the second one has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> = </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = ()
@@ -1536,7 +1580,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-new-anonymous-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-new-anonymous-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.new-anonymous = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span> {
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
@@ -1597,7 +1642,8 @@
         
         <h2 id="blank-lines-body-edges-object" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-object"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.object</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of an object. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of an object. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
@@ -1612,7 +1658,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-object-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-object-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.object = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -1665,9 +1712,127 @@
 //   max-column = 80
 //   blank-lines.body-edges.object = never</span></code></pre>
         
+        <h2 id="blank-lines-body-edges-package" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package</code></h2>
+        <p><strong>Default:</strong> <code>always</code>.</p>
+        <p>The blank lines at the edges of the body of the package clause of a file, when it is written with <code>:</code> or in
+        braces. The body has a blank line at its top edge only.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>:
+
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package = keep</code></h3>
+        <p>The blank line at the top edge here calls for one at the bottom edge too, so this value is written like <code>always</code>.</p>
+        <p>&lt;!-- same-output-as: always --&gt;</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>:
+
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = keep</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-always" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-always"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package = always</code></h3>
+        <p>A blank line at both edges.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>:
+
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = always</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-never" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-never"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package = never</code></h3>
+        <p>No blank line at either edge.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span>:
+  </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
+  </span><span class="keyword">object</span><span> </span><span class="type-name">B</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = never</span></code></pre>
+        
+        <h2 id="blank-lines-body-edges-package-object" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-object"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package-object</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The blank lines at the edges of the body of a package object. The first body has no blank line at its edges, and the
+        second one has both.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">one</span><span> {
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+}
+
+</span><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">two</span><span> {
+
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+
+}</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-object-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-object-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package-object = keep</code></h3>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
+        <pre><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">one</span><span> {
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+}
+
+</span><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">two</span><span> {
+
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+
+}
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = keep</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-object-always" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-object-always"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package-object = always</code></h3>
+        <p>A blank line at both edges.</p>
+        <pre><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">one</span><span> {
+
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+
+}
+
+</span><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">two</span><span> {
+
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+
+}
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = always</span></code></pre>
+        
+        <h3 id="blank-lines-body-edges-package-object-never" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-package-object-never"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.package-object = never</code></h3>
+        <p>No blank line at either edge.</p>
+        <pre><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">one</span><span> {
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+}
+
+</span><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">two</span><span> {
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
+}
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = never</span></code></pre>
+        
         <h2 id="blank-lines-body-edges-test-case" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.test-case</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a test case. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a test case. The first body has no blank line at its edges, and the second
+        one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
@@ -1684,7 +1849,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-test-case-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-test-case-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.test-case = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
     </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>)
@@ -1745,7 +1911,8 @@
         
         <h2 id="blank-lines-body-edges-test-group" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.test-group</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a group of tests. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a group of tests. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group&quot;</span><span>) {
@@ -1762,7 +1929,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-test-group-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-test-group-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.test-group = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group&quot;</span><span>) {
     </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>) }
@@ -1823,7 +1991,8 @@
         
         <h2 id="blank-lines-body-edges-trait" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-trait"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.trait</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank lines at the edges of the body of a trait. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a trait. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
@@ -1838,7 +2007,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-trait-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-trait-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.trait = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -1893,7 +2063,8 @@
         
         <h2 id="blank-lines-body-edges-try" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-try"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.try</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the bodies of a try. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the bodies of a try. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span> {
@@ -1918,7 +2089,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-try-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-try-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.try = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span> {
     </span><span class="identifier">a</span><span>()
@@ -2003,7 +2175,8 @@
         
         <h2 id="blank-lines-body-edges-val" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-val"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.val</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>val</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>val</code>. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -2018,7 +2191,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-val-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.val = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2076,7 +2250,8 @@
         
         <h2 id="blank-lines-body-edges-var" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-var"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.var</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>var</code>. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>var</code>. The first body has no blank line at its edges, and the second one
+        has both.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -2091,7 +2266,8 @@
 }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-var-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-var-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.var = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2149,7 +2325,8 @@
         
         <h2 id="blank-lines-body-edges-while" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-while"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.while</code></h2>
         <p><strong>Default:</strong> <code>never</code>.</p>
-        <p>The blank lines at the edges of the body of a <code>while</code> loop. The first body has no blank line at its edges, and the second one has both.</p>
+        <p>The blank lines at the edges of the body of a <code>while</code> loop. The first body has no blank line at its edges, and the
+        second one has both.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span> {
@@ -2166,7 +2343,8 @@
   }</span></code></pre>
         
         <h3 id="blank-lines-body-edges-while-keep" class="section"><a class="anchor-link left" href="#blank-lines-body-edges-while-keep"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.body-edges.while = keep</code></h3>
-        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with neither keeps none.</p>
+        <p>A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+        neither keeps none.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> (</span><span class="identifier">c</span><span>) {
     </span><span class="identifier">a</span><span>()
@@ -2227,7 +2405,9 @@
         
         <h2 id="blank-lines-between-definition-groups" class="section"><a class="anchor-link left" href="#blank-lines-between-definition-groups"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.between-definition-groups</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The blank line between two adjacent one-line definitions of different definition groups (see <a href="alignment.html"><code>alignment.definition-groups</code></a>). The examples are with <code>alignment.definition-groups = [[val], [def]]</code>, so a <code>val</code> and a <code>def</code> are two groups.</p>
+        <p>The blank line between two adjacent one-line definitions of different definition groups (see
+        <a href="alignment.html"><code>alignment.definition-groups</code></a>). The examples are with <code>alignment.definition-groups = [[val], [def]]</code>, so
+        a <code>val</code> and a <code>def</code> are two groups.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="number-literal">2</span><span>
@@ -2279,7 +2459,9 @@
         
         <h2 id="blank-lines-before-scaladoc" class="section"><a class="anchor-link left" href="#blank-lines-before-scaladoc"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.before-scaladoc</code></h2>
         <p><strong>Default:</strong> <code>always</code>.</p>
-        <p>The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge, and <code>blank-lines.body-edges</code> decides.</p>
+        <p>The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an
+        enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge,
+        and <code>blank-lines.body-edges</code> decides.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="number-literal">1</span><span>
 
@@ -2320,7 +2502,8 @@
 //   blank-lines.before-scaladoc = always</span></code></pre>
         
         <h3 id="blank-lines-before-scaladoc-always-multiline" class="section"><a class="anchor-link left" href="#blank-lines-before-scaladoc-always-multiline"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.before-scaladoc = always-multiline</code></h3>
-        <p>As <code>always</code>, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at the start of a body:</p>
+        <p>As <code>always</code>, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at
+        the start of a body:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="number-literal">1</span><span>
 
 </span><span class="comment">/** One line */</span><span>
@@ -2363,7 +2546,7 @@
 //   blank-lines.before-scaladoc = keep</span></code></pre>
         
         <h3 id="blank-lines-before-scaladoc-never" class="section"><a class="anchor-link left" href="#blank-lines-before-scaladoc-never"><i class="icofont-laika link">&#xef71;</i></a><code>blank-lines.before-scaladoc = never</code></h3>
-        <p>No blank line, a method&#39;s included; after a line that opens a block, <code>blank-lines.body-edges</code> decides:</p>
+        <p>No blank line, not even before a method; after a line that opens a block, <code>blank-lines.body-edges</code> decides:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="number-literal">1</span><span>
 </span><span class="comment">/** One line */</span><span>
 </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="number-literal">2</span><span>

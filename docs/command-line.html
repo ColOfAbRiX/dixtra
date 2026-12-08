@@ -124,7 +124,8 @@
       <main class="content">
 
         <h1 id="the-command-line" class="title">The command line</h1>
-        <p>The command line is <code>dixtra</code>. It formats the files and the directories you give it, with the same formatter and the same configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:</p>
+        <p>The command line is <code>dixtra</code>. It formats the files and the directories you give it, with the same formatter and the same
+        configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:</p>
         <pre class="keep-together pdf epub"><code class="text">dixtra format   [--config-override &lt;hocon&gt; | --config-path &lt;file&gt;]
                 [--max-column &lt;n&gt;] [--changed-since &lt;ref&gt;] [--quiet] &lt;path&gt;...
 dixtra check    [--config-override &lt;hocon&gt; | --config-path &lt;file&gt;]
@@ -187,7 +188,7 @@ dixtra --help</code></pre>
             <tr>
               <td><code>--max-column &lt;n&gt;</code>, <code>-w &lt;n&gt;</code></td>
               <td><code>format</code>, <code>check</code></td>
-              <td>The longest a line can be, over every <code>max-column</code> of the configuration</td>
+              <td>The width to format to, over every <code>max-column</code> of the configuration</td>
             </tr>
             <tr>
               <td><code>--changed-since &lt;ref&gt;</code></td>
@@ -211,9 +212,13 @@ dixtra --help</code></pre>
             </tr>
           </tbody>
         </table>
-        <p>An option given to a subcommand that does not take it is rejected, and so is <code>--config-override</code> given with <code>--config-path</code>: write the overriding settings in the configuration file instead.</p>
-        <p>Each file is formatted with the nearest <code>.dixtra.conf</code> in its directory or in a directory above it, so a <code>.dixtra.conf</code> in a subdirectory of a directory given applies to the files below it. A file is formatted only when the <a href="reference/paths.html"><code>paths</code></a> of its configuration select it, also when it is given explicitly.</p>
-        <p><code>dixtra validate</code> validates the <code>.dixtra.conf</code> files under each path, and the one at or above each path that formatting it would use, each of them once.</p>
+        <p>An option given to a subcommand that does not take it is rejected, and so is <code>--config-override</code> given with
+        <code>--config-path</code>: write the overriding settings in the configuration file instead.</p>
+        <p>Each file is formatted with the nearest <code>.dixtra.conf</code> in its directory or in a directory above it, so a <code>.dixtra.conf</code>
+        in a subdirectory of a directory given applies to the files below it. A file is formatted only when the
+        <a href="reference/paths.html"><code>paths</code></a> of its configuration select it, also when it is given explicitly.</p>
+        <p><code>dixtra validate</code> validates the <code>.dixtra.conf</code> files under each path, and the one at or above each path that formatting
+        it would use, each of them once.</p>
         
         <h2 id="exit-codes" class="section"><a class="anchor-link left" href="#exit-codes"><i class="icofont-laika link">&#xef71;</i></a>Exit codes</h2>
         <table>
@@ -230,19 +235,15 @@ dixtra --help</code></pre>
             </tr>
             <tr>
               <td>1</td>
-              <td><code>dixtra check</code> found files that would be reformatted</td>
+              <td><code>dixtra check</code> found files that would be reformatted, or the command line is invalid (with its usage)</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>The command line is invalid: an unknown subcommand or option, or an invalid value</td>
-            </tr>
-            <tr>
-              <td>3</td>
               <td>A failure: a file could not be parsed or formatted, or a configuration is invalid</td>
             </tr>
           </tbody>
         </table>
-        <p>A run that both finds files to reformat and fails exits with 3.</p>
+        <p>A run that both finds files to reformat and fails exits with 2.</p>
         
         <h2 id="examples" class="section"><a class="anchor-link left" href="#examples"><i class="icofont-laika link">&#xef71;</i></a>Examples</h2>
         <p>Format the sources of a project:</p>

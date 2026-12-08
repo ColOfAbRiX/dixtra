@@ -142,9 +142,17 @@
       <main class="content">
 
         <h1 id="bodies" class="title">Bodies</h1>
-        <p>Where each body goes relative to the separator before it: on its line, or below it one level in. The separators are the <code>=</code> of a definition, the <code>=&gt;</code> of a lambda or of a case, the <code>then</code> and the <code>else</code> of an if/else, the <code>do</code> of a loop.</p>
-        <p>A construct with a single body (a definition, a lambda, a loop) takes <code>keep</code>, <code>always-join</code> or <code>always-break</code>. The bodies of a construct with several of them (the branches of an if/else, the cases of a match, the bodies of a try) are one group, never one by one: either every body is on the line of its separator, or every body is below it, and it takes <code>join-mixed</code>, <code>break-mixed</code>, <code>always-join</code> or <code>always-break</code>. A group where some bodies are inline and some others are on a new line is <em>mixed</em>.</p>
-        <p>Whatever the setting: a body goes below its separator when it cannot be joined on its line, and in a group such a body puts every body of the group below its separator. The settings move bodies only relative to their separators: an <code>else</code> written on its own line stays on its own line, and every <code>case</code> is on its own line. With braces (see <a href="braces.html">braces</a>), a body below its separator is in braces, and a construct whose bodies are on their lines has none.</p>
+        <p>Where each body goes relative to the separator before it: on its line, or below it one level in. The separators are the
+        <code>=</code> of a definition, the <code>=&gt;</code> of a lambda or of a case, the <code>then</code> and the <code>else</code> of an if/else, the <code>do</code> of a loop.</p>
+        <p>A construct with a single body (a definition, a lambda, a loop) takes <code>keep</code>, <code>always-join</code> or <code>always-break</code>. The
+        bodies of a construct with several of them (the branches of an if/else, the cases of a match, the bodies of a try) are
+        one group, never one by one: either every body is on the line of its separator, or every body is below it, and it takes
+        <code>join-mixed</code>, <code>break-mixed</code>, <code>always-join</code> or <code>always-break</code>. A group where some bodies are inline and some others are
+        on a new line is <em>mixed</em>.</p>
+        <p>Whatever the setting: a body goes below its separator when it cannot be joined on its line, and in a group such a body
+        puts every body of the group below its separator. The settings move bodies only relative to their separators: an <code>else</code>
+        written on its own line stays on its own line, and every <code>case</code> is on its own line. With braces (see
+        <a href="braces.html">braces</a>), a body below its separator is in braces, and a construct whose bodies are on their lines has none.</p>
         
         <h2 id="body-def" class="section"><a class="anchor-link left" href="#body-def"><i class="icofont-laika link">&#xef71;</i></a><code>body.def</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
@@ -605,7 +613,8 @@
         
         <h2 id="body-test-case" class="section"><a class="anchor-link left" href="#body-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>{</code> or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test block.</p>
+        <p>The <code>{</code> or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test
+        block.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
@@ -651,7 +660,8 @@
         
         <h2 id="body-test-group" class="section"><a class="anchor-link left" href="#body-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>{</code> or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test blocks.</p>
+        <p>The <code>{</code> or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test
+        blocks.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
@@ -697,7 +707,8 @@
         
         <h2 id="body-if" class="section"><a class="anchor-link left" href="#body-if"><i class="icofont-laika link">&#xef71;</i></a><code>body.if</code></h2>
         <p><strong>Default:</strong> <code>break-mixed</code>.</p>
-        <p>The <code>then</code> and the <code>else</code> of an if/else. The branches of an <code>else if</code> chain are one group with those of the outer if/else.</p>
+        <p>The <code>then</code> and the <code>else</code> of an if/else. The branches of an <code>else if</code> chain are one group with those of the outer
+        if/else.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
@@ -1152,7 +1163,8 @@
         
         <h2 id="body-for-guards" class="section"><a class="anchor-link left" href="#body-for-guards"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards</code></h2>
         <p><strong>Default:</strong> <code>always-join</code>.</p>
-        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. </p>
+        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. A guard goes on its own line when it does not fit after the
+        enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
         <p>A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =

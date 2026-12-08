@@ -132,9 +132,12 @@
         <ul>
           <li><code>ParseError</code>: the source is not valid Scala 3;</li>
           <li><code>Scala2Error</code>: the source is Scala 2;</li>
-          <li><code>UnsafeOutputError</code>: the output would not be equivalent to the input. This signals a formatter bug, not a problem with the source.</li>
+          <li><code>UnsafeOutputError</code>: the output would not be equivalent to the input. This signals a formatter bug, not a problem with
+          the source.</li>
         </ul>
-        <p><code>Embedded.run</code> in <code>dixtra-cli</code> runs the command line without exiting the JVM, with Java types only: it takes the arguments of the command line, subcommand first (<code>Array(&quot;check&quot;, &quot;src&quot;)</code>), hands each report line to a callback, one for the standard output and one for the standard error, and returns the exit code of <a href="command-line.html">the command line</a>:</p>
+        <p><code>Embedded.run</code> in <code>dixtra-cli</code> runs the command line without exiting the JVM, with Java types only: it takes the
+        arguments of the command line, subcommand first (<code>Array(&quot;check&quot;, &quot;src&quot;)</code>), hands each report line to a callback, one for
+        the standard output and one for the standard error, and returns the exit code of <a href="command-line.html">the command line</a>:</p>
         <table>
           <thead>
             <tr>
@@ -149,14 +152,10 @@
             </tr>
             <tr>
               <td>1</td>
-              <td><code>check</code> found files that would be reformatted</td>
+              <td><code>check</code> found files that would be reformatted, or the command line is invalid</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>The command line is invalid</td>
-            </tr>
-            <tr>
-              <td>3</td>
               <td>A failure: a file could not be parsed or formatted, or a configuration is invalid</td>
             </tr>
           </tbody>

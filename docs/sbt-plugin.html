@@ -217,15 +217,22 @@
         <h2 id="in-a-ci-job" class="section"><a class="anchor-link left" href="#in-a-ci-job"><i class="icofont-laika link">&#xef71;</i></a>In a CI job</h2>
         <p>The check tasks fail the build when a file is not formatted, which is what a CI job wants:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>sbt dixtraCheckAll</span></code></pre>
-        <p>The message of a failed task tells the two causes apart: <code>some files are not formatted; run &lt;task&gt; to format them</code> names the task that formats them, while <code>some files could not be checked, or a configuration is invalid</code> points at the problems listed above it, which formatting does not fix.</p>
-        <p>The tasks run the <a href="command-line.html">command line</a> inside sbt: <code>dixtraFormat*</code> run <code>dixtra format</code>, <code>dixtraCheck*</code> run<code>dixtra check</code>, and <code>dixtraValidate</code> runs <code>dixtra validate</code>. Each file gets the nearest <code>.dixtra.conf</code>, and a file the<code>paths</code> of its configuration exclude is not formatted, also when given to <code>dixtraFormatOnly</code>.</p>
+        <p>The message of a failed task tells the two causes apart:
+        <code>some files are not formatted; the dixtraFormat* tasks format them</code> is fixed by formatting, while
+        <code>some files could not be checked, or a configuration is invalid</code> points at the problems listed above it, which
+        formatting does not fix.</p>
+        <p>The tasks run the <a href="command-line.html">command line</a> inside sbt: <code>dixtraFormat*</code> run <code>dixtra format</code>, <code>dixtraCheck*</code> run
+        <code>dixtra check</code>, and <code>dixtraValidate</code> runs <code>dixtra validate</code>. Each file gets the nearest <code>.dixtra.conf</code>, and a file the
+        <code>paths</code> of its configuration exclude is not formatted, also when given to <code>dixtraFormatOnly</code>.</p>
         
         <h2 id="only-the-files-that-changed" class="section"><a class="anchor-link left" href="#only-the-files-that-changed"><i class="icofont-laika link">&#xef71;</i></a>Only the files that changed</h2>
-        <p>Formatting a whole project on every save is wasteful when only a few files changed. Both the plugin and the command line can restrict the work to the files that changed since a git ref:</p>
+        <p>Formatting a whole project on every save is wasteful when only a few files changed. Both the plugin and the command line
+        can restrict the work to the files that changed since a git ref:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="comment">// build.sbt
 </span><span class="identifier">dixtraChangedSince</span><span> := </span><span class="type-name">Some</span><span>(</span><span class="string-literal">&quot;origin/main&quot;</span><span>)</span></code></pre>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>dixtra format --changed-since origin/main src</span></code></pre>
-        <p>A file counts as changed when it was committed since the ref, has uncommitted changes, or is new and not ignored by git. With <code>HEAD</code>, only the uncommitted changes count.</p>
+        <p>A file counts as changed when it was committed since the ref, has uncommitted changes, or is new and not ignored by git.
+        With <code>HEAD</code>, only the uncommitted changes count.</p>
 
         
 <hr class="footer-rule"/>
