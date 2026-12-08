@@ -186,26 +186,48 @@ class PathOverridesSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "warn once for each setting they disagree on, naming the configuration, a file, the globs and the winner" in {
+    "give a setting the value of the glob last in alphabetical order when they are as specific on one line" in {
+      withTempDir { dir =>
+        val settings = """path-overrides { "src/**" { max-column = 50 }, "**/A.scala" { max-column = 60 } }"""
+        val expected = List(Validated.valid(50))
+        val actual = configs(dir, settings, "src/A.scala").map(_.map(_.maxColumn))
+
+        actual shouldBe expected
+      }
+    }
+
+    "keep the settings that only one of them sets when they disagree on another" in {
       withTempDir { dir =>
         val settings =
           """path-overrides {
+            |  "src/main/**" { max-column = 50 }
             |  "**/A.scala" { max-column = 60, trailing-commas = never }
-            |  "src/main/**" { max-column = 50, trailing-commas = never }
             |}""".stripMargin
 
-        val conf  = write(dir.resolve(ConfigCli.fileName), settings)
-        val files = List("src/main/A.scala", "src/main/sub/A.scala", "src/main/B.scala").map(dir.resolve)
-
         val expected =
-          Validated.valid(
-            List(
-              s"""${conf.toString}: max-column is set to different values by path-overrides."**/A.scala" and """ +
-              """path-overrides."src/main/**" for src/main/A.scala, path-overrides."src/main/**" wins""",
-            ),
+          List(
+            ConfigCli.fromString("max-column = 50, trailing-commas = never"),
+            ConfigCli.fromString("max-column = 50"),
           )
 
-        val actual = ConfigCli.loadFile(conf).map(_.overrideWarnings(files))
+        val actual = configs(dir, settings, "src/main/A.scala", "src/main/B.scala")
+
+        actual shouldBe expected
+      }
+    }
+
+    "not warn when they disagree" in {
+      withTempDir { dir =>
+        val settings =
+          """path-overrides {
+            |  "**/A.scala" { max-column = 60 }
+            |  "src/main/**" { max-column = 50 }
+            |}""".stripMargin
+
+        val conf = write(dir.resolve(ConfigCli.fileName), settings)
+        val expected = Validated.valid(List.empty[String])
+
+        val actual = ConfigCli.loadFile(conf).map(_.warnings)
 
         actual shouldBe expected
       }
@@ -225,7 +247,6 @@ class PathOverridesSpec extends AnyWordSpec with Matchers {
 
       table.foreach { (settings, problem) =>
         val actual = ConfigCli.fromString(settings).fold(_.toList.mkString, _ => "")
-
         actual should include(problem)
       }
     }

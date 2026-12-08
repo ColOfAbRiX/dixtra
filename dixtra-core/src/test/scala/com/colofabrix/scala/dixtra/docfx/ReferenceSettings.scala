@@ -458,6 +458,22 @@ object ReferenceSettings extends SettingsResolver {
                 config.blankLines.copy(bodyEdges = config.blankLines.bodyEdges.updated(Construct.Object, policy)),
             ),
         )),
+      "blank-lines.body-edges.package" -> ((config, value) =>
+        enumValue(BlankLinePolicy.values)(_.key, value).map(
+          policy =>
+            config.copy(
+              blankLines =
+                config.blankLines.copy(bodyEdges = config.blankLines.bodyEdges.updated(Construct.Package, policy)),
+            ),
+        )),
+      "blank-lines.body-edges.package-object" -> ((config, value) =>
+        enumValue(BlankLinePolicy.values)(_.key, value).map(
+          policy =>
+            config.copy(
+              blankLines =
+                config.blankLines.copy(bodyEdges = config.blankLines.bodyEdges.updated(Construct.PackageObject, policy)),
+            ),
+        )),
       "blank-lines.body-edges.test-case" -> ((config, value) =>
         enumValue(BlankLinePolicy.values)(_.key, value).map(
           policy =>
@@ -923,6 +939,18 @@ object ReferenceSettings extends SettingsResolver {
           .blankLines
           .bodyEdges
           .getOrElse(Construct.Object, BlankLinePolicy.Keep)
+          .key),
+      "blank-lines.body-edges.package" -> (config =>
+        config
+          .blankLines
+          .bodyEdges
+          .getOrElse(Construct.Package, BlankLinePolicy.Keep)
+          .key),
+      "blank-lines.body-edges.package-object" -> (config =>
+        config
+          .blankLines
+          .bodyEdges
+          .getOrElse(Construct.PackageObject, BlankLinePolicy.Keep)
           .key),
       "blank-lines.body-edges.test-case" -> (config =>
         config

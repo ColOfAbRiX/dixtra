@@ -12,7 +12,16 @@ object TempFiles {
    * Run `use` on a new temporary directory, deleted afterwards with everything in it, read-only files included.
    */
   def withTempDir[A](use: Path => A): A =
-    val dir = Files.createTempDirectory("dixtra-test")
+    useAndDelete(Files.createTempDirectory("dixtra-test"), use)
+
+  /**
+   * Like [[withTempDir]], with the directory created inside `parent`.
+   */
+  def withTempDirIn[A](parent: Path)(use: Path => A): A =
+    val _ = Files.createDirectories(parent)
+    useAndDelete(Files.createTempDirectory(parent, "dixtra-test"), use)
+
+  private def useAndDelete[A](dir: Path, use: Path => A): A =
     try {
       use(dir)
     } finally {

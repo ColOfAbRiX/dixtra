@@ -1907,6 +1907,161 @@ object Two {
 //   blank-lines.body-edges.object = never
 ```
 
+## `blank-lines.body-edges.package`
+
+**Default:** `always`.
+
+The blank lines at the edges of the body of the package clause of a file, when it is written with `:` or in
+braces. The body has a blank line at its top edge only.
+
+Before:
+
+```scala
+package one:
+
+  object A
+  object B
+```
+
+### `blank-lines.body-edges.package = keep`
+
+The blank line at the top edge here calls for one at the bottom edge too, so this value is written like `always`.
+
+<!-- same-output-as: always -->
+
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
+
+```scala
+package one:
+
+  object A
+  object B
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = keep
+```
+
+### `blank-lines.body-edges.package = always`
+
+A blank line at both edges.
+
+```scala
+package one:
+
+  object A
+  object B
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = always
+```
+
+### `blank-lines.body-edges.package = never`
+
+No blank line at either edge.
+
+```scala
+package one:
+  object A
+  object B
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package = never
+```
+
+## `blank-lines.body-edges.package-object`
+
+**Default:** `keep`.
+
+The blank lines at the edges of the body of a package object. The first body has no blank line at its edges, and the
+second one has both.
+
+Before:
+
+```scala
+package object one {
+  def f = 1
+  def g = 2
+}
+
+package object two {
+
+  def f = 1
+  def g = 2
+
+}
+```
+
+### `blank-lines.body-edges.package-object = keep`
+
+A blank line at one edge agrees with the other: a blank line written at either edge stays at both, and a body with
+neither keeps none.
+
+```scala
+package object one {
+  def f = 1
+  def g = 2
+}
+
+package object two {
+
+  def f = 1
+  def g = 2
+
+}
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = keep
+```
+
+### `blank-lines.body-edges.package-object = always`
+
+A blank line at both edges.
+
+```scala
+package object one {
+
+  def f = 1
+  def g = 2
+
+}
+
+package object two {
+
+  def f = 1
+  def g = 2
+
+}
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = always
+```
+
+### `blank-lines.body-edges.package-object = never`
+
+No blank line at either edge.
+
+```scala
+package object one {
+  def f = 1
+  def g = 2
+}
+
+package object two {
+  def f = 1
+  def g = 2
+}
+
+// With settings:
+//   max-column = 80
+//   blank-lines.body-edges.package-object = never
+```
+
 ## `blank-lines.body-edges.test-case`
 
 **Default:** `keep`.
@@ -2787,7 +2942,7 @@ def f = 6
 
 ### `blank-lines.before-scaladoc = never`
 
-No blank line, a method's included; after a line that opens a block, `blank-lines.body-edges` decides:
+No blank line, not even before a method; after a line that opens a block, `blank-lines.body-edges` decides:
 
 ```scala
 def a = 1

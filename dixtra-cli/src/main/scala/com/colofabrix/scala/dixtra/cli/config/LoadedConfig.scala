@@ -30,15 +30,6 @@ final case class PathOverride(glob: String, pattern: Regex, settings: HoconConfi
 }
 
 /**
- * A setting that two matching `path-overrides` entries give different values: the one of `winner` applies.
- *
- * @param key The setting.
- * @param loser The glob whose value is dropped.
- * @param winner The glob whose value applies, the more specific one or, as specific, the one written later.
- */
-final case class OverrideConflict(key: String, loser: String, winner: String)
-
-/**
  * A configuration as loaded: the one of every file, and the `path-overrides` that change it for some of them.
  *
  * @param base The configuration of a file that no override matches.
@@ -47,7 +38,6 @@ final case class OverrideConflict(key: String, loser: String, winner: String)
  * @param warnings What was ignored while loading, as the unknown keys.
  * @param anchor The directory the globs of the overrides and of `paths` are relative to: the one of the configuration
  *               file, or the working directory for a configuration given as a string.
- * @param origin The configuration file, or None for a configuration given as a string.
  */
 final case class LoadedConfig(
   base: Config,
@@ -55,7 +45,6 @@ final case class LoadedConfig(
   overrides: List[PathOverride],
   warnings: List[String],
   anchor: Path,
-  origin: Option[Path],
 ) {
 
   // The configuration of each set of matching overrides, by their globs
@@ -67,33 +56,15 @@ final case class LoadedConfig(
    * [[PathOverride.literalSegments]] wins, or, as specific, the one written later.
    */
   def configFor(file: Path): ValidatedNel[String, Config] =
-    val matching = matchingOverrides(file)
+    val matching =
+      relative(file).fold(List.empty[PathOverride]) { path =>
+        overrides.filter(_.pattern.matches(path))
+      }
 
     if matching.isEmpty then
       Validated.valid(base)
     else
       combined.getOrElseUpdate(matching.map(_.glob), ConfigCli.overridden(settings, matching))
-
-  /**
-   * A warning for each setting that two overrides matching one of `files` give different values, naming the first of
-   * those files, the setting, the two globs and the one that wins.
-   */
-  def overrideWarnings(files: List[Path]): List[String] =
-    val prefix = origin.fold("")(path => s"${path.toString}: ")
-
-    files
-      .flatMap { file =>
-        ConfigLoading
-          .conflicts(matchingOverrides(file))
-          .map(_ -> file)
-      }
-      .distinctBy(_._1)
-      .map { (conflict, file) =>
-        val loser  = s"${ConfigSchema.overridesKey}.\"${conflict.loser}\""
-        val winner = s"${ConfigSchema.overridesKey}.\"${conflict.winner}\""
-        val path   = relative(file).getOrElse(file.toString)
-        s"$prefix${conflict.key} is set to different values by $loser and $winner for $path, $winner wins"
-      }
 
   /**
    * This configuration with the settings of `upper` over all of its own, its `path-overrides` included: the settings of
@@ -107,11 +78,6 @@ final case class LoadedConfig(
     ConfigLoading
       .overridden(layered, Nil)
       .map(overriddenBase => copy(overriddenBase, layered, lifted, warnings ++ upper.warnings ++ ignored))
-
-  private def matchingOverrides(file: Path): List[PathOverride] =
-    relative(file).fold(List.empty[PathOverride]) { path =>
-      overrides.filter(_.pattern.matches(path))
-    }
 
   // The path of `file` relative to the anchor, with `/` between directories, when `file` is inside it.
   private def relative(file: Path): Option[String] =
@@ -136,6 +102,6 @@ object LoadedConfig {
    * The defaults, with no override.
    */
   def defaults(anchor: Path): LoadedConfig =
-    LoadedConfig(ConfigCli.default, com.typesafe.config.ConfigFactory.empty(), Nil, Nil, anchor, None)
+    LoadedConfig(ConfigCli.default, com.typesafe.config.ConfigFactory.empty(), Nil, Nil, anchor)
 
 }

@@ -1564,7 +1564,8 @@ def lbTwo(): Unit =
 
 ### `braces.lambda-argument = keep`
 
-A lambda over several lines is always written in braces, so this value is written like `force-braces`.
+The first lambda is already in braces and the second, in parentheses, is not a lambda given in braces, so here this
+value is written like `force-braces`.
 
 <!-- same-output-as: force-braces -->
 
@@ -2075,34 +2076,29 @@ object Two:
 
 **Default:** `force-indent`.
 
-A package clause. The first body is written in braces, the second one braceless.
+The package clause of a file that has a single one, without nested package clauses: a file with several keeps them
+as written.
 
 Before:
 
 ```scala
-package aOne {
-  object C
+package one {
+  object A
+  object B
 }
-
-package cTwo:
-  object E
 ```
 
 ### `braces.package = force-braces`
 
-A `package` clause is always written braceless, so this value is written like `force-indent`.
-
-<!-- same-output-as: force-indent -->
-
 In curly braces.
 
 ```scala
-package aOne {
-  object C
-}
+package one {
 
-package cTwo:
-  object E
+  object A
+  object B
+
+}
 
 // With settings:
 //   max-column = 80
@@ -2111,16 +2107,17 @@ package cTwo:
 
 ### `braces.package = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+A package clause has no `end` marker this way, so this value is written like `force-indent`.
+
+<!-- same-output-as: force-indent -->
+
+Without braces: the members follow the `package` line, one level out.
 
 ```scala
-package aOne {
-  object C
-}
+package one
 
-package cTwo:
-  object E
-end cTwo
+object A
+object B
 
 // With settings:
 //   max-column = 80
@@ -2129,15 +2126,13 @@ end cTwo
 
 ### `braces.package = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+Without braces: the members follow the `package` line, one level out.
 
 ```scala
-package aOne {
-  object C
-}
+package one
 
-package cTwo:
-  object E
+object A
+object B
 
 // With settings:
 //   max-column = 80
@@ -2146,19 +2141,19 @@ package cTwo:
 
 ### `braces.package = keep`
 
-A `package` clause is always written braceless, so this value is written like `force-indent`.
+The package clause here is written in braces, so this value is written like `force-braces`.
 
-<!-- same-output-as: force-indent -->
+<!-- same-output-as: force-braces -->
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+As the author wrote it.
 
 ```scala
-package aOne {
-  object C
-}
+package one {
 
-package cTwo:
-  object E
+  object A
+  object B
+
+}
 
 // With settings:
 //   max-column = 80

@@ -20,7 +20,7 @@ When Dixtra has no rule for a specific code snippet, the code is copied exactly 
 
 A file is reported, and left as it is, when:
 
-- it is not valid Scala 3, or it is Scala 2: Dixtra rejects it with the error of the parser;
+- it is not valid Scala 3: Dixtra rejects it with the error of the parser (a Scala 2 file is skipped, with a warning);
 - it holds a construct that Dixtra does not parse yet;
 - the formatted result would not be equivalent to the input, which signals a bug in the formatter: the file is left
   untouched and the error is reported.

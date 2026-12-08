@@ -8,7 +8,6 @@ import com.colofabrix.scala.dixtra.cli.*
 import com.colofabrix.scala.dixtra.cli.config.*
 import com.colofabrix.scala.dixtra.cli.engine.*
 import com.colofabrix.scala.dixtra.cli.files.*
-import com.colofabrix.scala.dixtra.model.PathsConfig
 import com.monovore.decline.Opts
 import java.nio.file.*
 import scala.jdk.CollectionConverters.*
@@ -112,7 +111,9 @@ object Main extends IODeclineApp[CliCommand] {
             candidate =>
               Files.isRegularFile(candidate) &&
               candidate.getFileName.toString == ConfigCli.fileName &&
-              !candidate.iterator().asScala.exists(segment => segment.toString == "target" || segment.toString == ".git"),
+              !candidate.iterator().asScala.exists { segment =>
+                segment.toString == "target" || segment.toString == ".git"
+              }
           )
       }
     else if Files.isRegularFile(path) && !SourceFiles.isScalaSource(path) then
@@ -122,34 +123,21 @@ object Main extends IODeclineApp[CliCommand] {
 
   // The configuration that formatting `path` would use: the nearest `.dixtra.conf` at or above it.
   private def applyingConfiguration(path: Path): List[Path] =
-    if Files.isDirectory(path) || SourceFiles.isScalaSource(path) then ConfigCli.nearest(path).toList
-    else Nil
+    if Files.isDirectory(path) || SourceFiles.isScalaSource(path) then
+      ConfigCli.nearest(path).toList
+    else
+      Nil
 
-  // An invalid configuration given on the command line fails the run before any file is read.
+  // The files of the paths, formatted by configuration and reported in the order they were found; with
+  // `--changed-since`, only the files changed in git are.
   private def format(
     options: FormatOptions,
     check: Boolean,
     printer: CliReport.Printer,
     cacheFile: Option[Path],
   ): IO[ExitCode] =
-    val commandLineErrors =
-      options.configPath.toList.flatMap(_.fold(_.toList, _ => Nil)) ++
-      options.configOverride.toList.flatMap(_.fold(_.toList.map(error => s"--config-override: $error"), _ => Nil))
-
-    if commandLineErrors.nonEmpty then
-      commandLineErrors.traverse_(error => printer.err(s"failed: $error")).as(ExitCodes.failure)
-    else
-      formatFiles(options, check, printer, cacheFile)
-
-  // The files of the paths, formatted by configuration; with `--changed-since`, only the files changed in git are.
-  private def formatFiles(
-    options: FormatOptions,
-    check: Boolean,
-    printer: CliReport.Printer,
-    cacheFile: Option[Path],
-  ): IO[ExitCode] =
     for
-      discov ered          <- SourceFiles.discover(options.paths, PathsConfig.everythin g, None)
+      discovered            <- SourceFiles.discover(options.paths)
       (unreadable, files)    = discovered.partitionMap(identity)
       groups                <- IO.blocking(configGroups(options, files))
       (gitFailures, select) <- selection(options)
@@ -157,10 +145,12 @@ object Main extends IODeclineApp[CliCommand] {
       _                     <- warnings.traverse_(warning => printer.err(s"warning: $warning"))
       cache                 <- cacheFile.fold(IO.pure(ResultCache.disabled))(file => ResultCache.load(file))
       results               <- groups.flatTraverse(
-                                 (loaded, group) => formatGroup(options, check, cache, select, loaded, group, printer),
+                                 (loaded, group) => formatGroup(options, check, cache, select, loaded, group),
                                )
       _                     <- cacheFile.traverse_(file => saveCache(cache, file, printer))
-      code                  <- CliReport.emit(unreadable ++ gitFailures ++ results, check, options.quiet, printer)
+      position               = files.zipWithIndex.toMap
+      ordered                = results.sortBy(result => position.getOrElse(result.path, files.size))
+      code                  <- CliReport.emit(unreadable ++ gitFailures ++ ordered, check, options.quiet, printer)
     yield code
 
   // The files grouped by their configuration: the one of `--config-path` for all of them, or else the nearest
@@ -172,12 +162,18 @@ object Main extends IODeclineApp[CliCommand] {
     val grouped = options.configPath.fold(ConfigCli.byNearest(files))(config => List(config -> files))
 
     grouped.map { (loaded, group) =>
-      val overridden = options.configOverride.fold(loaded)(upper => (loaded, upper).tupled.andThen(_.overriddenBy(_)))
+      val overridden =
+        options
+          .configOverride
+          .fold(loaded) { upper =>
+            (loaded, upper).tupled.andThen(_.overriddenBy(_))
+          }
+
       overridden -> group
     }
 
-  // The files of one configuration, then the warnings about the settings that two of its matching `path-overrides` set
-  // differently for them. An invalid configuration fails its first file, naming the configuration.
+  // The files of one configuration. An invalid configuration fails the first of its files to process, naming the
+  // configuration.
   private def formatGroup(
     options: FormatOptions,
     check: Boolean,
@@ -185,18 +181,12 @@ object Main extends IODeclineApp[CliCommand] {
     select: Path => Boolean,
     loaded: ValidatedNel[String, LoadedConfig],
     files: List[Path],
-    printer: CliReport.Printer,
   ): IO[List[FileResult]] =
     loaded match {
       case Validated.Invalid(errors) =>
-        IO.pure(files.headOption.toList.map(FileResult.Failed(_, errors.toList.mkString("; "))))
+        IO.pure(files.find(select).toList.map(FileResult.Failed(_, errors.toList.mkString("; "))))
       case Validated.Valid(config) =>
-        for
-          results <- FormatRunner(config, options.maxColumn, check, cache).run(files, select)
-          _       <- config
-                       .overrideWarnings(files.filter(select))
-                       .traverse_(warning => printer.err(s"warning: $warning"))
-        yield results
+        FormatRunner(config, options.maxColumn, check, cache).run(files, select)
     }
 
   // A cache that cannot be written only costs the next run its time: it is a warning.

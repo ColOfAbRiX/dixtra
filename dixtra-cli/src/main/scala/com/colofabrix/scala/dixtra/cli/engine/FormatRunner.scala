@@ -6,7 +6,7 @@ import com.colofabrix.scala.dixtra.*
 import com.colofabrix.scala.dixtra.cli.config.LoadedConfig
 import com.colofabrix.scala.dixtra.cli.files.*
 import com.colofabrix.scala.dixtra.model.*
-import java.nio.file.Path
+import java.nio.file.{ Path, Paths }
 
 /**
  * Applies the formatter to the Scala sources collected from the CLI paths (see
@@ -23,17 +23,15 @@ import java.nio.file.Path
  * @param check When true, run in verification mode and never write to disk.
  * @param format The formatting function of each file, applied to its contents, or why the file cannot be formatted (an
  *               invalid configuration for it).
- * @param paths The files and directories to format inside the directories given (see
- *              [[com.colofabrix.scala.dixtra.cli.files.SourceFiles]]).
- * @param anchor The directory the globs of `paths` are relative to, or None for each directory given.
+ * @param selected Whether a discovered file is to be formatted, by the `paths` of its configuration (see
+ *                 [[com.colofabrix.scala.dixtra.cli.files.SourceFiles.selector]]).
  * @param settings The configuration of each file as text, for `cache`, or None for a file that is never cached.
  * @param cache The files that earlier runs found formatted.
  */
 final class FormatRunner private (
   check: Boolean,
   format: Path => Either[String, String => Either[FormatError, String]],
-  paths: PathsConfig,
-  anchor: Option[Path],
+  selected: Path => Boolean,
   settings: Path => Option[String],
   cache: ResultCache,
 ) {
@@ -49,10 +47,10 @@ final class FormatRunner private (
    */
   def run(inputs: List[Path], select: Path => Boolean): IO[List[FileResult]] =
     for
-      entries          <- SourceFiles.discover(inputs, paths, anchor)
+      entries          <- SourceFiles.discover(inputs)
       (failures, files) = entries.partitionMap(identity)
-      selected          = files.distinct.filter(select)
-      completions      <- prepareAll(selected)
+      chosen            = files.distinct.filter(file => selected(file) && select(file))
+      completions      <- prepareAll(chosen)
       results          <- completions.sequence
     yield
       failures ++ results
@@ -123,10 +121,17 @@ final class FormatRunner private (
 
 object FormatRunner {
 
-  // A runner that formats files with `config` in the dialect of each file, selecting them with the configured paths;
-  // with `check`, it never writes to disk.
+  // A runner that formats files with `config` in the dialect of each file, selecting them with the configured paths
+  // relative to the working directory; with `check`, it never writes to disk.
   private[cli] def apply(config: Config, check: Boolean): FormatRunner =
-    new FormatRunner(check, path => Right(dixtra(config, path)), config.paths, None, _ => None, ResultCache.disabled)
+    val selected = SourceFiles.selector(config.paths, Paths.get(""))
+    new FormatRunner(
+      check,
+      path => Right(dixtra(config, path)),
+      selected,
+      _ => None,
+      ResultCache.disabled
+    )
 
   /**
    * A runner that formats each file with [[Dixtra.format]] in its dialect, with its configuration of `loaded` (see
@@ -151,8 +156,7 @@ object FormatRunner {
     new FormatRunner(
       check,
       path => effective(path).map(dixtra(_, path)),
-      loaded.base.paths,
-      Some(loaded.anchor),
+      SourceFiles.selector(loaded.base.paths, loaded.anchor),
       path => effective(path).toOption.map(_.toString),
       cache,
     )
@@ -163,7 +167,7 @@ object FormatRunner {
 
   // A runner that formats every file found with `format`; with `check`, it never writes to disk.
   private[cli] def withFormat(check: Boolean, format: String => Either[FormatError, String]): FormatRunner =
-    new FormatRunner(check, _ => Right(format), PathsConfig.everything, None, _ => None, ResultCache.disabled)
+    new FormatRunner(check, _ => Right(format), _ => true, _ => None, ResultCache.disabled)
 
   // A runner that formats every file found with `format`, except the ones that `cache` knows as formatted with the
   // configuration `settings`.
@@ -173,14 +177,29 @@ object FormatRunner {
     cache: ResultCache,
     settings: String,
   ): FormatRunner =
-    new FormatRunner(check, _ => Right(format), PathsConfig.everything, None, _ => Some(settings), cache)
+    new FormatRunner(
+      check,
+      _ => Right(format),
+      _ => true,
+      _ => Some(settings),
+      cache
+    )
 
-  // A runner that formats the files that `paths` selects with `format`, given the path and the contents of each file.
+  // A runner that formats the files that `paths`, relative to `anchor`, selects with `format`, given the path and the
+  // contents of each file.
   private[cli] def withFormat(
     check: Boolean,
     format: (Path, String) => Either[FormatError, String],
     paths: PathsConfig,
+    anchor: Path,
   ): FormatRunner =
-    new FormatRunner(check, path => Right(format(path, _)), paths, None, _ => None, ResultCache.disabled)
+    val selected = SourceFiles.selector(paths, anchor)
+    new FormatRunner(
+      check,
+      path => Right(format(path, _)),
+      selected,
+      _ => None,
+      ResultCache.disabled
+    )
 
 }

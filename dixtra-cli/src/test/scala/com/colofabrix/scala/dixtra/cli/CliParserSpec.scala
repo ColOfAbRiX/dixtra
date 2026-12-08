@@ -67,8 +67,15 @@ class CliParserSpec extends AnyWordSpec with Matchers {
       actual shouldBe expected
     }
 
-    "reject the removed mode flags" in {
-      val table = List(List("--check", "A.scala"), List("-c", "A.scala"), List("--validate", "A.scala"))
+    "reject the removed flags after a subcommand" in {
+      val table =
+        List(
+          List("format", "--check", "A.scala"),
+          List("format", "-c", "A.scala"),
+          List("format", "--validate", "A.scala"),
+          List("check", "--validate", "A.scala"),
+          List("format", "--config-string", "max-column = 80", "A.scala"),
+        )
 
       table.foreach { args =>
         val expected = true

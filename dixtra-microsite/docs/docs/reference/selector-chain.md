@@ -10,16 +10,21 @@ A chain always breaks when it does not fit. It also stays broken where the autho
 [`selector-chain.field-paths = never-break`](#selector-chain-field-paths).
 A broken chain has its receiver on the first line and each selection below it, one level in.
 
-Which setting decides whether a chain that fits breaks depends on where the chain is, the first row that matches:
+Which setting decides whether a chain that fits breaks depends on where the chain is; the first case that matches
+applies:
 
-| Where the chain is                                                                                                                    | What decides                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| An argument of a call or a constructor, a tuple element                                                                               | `selector-chain.in-call`                                                                                                                          |
-| An enumerator of a `for` (a generator, a guard, a `y = ...`)                                                                          | `selector-chain.in-for`                                                                                                                           |
-| A field path (`config.server.port`)                                                                                                   | `selector-chain.field-paths`                                                                                                                      |
-| The body after the `=` of a definition or an assignment, or after the `=>` of a lambda, written or put below it                       | `selector-chain.break-at-count`                                                                                                                   |
-| Any other body (on the line of its `=` or `=>`, after `then`, `else`, `do`, `yield` or the `=>` of a case), or a statement of a block | `selector-chain.inline-chains`: with `break-at-count` it breaks from `selector-chain.break-at-count` selections, with `keep` it stays on one line |
-| Anywhere else: an operand, a condition, a qualifier                                                                                   | Nothing: it breaks only when it does not fit or the author broke it                                                                               |
+1. **An argument** of a call or a constructor, or a tuple element, outside the bodies of its lambdas and blocks:
+   [`selector-chain.in-call`](#selector-chain-in-call).
+2. **An enumerator** of a `for` (a generator, a guard, a `y = ...`), outside the bodies of its lambdas:
+   [`selector-chain.in-for`](#selector-chain-in-for).
+3. **A field path** (`config.server.port`): [`selector-chain.field-paths`](#selector-chain-field-paths).
+4. **A body below its `=` or `=>`**, the body of a definition, an assignment, a lambda or a case, written or put below
+   it: [`selector-chain.break-at-count`](#selector-chain-break-at-count).
+5. **Any other body**, on the line of its `=` or `=>` or after `then`, `else`, `do` or `yield`, or a statement of a
+   block: [`selector-chain.inline-chains`](#selector-chain-inline-chains). With `break-at-count` it breaks from
+   `selector-chain.break-at-count` selections, with `keep` it stays on one line.
+6. **Anywhere else**, an operand, a condition, a qualifier: nothing. It breaks only when it does not fit or the author
+   broke it.
 
 Wherever it is, a chain of two or more selections breaks when it does not fit, and a chain the author broke before a dot stays broken, unless `selector-chain.in-call`, `selector-chain.in-for` or `selector-chain.field-paths` is `never-break` there and joins it while it fits.
 Wherever it is, a chain of two or more selections breaks when it does not fit, and a chain the author broke before a dot
@@ -243,7 +248,7 @@ val s =
 **Default:** `keep`.
 
 How a chain of field selections only breaks. A field path selects names one after the other on a name, `this` or a placeholder (`config.server.http.port`, `_.server.port`), with no call anywhere: a single argument clause, type argument, operator or lambda (`config.server.http.url()`) makes it a chain like any other.
-How a chain of field selections only breaks. A field path selects names one after the other on a name, `this` or a
+How a chain made only of field selections breaks. A field path selects names one after the other on a name, `this` or a
 placeholder (`config.server.http.port`, `_.server.port`), with no call anywhere: a single argument clause, type
 argument, operator or lambda (`config.server.http.url()`) makes it a chain like any other.
 In the enumerators of a `for` and in the arguments of a call, `selector-chain.in-for` and `selector-chain.in-call` decide instead. A field path always breaks when it does not fit.

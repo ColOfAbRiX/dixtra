@@ -55,7 +55,6 @@ private[cli] object ConfigLoading {
             overrides = loaded.overrides,
             warnings = loaded.warnings.map(warning => s"${path.toString}: $warning"),
             anchor = loaded.anchor,
-            origin = Some(path),
           ),
       )
 
@@ -93,7 +92,6 @@ private[cli] object ConfigLoading {
         overrides.map(_._1),
         unknown ++ versionWarnings ++ compatWarnings ++ overrideWarnings,
         anchor,
-        None,
       )
 
   /**
@@ -109,38 +107,10 @@ private[cli] object ConfigLoading {
     Validated.fromEither(read(merged.withFallback(ConfigSchema.references).resolve())).toValidatedNel
 
   /**
-   * The settings that two of `matching` give different values, each with the glob that wins and every other glob whose
-   * value it drops, by setting.
-   */
-  private[cli] def conflicts(matching: List[PathOverride]): List[OverrideConflict] =
-    val written =
-      byPrecedence(matching).flatMap { pathOverride =>
-        pathOverride
-          .settings
-          .entrySet()
-          .asScala
-          .toList
-          .map(entry => (entry.getKey, pathOverride.glob, entry.getValue.unwrapped))
-      }
-
-    written
-      .groupBy(_._1)
-      .toList
-      .sortBy(_._1)
-      .flatMap { (key, values) =>
-        values
-          .lastOption
-          .toList
-          .flatMap { (_, winner, value) =>
-            values.collect { case (_, loser, other) if other != value => OverrideConflict(key, loser, winner) }
-          }
-      }
-
-  /**
    * The overrides from the weakest to the strongest: the strongest has more literal path segments (see
    * [[PathOverride.literalSegments]]), or as many and is written later in the file.
    */
-  private[cli] def byPrecedence(overrides: List[PathOverride]): List[PathOverride] =
+  private def byPrecedence(overrides: List[PathOverride]): List[PathOverride] =
     overrides.sortBy(pathOverride => (pathOverride.literalSegments, pathOverride.line))
 
   // An entry of `path-overrides` as written: its glob, its settings and its line in the file.

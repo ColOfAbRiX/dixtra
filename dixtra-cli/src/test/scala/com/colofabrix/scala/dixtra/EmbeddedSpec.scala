@@ -2,7 +2,7 @@ package com.colofabrix.scala.dixtra
 
 import com.colofabrix.scala.dixtra.cli.config.ConfigCli
 import com.colofabrix.scala.dixtra.testkit.TempFiles.*
-import java.nio.file.Path
+import java.nio.file.{ Path, Paths }
 import java.util.function.Consumer
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -44,9 +44,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
     "report each file and return the exit code without exiting" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), unformatted)
-
         val expected = (1, List(s"would format: ${file.toString}", "1 file: 1 would format"), Nil)
-
         val actual = run("check", file.toString)
 
         actual shouldBe expected
@@ -66,14 +64,14 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "return 2 for an invalid --config-override, before reading any file" in {
+    "return 2 for an invalid --config-override, failing the file without writing it" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), unformatted)
 
-        val expected = (2, Nil, 1, unformatted)
+        val expected = (2, List("1 file: 1 failed"), 1, unformatted)
 
         val (code, out, err) = run("format", "--config-override", "max-column = wide", file.toString)
-        val actual           = (code, out, err.count(_.startsWith("failed: --config-override: ")), read(file))
+        val actual           = (code, out, err.count(_.startsWith(s"failed: ${file.toString}")), read(file))
 
         actual shouldBe expected
       }
@@ -141,7 +139,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
   "path-overrides that disagree" should {
 
-    "print a warning naming the globs, once, and format with the more specific one" in {
+    "format with the more specific one, without a warning" in {
       withTempDir { dir =>
         val call = "def f =\n  compute(\n    firstArgument,\n    secondArgument,\n  )\n"
         
@@ -151,16 +149,13 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
             |  "legacy/**" { call-site.trailing-commas = never }
             |}""".stripMargin
 
-        val conf = write(dir.resolve(ConfigCli.fileName), settings)
-        val a    = write(dir.resolve("legacy").resolve("A.scala"), call)
-        val b    = write(dir.resolve("legacy").resolve("B.scala"), call)
+        val _ = write(dir.resolve(ConfigCli.fileName), settings)
+        val a = write(dir.resolve("legacy").resolve("A.scala"), call)
+        val b = write(dir.resolve("legacy").resolve("B.scala"), call)
 
         val expected =
           (
-            List(
-              s"""warning: ${conf.toString}: call-site.trailing-commas is set to different values by """ +
-              """path-overrides."**" and path-overrides."legacy/**" for legacy/A.scala, path-overrides."legacy/**" wins""",
-            ),
+            List.empty[String],
             call.replace("secondArgument,", "secondArgument"),
             call.replace("secondArgument,", "secondArgument"),
           )
@@ -223,6 +218,81 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
+    "select the files by the paths of a --config-path outside the project, from the working directory" in {
+      withTempDirIn(Paths.get("target")) { dir =>
+        withTempDir { confDir =>
+          val project =
+            Paths
+              .get("")
+              .toAbsolutePath
+              .relativize(dir.toAbsolutePath)
+              .toString
+              .replace('\\', '/')
+
+          val conf = write(confDir.resolve("custom.conf"), s"""paths.excluded = ["$project/generated"]\n""")
+          val src  = write(dir.resolve("src").resolve("A.scala"), unformatted)
+          val gen  = write(dir.resolve("generated").resolve("G.scala"), unformatted)
+
+          val shown =
+            Paths
+              .get("")
+              .toAbsolutePath
+              .relativize(src.toAbsolutePath)
+
+          val expected = (1, List(s"would format: ${shown.toString}", "1 file: 1 would format"), unformatted)
+
+          val (code, out, _) = run("check", "--config-path", conf.toString, dir.toString)
+          val actual         = (code, out, read(gen))
+
+          actual shouldBe expected
+        }
+      }
+    }
+
+    "select the files by the paths of --config-override from the directory of the .dixtra.conf" in {
+      withTempDir { dir =>
+        val _   = write(dir.resolve(ConfigCli.fileName), "max-column = 100\n")
+        val src = write(dir.resolve("src").resolve("A.scala"), unformatted)
+        val _   = write(dir.resolve("generated").resolve("G.scala"), unformatted)
+
+        val expected = (1, List(s"would format: ${src.toString}", "1 file: 1 would format"))
+
+        val (code, out, _) = run("check", "--config-override", """paths.excluded = ["generated"]""", dir.toString)
+        val actual         = (code, out)
+
+        actual shouldBe expected
+      }
+    }
+
+  }
+
+  "the report" should {
+
+    "list the files in the order they were found, whatever their configuration" in {
+      withTempDir { dir =>
+        val _ = write(dir.resolve("b").resolve(ConfigCli.fileName), "max-column = 100\n")
+        val a = write(dir.resolve("a").resolve("A.scala"), unformatted)
+        val b = write(dir.resolve("b").resolve("B.scala"), unformatted)
+        val c = write(dir.resolve("c").resolve("C.scala"), unformatted)
+
+        val expected =
+          (
+            1,
+            List(
+              s"would format: ${a.toString}",
+              s"would format: ${b.toString}",
+              s"would format: ${c.toString}",
+              "3 files: 3 would format",
+            ),
+          )
+
+        val (code, out, _) = run("check", dir.toString)
+        val actual         = (code, out)
+
+        actual shouldBe expected
+      }
+    }
+
   }
 
   "--changed-since" should {
@@ -246,10 +316,43 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "fail outside a git repository" in {
+    "not fail on an invalid nested configuration none of whose files changed" in {
       withTempDir { dir =>
+        git(dir, "init", "-q")
+        val _ = write(dir.resolve("old").resolve(ConfigCli.fileName), "max-column = wide\n")
+        val _ = write(dir.resolve("old").resolve("A.scala"), unformatted)
+        git(dir, "add", ".")
+        git(dir, "commit", "-q", "-m", "a")
+        val file = write(dir.resolve("B.scala"), unformatted)
+
+        val expected = (1, List(s"would format: ${file.toString}", "1 file: 1 would format"))
+
+        val (code, out, _) = run("check", "--changed-since", "HEAD", dir.toString)
+        val actual         = (code, out)
+
+        actual shouldBe expected
+      }
+    }
+
+    "fail on an invalid nested configuration one of whose files changed" in {
+      withTempDir { dir =>
+        git(dir, "init", "-q")
+        val _ = write(dir.resolve("old").resolve(ConfigCli.fileName), "max-column = wide\n")
+        git(dir, "add", ".")
+        git(dir, "commit", "-q", "-m", "a")
+        val file = write(dir.resolve("old").resolve("A.scala"), unformatted)
+
         val expected = (2, true)
 
+        val (code, _, err) = run("check", "--changed-since", "HEAD", dir.toString)
+        val actual         = (code, err.exists(_.startsWith(s"failed: ${file.toString}")))
+
+        actual shouldBe expected
+      }
+    }
+
+    "fail outside a git repository" in {
+      withTempDir { dir =>
         val expected = (3, true)
 
         val (code, _, err) = run("format", "--changed-since", "HEAD", dir.toString)

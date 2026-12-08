@@ -33,6 +33,11 @@ enum FileResult {
    */
   case Failed(path: Path, message: String)
 
+  /**
+   * The file of the result.
+   */
+  def path: Path
+
 }
 
 object FileResult {

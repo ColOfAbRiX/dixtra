@@ -54,9 +54,16 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
    * case or a lambda), followed by the `end` marker the brace style of `body` asks for (see [[EndMarkers]]).
    */
   private[term] def withEndMarker(body: Term, doc: Doc, indent: Int): Doc =
+    // A single expression whose braces the brace style drops gets the marker it will have on the next run
+    val closed =
+      body match {
+        case block @ Term.Block((stat: Term) :: Nil) if !ctx.isParenthesized(block) => stat
+        case _                                                                      => body
+      }
+
     Option
-      .unless(ctx.isParenthesized(body))(Render.render(doc, indent))
-      .flatMap(rendered => EndMarkers.marker(ctx, body, None, rendered))
+      .unless(ctx.isParenthesized(closed))(Render.render(doc, indent))
+      .flatMap(rendered => EndMarkers.marker(ctx, closed, None, rendered))
       .fold(doc)(end => doc ++ Doc.Line ++ Doc.text(end))
 
   /**

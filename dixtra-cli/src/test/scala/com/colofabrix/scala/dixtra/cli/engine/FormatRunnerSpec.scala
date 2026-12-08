@@ -34,11 +34,12 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
   private def runner(check: Boolean): FormatRunner =
     FormatRunner(Config.default, check)
 
-  private def ignoring(patterns: String*): FormatRunner =
-    selecting(List("**"), patterns.toList)
+  private def ignoring(anchor: Path, patterns: String*): FormatRunner =
+    selecting(anchor, List("**"), patterns.toList)
 
-  private def selecting(include: List[String], exclude: List[String]): FormatRunner =
-    FormatRunner.withFormat(false, (_, source) => Dixtra.format(source, Config.default), PathsConfig(include, exclude))
+  private def selecting(anchor: Path, include: List[String], exclude: List[String]): FormatRunner =
+    val paths = PathsConfig(include, exclude)
+    FormatRunner.withFormat(false, (_, source) => Dixtra.format(source, Config.default), paths, anchor)
 
   // A runner with the paths `include` and `exclude` of a configuration whose globs are relative to `anchor`.
   private def anchoredAt(anchor: Path, include: List[String], exclude: List[String]): FormatRunner =
@@ -91,9 +92,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "rewrite a single unformatted file" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), unformatted)
-
         val expected = (List(FileResult.Formatted(file)), formatted)
-
         val actual = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
@@ -103,9 +102,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "rewrite an sbt file found in a directory, with its top-level settings" in {
       withTempDir { dir =>
         val file = write(dir.resolve("build.sbt"), "name := \"demo\"\n\n" + unformatted)
-
         val expected = (List(FileResult.Formatted(file)), "name := \"demo\"\n\n" + formatted)
-
         val actual = (runner(check = false).run(List(dir)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
@@ -115,9 +112,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "leave an already-formatted file unchanged" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), formatted)
-
         val expected = (List(FileResult.Unchanged(file)), formatted)
-
         val actual = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
@@ -197,7 +192,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
         val expected = List(FileResult.Formatted(a))
 
-        val actual = ignoring("**/generated/**").run(List(dir)).unsafeRunSync()
+        val actual = ignoring(dir, "**/generated/**").run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -210,7 +205,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
         val expected = List(FileResult.Formatted(a))
 
-        val actual = ignoring("src/Build*.scala").run(List(dir)).unsafeRunSync()
+        val actual = ignoring(dir, "src/Build*.scala").run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -223,7 +218,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
         val expected = List(FileResult.Formatted(a))
 
-        val actual = ignoring("src/*.scala").run(List(dir)).unsafeRunSync()
+        val actual = ignoring(dir, "src/*.scala").run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -236,7 +231,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
         val expected = List(FileResult.Formatted(a))
 
-        val actual = selecting(List("src/**"), Nil).run(List(dir)).unsafeRunSync()
+        val actual = selecting(dir, List("src/**"), Nil).run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -249,7 +244,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
         val expected = List(FileResult.Formatted(a))
 
-        val actual = selecting(List("src/**"), List("src/gen")).run(List(dir)).unsafeRunSync()
+        val actual = selecting(dir, List("src/**"), List("src/gen")).run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -298,9 +293,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "report a failure for unparseable input without writing" in {
       withTempDir { dir =>
         val file = write(dir.resolve("Broken.scala"), "val x = (")
-
         val expected = (List("failed"), "val x = (")
-
         val results = runner(check = false).run(List(file)).unsafeRunSync()
 
         val outcomes =
@@ -437,9 +430,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "report unchanged for an already-formatted file" in {
       withTempDir { dir =>
         val file = write(dir.resolve("A.scala"), formatted)
-
         val expected = List(FileResult.Unchanged(file))
-
         val actual = runner(check = true).run(List(file)).unsafeRunSync()
 
         actual shouldBe expected
@@ -471,9 +462,7 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
     "skip an sbt 1 build definition" in {
       withTempDir { dir =>
         val file = write(dir.resolve("build.sbt"), "name := \"demo\"\n\ndef f() { println(1) }\n")
-
         val expected = List(FileResult.Skipped(file, "scala 2"))
-
         val actual = runner(check = false).run(List(file)).unsafeRunSync()
 
         actual shouldBe expected
@@ -544,16 +533,79 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
       }
     }
 
-    "match the globs from the walked directory for the files outside the directory of the configuration" in {
+    "match the globs from the working directory for the files outside the directory of the configuration" in {
+      withTempDirIn(Paths.get("target")) { dir =>
+        withTempDir { confDir =>
+          val project =
+            Paths
+              .get("")
+              .toAbsolutePath
+              .relativize(dir.toAbsolutePath)
+              .toString
+              .replace('\\', '/')
+
+          val settings = s"""paths.included = ["$project/src/**"]"""
+          val a        = write(dir.resolve("src/A.scala"), unformatted)
+          val _        = write(dir.resolve("scripts/B.scala"), unformatted)
+          val runner   = configured(confDir, settings)
+
+          val expected = List(FileResult.WouldFormat(a))
+
+          val actual = runner.run(List(dir)).unsafeRunSync()
+
+          actual shouldBe expected
+        }
+      }
+    }
+
+    "exclude by the globs from the working directory a file given explicitly outside the directory of the configuration" in {
+      withTempDirIn(Paths.get("target")) { dir =>
+        withTempDir { confDir =>
+          val project =
+            Paths
+              .get("")
+              .toAbsolutePath
+              .relativize(dir.toAbsolutePath)
+              .toString
+              .replace('\\', '/')
+
+          val settings = s"""paths.excluded = ["$project/generated"]"""
+          val a        = write(dir.resolve("generated/A.scala"), unformatted)
+          val runner   = configured(confDir, settings)
+
+          val expected = List.empty[FileResult]
+
+          val actual = runner.run(List(a)).unsafeRunSync()
+
+          actual shouldBe expected
+        }
+      }
+    }
+
+    "format the files outside both the directory of the configuration and the working directory" in {
       withTempDir { dir =>
         val settings = """paths.included = ["src/**"]"""
-        val a        = write(dir.resolve("project/src/A.scala"), unformatted)
-        val _        = write(dir.resolve("project/scripts/B.scala"), unformatted)
+        val a        = write(dir.resolve("project/scripts/A.scala"), unformatted)
         val runner   = configured(dir.resolve("conf"), settings)
 
         val expected = List(FileResult.WouldFormat(a))
 
         val actual = runner.run(List(dir.resolve("project"))).unsafeRunSync()
+
+        actual shouldBe expected
+      }
+    }
+
+    "prefer the directory of the configuration to the working directory" in {
+      withTempDirIn(Paths.get("target")) { dir =>
+        val settings = """paths.included = ["src/**"]"""
+        val a        = write(dir.resolve("src/A.scala"), unformatted)
+        val _        = write(dir.resolve("scripts/B.scala"), unformatted)
+        val runner   = configured(dir, settings)
+
+        val expected = List(FileResult.WouldFormat(a))
+
+        val actual = runner.run(List(dir)).unsafeRunSync()
 
         actual shouldBe expected
       }

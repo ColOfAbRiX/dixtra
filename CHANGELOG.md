@@ -2,36 +2,37 @@
 
 ## v1.0.0-RC2 (Unreleased)
 
-* `paths`: match the globs from the directory of the configuration file, as `path-overrides` does, so they select the
-  same files under the sbt plugin
-* `body.for-guards`: keep a for guard on one line when it fits
-* `dixtra validate` and `dixtraValidate`: validate the configurations, fail on any problem
-* **Breaking:** `dixtra format`, `dixtra check`, `dixtra validate`: use subcommands instead of the `--check` and
-  `--validate` flags
-* **Breaking:** `--config-override`: rename `--config-string`, and apply it over the configuration of each file instead
-  of replacing it
-* **Breaking:** exit with 2 for a failure, keeping 1 for `dixtra check` finding files to reformat and for an invalid
-  command line
+### Changed
+
+* **Breaking:** Replace the `--check` flag with the `format`, `check` and `validate` subcommands
+* **Breaking:** Rename `--config-string` to `--config-override` and apply it over the configuration of each file
+* **Breaking:** Reject `--config-path` together with `--config-override`
+* **Breaking:** Exit with 2 on a failure, keeping 1 for unformatted files and for an invalid command line
+* **Breaking:** Match the `paths` globs from the directory of the configuration file
+* **Breaking:** Rename `selector-chain.object-member` to `capitalised-receiver`, now `always-join` by default
+* **Breaking:** Rename `selector-chain.namespace-path` to `package-prefix`
+* **Breaking:** Make `keep` the default of `selector-chain.inline-chains`
+* **Breaking:** Rename `alignment.assignment-groups` to `definition-groups`
+* **Breaking:** Rename `blank-lines.between-alignment-groups` to `between-definition-groups`
 * Format each file with its nearest `.dixtra.conf`, also one in a subdirectory of a directory given
-* Skip the files given explicitly that the `paths` of their configuration exclude, also in `dixtraFormatOnly`
-* `dixtra validate` and `dixtraValidate`: also validate the configuration that formatting each path uses
-* `dixtraCheck*`: tell a file that cannot be checked apart from an unformatted one
-* `selector-chain.field-paths`: how a chain of field selections only breaks
-* `selector-chain.known-packages`: the packages that start a chain as its package prefix, instead of the guess
-* `compat213`: force the configuration Scala 2.13 needs, and warn when the configuration sets a forced setting to
-  another value
-* `selector-chain.capitalised-receiver`: renamed from `object-member`, now `always-join` by default
-* `selector-chain.package-prefix`: renamed from `namespace-path`
-* `selector-chain.inline-chains`: now `keep` by default
-* `alignment.definition-groups`: renamed from `assignment-groups`
-* `blank-lines.between-definition-groups`: renamed from `between-alignment-groups`
-* `path-overrides`: when two matching globs set a setting differently, the most specific one wins with a warning,
-  instead of failing the file
-* Fix `force-end` on `if`, `match`, `for`, `while`, `try` and `new`: the `end` marker is written after a body that spans
-  several lines (of a definition, a case, a lambda, a branch or a loop)
-* Fix the parentheses of a multi-line `for` loop turning into braces: they stay while its enumerators fit on one line
-* Fix the bodies starting with a comment: an anonymous class (`new X { … }`) is formatted, a container gets its brace
-  style
+* Skip the files given explicitly that `paths` excludes, also in `dixtraFormatOnly`
+* Let the most specific of two disagreeing `path-overrides` globs win, instead of failing the file
+* Ignore the `path-overrides` of `--config-override`, with a warning
+* Tell the files that cannot be checked apart from the unformatted ones in `dixtraCheck*`
+
+### Added
+
+* Add `dixtra validate` and `dixtraValidate` to check the configurations of the paths
+* Add `compat213` for output valid in Scala 2.13, warning about the settings it overrides
+* Add `body.for-guards` to keep a `for` guard on one line when it fits
+* Add `selector-chain.field-paths` for the chains made only of field selections
+* Add `selector-chain.known-packages` to name the packages that start a chain
+
+### Fixed
+
+* Write the `end` marker of `force-end` after a multi-line `if`, `match`, `for`, `while`, `try` or `new`
+* Keep the parentheses of a multi-line `for` loop while its enumerators fit on one line
+* Format the anonymous classes and the containers whose body starts with a comment
 
 ## v1.0.0-RC1
 

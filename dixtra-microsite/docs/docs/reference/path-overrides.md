@@ -29,8 +29,8 @@ path-overrides {
   in an override beats the same setting written outside `path-overrides`.
 - **Conflicts.** When two matching globs give a setting different values, the most specific glob wins: the one with more
   literal path segments, those without `*` or `?` (`src/test/**` has two, `**/test/**` one); on a tie, the one written
-  later in the file. A warning names the setting and both globs. An invalid value in an override fails the whole
-  configuration.
+  later in the file, or the one last in alphabetical order when both are on one line. An invalid value in an override
+  fails the whole configuration.
 
 ## An example
 

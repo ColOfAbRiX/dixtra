@@ -8,15 +8,15 @@ Scala 3. For the contributor workflow (issues, PRs, code of conduct) see
 
 Multi-module sbt 2 build from the root `build.sbt`:
 
-| Module          | Directory           | Role                                                                                               |
-| --------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
-| `dixtra` (root) | `.`                 | Aggregates the modules; `run` delegates to the CLI.                                    |
-| `dixtraCore`    | `dixtra-core/`      | The formatter: parsing (scalameta), rules, rendering, settings. No I/O.                    |
-| `dixtraCli`     | `dixtra-cli/`       | Config files, file discovery, reports, on top of core. Builds as a GraalVM native image.   |
-| `sbtDixtra`     | `dixtra-sbt/`       | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader.                  |
-| `dixtraVsCode`  | `dixtra-vscode/`    | VS Code extension, built with npm.                                                         |
-| `dixtraBench`   | `dixtra-bench/`     | JMH benchmarks over a frozen corpus. Not published.                                        |
-| -               | `dixtra-microsite/` | Documentation site. **Separate sbt 1.x build** (Laika), not aggregated by the root.        |
+| Module          | Directory           | Role                                                                                     |
+|-----------------|---------------------|------------------------------------------------------------------------------------------|
+| `dixtra` (root) | `.`                 | Aggregates the modules; `run` delegates to the CLI.                                      |
+| `dixtraCore`    | `dixtra-core/`      | The formatter: parsing (scalameta), rules, rendering, settings. No I/O.                  |
+| `dixtraCli`     | `dixtra-cli/`       | Config files, file discovery, reports, on top of core. Builds as a GraalVM native image. |
+| `sbtDixtra`     | `dixtra-sbt/`       | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader.                |
+| `dixtraVsCode`  | `dixtra-vscode/`    | VS Code extension, built with npm.                                                       |
+| `dixtraBench`   | `dixtra-bench/`     | JMH benchmarks over a frozen corpus. Not published.                                      |
+| -               | `dixtra-microsite/` | Documentation site. **Separate sbt 1.x build** (Laika), not aggregated by the root.      |
 
 - Front-ends (`cli`, `sbt`, `vscode`, `bench`) depend on `core`, never the reverse. `core`
   stays free of I/O.
@@ -78,6 +78,12 @@ A setting crosses several layers; update all of them together:
   passes vacuously, so confirm the suite listed the page's subsections before trusting green.
 - `reference.conf` also carries user-facing option docs; keep it consistent with the pages.
 - Other doc pages are plain markdown; their code samples are not compiled or checked.
+- **Markdown width.** Every markdown file (the pages, `README.md`, `CHANGELOG.md`, this file)
+  keeps its lines at most 120 characters. Tables, fenced code and links that cannot be broken
+  (the README badges) are exempt. After editing a paragraph, reflow the whole paragraph rather
+  than leaving one short line. A list item's continuation lines are indented to its text.
+- **Tables** are for short cells: a table row should stay near the page width. When a cell
+  needs a sentence, use a list instead (see the precedence list on the `selector-chain` page).
 - **Building the site**: first `sbt copyApiDocsToSite` from the root (stages the scaladoc),
   then `sbt --no-global site` from `dixtra-microsite/`. Use `site`, not `laikaSite`, which
   drops the copied scaladoc. `--no-global` avoids global sbt settings meant for the root build.
@@ -108,10 +114,20 @@ A setting crosses several layers; update all of them together:
 
 - Versions follow [Semantic Versioning 2.0.0](https://semver.org/); pre-releases use semver
   identifiers (`1.0.0-RC1`, `1.0.0-RC2`, …).
-- `CHANGELOG.md` follows [Common Changelog](https://common-changelog.org/) in its existing
-  shape: each user-facing change adds one bullet under the current `## vX.Y.Z (Unreleased)`
-  heading, and a release renames it to `## vX.Y.Z (date)`. Released sections are never
-  rewritten. Entries describe what changed for users, not internals.
+- `CHANGELOG.md` follows [Common Changelog](https://common-changelog.org/): the current
+  release is `## vX.Y.Z (Unreleased)`, and a release renames it to `## vX.Y.Z (date)`.
+  Released sections are never rewritten.
+- Inside a release, entries go under `### Changed`, `### Added`, `### Removed` and
+  `### Fixed`, in that order, leaving out an empty group.
+- One entry per user-facing change, on a single line of at most 120 characters. Start it with
+  an imperative verb (`Add`, `Rename`, `Fix`, …) and say what changed for users, not how or
+  why: no internals, no explanations, no examples.
+- A change that breaks existing configurations, command lines or output starts with
+  `**Breaking:**` and goes first in its group. A rename says both names
+  (``Rename `a` to `b` ``).
+- Changing something not yet released edits its existing entry rather than adding a new one.
+  Renaming or reworking an unreleased setting is not breaking, and the entry names only the
+  final form.
 
 ## Code style
 
@@ -121,6 +137,10 @@ A setting crosses several layers; update all of them together:
 - When destructuring a tuple, using tupled syntax or calling the same function twice, bind
   each result to its own descriptively named `val`.
 - Minimal comments: explain non-obvious decisions only; good naming does the rest.
+- Keep files under about 300 lines and functions under about 50. When a file grows past that,
+  split it into smaller modules by responsibility rather than letting it keep growing.
+- Spec files follow the files they test: `Foo.scala` is tested by `FooSpec.scala`, in the same
+  package under `src/test`.
 - Tests: compare whole expected values, never a single field of an ADT. Structure each test as
   input vals → expected val → call → assertion, with no comments.
 - Pureconfig maps CamelCase to kebab-case splitting at letter/digit boundaries; when a `Config`

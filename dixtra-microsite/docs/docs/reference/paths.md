@@ -9,8 +9,10 @@ directories: `*` matches within a directory name, `**` across directories, `?` m
 
 The same configuration selects the same files whether Dixtra is given the directory of the configuration or a directory
 below it, as the sbt plugin does with `src/main/scala`: `paths.excluded = ["src/main/scala/generated/**"]` skips the
-same files both ways. A file outside the directory of the configuration, which only `--config-path` can give, is always
-formatted.
+same files both ways.
+
+A file outside the directory of the configuration, as with a `--config-path` or `dixtraConfig`
+file elsewhere, is matched from the working directory instead; a file outside both is always formatted.
 
 A file is formatted when it matches a `paths.included` pattern and neither it nor a directory above it matches a
 `paths.excluded` pattern.
@@ -18,8 +20,7 @@ A file is formatted when it matches a `paths.included` pattern and neither it no
 The hidden directories (`.git`, `.metals`, ...) and the `target` directories are always skipped.
 
 A file given explicitly, as with `dixtra format $(git diff --name-only)` or `dixtraFormatOnly`, is selected the same
-way, its path relative to the directory of its configuration file. One given explicitly outside that directory is always
-formatted.
+way.
 
 ## `paths.included`
 
