@@ -47,9 +47,7 @@ private[render] object EndMarkers {
 
     for
       construct <- Constructs.of(stat)
-      name      <- Constructs.endName(stat)
-                   if construct.allowsEnd
-                   if braceless(rendered)
+      name      <- Constructs.endName(stat) if construct.allowsEnd if braceless(rendered)
                    if ctx.braceStyle(construct, false, existing.isDefined) == BracePolicy.ForceEnd
     yield
       "end " + name

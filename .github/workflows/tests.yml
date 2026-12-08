@@ -33,8 +33,15 @@ jobs:
       - name: Run tests
         run: sbt test
 
+      # The sbt plugin pinned in project/plugins.sbt belongs to the previous release, with the command line of that
+      # release: the formatting runs with the command line of this build instead.
       - name: Check the formatting with dixtra
-        run: sbt dixtraCheckAll
+        run: >-
+          sbt dixtraCli/run check
+          dixtra-core/src/main/scala dixtra-core/src/test/scala
+          dixtra-cli/src/main/scala dixtra-cli/src/test/scala
+          dixtra-sbt/src/main/scala dixtra-bench/src/main/scala
+          build.sbt project/*.scala project/*.sbt
 
       # - name: Check the scalafix rules
       #   run: sbt "scalafixAll --check"

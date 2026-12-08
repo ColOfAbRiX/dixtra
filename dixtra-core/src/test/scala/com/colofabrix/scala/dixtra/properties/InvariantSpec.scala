@@ -52,11 +52,11 @@ class InvariantSpec extends AnyWordSpec with Matchers {
       "def someLongFunctionName(parameterOne: Int)(using contextOne: Ctx, contextTwo: Ctx2): Int = 1\n",
     )
 
-  private val config = 
+  private val config =
     Config.default
 
   "the formatter" should {
-    
+
     val layoutChecks =
       List(
         "produce no lonely close-then-open delimiter lines" -> LayoutProperties.lonelyDelimiterViolations,

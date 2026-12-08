@@ -426,9 +426,9 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
   "a package clause that gets braces" should {
 
     "have its members laid out again at the column they move to" in {
-      val input = "package a\n\nobject B {\n  val x = compute(firstArgument, second)\n}\n"
+      val input    = "package a\n\nobject B {\n  val x = compute(firstArgument, second)\n}\n"
       val expected = "package a {\n\n  object B {\n    val x =\n      compute(firstArgument, second)\n  }\n\n}\n"
-      val config = withBraces(Construct.Package -> ForceBraces).copy(maxColumn = 40)
+      val config   = withBraces(Construct.Package -> ForceBraces).copy(maxColumn = 40)
 
       input should formatStablyTo(expected, config)
     }
@@ -438,26 +438,26 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
   "the end markers of statements in a block" should {
 
     "be written for a braceless construct set to force-end" in {
-      val input = "def f(x: Int) =\n  println(x)\n  x match {\n    case 1 => a\n    case _ => b\n  }\n"
+      val input    = "def f(x: Int) =\n  println(x)\n  x match {\n    case 1 => a\n    case _ => b\n  }\n"
       val expected = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
 
       input should formatTo(expected, withBraces(Construct.Match -> ForceEnd))
     }
 
     "be removed for a construct set to force-indent" in {
-      val input = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
+      val input    = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
       val expected = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n"
       input should formatTo(expected, withBraces(Construct.Match -> ForceIndent))
     }
 
     "not count as a member of a single-member extension group" in {
-      val input = "extension (x: Int) {\n  def a =\n    val y = x\n    y\n  end a\n}\n"
+      val input    = "extension (x: Int) {\n  def a =\n    val y = x\n    y\n  end a\n}\n"
       val expected = input
       input should formatTo(expected, withBraces(Construct.Extension -> ForceIndent, Construct.Def -> ForceEnd))
     }
 
     "be removed when the construct gets braces" in {
-      val input = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
+      val input    = "def f(x: Int) =\n  println(x)\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
       val expected = "def f(x: Int) =\n  println(x)\n  x match {\n    case 1 => a\n    case _ => b\n  }\n"
       input should formatTo(expected, withBraces(Construct.Match -> ForceBraces))
     }
@@ -467,25 +467,25 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
   "the end markers of bodies" should {
 
     "be written after an if that is the body of a def" in {
-      val input = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n"
+      val input    = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n"
       val expected = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
       input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
     }
 
     "be written after a match that is the body of a val" in {
-      val input = "val v =\n  x match\n    case 1 => a\n    case _ => b\n"
+      val input    = "val v =\n  x match\n    case 1 => a\n    case _ => b\n"
       val expected = "val v =\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
       input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd))
     }
 
     "be written before the end marker of the def they are the body of" in {
-      val input = "def f =\n  while c do\n    a()\n    b()\nend f\n"
+      val input    = "def f =\n  while c do\n    a()\n    b()\nend f\n"
       val expected = "def f =\n  while c do\n    a()\n    b()\n  end while\nend f\n"
       input should formatStablyTo(expected, withBraces(Construct.While -> ForceEnd, Construct.Def -> ForceEnd))
     }
 
     "be written after a try that is the body of a def" in {
-      val input = "def f =\n  try\n    a()\n    b()\n  finally\n    c()\n"
+      val input    = "def f =\n  try\n    a()\n    b()\n  finally\n    c()\n"
       val expected = "def f =\n  try\n    a()\n    b()\n  finally\n    c()\n  end try\n"
       input should formatStablyTo(expected, withBraces(Construct.Try -> ForceEnd))
     }
@@ -519,25 +519,25 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
     }
 
     "be written after a match that is the body of a for loop" in {
-      val input = "def f =\n  for x <- xs do\n    x match\n      case 1 => a\n      case _ => b\n"
+      val input    = "def f =\n  for x <- xs do\n    x match\n      case 1 => a\n      case _ => b\n"
       val expected = "def f =\n  for x <- xs do\n    x match\n      case 1 => a\n      case _ => b\n    end match\n"
       input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd))
     }
 
     "be written after a match that is the body of a while loop" in {
-      val input = "def f =\n  while c do\n    x match\n      case 1 => a\n      case _ => b\n"
+      val input    = "def f =\n  while c do\n    x match\n      case 1 => a\n      case _ => b\n"
       val expected = "def f =\n  while c do\n    x match\n      case 1 => a\n      case _ => b\n    end match\n"
       input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd, Construct.While -> ForceIndent))
     }
 
     "be written after an if in braces that lose them, in one run" in {
-      val input = "def f = {\n  if c then\n    a()\n    b()\n  else\n    d()\n}\n"
+      val input    = "def f = {\n  if c then\n    a()\n    b()\n  else\n    d()\n}\n"
       val expected = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
       input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd, Construct.Def -> ForceIndent))
     }
 
     "be written after a match in braces that lose them, in one run" in {
-      val input = "val v = {\n  x match\n    case 1 => a\n    case _ => b\n}\n"
+      val input    = "val v = {\n  x match\n    case 1 => a\n    case _ => b\n}\n"
       val expected = "val v =\n  x match\n    case 1 => a\n    case _ => b\n  end match\n"
       input should formatStablyTo(expected, withBraces(Construct.Match -> ForceEnd, Construct.Val -> ForceIndent))
     }
@@ -562,19 +562,19 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
     }
 
     "be written after a for yield that is the body of a def" in {
-      val input = "def f =\n  for\n    x <- xs\n    y <- ys\n  yield\n    g(x)\n    h(y)\n"
+      val input    = "def f =\n  for\n    x <- xs\n    y <- ys\n  yield\n    g(x)\n    h(y)\n"
       val expected = "def f =\n  for\n    x <- xs\n    y <- ys\n  yield\n    g(x)\n    h(y)\n  end for\n"
       input should formatStablyTo(expected, withBraces(Construct.ForYield -> ForceEnd))
     }
 
     "be written after an anonymous class that is the body of a val" in {
-      val input = "val v =\n  new A:\n    def a = 1\n    def b = 2\n"
+      val input    = "val v =\n  new A:\n    def a = 1\n    def b = 2\n"
       val expected = "val v =\n  new A:\n    def a = 1\n    def b = 2\n  end new\n"
       input should formatStablyTo(expected, withBraces(Construct.NewAnonymous -> ForceEnd))
     }
 
     "be kept, not doubled, when the source has it" in {
-      val input = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
+      val input    = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
       val expected = input
       input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
     }
@@ -591,25 +591,25 @@ class BraceStyleSpec extends AnyWordSpec with Matchers with LayoutRows {
     }
 
     "not be written after a body on one line" in {
-      val input = "def f =\n  if c then a() else d()\n"
+      val input    = "def f =\n  if c then a() else d()\n"
       val expected = input
       input should formatStablyTo(expected, withBraces(Construct.If -> ForceEnd))
     }
 
     "not be written after a body in parentheses" in {
-      val input = "def f =\n  (x match\n    case 1 => a\n    case _ => b\n  )\n"
+      val input    = "def f =\n  (x match\n    case 1 => a\n    case _ => b\n  )\n"
       val expected = Dixtra.format(input, withBraces(Construct.Match -> ForceIndent)).getOrElse("")
       input should formatTo(expected, withBraces(Construct.Match -> ForceEnd))
     }
 
     "not be written after an argument" in {
-      val input = "val r = f(x match\n  case 1 => a\n  case _ => b\n)\n"
+      val input    = "val r = f(x match\n  case 1 => a\n  case _ => b\n)\n"
       val expected = Dixtra.format(input, withBraces(Construct.Match -> ForceIndent)).getOrElse("")
       input should formatTo(expected, withBraces(Construct.Match -> ForceEnd))
     }
 
     "be removed with force-indent" in {
-      val input = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
+      val input    = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n  end if\n"
       val expected = "def f =\n  if c then\n    a()\n    b()\n  else\n    d()\n"
       input should formatStablyTo(expected, withBraces(Construct.If -> ForceIndent))
     }

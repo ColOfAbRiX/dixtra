@@ -56,13 +56,13 @@ class ConfigInstancesSpec extends AnyWordSpec with Matchers {
     "read back as written" in {
       val input    = Config.default
       val expected = Right(input)
-      
+
       val actual =
         ConfigSource
           .fromConfig(ConfigWriter[Config].to(input).atKey("dixtra"))
           .at("dixtra")
           .load[Config]
-          
+
       actual shouldBe expected
     }
 

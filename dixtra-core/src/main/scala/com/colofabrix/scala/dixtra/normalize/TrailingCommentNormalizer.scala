@@ -37,7 +37,7 @@ object TrailingCommentNormalizer {
               val lineAbove = trailing.lineStart - 1
               val above     = source.slice(SourceEdits.lineStart(source, lineAbove), lineAbove.max(0)).trim
               val separator = if trailing.lineStart > 0 && above.startsWith("//") then trailing.indent + "//\n" else ""
-              
+
               List(
                 Edit(trailing.lineStart, trailing.lineStart, separator + trailing.indent + trailing.text + "\n"),
                 Edit(trailing.codeEnd, trailing.end, ""),
@@ -131,7 +131,7 @@ object TrailingCommentNormalizer {
     else
       val column = run.map(_.codeWidth).foldLeft(0)(math.max) + 1
 
-      def fits(trailing: Trailing): Boolean = 
+      def fits(trailing: Trailing): Boolean =
         column + trailing.end - trailing.start <= maxColumn
 
       if run.forall(fits) then

@@ -190,7 +190,7 @@ class PathOverridesSpec extends AnyWordSpec with Matchers {
       withTempDir { dir =>
         val settings = """path-overrides { "src/**" { max-column = 50 }, "**/A.scala" { max-column = 60 } }"""
         val expected = List(Validated.valid(50))
-        val actual = configs(dir, settings, "src/A.scala").map(_.map(_.maxColumn))
+        val actual   = configs(dir, settings, "src/A.scala").map(_.map(_.maxColumn))
 
         actual shouldBe expected
       }
@@ -224,7 +224,7 @@ class PathOverridesSpec extends AnyWordSpec with Matchers {
             |  "src/main/**" { max-column = 50 }
             |}""".stripMargin
 
-        val conf = write(dir.resolve(ConfigCli.fileName), settings)
+        val conf     = write(dir.resolve(ConfigCli.fileName), settings)
         val expected = Validated.valid(List.empty[String])
 
         val actual = ConfigCli.loadFile(conf).map(_.warnings)

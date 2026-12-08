@@ -91,9 +91,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "rewrite a single unformatted file" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("A.scala"), unformatted)
+        val file     = write(dir.resolve("A.scala"), unformatted)
         val expected = (List(FileResult.Formatted(file)), formatted)
-        val actual = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
+        val actual   = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
       }
@@ -101,9 +101,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "rewrite an sbt file found in a directory, with its top-level settings" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("build.sbt"), "name := \"demo\"\n\n" + unformatted)
+        val file     = write(dir.resolve("build.sbt"), "name := \"demo\"\n\n" + unformatted)
         val expected = (List(FileResult.Formatted(file)), "name := \"demo\"\n\n" + formatted)
-        val actual = (runner(check = false).run(List(dir)).unsafeRunSync(), read(file))
+        val actual   = (runner(check = false).run(List(dir)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
       }
@@ -111,9 +111,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "leave an already-formatted file unchanged" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("A.scala"), formatted)
+        val file     = write(dir.resolve("A.scala"), formatted)
         val expected = (List(FileResult.Unchanged(file)), formatted)
-        val actual = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
+        val actual   = (runner(check = false).run(List(file)).unsafeRunSync(), read(file))
 
         actual shouldBe expected
       }
@@ -252,9 +252,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "skip a file given explicitly that is excluded, relative to the anchor" in {
       withTempDir { dir =>
-        val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val a        = write(dir.resolve("gen/A.scala"), unformatted)
         val expected = (List.empty[FileResult], unformatted)
-        val actual = (anchoredAt(dir, List("**"), List("gen")).run(List(a)).unsafeRunSync(), read(a))
+        val actual   = (anchoredAt(dir, List("**"), List("gen")).run(List(a)).unsafeRunSync(), read(a))
 
         actual shouldBe expected
       }
@@ -262,9 +262,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "skip a file given explicitly that is not included, relative to the anchor" in {
       withTempDir { dir =>
-        val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val a        = write(dir.resolve("gen/A.scala"), unformatted)
         val expected = List.empty[FileResult]
-        val actual = anchoredAt(dir, List("src/**"), Nil).run(List(a)).unsafeRunSync()
+        val actual   = anchoredAt(dir, List("src/**"), Nil).run(List(a)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -272,9 +272,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "format a file given explicitly that is selected, relative to the anchor" in {
       withTempDir { dir =>
-        val a = write(dir.resolve("src/A.scala"), unformatted)
+        val a        = write(dir.resolve("src/A.scala"), unformatted)
         val expected = List(FileResult.Formatted(a))
-        val actual = anchoredAt(dir, List("src/**"), List("gen")).run(List(a)).unsafeRunSync()
+        val actual   = anchoredAt(dir, List("src/**"), List("gen")).run(List(a)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -282,9 +282,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "format a file given explicitly outside the anchor" in {
       withTempDir { dir =>
-        val a = write(dir.resolve("gen/A.scala"), unformatted)
+        val a        = write(dir.resolve("gen/A.scala"), unformatted)
         val expected = List(FileResult.Formatted(a))
-        val actual = anchoredAt(dir.resolve("other"), List("src/**"), List("**")).run(List(a)).unsafeRunSync()
+        val actual   = anchoredAt(dir.resolve("other"), List("src/**"), List("**")).run(List(a)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -292,9 +292,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "report a failure for unparseable input without writing" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("Broken.scala"), "val x = (")
+        val file     = write(dir.resolve("Broken.scala"), "val x = (")
         val expected = (List("failed"), "val x = (")
-        val results = runner(check = false).run(List(file)).unsafeRunSync()
+        val results  = runner(check = false).run(List(file)).unsafeRunSync()
 
         val outcomes =
           results.map {
@@ -429,9 +429,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "report unchanged for an already-formatted file" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("A.scala"), formatted)
+        val file     = write(dir.resolve("A.scala"), formatted)
         val expected = List(FileResult.Unchanged(file))
-        val actual = runner(check = true).run(List(file)).unsafeRunSync()
+        val actual   = runner(check = true).run(List(file)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -461,9 +461,9 @@ class FormatRunnerSpec extends AnyWordSpec with Matchers {
 
     "skip an sbt 1 build definition" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("build.sbt"), "name := \"demo\"\n\ndef f() { println(1) }\n")
+        val file     = write(dir.resolve("build.sbt"), "name := \"demo\"\n\ndef f() { println(1) }\n")
         val expected = List(FileResult.Skipped(file, "scala 2"))
-        val actual = runner(check = false).run(List(file)).unsafeRunSync()
+        val actual   = runner(check = false).run(List(file)).unsafeRunSync()
 
         actual shouldBe expected
       }

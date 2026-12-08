@@ -47,7 +47,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
         .ifBody
 
     def exploded: Doc =
-      if braces then withBraces(ifTerm, branches, indent) 
+      if braces then withBraces(ifTerm, branches, indent)
       else plain(ifTerm, branches, indent)
 
     if ctx.hasGapComments(ifTerm) then
@@ -155,7 +155,7 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
   private def plain(ifTerm: Term.If, branches: Branches, indent: Int): Doc =
     val thenBelow = terms.withEndMarker(ifTerm.thenp, branches.thenDoc, indent + 2)
     val thenPart  = branches.ifThen ++ Doc.Nest(2, Doc.Line ++ thenBelow)
-    
+
     if branches.elseKeyword.isEmpty then
       thenPart
     else

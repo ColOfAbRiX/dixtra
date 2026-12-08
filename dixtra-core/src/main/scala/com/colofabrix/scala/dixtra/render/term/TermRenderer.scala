@@ -95,13 +95,12 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
         .flatMap(first => ctx.previousSignificant(first.pos.start))
 
     val header = opener.map(o => ctx.slice(n.pos.start, o.start).trim)
-    
+
     (opener, header) match {
       case _ if !n.pos.text.contains('\n') && ctx.fits(inline, indent) =>
         inline
       case (Some(o @ (_: Token.LeftBrace | _: Token.Colon)), Some(h))
           if !h.contains('\n') && templ.body.selfOpt.isEmpty && templ.earlyClause.isEmpty =>
-
         val braced  = o.is[Token.LeftBrace]
         val bodyEnd = if braced then n.pos.end - 1 else n.pos.end
         val members =
@@ -111,7 +110,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
           Doc.text(h + " {") ++ Doc.Nest(2, Doc.Line ++ members(edges)) ++ Doc.Line ++ Doc.text("}")
         else
           Doc.text(h + ":") ++ Doc.Nest(2, Doc.Line ++ members(BlankLinePolicy.Never))
-      
+
       case _ =>
         inline
     }
@@ -283,7 +282,7 @@ final class TermRenderer(ctx: RenderContext, definitions: (List[Stat], Int) => L
             .slice(definition.eq.end, ctx.span(definition.infix).start)
             .trim
             .isEmpty
-            
+
         val headerOnLine = !ctx.slice(stat.pos.start, definition.eq.start).contains('\n')
 
         Option.when(flatHeader && rhsOnEqLine && headerOnLine) {

@@ -534,7 +534,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       table.foreach { (setting, key) =>
         val expected = Validated.valid(List(s"unknown setting $key (line 1), ignored"))
-        val actual = warnings(setting)
+        val actual   = warnings(setting)
         actual shouldBe expected
       }
     }
@@ -553,7 +553,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
       table.foreach { setting =>
         val expected = true
-        val actual = ConfigCli.fromString(setting).isInvalid
+        val actual   = ConfigCli.fromString(setting).isInvalid
         actual shouldBe expected
       }
     }
@@ -705,9 +705,9 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
     "be named with its file" in {
       withTempDir { dir =>
-        val conf = write(dir.resolve(ConfigCli.fileName), "max-colum = 60")
+        val conf     = write(dir.resolve(ConfigCli.fileName), "max-colum = 60")
         val expected = Validated.valid(List(s"${conf.toString}: unknown setting max-colum (line 1), ignored"))
-        val actual = ConfigCli.loadFile(conf).map(_.warnings)
+        val actual   = ConfigCli.loadFile(conf).map(_.warnings)
 
         actual shouldBe expected
       }
@@ -720,7 +720,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
     "not warn about the settings it forces when they keep their defaults" in {
       val settings = "compat213 = true"
       val expected = Validated.valid(List.empty[String])
-      val actual = warnings(settings)
+      val actual   = warnings(settings)
 
       actual shouldBe expected
     }
@@ -774,7 +774,7 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
     "not warn when it is false" in {
       val settings = "braces.if = force-indent\nbody.semicolon-statements = always-break"
       val expected = Validated.valid(List.empty[String])
-      val actual = warnings(settings)
+      val actual   = warnings(settings)
 
       actual shouldBe expected
     }
@@ -818,9 +818,9 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
 
     "be the defaults when no .dixtra.conf is above it" in {
       withTempDir { dir =>
-        val source = write(dir.resolve("A.scala"), "object A\n")
+        val source   = write(dir.resolve("A.scala"), "object A\n")
         val expected = Validated.valid(ConfigCli.default.maxColumn)
-        val actual = ConfigCli.discover(source).map(_.base.maxColumn)
+        val actual   = ConfigCli.discover(source).map(_.base.maxColumn)
 
         actual shouldBe expected
       }

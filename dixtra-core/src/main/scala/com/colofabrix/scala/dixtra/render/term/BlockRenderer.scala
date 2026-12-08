@@ -93,7 +93,7 @@ private[term] final class BlockRenderer(
             case (_, Some(definition), _) => definition
             case (other, None, _)         => ctx.sourceDoc(other)
           }
-          
+
         EndMarkers
           .marker(ctx, stat, marker, Render.render(doc, indent))
           .fold(doc)(end => doc ++ Doc.Line ++ Doc.text(end))

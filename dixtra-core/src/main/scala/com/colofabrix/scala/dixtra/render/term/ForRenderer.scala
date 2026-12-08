@@ -250,7 +250,7 @@ private[term] final class ForRenderer(ctx: RenderContext, terms: TermRenderer) {
         .config
         .body
         .forGuards
-        
+
     val noComments = ctx.commentsBetween(ctx.span(prev).end, ctx.span(next).start).isEmpty
 
     val joined =

@@ -19,7 +19,7 @@ class SyntaxSpec extends AnyWordSpec with Matchers {
           .tokenize
           .get
           .toList
-          
+
       val expected = List("", "f", "(", "=>", "g", "[", "")
       val actual   = Syntax.topLevel(input).map(_.text)
 

@@ -58,9 +58,9 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
 
     "take a file given explicitly as it is, whatever its extension" in {
       withTempDir { dir =>
-        val a = write(dir.resolve("A.txt"), "")
+        val a        = write(dir.resolve("A.txt"), "")
         val expected = List(Right(a))
-        val actual = SourceFiles.discover(List(a)).unsafeRunSync()
+        val actual   = SourceFiles.discover(List(a)).unsafeRunSync()
 
         actual shouldBe expected
       }
@@ -68,8 +68,8 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
 
     "keep the order of the paths given" in {
       withTempDir { dir =>
-        val b = write(dir.resolve("b/B.scala"), "")
-        val a = write(dir.resolve("a/A.scala"), "")
+        val b        = write(dir.resolve("b/B.scala"), "")
+        val a        = write(dir.resolve("a/A.scala"), "")
         val expected = List(Right(b), Right(a))
 
         val actual = SourceFiles.discover(List(dir.resolve("b"), a)).unsafeRunSync()
@@ -114,9 +114,9 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
 
     "match a single star within one directory only" in {
       withTempDir { dir =>
-        val select = SourceFiles.selector(PathsConfig(List("src/*.scala"), Nil), dir)
+        val select   = SourceFiles.selector(PathsConfig(List("src/*.scala"), Nil), dir)
         val expected = List(true, false)
-        val actual = List(dir.resolve("src/A.scala"), dir.resolve("src/deep/B.scala")).map(select)
+        val actual   = List(dir.resolve("src/A.scala"), dir.resolve("src/deep/B.scala")).map(select)
 
         actual shouldBe expected
       }
@@ -127,7 +127,7 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
         val select   = SourceFiles.selector(PathsConfig(List("src/**"), Nil), dir)
         val relative = Paths.get(fromWorkingDirectory(dir)).resolve("src/A.scala")
         val expected = true
-        val actual = select(relative)
+        val actual   = select(relative)
 
         actual shouldBe expected
       }
@@ -136,10 +136,10 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
     "match the globs from the working directory for a file outside the directory of the configuration" in {
       withTempDirIn(Paths.get("target")) { dir =>
         withTempDir { confDir =>
-          val project = fromWorkingDirectory(dir)
-          val select  = SourceFiles.selector(PathsConfig(List(s"$project/src/**"), Nil), confDir)
+          val project  = fromWorkingDirectory(dir)
+          val select   = SourceFiles.selector(PathsConfig(List(s"$project/src/**"), Nil), confDir)
           val expected = List(true, false)
-          val actual = List(dir.resolve("src/A.scala"), dir.resolve("scripts/B.scala")).map(select)
+          val actual   = List(dir.resolve("src/A.scala"), dir.resolve("scripts/B.scala")).map(select)
 
           actual shouldBe expected
         }
@@ -148,9 +148,9 @@ class SourceFilesSpec extends AnyWordSpec with Matchers {
 
     "select a file outside both the directory of the configuration and the working directory" in {
       withTempDir { dir =>
-        val select = SourceFiles.selector(PathsConfig(List("src/**"), List("**")), dir.resolve("conf"))
+        val select   = SourceFiles.selector(PathsConfig(List("src/**"), List("**")), dir.resolve("conf"))
         val expected = true
-        val actual = select(dir.resolve("project/A.scala"))
+        val actual   = select(dir.resolve("project/A.scala"))
 
         actual shouldBe expected
       }

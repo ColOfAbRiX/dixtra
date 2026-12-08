@@ -113,7 +113,7 @@ object Main extends IODeclineApp[CliCommand] {
               candidate.getFileName.toString == ConfigCli.fileName &&
               !candidate.iterator().asScala.exists { segment =>
                 segment.toString == "target" || segment.toString == ".git"
-              }
+              },
           )
       }
     else if Files.isRegularFile(path) && !SourceFiles.isScalaSource(path) then

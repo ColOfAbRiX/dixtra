@@ -29,10 +29,10 @@ private[term] final class ApplicationRenderer(
   caseClauses: CaseClauseRenderer,
 ) {
 
-  private val argumentBlocks = 
+  private val argumentBlocks =
     new ArgumentBlocks(ctx, terms, blocks, caseClauses)
 
-  private val argumentAlignment = 
+  private val argumentAlignment =
     new ArgumentAlignment(ctx, terms, operand)
 
   /**
@@ -203,7 +203,7 @@ private[term] final class ApplicationRenderer(
             .pos
             .text
             .contains('\n')
-            
+
         val fitsInline = ctx.fits(inline, column)
 
         if args.isEmpty && comments.isEmpty then

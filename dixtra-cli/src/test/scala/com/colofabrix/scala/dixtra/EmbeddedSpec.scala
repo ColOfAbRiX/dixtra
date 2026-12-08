@@ -43,9 +43,9 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
 
     "report each file and return the exit code without exiting" in {
       withTempDir { dir =>
-        val file = write(dir.resolve("A.scala"), unformatted)
+        val file     = write(dir.resolve("A.scala"), unformatted)
         val expected = (1, List(s"would format: ${file.toString}", "1 file: 1 would format"), Nil)
-        val actual = run("check", file.toString)
+        val actual   = run("check", file.toString)
 
         actual shouldBe expected
       }
@@ -142,7 +142,7 @@ class EmbeddedSpec extends AnyWordSpec with Matchers {
     "format with the more specific one, without a warning" in {
       withTempDir { dir =>
         val call = "def f =\n  compute(\n    firstArgument,\n    secondArgument,\n  )\n"
-        
+
         val settings =
           """path-overrides {
             |  "**" { call-site.trailing-commas = always }

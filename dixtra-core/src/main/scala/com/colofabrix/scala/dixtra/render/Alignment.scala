@@ -195,10 +195,10 @@ private[render] object Alignment {
     if ctx.config.alignment.acrossComments then
       // Each comment becomes one character, so only the blank lines stay blank
       val comments = ctx.commentsBetween(prevEnd, nextStart)
-      
+
       val lines =
         comments
-          .foldRight(gap) { (c, g) => 
+          .foldRight(gap) { (c, g) =>
             g.patch(c.start - prevEnd, "c", c.end - c.start)
           }
           .split("\n", -1)

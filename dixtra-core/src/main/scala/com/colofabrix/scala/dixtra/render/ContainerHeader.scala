@@ -121,10 +121,7 @@ final class ContainerHeader(ctx: RenderContext, signatures: SignatureRenderer) {
 
     for
       start <- keyword
-      stop  <- end
-               if templ.earlyClause.isEmpty
-               if ctx.commentsBetween(start, stop).isEmpty
-               if noBreaks
+      stop  <- end if templ.earlyClause.isEmpty if ctx.commentsBetween(start, stop).isEmpty if noBreaks
     yield
       ExtendsList(inits ++ derives, start, stop)
 

@@ -31,7 +31,7 @@ private[term] final class InfixRenderer(ctx: RenderContext, applications: Applic
 
   // An operand of a flattened operation, with the parentheses of the argument clause around it (as in `a + (b)`).
   private final case class Operand(term: Term, open: String, close: String) {
-    def doc(at: Int): Doc = 
+    def doc(at: Int): Doc =
       Doc.text(open) ++ applications.operand(term, at) ++ Doc.text(close)
 
     // A `{ ... }` operand, which opens on the line of its operator.

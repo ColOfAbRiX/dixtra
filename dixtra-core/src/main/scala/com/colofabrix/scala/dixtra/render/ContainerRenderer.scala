@@ -124,7 +124,7 @@ final class ContainerRenderer(
   ): Option[String] =
     val at     = offset(open.start)
     val before = rendered.take(at).stripTrailing
-    
+
     val lines =
       rendered
         .drop(at + 1)
@@ -243,7 +243,7 @@ final class ContainerRenderer(
   ): String =
     Constructs
       .of(container)
-      .map { construct => 
+      .map { construct =>
         edges(rendered, openIdx, ctx.config.blankLines(construct), ctx.config.blankLines.beforeScaladoc)
       }
       .getOrElse(rendered)

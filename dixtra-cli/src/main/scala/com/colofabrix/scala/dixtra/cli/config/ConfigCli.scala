@@ -120,7 +120,7 @@ object ConfigCli {
           .directoryOf(file)
           .flatMap(nearestOf.get)
           .flatten
-          
+
     val defaults = Validated.validNel[String, LoadedConfig](LoadedConfig.defaults(ConfigLoading.workingDirectory))
 
     files
