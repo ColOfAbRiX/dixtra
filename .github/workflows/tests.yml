@@ -30,24 +30,25 @@ jobs:
       - name: Set up sbt
         uses: sbt/setup-sbt@v1
 
+      # `--server` runs sbt in the foreground: a cold runner that has to download sbt cannot outlast a thin-client
+      # timeout, and the client would fail the step before any test ran (run 48173930112).
       - name: Run tests
-        run: sbt test
+        run: sbt --server --batch "test"
 
       # The sbt plugin pinned in project/plugins.sbt belongs to the previous release, with the command line of that
       # release: the formatting runs with the command line of this build instead.
       - name: Check the formatting with dixtra
-        run: >-
-          sbt dixtraCli/run check
-          dixtra-core/src/main/scala dixtra-core/src/test/scala
-          dixtra-cli/src/main/scala dixtra-cli/src/test/scala
-          dixtra-sbt/src/main/scala dixtra-bench/src/main/scala
-          build.sbt project/*.scala project/*.sbt
+        run: |
+          sources="dixtra-core/src/main/scala dixtra-core/src/test/scala dixtra-cli/src/main/scala"
+          sources="$sources dixtra-cli/src/test/scala dixtra-sbt/src/main/scala dixtra-bench/src/main/scala"
+          build_files="$(printf '%s ' project/*.scala project/*.sbt)"
+          sbt --server --batch "dixtraCli/run check $sources build.sbt $build_files"
 
       # - name: Check the scalafix rules
       #   run: sbt "scalafixAll --check"
 
       - name: Test the API documentation
-        run: sbt doc
+        run: sbt --server --batch "doc"
 
   # The sbt plugin's scripted tests: they publish dixtra locally first, so they run apart from `sbt test`
   test_sbt_plugin:
@@ -67,4 +68,4 @@ jobs:
         uses: sbt/setup-sbt@v1
 
       - name: Run the scripted tests of the sbt plugin
-        run: sbt sbtDixtra/scripted
+        run: sbt --server --batch "sbtDixtra/scripted"

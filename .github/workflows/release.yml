@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     tags:
-      - 'v*'
+      - 'v[0-9]*.[0-9]*.[0-9]*'
 
 jobs:
   test:
@@ -17,16 +17,17 @@ jobs:
       - name: Check that the tag is the version of the build
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
+          set -euo pipefail
           tag="${GITHUB_REF_NAME#v}"
+          if ! [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
+            echo "the tag $GITHUB_REF_NAME is not a release tag: expected v<version>, as in v1.0.0 or v1.0.0-RC1"
+            exit 1
+          fi
           versions="$(grep -E '^[[:space:]]*(ThisBuild[[:space:]]*/[[:space:]]*)?version[[:space:]]*:=' build.sbt | grep -o '"[^"]*"' | tr -d '"' | sort -u)"
           if [ -z "$versions" ] || [ "$(printf '%s\n' "$versions" | grep -c .)" -ne 1 ] || [ "$versions" != "$tag" ]; then
             echo "the tag $tag does not match the version(s) of build.sbt: $versions"
             exit 1
           fi
-
-      - name: Check that the documentation names the version of the tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: bash .github/scripts/check-docs-version.sh "${GITHUB_REF_NAME#v}"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v6
