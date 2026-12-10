@@ -7,7 +7,7 @@ Some rules are fixed, on purpose: they are part of what makes the result consist
 - **Indentation** is 2 spaces.
 - **Spaces.** A run of spaces between two tokens on a line becomes one, except where Dixtra aligns code.
 - **Blank lines.** A run of blank lines becomes one.
-- **Braces.** Only few braces styles are allowed.
+- **Braces.** Only three styles are allowed: `1tbs`, `stroustrup` and `allman`.
 
 When Dixtra has no rule for a specific code snippet, the code is copied exactly as written.
 

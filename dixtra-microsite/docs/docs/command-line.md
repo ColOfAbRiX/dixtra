@@ -39,7 +39,7 @@ in a subdirectory of a directory given applies to the files below it. A file is 
 [`paths`](reference/paths.md) of its configuration select it, also when it is given explicitly.
 
 `dixtra validate` validates the `.dixtra.conf` files under each path, and the one at or above each path that formatting
-it would use, each of them once.
+it would use. Each file is validated once.
 
 ## Exit codes
 
@@ -80,7 +80,7 @@ dixtra format --changed-since origin/main src
 Format the files git reports as changed; the ones the configuration excludes are left alone:
 
 ```shell
-dixtra format $(git diff --name-only)
+git diff --name-only | while IFS= read -r file; do dixtra format "$file"; done
 ```
 
 Format with some settings changed over the configuration on the disk:

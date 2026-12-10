@@ -1,8 +1,8 @@
 # Configuration
 
 Dixtra gets its configuration from `.dixtra.conf` files, written in
-[HOCON](https://github.com/lightbend/config/blob/master/HOCON.md), the format of the reference configuration of the
-command line.
+[HOCON](https://github.com/lightbend/config/blob/master/HOCON.md), the same format as `reference.conf`, the defaults of
+the command line.
 
 ```conf
 config-version = 1.0.0
@@ -42,7 +42,7 @@ dixtra format --config-override "max-column = 80, braces.style = allman" src
 ## The top-level settings
 
 | Setting | Default | What it does |
-| Setting | Default | What it does |
+| ------- | ------- | ------------- |
 | `config-version` | `1.0.0` | The schema version. See [configuration version](#configuration-version) |
 | `max-column` | `120` | The longest a line can be; a construct that does not fit breaks |
 | `compat213` | `false` | Whether the output must also be valid Scala 2.13, for cross-compiled projects |
@@ -62,20 +62,14 @@ A version that is not of the form `MAJOR.MINOR.PATCH` is rejected.
 
 ### Column width
 
-This settings ensure that no line will exceed this width.
+`max-column` is the longest a line may be: a construct whose one-line form does not fit within it breaks, whatever
+the rest of the configuration says. What Dixtra does with what goes past it is in [overflow](reference/overflow.md).
 
 ### Scala 2.13 compatibility
 
 `compat213` keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and
 Scala 3. When it is `true`, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the
 configuration says; every other setting keeps its value:
-
-```scala
-def f = {
-  a()
-  b()
-}
-```
 
 The settings it forces are:
 

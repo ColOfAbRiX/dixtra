@@ -41,8 +41,8 @@ member, a parameter and more. Scala allows so much flexibility that the code can
 
 ### Opinionated
 
-Ultimately, this is a personal project aimed at solving long standing frustrations with the existing formatters
-and, as such, it strongly favours my views on styling.
+Ultimately, Dixtra is a personal project, aimed at long-standing frustrations with the existing formatters, and it
+deliberately favours a single view of styling over more configuration.
 
 ## Ways to use it
 
