@@ -40,6 +40,22 @@ object VsCodeExtension {
       "darwin-arm64" -> Platform("dixtra", "package:mac"),
     )
 
+  // The platform of this machine: the only one whose executable the build can produce here
+  private def currentPlatform: Option[String] =
+    val os    = sys.props("os.name").toLowerCase
+    val arch  = sys.props("os.arch").toLowerCase
+    val x64   = arch.contains("x86_64") || arch.contains("amd64")
+    val arm64 = arch.contains("aarch64") || arch.contains("arm64")
+
+    if os.contains("windows") && x64 then
+      Some("win32-x64")
+    else if os.contains("mac") && arm64 then
+      Some("darwin-arm64")
+    else if os.contains("linux") && x64 then
+      Some("linux-x64")
+    else
+      None
+
   /**
    * The tasks of the extension project: `vscodePackage`, `vscodePackageLinux` and `vscodePackageWin`, which package the
    * extension of `dixtra-vscode/`.
@@ -53,30 +69,19 @@ object VsCodeExtension {
     )
 
   /**
-   * The build of one `.vsix`: when the executable of every wanted platform is in `dist/`, the package is built from it
-   * straight away, otherwise the native image of the current platform is built first, as the only one this machine can
-   * build.
+   * The build of one `.vsix`: the executable of the current platform is always built from the current sources, upstream
+   * of the packaging, and the executables of the other platforms are read from `dist/`, where the machine that can
+   * build them put them.
    */
   private def packageExtension(target: Option[String]): Def.Initialize[Task[File]] =
-    Def.taskDyn {
-      val dist                      = (ThisBuild / baseDirectory).value / "dist"
-      def present(platform: String) = (dist / platform / platforms(platform).executable).exists()
-      // A package for one platform needs its executable; the package of every platform needs some executable to be
-      // worth building, and warns about the platforms without one.
-      val complete = target.fold(platforms.keySet.exists(present))(present)
+    // The tree of the build: the package follows the sources through the native image it bundles. The task is not
+    // cached by sbt, so the warnings of a run always describe the current tree, not the output of a previous one
+    Def.uncached(packageBody(target, LocalProject("dixtraCli") / NativeImage.nativeImage))
 
-      if complete then
-        packageBody(target)
-      else
-        Def.task {
-          val _ = (LocalProject("dixtraCli") / NativeImage.nativeImage).value
-          packageBody(target).value
-        }
-    }
-
-  private def packageBody(target: Option[String]): Def.Initialize[Task[File]] =
+  private def packageBody(target: Option[String], image: Def.Initialize[Task[File]]): Def.Initialize[Task[File]] =
     Def.task {
       val folder = baseDirectory.value
+      val built  = image.value
 
       // The version of the extension follows the version of the build: when it differs, the first `version` field of
       // `package.json` (the first of the file, the top-level one) is rewritten with it, and committed with it.
@@ -94,42 +99,26 @@ object VsCodeExtension {
       if !copy.exists() || IO.read(copy) != IO.read(license) then
         IO.copyFile(license, copy)
 
-      // The outputs of the build: the native executables. They live in the per-platform layouts of sbt under
-      // `target/out` of the build and, historically, in `target/native` of the project, so every layout is scanned and
-      // the executable of each platform is moved into `dist/` first, in the layout the extension bundles.
+      // The changelog of the README: the page a user reads lists the releases they can install, written from the
+      // changelog of the extension itself
       val log = streams.value.log
-      val nativeOutputs =
-        val build = (ThisBuild / baseDirectory).value
-        val out   = build / "target" / "out"
-        val roots = (out / "jvm") +: (out * "*").get().filter(_.isDirectory).map(_ / "jvm")
 
-        (roots.flatMap(root => (root * "scala-*" * "*" * "native").get()) :+ (build / "dixtra-cli" / "target" / "native"))
-          .filter(_.isDirectory)
-          .distinct
+      readme(folder, log)
 
+      // The executable of the platform this machine builds comes from the build that just ran, so the package follows
+      // the sources without guessing where the layout of sbt left the image; the executables of the other platforms are
+      // read from `dist/`, where the machine that can build them put them.
       val dist = (ThisBuild / baseDirectory).value / "dist"
 
-      def moveExecutable(platform: String, name: String, destination: File): Unit =
-        nativeOutputs
-          .find(output => (output / name).exists())
-          .map(_ / name) match {
-          case Some(source) =>
-            if !destination.exists() || IO.readBytes(source) != IO.readBytes(destination) then
-              IO.createDirectory(destination.getParentFile)
-              IO.copyFile(source, destination)
+      for platform <- currentPlatform do
+        val name        = platforms(platform).executable
+        val destination = dist / platform / name
 
-            destination.setExecutable(true, false)
-            IO.delete(source)
-          case None if destination.exists() =>
-            ()
-          case None =>
-            log.warn(
-              s"no $platform executable $name among ${nativeOutputs.mkString(", ")}: the extension is packaged without it",
-            )
-        }
+        if !destination.exists() || IO.readBytes(built) != IO.readBytes(destination) then
+          IO.createDirectory(destination.getParentFile)
+          IO.copyFile(built, destination)
 
-      moveExecutable("Linux", "dixtra", dist / "linux-x64" / "dixtra")
-      moveExecutable("Windows", "dixtra.exe", dist / "win32-x64" / "dixtra.exe")
+        destination.setExecutable(true, false)
 
       // The icon of the extension, rendered from the SVG source straight into `bin`, where `vsce` picks it up: the
       // first renderer that works wins. Without a renderer a previously rendered icon is reused, and with none at all
@@ -138,25 +127,21 @@ object VsCodeExtension {
 
       def renderIcon: Boolean =
         IO.createDirectory(icon.getParentFile)
+        // dixtra: off
         val commands =
           Seq(
             Seq(
               "rsvg-convert",
-              "-w",
-              "256",
-              "-h",
-              "256",
+              "-w", "256",
+              "-h", "256",
               (folder / "icon.svg").getPath,
-              "-o",
-              icon.getPath,
+              "-o", icon.getPath,
             ),
             Seq(
               "convert",
-              "-background",
-              "none",
+              "-background", "none",
               (folder / "icon.svg").getPath,
-              "-resize",
-              "256x256",
+              "-resize", "256x256",
               icon.getPath,
             ),
             Seq(
@@ -165,12 +150,11 @@ object VsCodeExtension {
               "@resvg/resvg-js-cli",
               (folder / "icon.svg").getPath,
               icon.getPath,
-              "--fit-width",
-              "256",
-              "--fit-height",
-              "256",
+              "--fit-width", "256",
+              "--fit-height", "256",
             ),
           )
+        // dixtra: on
 
         commands.exists { command =>
           log.info(s"rendering the icon with ${command.head}")
@@ -199,25 +183,37 @@ object VsCodeExtension {
 
           staged.setExecutable(true, false)
           Some(staged)
-        else if staged.exists() then
-          Some(staged)
         else
           None
 
       val wanted   = target.fold(platforms.keySet.toSeq)(Seq(_))
       val stagedBy = wanted.map(platform => platform -> stage(platform)).toMap
 
-      target.foreach { platform =>
-        if stagedBy(platform).isEmpty then
-          throw new MessageOnlyException(
-            s"no $platform executable ${dist / platform / platforms(platform).executable}: build it with sbt dixtraCli/nativeImage",
-          )
-      }
-
+      // A package exists only when every platform it bundles has its executable: the package of a platform needs its
+      // own, the package of every platform needs all of them
       wanted
         .filter(stagedBy(_).isEmpty)
         .foreach { platform =>
-          log.warn(s"no $platform executable ${platforms(platform).executable} in dist: the package has no bundled one")
+          throw new MessageOnlyException(
+            s"no $platform executable ${dist / platform / platforms(platform).executable}: " +
+              "build it with sbt dixtraCli/nativeImage, on a machine of that platform or in the release workflow",
+          )
+        }
+
+      // A package never bundles an executable that is not built from the version of the build: the executable of a
+      // platform this machine cannot build is read from `dist/`, where a machine that can build it put it, and the
+      // version of the build is embedded in the native image
+      stagedBy
+        .toSeq
+        .sortBy(_._1)
+        .foreach { (platform, executable) =>
+          executable.foreach { file =>
+            if !embeds(file, version.value) then
+              throw new MessageOnlyException(
+                s"the $platform executable $file holds no ${version.value}: build it again with sbt dixtraCli/nativeImage, " +
+                  s"on a $platform machine or in the release workflow",
+              )
+          }
         }
 
       // The file listing what the packaging leaves out: one platform of `bin` per target, none for the package of every
@@ -249,11 +245,19 @@ object VsCodeExtension {
         if !vsix.exists() then
           throw new MessageOnlyException(s"npm run $script produced no ${vsix.getName}")
 
-      // The inputs of the build: the sources of the extension, its manifest and configuration, the icon source, the
-      // ignore file of the target, and the executables and the icon staged above.
+      // The inputs of the build: the sources of the extension, its manifest and configuration, the page and the
+      // changelog a user reads, the icon source, the ignore file of the target, and the executables and the icon staged
+      // above.
       val sources =
         ((folder / "src") ** "*.ts").get() ++
-        Seq(folder / "package.json", folder / "tsconfig.json", folder / "icon.svg", ignore) ++
+        Seq(
+          folder / "package.json",
+          folder / "tsconfig.json",
+          folder / "icon.svg",
+          folder / "README.md",
+          folder / "CHANGELOG.md",
+          ignore,
+        ) ++
         wanted.flatMap(
           platform =>
             Seq(dist / platform / platforms(platform).executable, payload / platform / platforms(platform).executable),
@@ -298,5 +302,66 @@ object VsCodeExtension {
 
     if exitCode != 0 then
       throw new MessageOnlyException(s"npm ${arguments.mkString(" ")} failed with exit code $exitCode")
+
+  // Writes the `## Changelog` section of the README with the four most recent releases of the extension, taken from its
+  // own changelog: the page lists the versions a user can install, the changelog keeps the whole history
+  private def readme(folder: File, log: Logger): Unit =
+    val changelog = folder / "CHANGELOG.md"
+    val page      = folder / "README.md"
+    val start     = "<!-- changelog:start -->"
+    val end       = "<!-- changelog:end -->"
+
+    if changelog.exists() && page.exists() then
+      val sections =
+        IO
+          .read(changelog)
+          .linesIterator
+          .dropWhile(!_.startsWith("## "))
+          .foldLeft(List.empty[List[String]]) { (sections, line) =>
+            if line.startsWith("## ") then
+              List(line) :: sections
+            else
+              sections match {
+                case head :: tail => (head :+ line) :: tail
+                case Nil          => Nil
+              }
+          }
+          .reverse
+          .take(4)
+
+      val block =
+        sections
+          .map { section =>
+            val heading =
+              section
+                .head
+                .stripPrefix("## ")
+                .trim
+            val entries =
+              section
+                .tail
+                .map(_.trim)
+                .filter(_.startsWith("* "))
+
+            (s"### $heading" :: "" :: entries).mkString("\n")
+          }
+          .mkString("\n\n")
+
+      val content = IO.read(page)
+      val from    = content.indexOf(start)
+      val to      = content.indexOf(end)
+
+      if from >= 0 && to > from then
+        val updated = content.take(from + start.length) + "\n" + block + "\n" + content.drop(to)
+
+        if updated != content then
+          IO.write(page, updated)
+          log.info(s"updated the changelog of ${page.getName}")
+
+  // True when the bytes of `file` hold `text`: a native image holds the version of the build it was made from
+  private def embeds(file: File, text: String): Boolean =
+    val bytes = IO.readBytes(file)
+
+    new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains(text)
 
 }

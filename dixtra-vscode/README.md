@@ -33,3 +33,15 @@ for inconsistent results.
 
 The extension runs dixtra on the saved file, so the nearest `.dixtra.conf` and its `path-overrides`
 apply as in the command line. A document with unsaved changes is saved first.
+
+## Changelog
+
+<!-- changelog:start -->
+### v1.0.0-RC2 (2026-12-10)
+
+* Updated the bundled dixtra to 1.0.0-RC2
+
+### v1.0.0-RC1 (2026-11-25)
+
+* First release of the extension, bundling dixtra 1.0.0-RC1
+<!-- changelog:end -->

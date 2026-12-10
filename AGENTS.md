@@ -98,6 +98,26 @@ A setting crosses several layers; update all of them together:
   tracked, or it cannot load from a clean checkout.
 - The README stays lean; the microsite is the detailed version.
 
+## The VS Code extension
+
+- `dixtra-vscode/CHANGELOG.md` records the history of the extension alone: what changes for
+  someone who installs it (the bundled dixtra version, its settings, its commands, its packaging).
+  It never repeats the formatter's entries; a release that only follows dixtra carries the single
+  entry `Updated the bundled dixtra to <version>`.
+- Entries follow the Common Changelog shape of the root `CHANGELOG.md`: a `## vX.Y.Z (date)` heading,
+  then `### Changed`, `### Added`, `### Fixed` when not empty, one imperative line per change, at
+  most 120 characters.
+- `dixtra-vscode/README.md` carries a `## Changelog` section with the four most recent releases,
+  newest first, generated from that file between `<!-- changelog:start -->` and
+  `<!-- changelog:end -->`. Never edit that block by hand: `sbt dixtraVsCode/vscodePackage`
+  rewrites it from the changelog before packaging.
+- A package exists only when every executable it bundles is there and current: the packaging fails,
+  naming the file, when an executable of `dist/` is missing or does not carry the version of the
+  build. A platform's package is built on that platform (or in the release workflow); the package of
+  every platform needs all three.
+- A release adds its section to the changelog before the version is bumped, and the version of the
+  heading is the version of the build.
+
 ## Non-obvious failure modes
 
 - **GraalVM major version must match** between the agent that generates

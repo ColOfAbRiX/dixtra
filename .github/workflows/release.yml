@@ -141,8 +141,8 @@ jobs:
       - name: Set up sbt
         uses: sbt/setup-sbt@v1
 
-      - name: Package the extension for every platform
-        run: sbt ";dixtraVsCode/vscodePackageLinux;dixtraVsCode/vscodePackageWin;dixtraVsCode/vscodePackageMac"
+      - name: Package the extension for every platform, and as one package
+        run: sbt ";dixtraVsCode/vscodePackageLinux;dixtraVsCode/vscodePackageWin;dixtraVsCode/vscodePackageMac;dixtraVsCode/vscodePackage"
 
       - name: Upload the .vsix files
         uses: actions/upload-artifact@v7
@@ -218,6 +218,17 @@ jobs:
             assets+=("${found[0]}")
           done
 
+          # The package of every platform, the one a user downloads when they do not want the package of their own
+          universal=()
+          for vsix in dist/dixtra-vscode-[0-9]*.vsix; do
+            if [ -f "$vsix" ]; then universal+=("$vsix"); fi
+          done
+          if [ "${#universal[@]}" -ne 1 ]; then
+            echo "expected one universal .vsix, found ${#universal[@]}"
+            exit 1
+          fi
+          assets+=("${universal[0]}")
+
           printf '%s\n' "${assets[@]}" > assets.txt
           cat assets.txt
 
@@ -249,6 +260,7 @@ jobs:
             dixtra-vscode-linux-x64-*.vsix
             dixtra-vscode-win32-x64-*.vsix
             dixtra-vscode-darwin-arm64-*.vsix
+            dixtra-vscode-[0-9]*.vsix
           )
 
           for pattern in "${expected[@]}"; do

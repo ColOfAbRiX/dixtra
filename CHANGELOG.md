@@ -5,11 +5,11 @@
 ### Changed
 
 * **Breaking:** Replace the `--check` flag with the `format`, `check` and `validate` subcommands
-* **Breaking:** Rename `--config-string` to `--config-override` and apply it over the configuration of each file
+* **Breaking:** Rename `--config-string` to `--config-override` and apply it over each config file
 * **Breaking:** Reject `--config-path` together with `--config-override`
-* **Breaking:** Exit with 2 on a failure, keeping 1 for unformatted files and for an invalid command line
+* **Breaking:** Exit with 2 on a failure, keeping 1 for other errors
 * **Breaking:** Match the `paths` globs from the directory of the configuration file
-* **Breaking:** Rename `selector-chain.object-member` to `capitalised-receiver`, now `always-join` by default
+* **Breaking:** Rename `selector-chain.object-member` to `capitalised-receiver`, default `always-join`
 * **Breaking:** Rename `selector-chain.namespace-path` to `package-prefix`
 * **Breaking:** Make `keep` the default of `selector-chain.inline-chains`
 * **Breaking:** Rename `alignment.assignment-groups` to `definition-groups`
@@ -30,7 +30,7 @@
 
 ### Fixed
 
-* Write the `end` marker of `force-end` after a multi-line `if`, `match`, `for`, `while`, `try` or `new`
+* Write the `end` marker of `force-end` after a multi-line `if`, `match`, `for`, `while`, `try`, `new`
 * Keep the parentheses of a multi-line `for` loop while its enumerators fit on one line
 * Format the anonymous classes and the containers whose body starts with a comment
 

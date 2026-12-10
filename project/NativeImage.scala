@@ -33,41 +33,30 @@ object NativeImage {
         val classpath = runtimeClasspath(fileConverter.value, (Compile / fullClasspath).value)
         val directory = target.value / "native"
         val output    = directory / executable
+        val arguments = nativeArguments(classpath, output, mainClass)
+        val identity  = directory / "native-image.arguments"
+        val image     = if windows then directory / (executable + ".exe") else output
 
-        // The lazy vals of the Scala runtime use sun.misc.Unsafe: on JDK 24 and later every run warns about it and this
-        // option silences it. Before 24 the option does not exist and native-image fails on it, so it is only passed
-        // when the JVM running sbt, the same one native-image is hosted on, is new enough to know it.
-        val unsafeMemoryAccess =
-          if javaMajor >= 24 then List("-J--sun-misc-unsafe-memory-access=allow") else Nil
-
-        // The arguments go through a file: on Windows the classpath is too long for a command line
-        val arguments =
-          List("-march=compatibility") ++
-          unsafeMemoryAccess ++
-          List(
-            // A fallback image silently needs a JDK to run: fail the build instead when metadata is missing
-            "--no-fallback",
-            "-H:+ReportExceptionStackTraces",
-            "-cp",
-            classpath.map(path).mkString(java.io.File.pathSeparator),
-            "-o",
-            path(output),
-            mainClass,
-          )
-
+        // The arguments are part of the identity of the image as much as its classpath: they go in a file of the input
+        // set, so a change to them triggers a build as well
         IO.createDirectory(directory)
+        if !identity.exists() || IO.read(identity) != arguments.mkString("\n") then
+          IO.write(identity, arguments.mkString("\n"))
 
-        val argumentFile = directory / "native-image.args"
-        IO.writeLines(argumentFile, arguments.map(argument => "\"" + argument + "\""))
+        val inputs = (classpathFiles(classpath) :+ identity).toSet
+        val cachedImage =
+          FileFunction.cached(streams.value.cacheDirectory / "native-image", FilesInfo.hash) { _ =>
+            build(log, arguments, directory, output)
+            Set(image)
+          }
 
-        log.info(s"building ${path(output)}")
-        val command = List(path(tool(if windows then "native-image.cmd" else "native-image")), "@" + path(argumentFile))
-        run(log, if windows then inMsvcEnvironment(directory, command) else command)
-
-        if windows then
-          directory / (executable + ".exe")
-        else
-          output
+        // A cached image whose output was removed is built again, not returned
+        cachedImage(inputs)
+          .find(_.exists())
+          .getOrElse {
+            build(log, arguments, directory, output)
+            image
+          }
       },
       nativeImageMetadata := Def.uncached {
         val log       = streams.value.log
@@ -107,6 +96,41 @@ object NativeImage {
       .props("os.name")
       .toLowerCase
       .contains("windows")
+
+  // The arguments of native-image, from the classpath and the output: they go through a file, because on Windows the
+  // classpath is too long for a command line
+  private def nativeArguments(classpath: Seq[File], output: File, mainClass: String): List[String] =
+    // The lazy vals of the Scala runtime use sun.misc.Unsafe: on JDK 24 and later every run warns about it and this
+    // option silences it. Before 24 the option does not exist and native-image fails on it, so it is only passed when
+    // the JVM running sbt, the same one native-image is hosted on, is new enough to know it.
+    val unsafeMemoryAccess =
+      if javaMajor >= 24 then List("-J--sun-misc-unsafe-memory-access=allow") else Nil
+
+    List("-march=compatibility") ++
+    unsafeMemoryAccess ++
+    List(
+      // A fallback image silently needs a JDK to run: fail the build instead when metadata is missing
+      "--no-fallback",
+      "-H:+ReportExceptionStackTraces",
+      "-cp",
+      classpath.map(path).mkString(java.io.File.pathSeparator),
+      "-o",
+      path(output),
+      mainClass,
+    )
+
+  // The files of the classpath: a directory contributes its contents, so a change to a resource triggers a build
+  private def classpathFiles(classpath: Seq[File]): Seq[File] =
+    classpath.flatMap(entry => if entry.isDirectory then (entry ** "*").get() else Seq(entry))
+
+  // Builds the image with `arguments` into `directory`, logging the tool output
+  private def build(log: Logger, arguments: List[String], directory: File, output: File): Unit =
+    val argumentFile = directory / "native-image.args"
+    IO.writeLines(argumentFile, arguments.map(argument => "\"" + argument + "\""))
+
+    log.info(s"building ${path(output)}")
+    val command = List(path(tool(if windows then "native-image.cmd" else "native-image")), "@" + path(argumentFile))
+    run(log, if windows then inMsvcEnvironment(directory, command) else command)
 
   // The major version of the JVM running sbt: "21", or the old scheme "1.8"
   private def javaMajor: Int =
