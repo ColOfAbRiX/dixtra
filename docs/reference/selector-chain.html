@@ -112,8 +112,7 @@
   <p class="header"><a href="#">Selector chains</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#selector-chain-inline-chains-break-at-count"><code>selector-chain.inline-chains = break-at-count</code></a></li>
-    <li class="level1 nav-leaf"><a href="#selector-chain-inline-chains-keep"><code>selector-chain.inline-chains = keep</code></a></li>
+    <li class="level1 nav-leaf"><a href="#selector-chain-inline-chains"><code>selector-chain.inline-chains</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-break-at-count"><code>selector-chain.break-at-count</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a></li>
     <li class="level1 nav-leaf"><a href="#selector-chain-in-call"><code>selector-chain.in-call</code></a></li>
@@ -131,14 +130,10 @@
       <main class="content">
 
         <h1 id="selector-chains" class="title">Selector chains</h1>
-        <p>When a chain of selections (<code>a.b(x).c.d</code>) breaks, one selection per line.</p>
-        <p>A chain always breaks when it does not fit, or when the author broke it before a dot.
-        A chain always breaks when it does not fit. It also stays broken where the author broke it before a dot, except where a
-        <code>never-break</code> setting joins it while it fits: by default in the enumerators of a <code>for</code>
-        (<a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a>) and in the arguments of a call
-        (<a href="#selector-chain-in-call"><code>selector-chain.in-call</code></a>), and for the field paths with
-        <a href="#selector-chain-field-paths"><code>selector-chain.field-paths = never-break</code></a>.
-        A broken chain has its receiver on the first line and each selection below it, one level in.</p>
+        <p>When a chain of selections (<code>a.b(x).c.d</code>) breaks, the receiver stays on the first line and each selection goes below it,
+        one level in. A chain of two or more selections breaks when it does not fit, and stays broken where the author broke it
+        before a dot, unless <code>selector-chain.in-call</code>, <code>selector-chain.in-for</code> or <code>selector-chain.field-paths</code> is <code>never-break</code>
+        there and joins it while it fits.</p>
         <p>Which setting decides whether a chain that fits breaks depends on where the chain is; the first case that matches
         applies:</p>
         <ol class="arabic">
@@ -147,32 +142,20 @@
           <li><strong>An enumerator</strong> of a <code>for</code> (a generator, a guard, a <code>y = ...</code>), outside the bodies of its lambdas:
           <a href="#selector-chain-in-for"><code>selector-chain.in-for</code></a>.</li>
           <li><strong>A field path</strong> (<code>config.server.port</code>): <a href="#selector-chain-field-paths"><code>selector-chain.field-paths</code></a>.</li>
-          <li><strong>A body below its <code>=</code> or <code>=&gt;</code></strong>, the body of a definition, an assignment, a lambda or a case, written or put below
-          it: <a href="#selector-chain-break-at-count"><code>selector-chain.break-at-count</code></a>.</li>
+          <li><strong>A body below its <code>=</code> or <code>=&gt;</code></strong>, written or put below it:
+          <a href="#selector-chain-break-at-count"><code>selector-chain.break-at-count</code></a>.</li>
           <li><strong>Any other body</strong>, on the line of its <code>=</code> or <code>=&gt;</code> or after <code>then</code>, <code>else</code>, <code>do</code> or <code>yield</code>, or a statement of a
-          block: <a href="#selector-chain-inline-chains"><code>selector-chain.inline-chains</code></a>. With <code>break-at-count</code> it breaks from
-          <code>selector-chain.break-at-count</code> selections, with <code>keep</code> it stays on one line.</li>
+          block: <a href="#selector-chain-inline-chains"><code>selector-chain.inline-chains</code></a>.</li>
           <li><strong>Anywhere else</strong>, an operand, a condition, a qualifier: nothing. It breaks only when it does not fit or the author
           broke it.</li>
         </ol>
-        <p>Wherever it is, a chain of two or more selections breaks when it does not fit, and a chain the author broke before a dot stays broken, unless <code>selector-chain.in-call</code>, <code>selector-chain.in-for</code> or <code>selector-chain.field-paths</code> is <code>never-break</code> there and joins it while it fits.
-        Wherever it is, a chain of two or more selections breaks when it does not fit, and a chain the author broke before a dot
-        stays broken, unless <code>selector-chain.in-call</code>, <code>selector-chain.in-for</code> or <code>selector-chain.field-paths</code> is <code>never-break</code>
-        there and joins it while it fits.
-        The receiver decides where the first break goes, and which selections count towards <code>selector-chain.break-at-count</code>:</p>
-        <ul>
-          <li><code>selector-chain.package-prefix</code> and <code>selector-chain.known-packages</code>: a package prefix (<code>java.nio.file.Files</code>) stays together as the receiver, and its selections do not count.</li>
-          <li><code>selector-chain.package-prefix</code> and <code>selector-chain.known-packages</code>: a package prefix (<code>java.nio.file.Files</code>) stays
-          together as the receiver, and its selections do not count.</li>
-          <li><code>selector-chain.capitalised-receiver</code>: the first member of a capitalised name, the root of the chain or the end of its
-          package prefix (<code>IO.pure(x)</code>, <code>Files.exists(p)</code>), stays with the receiver, and does not count.</li>
-          <li>
-            <code>selector-chain.receiver-min-length</code>: the first selection of a root name shorter than it (<code>v.trim</code>) stays with the
-            receiver, and counts.
-            
-            <h2 id="selector-chain-inline-chains"><a class="anchor-link left" href="#selector-chain-inline-chains"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.inline-chains</code></h2>
-          </li>
-        </ul>
+        <p>The receiver decides where the first break goes, and which selections count towards <code>selector-chain.break-at-count</code>:
+        <code>selector-chain.package-prefix</code> and <code>selector-chain.known-packages</code> keep a package prefix (<code>java.nio.file.Files</code>) with
+        the receiver and out of the count, <code>selector-chain.capitalised-receiver</code> keeps the first member of a capitalised name
+        (<code>IO.pure(x)</code>, <code>Files.exists(p)</code>) and <code>selector-chain.receiver-min-length</code> the first selection of a root name shorter
+        than it (<code>v.trim</code>, which counts).</p>
+        
+        <h2 id="selector-chain-inline-chains" class="section"><a class="anchor-link left" href="#selector-chain-inline-chains"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.inline-chains</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
         <p>Whether a chain on the line of its <code>=</code> or <code>=&gt;</code> breaks at <code>selector-chain.break-at-count</code> selections too.</p>
         <p>Before:</p>
@@ -211,10 +194,8 @@
         
         <h2 id="selector-chain-break-at-count" class="section"><a class="anchor-link left" href="#selector-chain-break-at-count"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.break-at-count</code></h2>
         <p><strong>Default:</strong> <code>3</code>.</p>
-        <p>How many selections make a chain that is a whole body break, even when it fits. The receiver does not count, and the value is at least 2.
-        How many selections make a chain that is a whole body break, even when it fits. The receiver does not count, and the
-        value is at least 2.
-        Before:</p>
+        <p>How many selections make a chain that is a whole body break, even when it fits. The receiver does not count, and the
+        value is at least 2. Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">filter</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">paid</span><span>).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">amount</span><span>).</span><span class="identifier">sum</span></code></pre>
         
@@ -238,17 +219,15 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   selector-chain.break-at-count = 4</span></code></pre>
-        <p>A chain inside an operation, an argument or a condition breaks only when it does not fit, or when the author broke it. A chain on the line of its <code>=</code> follows <code>selector-chain.inline-chains</code>.
-        A chain inside an operation, an argument or a condition breaks only when it does not fit, or when the author broke it. A
+        <p>A chain inside an operation, an argument or a condition breaks only when it does not fit, or when the author broke it. A
         chain on the line of its <code>=</code> follows <code>selector-chain.inline-chains</code>.</p>
         
         <h2 id="selector-chain-in-for" class="section"><a class="anchor-link left" href="#selector-chain-in-for"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.in-for</code></h2>
         <p><strong>Default:</strong> <code>never-break</code>.</p>
-        <p>How a chain breaks in the enumerators of a <code>for</code>: the generators (<code>x &lt;- xs</code>), the guards (<code>if ...</code>) and the value definitions (<code>y = ...</code>), and everything they hold. The expression after <code>yield</code> and the body after <code>do</code> are not enumerators.
-        How a chain breaks in the enumerators of a <code>for</code>: the generators (<code>x &lt;- xs</code>), the guards (<code>if ...</code>) and the value
+        <p>How a chain breaks in the enumerators of a <code>for</code>: the generators (<code>x &lt;- xs</code>), the guards (<code>if ...</code>) and the value
         definitions (<code>y = ...</code>), and everything they hold. The expression after <code>yield</code> and the body after <code>do</code> are not
-        enumerators.
-        A chain there never breaks at <code>selector-chain.break-at-count</code> selections, and it always breaks when it does not fit.</p>
+        enumerators. A chain there never breaks at <code>selector-chain.break-at-count</code> selections, and it always breaks when it does
+        not fit.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">names</span><span> =
   </span><span class="keyword">for</span><span>
@@ -281,15 +260,11 @@
         
         <h2 id="selector-chain-in-call" class="section"><a class="anchor-link left" href="#selector-chain-in-call"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.in-call</code></h2>
         <p><strong>Default:</strong> <code>never-break</code>.</p>
-        <p>How a chain breaks in the arguments of a call: the arguments of a call or of a constructor, positional or named, the elements of a tuple, the arguments of an infix application with several of them (<code>x shouldBe (a, b)</code>), and everything they hold. The bodies of the lambdas and of the blocks given as arguments are not arguments: a chain there breaks like in any other body.
-        How a chain breaks in the arguments of a call: the arguments of a call or of a constructor, positional or named, the
+        <p>How a chain breaks in the arguments of a call: the arguments of a call or of a constructor, positional or named, the
         elements of a tuple, the arguments of an infix application with several of them (<code>x shouldBe (a, b)</code>), and everything
         they hold. The bodies of the lambdas and of the blocks given as arguments are not arguments: a chain there breaks like
-        in any other body.
-        A chain in an argument never breaks at <code>selector-chain.break-at-count</code> selections, and it always breaks when it does not fit.
-        A chain in an argument never breaks at <code>selector-chain.break-at-count</code> selections, and it always breaks when it does not
-        fit.
-        Before:</p>
+        in any other body. A chain in an argument never breaks at <code>selector-chain.break-at-count</code> selections, and it always
+        breaks when it does not fit. Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">s</span><span> = </span><span class="type-name">SignatureParts</span><span>(
   </span><span class="identifier">nameEnd</span><span> = </span><span class="identifier">d</span><span>
     .</span><span class="identifier">name</span><span>
@@ -324,14 +299,11 @@
         
         <h2 id="selector-chain-field-paths" class="section"><a class="anchor-link left" href="#selector-chain-field-paths"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.field-paths</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>How a chain of field selections only breaks. A field path selects names one after the other on a name, <code>this</code> or a placeholder (<code>config.server.http.port</code>, <code>_.server.port</code>), with no call anywhere: a single argument clause, type argument, operator or lambda (<code>config.server.http.url()</code>) makes it a chain like any other.
-        How a chain made only of field selections breaks. A field path selects names one after the other on a name, <code>this</code> or a
+        <p>How a chain of field selections only breaks. A field path selects names one after the other on a name, <code>this</code> or a
         placeholder (<code>config.server.http.port</code>, <code>_.server.port</code>), with no call anywhere: a single argument clause, type
-        argument, operator or lambda (<code>config.server.http.url()</code>) makes it a chain like any other.
-        In the enumerators of a <code>for</code> and in the arguments of a call, <code>selector-chain.in-for</code> and <code>selector-chain.in-call</code> decide instead. A field path always breaks when it does not fit.
-        In the enumerators of a <code>for</code> and in the arguments of a call, <code>selector-chain.in-for</code> and <code>selector-chain.in-call</code>
-        decide instead. A field path always breaks when it does not fit.
-        Before:</p>
+        argument, operator or lambda (<code>config.server.http.url()</code>) makes it a chain like any other. How a chain made only of
+        field selections breaks. In the enumerators of a <code>for</code> and in the arguments of a call, <code>selector-chain.in-for</code> and
+        <code>selector-chain.in-call</code> decide instead. A field path always breaks when it does not fit. Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">port</span><span> =
   </span><span class="identifier">config</span><span>.</span><span class="identifier">server</span><span>.</span><span class="identifier">http</span><span>.</span><span class="identifier">port</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">host</span><span> = </span><span class="identifier">config</span><span>
@@ -399,11 +371,9 @@
         
         <h2 id="selector-chain-package-prefix" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>Whether a package prefix at the start of a chain stays together as its receiver. A package prefix is the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>), or the leading names that <code>selector-chain.known-packages</code> matches.
-        Whether a package prefix at the start of a chain stays together as its receiver. A package prefix is the run of
+        <p>Whether a package prefix at the start of a chain stays together as its receiver. A package prefix is the run of
         lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>), or the leading names that
-        <code>selector-chain.known-packages</code> matches.
-        Before:</p>
+        <code>selector-chain.known-packages</code> matches. Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>.</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
   .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
   .</span><span class="identifier">toString</span><span>
@@ -431,9 +401,9 @@
 //   selector-chain.capitalised-receiver = always-break</span></code></pre>
         
         <h3 id="selector-chain-package-prefix-keep" class="section"><a class="anchor-link left" href="#selector-chain-package-prefix-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.package-prefix = keep</code></h3>
-        <p>As <code>always-join</code>, unless the author broke the line inside the prefix. The first chain joins its prefix, and the second, broken inside the prefix, breaks like any other selection:
-        As <code>always-join</code>, unless the author broke the line inside the prefix. The first chain joins its prefix, and the second,
-        broken inside the prefix, breaks like any other selection:</p>
+        <p>As <code>always-join</code>, unless the author broke the line inside the prefix. The first chain joins its prefix, and the second,
+        broken inside the prefix, breaks like any other selection: As <code>always-join</code>, unless the author broke the line inside the
+        prefix. The first chain joins its prefix, and the second, broken inside the prefix, breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="identifier">java</span><span>.</span><span class="identifier">nio</span><span>.</span><span class="identifier">file</span><span>.</span><span class="type-name">Files</span><span>
     .</span><span class="identifier">exists</span><span>(</span><span class="identifier">path</span><span>)
@@ -478,13 +448,10 @@
         <h2 id="selector-chain-known-packages" class="section"><a class="anchor-link left" href="#selector-chain-known-packages"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.known-packages</code></h2>
         <p><strong>Default:</strong> <code>[]</code>.</p>
         <p>The packages that start a chain as its package prefix.</p>
-        <p>The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one (<code>java.nio.file.Files</code>).
-        The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one
-        (<code>java.nio.file.Files</code>).
-        A package listed here replaces the guess for the chains whose leading names it matches, whatever the case of those names.
-        A package listed here replaces the guess for the chains whose leading names it matches, whatever the case of those
-        names.
-        Each entry is a package of dotted segments: a segment matches itself, <code>*</code> matches one name and <code>**</code> any number of them.</p>
+        <p>The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one
+        (<code>java.nio.file.Files</code>). A package listed here replaces the guess for the chains whose leading names it matches,
+        whatever the case of those names. Each entry is a package of dotted segments: a segment matches itself, <code>*</code> matches one
+        name and <code>**</code> any number of them.</p>
         <p>A chain that matches no package keeps the guess.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
@@ -574,9 +541,9 @@
 //   selector-chain.capitalised-receiver = always-join</span></code></pre>
         
         <h3 id="selector-chain-capitalised-receiver-keep" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver = keep</code></h3>
-        <p>As <code>always-join</code>, unless the author broke the line before its dot. The first chain joins its member, and the second, broken before it, breaks like any other selection:
-        As <code>always-join</code>, unless the author broke the line before its dot. The first chain joins its member, and the second,
-        broken before it, breaks like any other selection:</p>
+        <p>As <code>always-join</code>, unless the author broke the line before its dot. The first chain joins its member, and the second,
+        broken before it, breaks like any other selection: As <code>always-join</code>, unless the author broke the line before its dot.
+        The first chain joins its member, and the second, broken before it, breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
     .</span><span class="identifier">map</span><span>(</span><span class="identifier">f</span><span>)
@@ -610,10 +577,8 @@
         
         <h2 id="selector-chain-receiver-min-length" class="section"><a class="anchor-link left" href="#selector-chain-receiver-min-length"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.receiver-min-length</code></h2>
         <p><strong>Default:</strong> <code>1</code>.</p>
-        <p>The shortest receiver name a chain breaks after. The value is at least 1. A shorter receiver keeps its first selection on its line, and that selection still counts towards <code>selector-chain.break-at-count</code>.
-        The shortest receiver name a chain breaks after. The value is at least 1. A shorter receiver keeps its first selection
-        on its line, and that selection still counts towards <code>selector-chain.break-at-count</code>.
-        Before:</p>
+        <p>The shortest receiver name a chain breaks after. The value is at least 1. A shorter receiver keeps its first selection
+        on its line, and that selection still counts towards <code>selector-chain.break-at-count</code>. Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="identifier">v</span><span>.</span><span class="identifier">trim</span><span>.</span><span class="identifier">split</span><span>(</span><span class="string-literal">&quot;,&quot;</span><span>).</span><span class="identifier">nonEmpty</span><span>
 </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> =

@@ -129,8 +129,8 @@
 
         <h1 id="configuration" class="title">Configuration</h1>
         <p>Dixtra gets its configuration from <code>.dixtra.conf</code> files, written in
-        <a href="https://github.com/lightbend/config/blob/master/HOCON.md">HOCON</a>, the format of the reference configuration of the
-        command line.</p>
+        <a href="https://github.com/lightbend/config/blob/master/HOCON.md">HOCON</a>, the same format as <code>reference.conf</code>, the defaults of
+        the command line.</p>
         <pre class="keep-together pdf epub"><code class="conf">config-version = 1.0.0
 
 max-column = 100
@@ -157,11 +157,32 @@ paths.excluded = [&quot;**/generated/**&quot;]</code></pre>
 dixtra format --config-override </span><span class="string-literal">&quot;max-column = 80, braces.style = allman&quot;</span><span> src</span></code></pre>
         
         <h2 id="the-top-level-settings" class="section"><a class="anchor-link left" href="#the-top-level-settings"><i class="icofont-laika link">&#xef71;</i></a>The top-level settings</h2>
-        <p>| Setting           | Default | What it does                                                                                                                                                                                                                         |
-        | Setting          | Default | What it does                                                                                                                                                                                                           |
-        | <code>config-version</code> | <code>1.0.0</code> | The version of the schema of the configuration. See <a href="#configuration-version">configuration version</a>                                                                                                                    |
-        | <code>max-column</code>     | <code>120</code>   | The longest a line can be. A construct whose one-line form does not fit within this width breaks                                                                                                                       |
-        | <code>compat213</code>      | <code>false</code> | Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3                                                                                              |</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Default</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>config-version</code></td>
+              <td><code>1.0.0</code></td>
+              <td>The schema version. See <a href="#configuration-version">configuration version</a></td>
+            </tr>
+            <tr>
+              <td><code>max-column</code></td>
+              <td><code>120</code></td>
+              <td>The longest a line can be; a construct that does not fit breaks</td>
+            </tr>
+            <tr>
+              <td><code>compat213</code></td>
+              <td><code>false</code></td>
+              <td>Whether the output must also be valid Scala 2.13, for cross-compiled projects</td>
+            </tr>
+          </tbody>
+        </table>
         
         <h3 id="configuration-version" class="section"><a class="anchor-link left" href="#configuration-version"><i class="icofont-laika link">&#xef71;</i></a>Configuration version</h3>
         <p><code>config-version</code> is the version of the schema of the configuration, the settings and the values they take, not the
@@ -176,16 +197,13 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
         <p>A version that is not of the form <code>MAJOR.MINOR.PATCH</code> is rejected.</p>
         
         <h3 id="column-width" class="section"><a class="anchor-link left" href="#column-width"><i class="icofont-laika link">&#xef71;</i></a>Column width</h3>
-        <p>This settings ensure that no line will exceed this width.</p>
+        <p><code>max-column</code> is the longest a line may be: a construct whose one-line form does not fit within it breaks, whatever
+        the rest of the configuration says. What Dixtra does with what goes past it is in <a href="reference/overflow.html">overflow</a>.</p>
         
         <h3 id="scala-2-13-compatibility" class="section"><a class="anchor-link left" href="#scala-2-13-compatibility"><i class="icofont-laika link">&#xef71;</i></a>Scala 2.13 compatibility</h3>
         <p><code>compat213</code> keeps the output valid Scala 2.13 too, for the sources of a project cross-compiled for Scala 2.13 and
         Scala 3. When it is <code>true</code>, Dixtra forces the configuration required by Scala 2.13, whatever the rest of the
         configuration says; every other setting keeps its value:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = {
-  </span><span class="identifier">a</span><span>()
-  </span><span class="identifier">b</span><span>()
-}</span></code></pre>
         <p>The settings it forces are:</p>
         <table>
           <thead>
@@ -234,11 +252,11 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
           <tbody>
             <tr>
               <td><a href="reference/braces.html">braces</a></td>
-              <td>The braces, the <code>end</code> markers or the indentation of every construct, and where the braces go</td>
+              <td>The braces, the <code>end</code> markers or the indentation of each construct</td>
             </tr>
             <tr>
               <td><a href="reference/body.html">body</a></td>
-              <td>Whether a body stays on the line of its separator, or goes below it</td>
+              <td>Whether a body stays on its separator&#39;s line or goes below it</td>
             </tr>
             <tr>
               <td><a href="reference/selector-chain.html">selector-chain</a></td>
@@ -250,15 +268,15 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
             </tr>
             <tr>
               <td><a href="reference/blank-lines.html">blank-lines</a></td>
-              <td>The blank lines at the edges of the bodies, between groups and before the scaladocs</td>
+              <td>Blank lines at body edges, between groups and before scaladocs</td>
             </tr>
             <tr>
               <td><a href="reference/call-site.html">call-site</a></td>
-              <td>The arguments of a call and the elements of a tuple: groups and commas</td>
+              <td>Arguments of a call and elements of a tuple: groups and commas</td>
             </tr>
             <tr>
               <td><a href="reference/definition-site.html">definition-site</a></td>
-              <td>The parameters of a <code>def</code> or of a class, and the selectors of an import: groups and commas</td>
+              <td>Parameters of a <code>def</code> or class and selectors of an import</td>
             </tr>
             <tr>
               <td><a href="reference/overflow.html">overflow</a></td>
@@ -266,7 +284,7 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
             </tr>
             <tr>
               <td><a href="reference/housekeeping.html">housekeeping</a></td>
-              <td>The trailing whitespace, the line break at the end of the file, the line endings</td>
+              <td>Trailing whitespace, the final line break and the line endings</td>
             </tr>
             <tr>
               <td><a href="reference/paths.html">paths</a></td>
@@ -322,7 +340,7 @@ dixtra format --config-override </span><span class="string-literal">&quot;max-co
         <h2 id="disabling-dixtra-for-a-subproject" class="section"><a class="anchor-link left" href="#disabling-dixtra-for-a-subproject"><i class="icofont-laika link">&#xef71;</i></a>Disabling Dixtra for a subproject</h2>
         <p>The <code>dixtra: off</code> markers protect regions of one file. To leave the sources and build files of a whole sbt subproject as
         written, turn the plugin off for that subproject:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">myProject</span><span> = 
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">myProject</span><span> =
   </span><span class="identifier">project</span><span>
     .</span><span class="identifier">in</span><span>(</span><span class="identifier">file</span><span>(</span><span class="string-literal">&quot;myProject&quot;</span><span>))
     .</span><span class="identifier">disablePlugins</span><span>(</span><span class="type-name">DixtraPlugin</span><span>)</span></code></pre>

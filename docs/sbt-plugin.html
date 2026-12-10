@@ -190,23 +190,23 @@
           <tbody>
             <tr>
               <td><code>dixtraVersion</code></td>
-              <td>the dixtra-cli version the plugin was built with</td>
+              <td>the version the plugin was built with</td>
               <td>The version of Dixtra to format with</td>
             </tr>
             <tr>
               <td><code>dixtraConfig</code></td>
               <td><code>None</code></td>
-              <td>A configuration file, instead of the nearest <code>.dixtra.conf</code></td>
+              <td>A configuration file, not the nearest <code>.dixtra.conf</code></td>
             </tr>
             <tr>
               <td><code>dixtraChangedSince</code></td>
               <td><code>None</code></td>
-              <td>A git ref: format or check only the files changed since it</td>
+              <td>A git ref: check only the files changed since it</td>
             </tr>
             <tr>
               <td><code>dixtraOnCompile</code></td>
               <td><code>false</code></td>
-              <td>Format the sources of a configuration before compiling them</td>
+              <td>Format a configuration&#39;s sources before compiling</td>
             </tr>
           </tbody>
         </table>
@@ -217,13 +217,6 @@
         <h2 id="in-a-ci-job" class="section"><a class="anchor-link left" href="#in-a-ci-job"><i class="icofont-laika link">&#xef71;</i></a>In a CI job</h2>
         <p>The check tasks fail the build when a file is not formatted, which is what a CI job wants:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span>sbt dixtraCheckAll</span></code></pre>
-        <p>The message of a failed task tells the two causes apart:
-        <code>some files are not formatted; the dixtraFormat* tasks format them</code> is fixed by formatting, while
-        <code>some files could not be checked, or a configuration is invalid</code> points at the problems listed above it, which
-        formatting does not fix.</p>
-        <p>The tasks run the <a href="command-line.html">command line</a> inside sbt: <code>dixtraFormat*</code> run <code>dixtra format</code>, <code>dixtraCheck*</code> run
-        <code>dixtra check</code>, and <code>dixtraValidate</code> runs <code>dixtra validate</code>. Each file gets the nearest <code>.dixtra.conf</code>, and a file the
-        <code>paths</code> of its configuration exclude is not formatted, also when given to <code>dixtraFormatOnly</code>.</p>
         
         <h2 id="only-the-files-that-changed" class="section"><a class="anchor-link left" href="#only-the-files-that-changed"><i class="icofont-laika link">&#xef71;</i></a>Only the files that changed</h2>
         <p>Formatting a whole project on every save is wasteful when only a few files changed. Both the plugin and the command line

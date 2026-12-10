@@ -265,7 +265,7 @@
         
         <h2 id="braces-abstract-class" class="section"><a class="anchor-link left" href="#braces-abstract-class"><i class="icofont-laika link">&#xef71;</i></a><code>braces.abstract-class</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>An abstract class. The first body is written in braces, the second one braceless.</p>
+        <p>An abstract class.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
@@ -277,7 +277,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span></code></pre>
         
         <h3 id="braces-abstract-class-force-braces" class="section"><a class="anchor-link left" href="#braces-abstract-class-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.abstract-class = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -293,7 +293,8 @@
 //   braces.abstract-class = force-braces</span></code></pre>
         
         <h3 id="braces-abstract-class-force-end" class="section"><a class="anchor-link left" href="#braces-abstract-class-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.abstract-class = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -309,7 +310,7 @@
 //   braces.abstract-class = force-end</span></code></pre>
         
         <h3 id="braces-abstract-class-force-indent" class="section"><a class="anchor-link left" href="#braces-abstract-class-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.abstract-class = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -323,7 +324,8 @@
 //   braces.abstract-class = force-indent</span></code></pre>
         
         <h3 id="braces-abstract-class-keep" class="section"><a class="anchor-link left" href="#braces-abstract-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.abstract-class = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">abstract</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -339,7 +341,7 @@
         
         <h2 id="braces-block-argument" class="section"><a class="anchor-link left" href="#braces-block-argument"><i class="icofont-laika link">&#xef71;</i></a><code>braces.block-argument</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no
+        <p>The block of statements given as an argument. It has no
         <code>end</code> marker, so it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bkOne</span><span>(): </span><span class="type-name">Unit</span><span> =
@@ -354,7 +356,7 @@
     </span><span class="identifier">more</span><span>()</span></code></pre>
         
         <h3 id="braces-block-argument-force-braces" class="section"><a class="anchor-link left" href="#braces-block-argument-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.block-argument = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bkOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span> {
     </span><span class="identifier">open</span><span>()
@@ -372,7 +374,7 @@
 //   braces.block-argument = force-braces</span></code></pre>
         
         <h3 id="braces-block-argument-force-indent" class="section"><a class="anchor-link left" href="#braces-block-argument-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.block-argument = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bkOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>:
     </span><span class="identifier">open</span><span>()
@@ -388,7 +390,8 @@
 //   braces.block-argument = force-indent</span></code></pre>
         
         <h3 id="braces-block-argument-keep" class="section"><a class="anchor-link left" href="#braces-block-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.block-argument = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bkOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span> {
     </span><span class="identifier">open</span><span>()
@@ -406,7 +409,7 @@
         
         <h2 id="braces-case-body" class="section"><a class="anchor-link left" href="#braces-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-body</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it rejects
+        <p>The body of a case. It has no <code>end</code> marker, so it rejects
         <code>force-end</code>.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">cbOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
@@ -425,7 +428,7 @@
   }</span></code></pre>
         
         <h3 id="braces-case-body-force-braces" class="section"><a class="anchor-link left" href="#braces-case-body-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-body = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">cbOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -447,7 +450,7 @@
 //   braces.case-body = force-braces</span></code></pre>
         
         <h3 id="braces-case-body-force-indent" class="section"><a class="anchor-link left" href="#braces-case-body-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-body = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">cbOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt;
@@ -467,7 +470,8 @@
 //   braces.case-body = force-indent</span></code></pre>
         
         <h3 id="braces-case-body-keep" class="section"><a class="anchor-link left" href="#braces-case-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-body = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">cbOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -489,7 +493,7 @@
         
         <h2 id="braces-case-class" class="section"><a class="anchor-link left" href="#braces-case-class"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-class</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>A case class with a body. The first body is written in braces, the second one braceless.</p>
+        <p>A case class with a body.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
@@ -501,7 +505,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span></code></pre>
         
         <h3 id="braces-case-class-force-braces" class="section"><a class="anchor-link left" href="#braces-case-class-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-class = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span><span>
@@ -517,7 +521,8 @@
 //   braces.case-class = force-braces</span></code></pre>
         
         <h3 id="braces-case-class-force-end" class="section"><a class="anchor-link left" href="#braces-case-class-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-class = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>):
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span><span>
@@ -533,7 +538,7 @@
 //   braces.case-class = force-end</span></code></pre>
         
         <h3 id="braces-case-class-force-indent" class="section"><a class="anchor-link left" href="#braces-case-class-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-class = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>):
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span><span>
@@ -547,7 +552,8 @@
 //   braces.case-class = force-indent</span></code></pre>
         
         <h3 id="braces-case-class-keep" class="section"><a class="anchor-link left" href="#braces-case-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.case-class = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="identifier">x</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="identifier">x</span><span>
@@ -563,7 +569,7 @@
         
         <h2 id="braces-class" class="section"><a class="anchor-link left" href="#braces-class"><i class="icofont-laika link">&#xef71;</i></a><code>braces.class</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>A class. The first body is written in braces, the second one braceless.</p>
+        <p>A class.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
@@ -575,7 +581,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span></code></pre>
         
         <h3 id="braces-class-force-braces" class="section"><a class="anchor-link left" href="#braces-class-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.class = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -591,7 +597,8 @@
 //   braces.class = force-braces</span></code></pre>
         
         <h3 id="braces-class-force-end" class="section"><a class="anchor-link left" href="#braces-class-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.class = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -607,7 +614,7 @@
 //   braces.class = force-end</span></code></pre>
         
         <h3 id="braces-class-force-indent" class="section"><a class="anchor-link left" href="#braces-class-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.class = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -621,7 +628,8 @@
 //   braces.class = force-indent</span></code></pre>
         
         <h3 id="braces-class-keep" class="section"><a class="anchor-link left" href="#braces-class-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.class = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">class</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span> = </span><span class="number-literal">2</span><span>
@@ -637,7 +645,7 @@
         
         <h2 id="braces-def" class="section"><a class="anchor-link left" href="#braces-def"><i class="icofont-laika link">&#xef71;</i></a><code>braces.def</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a def. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a def.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">ddOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -649,7 +657,7 @@
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span></code></pre>
         
         <h3 id="braces-def-force-braces" class="section"><a class="anchor-link left" href="#braces-def-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.def = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">ddOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -665,7 +673,8 @@
 //   braces.def = force-braces</span></code></pre>
         
         <h3 id="braces-def-force-end" class="section"><a class="anchor-link left" href="#braces-def-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.def = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">ddOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -681,7 +690,7 @@
 //   braces.def = force-end</span></code></pre>
         
         <h3 id="braces-def-force-indent" class="section"><a class="anchor-link left" href="#braces-def-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.def = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">ddOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -695,7 +704,8 @@
 //   braces.def = force-indent</span></code></pre>
         
         <h3 id="braces-def-keep" class="section"><a class="anchor-link left" href="#braces-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.def = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">ddOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -711,7 +721,7 @@
         
         <h2 id="braces-enum" class="section"><a class="anchor-link left" href="#braces-enum"><i class="icofont-laika link">&#xef71;</i></a><code>braces.enum</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>An enum. The first body is written in braces, the second one braceless.</p>
+        <p>An enum.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
@@ -723,7 +733,7 @@
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span></code></pre>
         
         <h3 id="braces-enum-force-braces" class="section"><a class="anchor-link left" href="#braces-enum-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.enum = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span><span>
@@ -739,7 +749,8 @@
 //   braces.enum = force-braces</span></code></pre>
         
         <h3 id="braces-enum-force-end" class="section"><a class="anchor-link left" href="#braces-enum-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.enum = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span><span>
@@ -755,7 +766,7 @@
 //   braces.enum = force-end</span></code></pre>
         
         <h3 id="braces-enum-force-indent" class="section"><a class="anchor-link left" href="#braces-enum-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.enum = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span><span>
@@ -769,7 +780,8 @@
 //   braces.enum = force-indent</span></code></pre>
         
         <h3 id="braces-enum-keep" class="section"><a class="anchor-link left" href="#braces-enum-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.enum = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">enum</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">case</span><span> </span><span class="type-name">Red</span><span>
   </span><span class="keyword">case</span><span> </span><span class="type-name">Green</span><span>
@@ -785,7 +797,7 @@
         
         <h2 id="braces-extension" class="section"><a class="anchor-link left" href="#braces-extension"><i class="icofont-laika link">&#xef71;</i></a><code>braces.extension</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The body of an extension. The first body is written in braces, the second one braceless.</p>
+        <p>The body of an extension.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">sOne</span><span>: </span><span class="type-name">String</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="identifier">sOne</span><span>
@@ -797,7 +809,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">d</span><span> = </span><span class="identifier">tTwo</span></code></pre>
         
         <h3 id="braces-extension-force-braces" class="section"><a class="anchor-link left" href="#braces-extension-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.extension = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">sOne</span><span>: </span><span class="type-name">String</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="identifier">sOne</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="identifier">sOne</span><span>
@@ -813,7 +825,8 @@
 //   braces.extension = force-braces</span></code></pre>
         
         <h3 id="braces-extension-force-end" class="section"><a class="anchor-link left" href="#braces-extension-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.extension = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">sOne</span><span>: </span><span class="type-name">String</span><span>)
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="identifier">sOne</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="identifier">sOne</span><span>
@@ -829,7 +842,7 @@
 //   braces.extension = force-end</span></code></pre>
         
         <h3 id="braces-extension-force-indent" class="section"><a class="anchor-link left" href="#braces-extension-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.extension = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">sOne</span><span>: </span><span class="type-name">String</span><span>)
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="identifier">sOne</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="identifier">sOne</span><span>
@@ -843,7 +856,8 @@
 //   braces.extension = force-indent</span></code></pre>
         
         <h3 id="braces-extension-keep" class="section"><a class="anchor-link left" href="#braces-extension-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.extension = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">extension</span><span> (</span><span class="identifier">sOne</span><span>: </span><span class="type-name">String</span><span>) {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> = </span><span class="identifier">sOne</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> = </span><span class="identifier">sOne</span><span>
@@ -859,8 +873,8 @@
         
         <h2 id="braces-for" class="section"><a class="anchor-link left" href="#braces-for"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a for loop. The first body is written in braces, the second one braceless, and the third loop puts its
-        enumerators in parentheses: they stay there while they fit on one line, unless the style is braceless.</p>
+        <p>The body of a <code>for</code> loop.</p>
+        <p>The third loop keeps its enumerators in parentheses while they fit on one line, unless the style is braceless.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> {
@@ -908,7 +922,8 @@
 //   braces.for = force-braces</span></code></pre>
         
         <h3 id="braces-for-force-end" class="section"><a class="anchor-link left" href="#braces-for-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -932,7 +947,7 @@
 //   braces.for = force-end</span></code></pre>
         
         <h3 id="braces-for-force-indent" class="section"><a class="anchor-link left" href="#braces-for-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -953,8 +968,9 @@
 //   braces.for = force-indent</span></code></pre>
         
         <h3 id="braces-for-keep" class="section"><a class="anchor-link left" href="#braces-for-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless, and the third loop keeps its
-        parentheses while its enumerators fit on one line.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
+        <p>The third loop keeps its parentheses while its enumerators fit on one line.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">loopOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -978,7 +994,7 @@
         
         <h2 id="braces-for-yield" class="section"><a class="anchor-link left" href="#braces-for-yield"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a for-comprehension. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a for-comprehension.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">yield</span><span> {
@@ -990,7 +1006,7 @@
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)</span></code></pre>
         
         <h3 id="braces-for-yield-force-braces" class="section"><a class="anchor-link left" href="#braces-for-yield-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span> {
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -1010,7 +1026,8 @@
 //   braces.for-yield = force-braces</span></code></pre>
         
         <h3 id="braces-for-yield-force-end" class="section"><a class="anchor-link left" href="#braces-for-yield-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span>
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -1030,7 +1047,7 @@
 //   braces.for-yield = force-end</span></code></pre>
         
         <h3 id="braces-for-yield-force-indent" class="section"><a class="anchor-link left" href="#braces-for-yield-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span>
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -1048,7 +1065,8 @@
 //   braces.for-yield = force-indent</span></code></pre>
         
         <h3 id="braces-for-yield-keep" class="section"><a class="anchor-link left" href="#braces-for-yield-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.for-yield = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">fyOne</span><span> =
   </span><span class="keyword">for</span><span>
     </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
@@ -1068,7 +1086,7 @@
         
         <h2 id="braces-given-alias" class="section"><a class="anchor-link left" href="#braces-given-alias"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-alias</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>A given alias whose body is a block. The first body is written in braces, the second one braceless.</p>
+        <p>A given alias whose body is a block.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">orderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">1</span><span>
@@ -1080,7 +1098,7 @@
   </span><span class="identifier">ord</span><span>(</span><span class="identifier">c</span><span>)</span></code></pre>
         
         <h3 id="braces-given-alias-force-braces" class="section"><a class="anchor-link left" href="#braces-given-alias-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-alias = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">orderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">ord</span><span>(</span><span class="identifier">b</span><span>)
@@ -1096,7 +1114,8 @@
 //   braces.given-alias = force-braces</span></code></pre>
         
         <h3 id="braces-given-alias-force-end" class="section"><a class="anchor-link left" href="#braces-given-alias-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-alias = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">orderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] =
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">ord</span><span>(</span><span class="identifier">b</span><span>)
@@ -1112,7 +1131,7 @@
 //   braces.given-alias = force-end</span></code></pre>
         
         <h3 id="braces-given-alias-force-indent" class="section"><a class="anchor-link left" href="#braces-given-alias-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-alias = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">orderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] =
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">ord</span><span>(</span><span class="identifier">b</span><span>)
@@ -1126,7 +1145,8 @@
 //   braces.given-alias = force-indent</span></code></pre>
         
         <h3 id="braces-given-alias-keep" class="section"><a class="anchor-link left" href="#braces-given-alias-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-alias = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">orderOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">ord</span><span>(</span><span class="identifier">b</span><span>)
@@ -1142,7 +1162,7 @@
         
         <h2 id="braces-given-instance" class="section"><a class="anchor-link left" href="#braces-given-instance"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-instance</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>A given instance. The first body is written in braces, the second one braceless.</p>
+        <p>A given instance.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">ordOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">a</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">b</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">a</span><span> - </span><span class="identifier">b</span><span>
@@ -1154,7 +1174,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span> = </span><span class="number-literal">1</span></code></pre>
         
         <h3 id="braces-given-instance-force-braces" class="section"><a class="anchor-link left" href="#braces-given-instance-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-instance = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">ordOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">a</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">b</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">a</span><span> - </span><span class="identifier">b</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span>                   = </span><span class="number-literal">1</span><span>
@@ -1170,7 +1190,8 @@
 //   braces.given-instance = force-braces</span></code></pre>
         
         <h3 id="braces-given-instance-force-end" class="section"><a class="anchor-link left" href="#braces-given-instance-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-instance = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">ordOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">a</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">b</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">a</span><span> - </span><span class="identifier">b</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span>                   = </span><span class="number-literal">1</span><span>
@@ -1186,7 +1207,7 @@
 //   braces.given-instance = force-end</span></code></pre>
         
         <h3 id="braces-given-instance-force-indent" class="section"><a class="anchor-link left" href="#braces-given-instance-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-instance = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">ordOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">a</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">b</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">a</span><span> - </span><span class="identifier">b</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span>                   = </span><span class="number-literal">1</span><span>
@@ -1200,7 +1221,8 @@
 //   braces.given-instance = force-indent</span></code></pre>
         
         <h3 id="braces-given-instance-keep" class="section"><a class="anchor-link left" href="#braces-given-instance-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.given-instance = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">ordOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] </span><span class="keyword">with</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">compare</span><span>(</span><span class="identifier">a</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">b</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">a</span><span> - </span><span class="identifier">b</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">other</span><span>                   = </span><span class="number-literal">1</span><span>
@@ -1216,7 +1238,7 @@
         
         <h2 id="braces-if" class="section"><a class="anchor-link left" href="#braces-if"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The branches of an if/else. The first branch is written in braces, the second one braceless.</p>
+        <p>The branches of an if/else.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> {
@@ -1237,7 +1259,7 @@
   } </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>()</span></code></pre>
         
         <h3 id="braces-if-force-braces" class="section"><a class="anchor-link left" href="#braces-if-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> (</span><span class="identifier">c</span><span>) {
     </span><span class="identifier">a</span><span>()
@@ -1264,7 +1286,8 @@
 //   braces.if = force-braces</span></code></pre>
         
         <h3 id="braces-if-force-end" class="section"><a class="anchor-link left" href="#braces-if-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
     </span><span class="identifier">a</span><span>()
@@ -1291,7 +1314,7 @@
 //   braces.if = force-end</span></code></pre>
         
         <h3 id="braces-if-force-indent" class="section"><a class="anchor-link left" href="#braces-if-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
     </span><span class="identifier">a</span><span>()
@@ -1315,7 +1338,8 @@
 //   braces.if = force-indent</span></code></pre>
         
         <h3 id="braces-if-keep" class="section"><a class="anchor-link left" href="#braces-if-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.if = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">branchOne</span><span> =
   </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> {
     </span><span class="identifier">a</span><span>()
@@ -1342,7 +1366,7 @@
         
         <h2 id="braces-lambda-argument" class="section"><a class="anchor-link left" href="#braces-lambda-argument"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-argument</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no <code>end</code>
+        <p>The body of a lambda given in braces. It has no <code>end</code>
         marker, so it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
@@ -1357,7 +1381,7 @@
   )</span></code></pre>
         
         <h3 id="braces-lambda-argument-force-braces" class="section"><a class="anchor-link left" href="#braces-lambda-argument-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-argument = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1375,7 +1399,7 @@
 //   braces.lambda-argument = force-braces</span></code></pre>
         
         <h3 id="braces-lambda-argument-force-indent" class="section"><a class="anchor-link left" href="#braces-lambda-argument-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-argument = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span>: </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1395,7 +1419,8 @@
         <p>The first lambda is already in braces and the second, in parentheses, is not a lambda given in braces, so here this
         value is written like <code>force-braces</code>.</p>
         <p>&lt;!-- same-output-as: force-braces --&gt;</p>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">laOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1414,7 +1439,7 @@
         
         <h2 id="braces-lambda-body" class="section"><a class="anchor-link left" href="#braces-lambda-body"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-body</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The body of any other lambda. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so
+        <p>The body of any other lambda. It has no <code>end</code> marker, so
         it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">lbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> = </span><span class="identifier">x</span><span> =&gt; {
@@ -1427,7 +1452,7 @@
   </span><span class="identifier">b</span><span>(</span><span class="identifier">x</span><span>)</span></code></pre>
         
         <h3 id="braces-lambda-body-force-braces" class="section"><a class="anchor-link left" href="#braces-lambda-body-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-body = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">lbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">x</span><span> =&gt; {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1445,7 +1470,7 @@
 //   braces.lambda-body = force-braces</span></code></pre>
         
         <h3 id="braces-lambda-body-force-indent" class="section"><a class="anchor-link left" href="#braces-lambda-body-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-body = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">lbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1461,7 +1486,8 @@
 //   braces.lambda-body = force-indent</span></code></pre>
         
         <h3 id="braces-lambda-body-keep" class="section"><a class="anchor-link left" href="#braces-lambda-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lambda-body = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">lbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">x</span><span> =&gt; {
     </span><span class="identifier">a</span><span>(</span><span class="identifier">x</span><span>)
@@ -1479,7 +1505,7 @@
         
         <h2 id="braces-lazy-val" class="section"><a class="anchor-link left" href="#braces-lazy-val"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lazy-val</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a lazy val. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a lazy val.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">lvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -1491,7 +1517,7 @@
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span></code></pre>
         
         <h3 id="braces-lazy-val-force-braces" class="section"><a class="anchor-link left" href="#braces-lazy-val-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lazy-val = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">lvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -1507,7 +1533,8 @@
 //   braces.lazy-val = force-braces</span></code></pre>
         
         <h3 id="braces-lazy-val-force-end" class="section"><a class="anchor-link left" href="#braces-lazy-val-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lazy-val = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">lvOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -1523,7 +1550,7 @@
 //   braces.lazy-val = force-end</span></code></pre>
         
         <h3 id="braces-lazy-val-force-indent" class="section"><a class="anchor-link left" href="#braces-lazy-val-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lazy-val = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">lvOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -1537,7 +1564,8 @@
 //   braces.lazy-val = force-indent</span></code></pre>
         
         <h3 id="braces-lazy-val-keep" class="section"><a class="anchor-link left" href="#braces-lazy-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.lazy-val = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">lvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -1553,7 +1581,7 @@
         
         <h2 id="braces-match" class="section"><a class="anchor-link left" href="#braces-match"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The cases of a match. The first body is written in braces, the second one braceless.</p>
+        <p>The cases of a match.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) = </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
@@ -1565,7 +1593,7 @@
     </span><span class="keyword">case</span><span> </span><span class="number-literal">2</span><span> =&gt; </span><span class="identifier">b</span></code></pre>
         
         <h3 id="braces-match-force-braces" class="section"><a class="anchor-link left" href="#braces-match-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
@@ -1583,7 +1611,8 @@
 //   braces.match = force-braces</span></code></pre>
         
         <h3 id="braces-match-force-end" class="section"><a class="anchor-link left" href="#braces-match-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
@@ -1601,7 +1630,7 @@
 //   braces.match = force-end</span></code></pre>
         
         <h3 id="braces-match-force-indent" class="section"><a class="anchor-link left" href="#braces-match-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span>
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
@@ -1617,7 +1646,8 @@
 //   braces.match = force-indent</span></code></pre>
         
         <h3 id="braces-match-keep" class="section"><a class="anchor-link left" href="#braces-match-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.match = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">mOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; </span><span class="identifier">a</span><span>
@@ -1635,7 +1665,7 @@
         
         <h2 id="braces-new-anonymous" class="section"><a class="anchor-link left" href="#braces-new-anonymous"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>A new anonymous class. The first body is written in braces, the second one braceless.</p>
+        <p>A new anonymous class.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> = </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = ()
@@ -1647,7 +1677,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">stop</span><span>(): </span><span class="type-name">Unit</span><span> = ()</span></code></pre>
         
         <h3 id="braces-new-anonymous-force-braces" class="section"><a class="anchor-link left" href="#braces-new-anonymous-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span> {
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
@@ -1665,7 +1695,8 @@
 //   braces.new-anonymous = force-braces</span></code></pre>
         
         <h3 id="braces-new-anonymous-force-end" class="section"><a class="anchor-link left" href="#braces-new-anonymous-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span>:
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
@@ -1683,7 +1714,7 @@
 //   braces.new-anonymous = force-end</span></code></pre>
         
         <h3 id="braces-new-anonymous-force-indent" class="section"><a class="anchor-link left" href="#braces-new-anonymous-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span>:
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
@@ -1699,7 +1730,8 @@
 //   braces.new-anonymous = force-indent</span></code></pre>
         
         <h3 id="braces-new-anonymous-keep" class="section"><a class="anchor-link left" href="#braces-new-anonymous-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.new-anonymous = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">rOne</span><span> =
   </span><span class="keyword">new</span><span> </span><span class="type-name">Runnable</span><span> {
     </span><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span>  = ()
@@ -1717,7 +1749,7 @@
         
         <h2 id="braces-object" class="section"><a class="anchor-link left" href="#braces-object"><i class="icofont-laika link">&#xef71;</i></a><code>braces.object</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>An object. The first body is written in braces, the second one braceless.</p>
+        <p>An object.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -1729,7 +1761,7 @@
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">2</span></code></pre>
         
         <h3 id="braces-object-force-braces" class="section"><a class="anchor-link left" href="#braces-object-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.object = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">2</span><span>
@@ -1745,7 +1777,8 @@
 //   braces.object = force-braces</span></code></pre>
         
         <h3 id="braces-object-force-end" class="section"><a class="anchor-link left" href="#braces-object-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.object = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">2</span><span>
@@ -1761,7 +1794,7 @@
 //   braces.object = force-end</span></code></pre>
         
         <h3 id="braces-object-force-indent" class="section"><a class="anchor-link left" href="#braces-object-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.object = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">2</span><span>
@@ -1775,7 +1808,8 @@
 //   braces.object = force-indent</span></code></pre>
         
         <h3 id="braces-object-keep" class="section"><a class="anchor-link left" href="#braces-object-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.object = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">object</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">b</span><span> = </span><span class="number-literal">2</span><span>
@@ -1800,7 +1834,7 @@
 }</span></code></pre>
         
         <h3 id="braces-package-force-braces" class="section"><a class="anchor-link left" href="#braces-package-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="identifier">one</span><span> {
 
   </span><span class="keyword">object</span><span> </span><span class="type-name">A</span><span>
@@ -1853,7 +1887,7 @@
         
         <h2 id="braces-package-object" class="section"><a class="anchor-link left" href="#braces-package-object"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package-object</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>A package object. The first body is written in braces, the second one braceless.</p>
+        <p>A package object.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">poOne</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">x</span><span> = </span><span class="number-literal">1</span><span>
@@ -1865,7 +1899,7 @@
   </span><span class="keyword">val</span><span> </span><span class="identifier">w</span><span> = </span><span class="number-literal">4</span></code></pre>
         
         <h3 id="braces-package-object-force-braces" class="section"><a class="anchor-link left" href="#braces-package-object-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package-object = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">poOne</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">x</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">y</span><span> = </span><span class="number-literal">2</span><span>
@@ -1881,7 +1915,8 @@
 //   braces.package-object = force-braces</span></code></pre>
         
         <h3 id="braces-package-object-force-end" class="section"><a class="anchor-link left" href="#braces-package-object-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package-object = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">poOne</span><span>:
   </span><span class="keyword">val</span><span> </span><span class="identifier">x</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">y</span><span> = </span><span class="number-literal">2</span><span>
@@ -1897,7 +1932,7 @@
 //   braces.package-object = force-end</span></code></pre>
         
         <h3 id="braces-package-object-force-indent" class="section"><a class="anchor-link left" href="#braces-package-object-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package-object = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">poOne</span><span>:
   </span><span class="keyword">val</span><span> </span><span class="identifier">x</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">y</span><span> = </span><span class="number-literal">2</span><span>
@@ -1911,7 +1946,8 @@
 //   braces.package-object = force-indent</span></code></pre>
         
         <h3 id="braces-package-object-keep" class="section"><a class="anchor-link left" href="#braces-package-object-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.package-object = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">package</span><span> </span><span class="keyword">object</span><span> </span><span class="identifier">poOne</span><span> {
   </span><span class="keyword">val</span><span> </span><span class="identifier">x</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="keyword">val</span><span> </span><span class="identifier">y</span><span> = </span><span class="number-literal">2</span><span>
@@ -1927,7 +1963,7 @@
         
         <h2 id="braces-test-case" class="section"><a class="anchor-link left" href="#braces-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-case</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of a test case. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so it
+        <p>The block of a test case. It has no <code>end</code> marker, so it
         rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tcOne</span><span>(): </span><span class="type-name">Unit</span><span> =
@@ -1942,7 +1978,7 @@
     </span><span class="identifier">format</span><span>(</span><span class="number-literal">2</span><span>)</span></code></pre>
         
         <h3 id="braces-test-case-force-braces" class="section"><a class="anchor-link left" href="#braces-test-case-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-case = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tcOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
     </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>)
@@ -1960,7 +1996,7 @@
 //   braces.test-case = force-braces</span></code></pre>
         
         <h3 id="braces-test-case-force-indent" class="section"><a class="anchor-link left" href="#braces-test-case-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-case = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tcOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>):
     </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>)
@@ -1976,7 +2012,8 @@
 //   braces.test-case = force-indent</span></code></pre>
         
         <h3 id="braces-test-case-keep" class="section"><a class="anchor-link left" href="#braces-test-case-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-case = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tcOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
     </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>)
@@ -1994,7 +2031,7 @@
         
         <h2 id="braces-test-group" class="section"><a class="anchor-link left" href="#braces-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-group</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The block of a group of tests. The first body is written in braces, the second one braceless. It has no <code>end</code> marker, so
+        <p>The block of a group of tests. It has no <code>end</code> marker, so
         it rejects <code>force-end</code>.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tgOne</span><span>(): </span><span class="type-name">Unit</span><span> =
@@ -2009,7 +2046,7 @@
     </span><span class="identifier">it</span><span>(</span><span class="string-literal">&quot;two&quot;</span><span>) { </span><span class="identifier">format</span><span>(</span><span class="number-literal">2</span><span>) }</span></code></pre>
         
         <h3 id="braces-test-group-force-braces" class="section"><a class="anchor-link left" href="#braces-test-group-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-group = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tgOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">describe</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
     </span><span class="identifier">it</span><span>(</span><span class="string-literal">&quot;one&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>) }
@@ -2027,7 +2064,7 @@
 //   braces.test-group = force-braces</span></code></pre>
         
         <h3 id="braces-test-group-force-indent" class="section"><a class="anchor-link left" href="#braces-test-group-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-group = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tgOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">describe</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>):
     </span><span class="identifier">it</span><span>(</span><span class="string-literal">&quot;one&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>) }
@@ -2043,7 +2080,8 @@
 //   braces.test-group = force-indent</span></code></pre>
         
         <h3 id="braces-test-group-keep" class="section"><a class="anchor-link left" href="#braces-test-group-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.test-group = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tgOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="identifier">describe</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
     </span><span class="identifier">it</span><span>(</span><span class="string-literal">&quot;one&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;1&quot;</span><span>) }
@@ -2061,7 +2099,7 @@
         
         <h2 id="braces-trait" class="section"><a class="anchor-link left" href="#braces-trait"><i class="icofont-laika link">&#xef71;</i></a><code>braces.trait</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>A trait. The first body is written in braces, the second one braceless.</p>
+        <p>A trait.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
@@ -2073,7 +2111,7 @@
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span></code></pre>
         
         <h3 id="braces-trait-force-braces" class="section"><a class="anchor-link left" href="#braces-trait-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.trait = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -2089,7 +2127,8 @@
 //   braces.trait = force-braces</span></code></pre>
         
         <h3 id="braces-trait-force-end" class="section"><a class="anchor-link left" href="#braces-trait-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.trait = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -2105,7 +2144,7 @@
 //   braces.trait = force-end</span></code></pre>
         
         <h3 id="braces-trait-force-indent" class="section"><a class="anchor-link left" href="#braces-trait-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.trait = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span>:
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -2119,7 +2158,8 @@
 //   braces.trait = force-indent</span></code></pre>
         
         <h3 id="braces-trait-keep" class="section"><a class="anchor-link left" href="#braces-trait-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.trait = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">trait</span><span> </span><span class="type-name">One</span><span> {
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span>
   </span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span>
@@ -2135,7 +2175,7 @@
         
         <h2 id="braces-try" class="section"><a class="anchor-link left" href="#braces-try"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The bodies of a try. The first body is written in braces, the second one braceless.</p>
+        <p>The bodies of a try.</p>
         <p>Before:</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span> {
@@ -2153,7 +2193,7 @@
     </span><span class="identifier">c</span><span>()</span></code></pre>
         
         <h3 id="braces-try-force-braces" class="section"><a class="anchor-link left" href="#braces-try-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span> {
     </span><span class="identifier">a</span><span>()
@@ -2175,7 +2215,8 @@
 //   braces.try = force-braces</span></code></pre>
         
         <h3 id="braces-try-force-end" class="section"><a class="anchor-link left" href="#braces-try-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span>
     </span><span class="identifier">a</span><span>()
@@ -2197,7 +2238,7 @@
 //   braces.try = force-end</span></code></pre>
         
         <h3 id="braces-try-force-indent" class="section"><a class="anchor-link left" href="#braces-try-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span>
     </span><span class="identifier">a</span><span>()
@@ -2217,7 +2258,8 @@
 //   braces.try = force-indent</span></code></pre>
         
         <h3 id="braces-try-keep" class="section"><a class="anchor-link left" href="#braces-try-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.try = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">tOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">try</span><span> {
     </span><span class="identifier">a</span><span>()
@@ -2239,7 +2281,7 @@
         
         <h2 id="braces-val" class="section"><a class="anchor-link left" href="#braces-val"><i class="icofont-laika link">&#xef71;</i></a><code>braces.val</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a val. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a val.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -2251,7 +2293,7 @@
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span></code></pre>
         
         <h3 id="braces-val-force-braces" class="section"><a class="anchor-link left" href="#braces-val-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.val = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2267,7 +2309,8 @@
 //   braces.val = force-braces</span></code></pre>
         
         <h3 id="braces-val-force-end" class="section"><a class="anchor-link left" href="#braces-val-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.val = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vvOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2283,7 +2326,7 @@
 //   braces.val = force-end</span></code></pre>
         
         <h3 id="braces-val-force-indent" class="section"><a class="anchor-link left" href="#braces-val-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.val = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vvOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2297,7 +2340,8 @@
 //   braces.val = force-indent</span></code></pre>
         
         <h3 id="braces-val-keep" class="section"><a class="anchor-link left" href="#braces-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.val = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">vvOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2313,7 +2357,7 @@
         
         <h2 id="braces-var" class="section"><a class="anchor-link left" href="#braces-var"><i class="icofont-laika link">&#xef71;</i></a><code>braces.var</code></h2>
         <p><strong>Default:</strong> <code>force-indent</code>.</p>
-        <p>The body of a var. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a var.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vrOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
@@ -2325,7 +2369,7 @@
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span></code></pre>
         
         <h3 id="braces-var-force-braces" class="section"><a class="anchor-link left" href="#braces-var-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.var = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vrOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2341,7 +2385,8 @@
 //   braces.var = force-braces</span></code></pre>
         
         <h3 id="braces-var-force-end" class="section"><a class="anchor-link left" href="#braces-var-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.var = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vrOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2357,7 +2402,7 @@
 //   braces.var = force-end</span></code></pre>
         
         <h3 id="braces-var-force-indent" class="section"><a class="anchor-link left" href="#braces-var-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.var = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vrOne</span><span> =
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2371,7 +2416,8 @@
 //   braces.var = force-indent</span></code></pre>
         
         <h3 id="braces-var-keep" class="section"><a class="anchor-link left" href="#braces-var-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.var = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">vrOne</span><span> = {
   </span><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
   </span><span class="identifier">a</span><span> + </span><span class="number-literal">1</span><span>
@@ -2387,7 +2433,7 @@
         
         <h2 id="braces-while" class="section"><a class="anchor-link left" href="#braces-while"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while</code></h2>
         <p><strong>Default:</strong> <code>force-braces</code>.</p>
-        <p>The body of a while loop. The first body is written in braces, the second one braceless.</p>
+        <p>The body of a while loop.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span> {
@@ -2401,7 +2447,7 @@
     </span><span class="identifier">more</span><span>()</span></code></pre>
         
         <h3 id="braces-while-force-braces" class="section"><a class="anchor-link left" href="#braces-while-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> (</span><span class="identifier">c</span><span>) {
     </span><span class="identifier">step</span><span>()
@@ -2419,7 +2465,8 @@
 //   braces.while = force-braces</span></code></pre>
         
         <h3 id="braces-while-force-end" class="section"><a class="anchor-link left" href="#braces-while-force-end"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while = force-end</code></h3>
-        <p>Braceless, closed by an <code>end</code> marker when it spans several lines.</p>
+        <p>No braces, closed by <code>end &lt;name&gt;</code> once the body spans several lines: a long body has a visible end without counting
+        braces.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">step</span><span>()
@@ -2437,7 +2484,7 @@
 //   braces.while = force-end</span></code></pre>
         
         <h3 id="braces-while-force-indent" class="section"><a class="anchor-link left" href="#braces-while-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span>
     </span><span class="identifier">step</span><span>()
@@ -2453,7 +2500,8 @@
 //   braces.while = force-indent</span></code></pre>
         
         <h3 id="braces-while-keep" class="section"><a class="anchor-link left" href="#braces-while-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.while = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">stepOne</span><span>(): </span><span class="type-name">Unit</span><span> =
   </span><span class="keyword">while</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">do</span><span> {
     </span><span class="identifier">step</span><span>()
@@ -2493,7 +2541,7 @@
   }</span></code></pre>
         
         <h3 id="braces-single-expr-case-body-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-case-body-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.case-body = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bodyOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -2525,7 +2573,7 @@
 //   braces.single-expr.case-body = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-case-body-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-case-body-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.case-body = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bodyOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt;
@@ -2555,7 +2603,8 @@
 //   braces.single-expr.case-body = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-case-body-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-case-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.case-body = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">bodyOne</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =
   </span><span class="identifier">x</span><span> </span><span class="keyword">match</span><span> {
     </span><span class="keyword">case</span><span> </span><span class="number-literal">1</span><span> =&gt; {
@@ -2597,7 +2646,7 @@
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>, </span><span class="identifier">argumentFive</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-def-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-def-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.def = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sdOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2623,7 +2672,7 @@
 //   braces.single-expr.def = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-def-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-def-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.def = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sdOne</span><span> =
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2647,7 +2696,8 @@
 //   braces.single-expr.def = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-def-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.def = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">sdOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2683,7 +2733,7 @@
   </span><span class="identifier">veryLongOrderingExpression</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-given-alias-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-given-alias-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.given-alias = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">sagOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="identifier">veryLongOrderingExpression</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2707,7 +2757,7 @@
 //   braces.single-expr.given-alias = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-given-alias-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-given-alias-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.given-alias = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">sagOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] =
   </span><span class="identifier">veryLongOrderingExpression</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2729,7 +2779,8 @@
 //   braces.single-expr.given-alias = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-given-alias-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-given-alias-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.given-alias = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">sagOne</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = {
   </span><span class="identifier">veryLongOrderingExpression</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2763,7 +2814,7 @@
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>, </span><span class="identifier">argumentFive</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-lambda-body-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-lambda-body-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lambda-body = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">slbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Int</span><span> =
   </span><span class="identifier">x</span><span> =&gt; {
     </span><span class="identifier">someVeryLongFunctionCall</span><span>(
@@ -2791,7 +2842,7 @@
 //   braces.single-expr.lambda-body = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-lambda-body-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-lambda-body-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lambda-body = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">slbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Int</span><span> =
   </span><span class="identifier">x</span><span> =&gt;
     </span><span class="identifier">someVeryLongFunctionCall</span><span>(
@@ -2817,7 +2868,8 @@
 //   braces.single-expr.lambda-body = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-lambda-body-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-lambda-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lambda-body = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">slbOne</span><span>: </span><span class="type-name">Int</span><span> =&gt; </span><span class="type-name">Int</span><span> =
   </span><span class="identifier">x</span><span> =&gt; {
     </span><span class="identifier">someVeryLongFunctionCall</span><span>(
@@ -2855,7 +2907,7 @@
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>, </span><span class="identifier">argumentFive</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-lazy-val-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-lazy-val-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lazy-val = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">slvOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2881,7 +2933,7 @@
 //   braces.single-expr.lazy-val = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-lazy-val-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-lazy-val-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lazy-val = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">slvOne</span><span> =
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2905,7 +2957,8 @@
 //   braces.single-expr.lazy-val = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-lazy-val-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-lazy-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.lazy-val = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">slvOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2941,7 +2994,7 @@
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>, </span><span class="identifier">argumentFive</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-val-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-val-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.val = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">svOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2967,7 +3020,7 @@
 //   braces.single-expr.val = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-val-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-val-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.val = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">svOne</span><span> =
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -2991,7 +3044,8 @@
 //   braces.single-expr.val = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-val-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.val = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">svOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -3027,7 +3081,7 @@
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(</span><span class="identifier">argumentOne</span><span>, </span><span class="identifier">argumentTwo</span><span>, </span><span class="identifier">argumentThree</span><span>, </span><span class="identifier">argumentFour</span><span>, </span><span class="identifier">argumentFive</span><span>)</span></code></pre>
         
         <h3 id="braces-single-expr-var-force-braces" class="section"><a class="anchor-link left" href="#braces-single-expr-var-force-braces"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.var = force-braces</code></h3>
-        <p>In curly braces.</p>
+        <p>Curly braces: the body reads as a block, and the closing brace marks where it ends.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">srOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -3053,7 +3107,7 @@
 //   braces.single-expr.var = force-braces</span></code></pre>
         
         <h3 id="braces-single-expr-var-force-indent" class="section"><a class="anchor-link left" href="#braces-single-expr-var-force-indent"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.var = force-indent</code></h3>
-        <p>Braceless and without an <code>end</code> marker, the body only indented.</p>
+        <p>No braces and no <code>end</code>: only indentation marks the body, the shortest form. A long body has nothing marking its end.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">srOne</span><span> =
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,
@@ -3077,7 +3131,8 @@
 //   braces.single-expr.var = force-indent</span></code></pre>
         
         <h3 id="braces-single-expr-var-keep" class="section"><a class="anchor-link left" href="#braces-single-expr-var-keep"><i class="icofont-laika link">&#xef71;</i></a><code>braces.single-expr.var = keep</code></h3>
-        <p>As the author wrote it: the first body keeps its braces, the second one stays braceless.</p>
+        <p>Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+        leaves it untouched.</p>
         <pre><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">srOne</span><span> = {
   </span><span class="identifier">someVeryLongFunctionCall</span><span>(
     </span><span class="identifier">argumentOne</span><span>,

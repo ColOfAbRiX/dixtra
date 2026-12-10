@@ -210,10 +210,7 @@
             </tr>
           </tbody>
         </table>
-        <p>A package takes the executable of its platform from <code>dist/&lt;platform&gt;/</code>. When it is missing, the task first builds the
-        native image of the machine it runs on, with the requirements of <a href="#the-command-line-tool">the command line tool</a>: a
-        machine packages its own platform, and the others only when their executables are put in <code>dist/</code> first. The release
-        workflow builds each executable on its own platform, then packages the three <code>.vsix</code> files.</p>
+        <p>A package takes the executable of its platform from <code>dist/&lt;platform&gt;/</code>.</p>
         <p>Everything lands in <code>dist/</code>:</p>
         <pre class="keep-together pdf epub"><code class="text">dist/
 ├── dixtra-vscode-&lt;platform&gt;-&lt;version&gt;.vsix   the extension of one platform
