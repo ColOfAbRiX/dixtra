@@ -1,4 +1,3 @@
-
 # Bodies
 
 Where each body goes relative to the separator before it: on its line, or below it one level in. The separators are the
@@ -1368,8 +1367,6 @@ def b =
 
 Where a guard (`if ...`) of the enumerators of a `for` goes. A guard goes on its own line when it does not fit after the
 enumerator before it, whatever the setting, and a comment between the two keeps it there too.
-
-A guard goes on its own line when it does not fit after the enumerator before it, whatever the setting, and a comment between the two keeps it there too.
 
 Before:
 

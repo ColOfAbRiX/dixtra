@@ -1,7 +1,6 @@
-
 # Call sites
 
-The layout of the arguments where they are passed: calls, constructor calls and tuples. 
+The layout of the arguments where they are passed: calls, constructor calls and tuples.
 
 A trailing `{ ... }` argument (`foldLeft(z) { (acc, x) => ... }`) is not a group, and follows its own rules.
 

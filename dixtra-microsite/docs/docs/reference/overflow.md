@@ -1,4 +1,3 @@
-
 # Overflow
 
 What happens to what goes past `max-column`, when breaking the construct is not the answer.

@@ -1,4 +1,3 @@
-
 # Paths
 
 The files to format inside the directories given to Dixtra.

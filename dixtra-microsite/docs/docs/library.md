@@ -1,4 +1,3 @@
-
 # Using Dixtra as a library
 
 `dixtra-core` is the formatter alone, with no dependency other than scalameta:
@@ -22,15 +21,7 @@ Dixtra.format(source, Config.default, SourceDialect.sbt)    // an sbt 2 build fi
 - `UnsafeOutputError`: the output would not be equivalent to the input. This signals a formatter bug, not a problem with
   the source.
 
-`Embedded.run` in `dixtra-cli` runs the command line without exiting the JVM, with Java types only: it takes the
-arguments of the command line, subcommand first (`Array("check", "src")`), hands each report line to a callback, one for
-the standard output and one for the standard error, and returns the exit code of [the command line](command-line.md):
-
-| Code | When                                                                              |
-| ---- | --------------------------------------------------------------------------------- |
-| 0    | Success                                                                           |
-| 1    | `check` found files that would be reformatted, or the command line is invalid     |
-| 2    | A failure: a file could not be parsed or formatted, or a configuration is invalid |
+`Embedded.run` in `dixtra-cli` runs the command line without exiting the JVM, with Java types only.
 
 The sbt plugin calls it from its own class loader.
 

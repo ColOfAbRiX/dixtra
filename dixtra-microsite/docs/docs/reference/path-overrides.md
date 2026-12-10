@@ -1,11 +1,9 @@
-
 # Path overrides
 
 Other settings for some of the files. The default is `path-overrides {}`: no file gets other settings.
 
 Each key is a glob, as those of [`paths`](paths.md), relative to the directory of the configuration file that declares
-it. Its section sets any setting, except `paths`, `config-version` and `path-overrides`: those are ignored with a
-warning, as unknown settings are.
+it. Its section sets any setting, except `paths`, `config-version` and `path-overrides`.
 
 ```conf
 path-overrides {

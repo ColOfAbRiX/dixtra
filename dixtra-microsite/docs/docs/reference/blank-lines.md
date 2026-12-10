@@ -1,11 +1,6 @@
-
 # Blank lines
 
 Where blank lines go, beyond the ones the author wrote between statements.
-
-Some rules have no setting: a run of blank lines always becomes one; a method after another statement always gets a
-blank line before it, and before its annotations and comments; the blank lines between the imports are always removed,
-so the groups of imports are not supported.
 
 ## The edges of the bodies
 
@@ -24,8 +19,9 @@ the difference.
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an abstract class. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of an abstract class.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -114,8 +110,9 @@ abstract class Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a block given as an argument. The first body has no blank line at its edges,
-and the second one has both.
+The blank lines at the edges of the body of a block given as an argument.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -212,8 +209,9 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a case. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a case.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -329,8 +327,9 @@ def fTwo(x: Int) =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a case class. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the body of a case class.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -419,8 +418,9 @@ case class Two(x: Int) {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a class. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a class.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -509,8 +509,9 @@ class Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `def`. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a `def`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -602,8 +603,9 @@ def fTwo = {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an enum. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of an enum.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -692,8 +694,9 @@ enum Two {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an `extension`. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of an `extension`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -782,8 +785,9 @@ extension (y: Int) {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `for` loop. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the body of a `for` loop.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -895,8 +899,9 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a for-comprehension. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of a for-comprehension.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1008,8 +1013,9 @@ def fTwo =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a given alias. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the body of a given alias.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1098,8 +1104,9 @@ given intOrderTwo: Ordering[Int] = {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a given instance. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of a given instance.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1188,8 +1195,9 @@ given intOrdTwo: Ordering[Int] with {
 
 **Default:** `never`.
 
-The blank lines at the edges of the branches of an if/else. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the branches of an if/else.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1321,8 +1329,9 @@ def fTwo =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a lambda given in braces. The first body has no blank line at its edges, and
-the second one has both.
+The blank lines at the edges of the body of a lambda given in braces.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1418,8 +1427,9 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of any other lambda. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of any other lambda.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1514,8 +1524,9 @@ val gTwo: Int => Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `lazy val`. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the body of a `lazy val`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1607,8 +1618,9 @@ lazy val vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the cases of a `match`. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the cases of a `match`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1725,8 +1737,9 @@ def fTwo(x: Int) =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a new anonymous class. The first body has no blank line at its edges, and
-the second one has both.
+The blank lines at the edges of the body of a new anonymous class.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1821,8 +1834,9 @@ val rTwo =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of an object. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of an object.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -1976,8 +1990,9 @@ package one:
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a package object. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of a package object.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2066,8 +2081,9 @@ package object two {
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a test case. The first body has no blank line at its edges, and the second
-one has both.
+The blank lines at the edges of the body of a test case.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2164,8 +2180,9 @@ def sTwo(): Unit =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a group of tests. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of a group of tests.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2262,8 +2279,9 @@ def sTwo(): Unit =
 
 **Default:** `keep`.
 
-The blank lines at the edges of the body of a trait. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a trait.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2352,8 +2370,9 @@ trait Two {
 
 **Default:** `never`.
 
-The blank lines at the edges of the bodies of a try. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the bodies of a try.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2482,8 +2501,9 @@ def fTwo(): Unit =
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `val`. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a `val`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2575,8 +2595,9 @@ val vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `var`. The first body has no blank line at its edges, and the second one
-has both.
+The blank lines at the edges of the body of a `var`.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 
@@ -2668,8 +2689,9 @@ var vTwo = {
 
 **Default:** `never`.
 
-The blank lines at the edges of the body of a `while` loop. The first body has no blank line at its edges, and the
-second one has both.
+The blank lines at the edges of the body of a `while` loop.
+
+The first body has no blank line at its edges, and the second one has both.
 
 Before:
 

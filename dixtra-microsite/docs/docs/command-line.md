@@ -1,7 +1,9 @@
 # The command line
 
 The command line is `dixtra`. It formats the files and the directories you give it, with the same formatter and the same
-configuration as the sbt plugin. Each subcommand matches a group of sbt tasks:
+configuration as the sbt plugin.
+
+Each subcommand matches a group of sbt tasks:
 
 ```text
 dixtra format   [--config-override <hocon> | --config-path <file>]
@@ -14,26 +16,23 @@ dixtra --help
 ```
 
 | Subcommand        | What it does                                                   | sbt tasks        |
-|-------------------|----------------------------------------------------------------|------------------|
+| ----------------- | -------------------------------------------------------------- | ---------------- |
 | `dixtra format`   | Formats the files in place                                     | `dixtraFormat*`  |
 | `dixtra check`    | Reports the files that are not formatted, without writing them | `dixtraCheck*`   |
 | `dixtra validate` | Validates the configurations of the paths, formatting nothing  | `dixtraValidate` |
 
 ## Options
 
-| Option                       | Subcommands       | What it does                                                         |
-|------------------------------|-------------------|----------------------------------------------------------------------|
-| `<path>...`                  | all               | Files and directories to work on. At least one is required           |
-| `--config-path <file>`       | all               | The configuration file to use, instead of the nearest `.dixtra.conf` |
-| `--config-override <hocon>`  | `format`, `check` | Settings, as HOCON text, over the configuration of each file         |
-| `--max-column <n>`, `-w <n>` | `format`, `check` | The width to format to, over every `max-column` of the configuration |
-| `--changed-since <ref>`      | `format`, `check` | Only the files changed since a git ref                               |
-| `--quiet`, `-q`              | `format`, `check` | List only the files that change or fail, not the unchanged ones      |
-| `--version`, `-v`            |                   | Print the version                                                    |
-| `--help`                     | all               | Print the usage, of the command line or of a subcommand              |
-
-An option given to a subcommand that does not take it is rejected, and so is `--config-override` given with
-`--config-path`: write the overriding settings in the configuration file instead.
+| Option                       | Subcommands       | What it does                                                  |
+| ---------------------------- | ----------------- | ------------------------------------------------------------- |
+| `<path>...`                  | all               | Files and directories to work on. At least one is required    |
+| `--config-path <file>`       | all               | The configuration file, instead of the nearest `.dixtra.conf` |
+| `--config-override <hocon>`  | `format`, `check` | Settings, as HOCON text, over the configuration of each file  |
+| `--max-column <n>`, `-w <n>` | `format`, `check` | The width to format to, overriding every `max-column`         |
+| `--changed-since <ref>`      | `format`, `check` | Only the files changed since a git ref                        |
+| `--quiet`, `-q`              | `format`, `check` | List only the files that change or fail                       |
+| `--version`, `-v`            |                   | Print the version                                             |
+| `--help`                     | all               | Print the usage, of the command line or of a subcommand       |
 
 Each file is formatted with the nearest `.dixtra.conf` in its directory or in a directory above it, so a `.dixtra.conf`
 in a subdirectory of a directory given applies to the files below it. A file is formatted only when the
@@ -45,7 +44,7 @@ it would use, each of them once.
 ## Exit codes
 
 | Code | When                                                                                                  |
-|------|-------------------------------------------------------------------------------------------------------|
+| ---- | ----------------------------------------------------------------------------------------------------- |
 | 0    | Success: everything was formatted or already formatted, or every configuration is valid               |
 | 1    | `dixtra check` found files that would be reformatted, or the command line is invalid (with its usage) |
 | 2    | A failure: a file could not be parsed or formatted, or a configuration is invalid                     |

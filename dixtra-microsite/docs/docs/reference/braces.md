@@ -146,7 +146,7 @@ import e.{ F => G }
 
 **Default:** `force-braces`.
 
-An abstract class. The first body is written in braces, the second one braceless.
+An abstract class.
 
 Before:
 
@@ -163,7 +163,7 @@ abstract class Two:
 
 ### `braces.abstract-class = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 abstract class One {
@@ -183,7 +183,8 @@ abstract class Two {
 
 ### `braces.abstract-class = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 abstract class One:
@@ -203,7 +204,7 @@ end Two
 
 ### `braces.abstract-class = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 abstract class One:
@@ -221,7 +222,8 @@ abstract class Two:
 
 ### `braces.abstract-class = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 abstract class One {
@@ -242,7 +244,7 @@ abstract class Two:
 
 **Default:** `force-braces`.
 
-The block of statements given as an argument. The first body is written in braces, the second one braceless. It has no
+The block of statements given as an argument. It has no
 `end` marker, so it rejects `force-end`.
 
 Before:
@@ -262,7 +264,7 @@ def blTwo(): Unit =
 
 ### `braces.block-argument = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def bkOne(): Unit =
@@ -284,7 +286,7 @@ def blTwo(): Unit =
 
 ### `braces.block-argument = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def bkOne(): Unit =
@@ -304,7 +306,8 @@ def blTwo(): Unit =
 
 ### `braces.block-argument = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def bkOne(): Unit =
@@ -327,7 +330,7 @@ def blTwo(): Unit =
 
 **Default:** `force-indent`.
 
-The body of a case. The first body is written in braces, the second one braceless. It has no `end` marker, so it rejects
+The body of a case. It has no `end` marker, so it rejects
 `force-end`.
 
 Before:
@@ -351,7 +354,7 @@ def ccTwo(x: Int) =
 
 ### `braces.case-body = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def cbOne(x: Int) =
@@ -377,7 +380,7 @@ def ccTwo(x: Int) =
 
 ### `braces.case-body = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def cbOne(x: Int) =
@@ -401,7 +404,8 @@ def ccTwo(x: Int) =
 
 ### `braces.case-body = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def cbOne(x: Int) =
@@ -428,7 +432,7 @@ def ccTwo(x: Int) =
 
 **Default:** `force-braces`.
 
-A case class with a body. The first body is written in braces, the second one braceless.
+A case class with a body.
 
 Before:
 
@@ -445,7 +449,7 @@ case class Two(x: Int):
 
 ### `braces.case-class = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 case class One(x: Int) {
@@ -465,7 +469,8 @@ case class Two(x: Int) {
 
 ### `braces.case-class = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 case class One(x: Int):
@@ -485,7 +490,7 @@ end Two
 
 ### `braces.case-class = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 case class One(x: Int):
@@ -503,7 +508,8 @@ case class Two(x: Int):
 
 ### `braces.case-class = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 case class One(x: Int) {
@@ -524,7 +530,7 @@ case class Two(x: Int):
 
 **Default:** `force-braces`.
 
-A class. The first body is written in braces, the second one braceless.
+A class.
 
 Before:
 
@@ -541,7 +547,7 @@ class Two:
 
 ### `braces.class = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 class One {
@@ -561,7 +567,8 @@ class Two {
 
 ### `braces.class = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 class One:
@@ -581,7 +588,7 @@ end Two
 
 ### `braces.class = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 class One:
@@ -599,7 +606,8 @@ class Two:
 
 ### `braces.class = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 class One {
@@ -620,7 +628,7 @@ class Two:
 
 **Default:** `force-indent`.
 
-The body of a def. The first body is written in braces, the second one braceless.
+The body of a def.
 
 Before:
 
@@ -637,7 +645,7 @@ def deTwo =
 
 ### `braces.def = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def ddOne = {
@@ -657,7 +665,8 @@ def deTwo = {
 
 ### `braces.def = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def ddOne =
@@ -677,7 +686,7 @@ end deTwo
 
 ### `braces.def = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def ddOne =
@@ -695,7 +704,8 @@ def deTwo =
 
 ### `braces.def = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def ddOne = {
@@ -716,7 +726,7 @@ def deTwo =
 
 **Default:** `force-braces`.
 
-An enum. The first body is written in braces, the second one braceless.
+An enum.
 
 Before:
 
@@ -733,7 +743,7 @@ enum Two:
 
 ### `braces.enum = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 enum One {
@@ -753,7 +763,8 @@ enum Two {
 
 ### `braces.enum = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 enum One:
@@ -773,7 +784,7 @@ end Two
 
 ### `braces.enum = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 enum One:
@@ -791,7 +802,8 @@ enum Two:
 
 ### `braces.enum = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 enum One {
@@ -812,7 +824,7 @@ enum Two:
 
 **Default:** `force-braces`.
 
-The body of an extension. The first body is written in braces, the second one braceless.
+The body of an extension.
 
 Before:
 
@@ -829,7 +841,7 @@ extension (tTwo: String)
 
 ### `braces.extension = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 extension (sOne: String) {
@@ -849,7 +861,8 @@ extension (tTwo: String) {
 
 ### `braces.extension = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 extension (sOne: String)
@@ -869,7 +882,7 @@ end extension
 
 ### `braces.extension = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 extension (sOne: String)
@@ -887,7 +900,8 @@ extension (tTwo: String)
 
 ### `braces.extension = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 extension (sOne: String) {
@@ -908,8 +922,9 @@ extension (tTwo: String)
 
 **Default:** `force-indent`.
 
-The body of a for loop. The first body is written in braces, the second one braceless, and the third loop puts its
-enumerators in parentheses: they stay there while they fit on one line, unless the style is braceless.
+The body of a `for` loop.
+
+The third loop keeps its enumerators in parentheses while they fit on one line, unless the style is braceless.
 
 Before:
 
@@ -966,7 +981,8 @@ def loopThree(): Unit =
 
 ### `braces.for = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def loopOne(): Unit =
@@ -994,7 +1010,7 @@ def loopThree(): Unit =
 
 ### `braces.for = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def loopOne(): Unit =
@@ -1019,8 +1035,10 @@ def loopThree(): Unit =
 
 ### `braces.for = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless, and the third loop keeps its
-parentheses while its enumerators fit on one line.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+The third loop keeps its parentheses while its enumerators fit on one line.
 
 ```scala
 def loopOne(): Unit =
@@ -1049,7 +1067,7 @@ def loopThree(): Unit =
 
 **Default:** `force-indent`.
 
-The body of a for-comprehension. The first body is written in braces, the second one braceless.
+The body of a for-comprehension.
 
 Before:
 
@@ -1066,7 +1084,7 @@ def fzTwo =
 
 ### `braces.for-yield = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def fyOne =
@@ -1090,7 +1108,8 @@ def fzTwo =
 
 ### `braces.for-yield = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def fyOne =
@@ -1114,7 +1133,7 @@ def fzTwo =
 
 ### `braces.for-yield = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def fyOne =
@@ -1136,7 +1155,8 @@ def fzTwo =
 
 ### `braces.for-yield = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def fyOne =
@@ -1161,7 +1181,7 @@ def fzTwo =
 
 **Default:** `keep`.
 
-A given alias whose body is a block. The first body is written in braces, the second one braceless.
+A given alias whose body is a block.
 
 Before:
 
@@ -1178,7 +1198,7 @@ given ordaTwo: Ordering[Int] =
 
 ### `braces.given-alias = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 given orderOne: Ordering[Int] = {
@@ -1198,7 +1218,8 @@ given ordaTwo: Ordering[Int] = {
 
 ### `braces.given-alias = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 given orderOne: Ordering[Int] =
@@ -1218,7 +1239,7 @@ end ordaTwo
 
 ### `braces.given-alias = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 given orderOne: Ordering[Int] =
@@ -1236,7 +1257,8 @@ given ordaTwo: Ordering[Int] =
 
 ### `braces.given-alias = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 given orderOne: Ordering[Int] = {
@@ -1257,7 +1279,7 @@ given ordaTwo: Ordering[Int] =
 
 **Default:** `force-braces`.
 
-A given instance. The first body is written in braces, the second one braceless.
+A given instance.
 
 Before:
 
@@ -1274,7 +1296,7 @@ given ordeTwo: Ordering[Int] with
 
 ### `braces.given-instance = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 given ordOne: Ordering[Int] with {
@@ -1294,7 +1316,8 @@ given ordeTwo: Ordering[Int] with {
 
 ### `braces.given-instance = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 given ordOne: Ordering[Int] with
@@ -1314,7 +1337,7 @@ end ordeTwo
 
 ### `braces.given-instance = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 given ordOne: Ordering[Int] with
@@ -1332,7 +1355,8 @@ given ordeTwo: Ordering[Int] with
 
 ### `braces.given-instance = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 given ordOne: Ordering[Int] with {
@@ -1353,7 +1377,7 @@ given ordeTwo: Ordering[Int] with
 
 **Default:** `force-indent`.
 
-The branches of an if/else. The first branch is written in braces, the second one braceless.
+The branches of an if/else.
 
 Before:
 
@@ -1379,7 +1403,7 @@ def branchThree =
 
 ### `braces.if = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def branchOne =
@@ -1410,7 +1434,8 @@ def branchThree =
 
 ### `braces.if = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def branchOne =
@@ -1441,7 +1466,7 @@ def branchThree =
 
 ### `braces.if = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def branchOne =
@@ -1469,7 +1494,8 @@ def branchThree =
 
 ### `braces.if = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def branchOne =
@@ -1501,7 +1527,7 @@ def branchThree =
 
 **Default:** `force-braces`.
 
-The body of a lambda given in braces. The first body is written in braces, the second one braceless. It has no `end`
+The body of a lambda given in braces. It has no `end`
 marker, so it rejects `force-end`.
 
 Before:
@@ -1521,7 +1547,7 @@ def lbTwo(): Unit =
 
 ### `braces.lambda-argument = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def laOne(): Unit =
@@ -1543,7 +1569,7 @@ def lbTwo(): Unit =
 
 ### `braces.lambda-argument = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def laOne(): Unit =
@@ -1569,7 +1595,8 @@ value is written like `force-braces`.
 
 <!-- same-output-as: force-braces -->
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def laOne(): Unit =
@@ -1593,7 +1620,7 @@ def lbTwo(): Unit =
 
 **Default:** `keep`.
 
-The body of any other lambda. The first body is written in braces, the second one braceless. It has no `end` marker, so
+The body of any other lambda. It has no `end` marker, so
 it rejects `force-end`.
 
 Before:
@@ -1611,7 +1638,7 @@ val lcTwo: Int => Unit = x =>
 
 ### `braces.lambda-body = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 val lbOne: Int => Unit =
@@ -1633,7 +1660,7 @@ val lcTwo: Int => Unit =
 
 ### `braces.lambda-body = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 val lbOne: Int => Unit =
@@ -1653,7 +1680,8 @@ val lcTwo: Int => Unit =
 
 ### `braces.lambda-body = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 val lbOne: Int => Unit =
@@ -1676,7 +1704,7 @@ val lcTwo: Int => Unit =
 
 **Default:** `force-indent`.
 
-The body of a lazy val. The first body is written in braces, the second one braceless.
+The body of a lazy val.
 
 Before:
 
@@ -1693,7 +1721,7 @@ lazy val lwTwo =
 
 ### `braces.lazy-val = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 lazy val lvOne = {
@@ -1713,7 +1741,8 @@ lazy val lwTwo = {
 
 ### `braces.lazy-val = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 lazy val lvOne =
@@ -1733,7 +1762,7 @@ end lwTwo
 
 ### `braces.lazy-val = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 lazy val lvOne =
@@ -1751,7 +1780,8 @@ lazy val lwTwo =
 
 ### `braces.lazy-val = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 lazy val lvOne = {
@@ -1772,7 +1802,7 @@ lazy val lwTwo =
 
 **Default:** `force-braces`.
 
-The cases of a match. The first body is written in braces, the second one braceless.
+The cases of a match.
 
 Before:
 
@@ -1789,7 +1819,7 @@ def nTwo(x: Int) = x match
 
 ### `braces.match = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def mOne(x: Int) =
@@ -1811,7 +1841,8 @@ def nTwo(x: Int) =
 
 ### `braces.match = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def mOne(x: Int) =
@@ -1833,7 +1864,7 @@ def nTwo(x: Int) =
 
 ### `braces.match = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def mOne(x: Int) =
@@ -1853,7 +1884,8 @@ def nTwo(x: Int) =
 
 ### `braces.match = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def mOne(x: Int) =
@@ -1876,7 +1908,7 @@ def nTwo(x: Int) =
 
 **Default:** `force-braces`.
 
-A new anonymous class. The first body is written in braces, the second one braceless.
+A new anonymous class.
 
 Before:
 
@@ -1893,7 +1925,7 @@ val qTwo = new Runnable:
 
 ### `braces.new-anonymous = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 val rOne =
@@ -1915,7 +1947,8 @@ val qTwo =
 
 ### `braces.new-anonymous = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 val rOne =
@@ -1937,7 +1970,7 @@ val qTwo =
 
 ### `braces.new-anonymous = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 val rOne =
@@ -1957,7 +1990,8 @@ val qTwo =
 
 ### `braces.new-anonymous = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 val rOne =
@@ -1980,7 +2014,7 @@ val qTwo =
 
 **Default:** `force-braces`.
 
-An object. The first body is written in braces, the second one braceless.
+An object.
 
 Before:
 
@@ -1997,7 +2031,7 @@ object Two:
 
 ### `braces.object = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 object One {
@@ -2017,7 +2051,8 @@ object Two {
 
 ### `braces.object = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 object One:
@@ -2037,7 +2072,7 @@ end Two
 
 ### `braces.object = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 object One:
@@ -2055,7 +2090,8 @@ object Two:
 
 ### `braces.object = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 object One {
@@ -2090,7 +2126,7 @@ package one {
 
 ### `braces.package = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 package one {
@@ -2164,7 +2200,7 @@ package one {
 
 **Default:** `keep`.
 
-A package object. The first body is written in braces, the second one braceless.
+A package object.
 
 Before:
 
@@ -2181,7 +2217,7 @@ package object ppTwo:
 
 ### `braces.package-object = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 package object poOne {
@@ -2201,7 +2237,8 @@ package object ppTwo {
 
 ### `braces.package-object = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 package object poOne:
@@ -2221,7 +2258,7 @@ end ppTwo
 
 ### `braces.package-object = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 package object poOne:
@@ -2239,7 +2276,8 @@ package object ppTwo:
 
 ### `braces.package-object = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 package object poOne {
@@ -2260,7 +2298,7 @@ package object ppTwo:
 
 **Default:** `force-braces`.
 
-The block of a test case. The first body is written in braces, the second one braceless. It has no `end` marker, so it
+The block of a test case. It has no `end` marker, so it
 rejects `force-end`.
 
 Before:
@@ -2280,7 +2318,7 @@ def tdTwo(): Unit =
 
 ### `braces.test-case = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def tcOne(): Unit =
@@ -2302,7 +2340,7 @@ def tdTwo(): Unit =
 
 ### `braces.test-case = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def tcOne(): Unit =
@@ -2322,7 +2360,8 @@ def tdTwo(): Unit =
 
 ### `braces.test-case = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def tcOne(): Unit =
@@ -2345,7 +2384,7 @@ def tdTwo(): Unit =
 
 **Default:** `force-braces`.
 
-The block of a group of tests. The first body is written in braces, the second one braceless. It has no `end` marker, so
+The block of a group of tests. It has no `end` marker, so
 it rejects `force-end`.
 
 Before:
@@ -2365,7 +2404,7 @@ def thTwo(): Unit =
 
 ### `braces.test-group = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def tgOne(): Unit =
@@ -2387,7 +2426,7 @@ def thTwo(): Unit =
 
 ### `braces.test-group = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def tgOne(): Unit =
@@ -2407,7 +2446,8 @@ def thTwo(): Unit =
 
 ### `braces.test-group = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def tgOne(): Unit =
@@ -2430,7 +2470,7 @@ def thTwo(): Unit =
 
 **Default:** `force-braces`.
 
-A trait. The first body is written in braces, the second one braceless.
+A trait.
 
 Before:
 
@@ -2447,7 +2487,7 @@ trait Two:
 
 ### `braces.trait = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 trait One {
@@ -2467,7 +2507,8 @@ trait Two {
 
 ### `braces.trait = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 trait One:
@@ -2487,7 +2528,7 @@ end Two
 
 ### `braces.trait = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 trait One:
@@ -2505,7 +2546,8 @@ trait Two:
 
 ### `braces.trait = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 trait One {
@@ -2526,7 +2568,7 @@ trait Two:
 
 **Default:** `force-braces`.
 
-The bodies of a try. The first body is written in braces, the second one braceless.
+The bodies of a try.
 
 Before:
 
@@ -2549,7 +2591,7 @@ def uTwo(): Unit =
 
 ### `braces.try = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def tOne(): Unit =
@@ -2575,7 +2617,8 @@ def uTwo(): Unit =
 
 ### `braces.try = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def tOne(): Unit =
@@ -2601,7 +2644,7 @@ def uTwo(): Unit =
 
 ### `braces.try = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def tOne(): Unit =
@@ -2625,7 +2668,8 @@ def uTwo(): Unit =
 
 ### `braces.try = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def tOne(): Unit =
@@ -2652,7 +2696,7 @@ def uTwo(): Unit =
 
 **Default:** `force-indent`.
 
-The body of a val. The first body is written in braces, the second one braceless.
+The body of a val.
 
 Before:
 
@@ -2669,7 +2713,7 @@ val vwTwo =
 
 ### `braces.val = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 val vvOne = {
@@ -2689,7 +2733,8 @@ val vwTwo = {
 
 ### `braces.val = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 val vvOne =
@@ -2709,7 +2754,7 @@ end vwTwo
 
 ### `braces.val = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 val vvOne =
@@ -2727,7 +2772,8 @@ val vwTwo =
 
 ### `braces.val = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 val vvOne = {
@@ -2748,7 +2794,7 @@ val vwTwo =
 
 **Default:** `force-indent`.
 
-The body of a var. The first body is written in braces, the second one braceless.
+The body of a var.
 
 Before:
 
@@ -2765,7 +2811,7 @@ var vsTwo =
 
 ### `braces.var = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 var vrOne = {
@@ -2785,7 +2831,8 @@ var vsTwo = {
 
 ### `braces.var = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 var vrOne =
@@ -2805,7 +2852,7 @@ end vsTwo
 
 ### `braces.var = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 var vrOne =
@@ -2823,7 +2870,8 @@ var vsTwo =
 
 ### `braces.var = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 var vrOne = {
@@ -2844,7 +2892,7 @@ var vsTwo =
 
 **Default:** `force-braces`.
 
-The body of a while loop. The first body is written in braces, the second one braceless.
+The body of a while loop.
 
 Before:
 
@@ -2863,7 +2911,7 @@ def stepTwo(): Unit =
 
 ### `braces.while = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def stepOne(): Unit =
@@ -2885,7 +2933,8 @@ def stepTwo(): Unit =
 
 ### `braces.while = force-end`
 
-Braceless, closed by an `end` marker when it spans several lines.
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
 
 ```scala
 def stepOne(): Unit =
@@ -2907,7 +2956,7 @@ def stepTwo(): Unit =
 
 ### `braces.while = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def stepOne(): Unit =
@@ -2927,7 +2976,8 @@ def stepTwo(): Unit =
 
 ### `braces.while = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def stepOne(): Unit =
@@ -2979,7 +3029,7 @@ def bodyTwo(x: Int) = x match {
 
 ### `braces.single-expr.case-body = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def bodyOne(x: Int) =
@@ -3015,7 +3065,7 @@ def bodyTwo(x: Int) =
 
 ### `braces.single-expr.case-body = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def bodyOne(x: Int) =
@@ -3049,7 +3099,8 @@ def bodyTwo(x: Int) =
 
 ### `braces.single-expr.case-body = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def bodyOne(x: Int) =
@@ -3101,7 +3152,7 @@ def seTwo =
 
 ### `braces.single-expr.def = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 def sdOne = {
@@ -3131,7 +3182,7 @@ def seTwo = {
 
 ### `braces.single-expr.def = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 def sdOne =
@@ -3159,7 +3210,8 @@ def seTwo =
 
 ### `braces.single-expr.def = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 def sdOne = {
@@ -3205,7 +3257,7 @@ given sahTwo: Ordering[Int] =
 
 ### `braces.single-expr.given-alias = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 given sagOne: Ordering[Int] = {
@@ -3233,7 +3285,7 @@ given sahTwo: Ordering[Int] = {
 
 ### `braces.single-expr.given-alias = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 given sagOne: Ordering[Int] =
@@ -3259,7 +3311,8 @@ given sahTwo: Ordering[Int] =
 
 ### `braces.single-expr.given-alias = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 given sagOne: Ordering[Int] = {
@@ -3303,7 +3356,7 @@ val slcTwo: Int => Int = x =>
 
 ### `braces.single-expr.lambda-body = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 val slbOne: Int => Int =
@@ -3335,7 +3388,7 @@ val slcTwo: Int => Int =
 
 ### `braces.single-expr.lambda-body = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 val slbOne: Int => Int =
@@ -3365,7 +3418,8 @@ val slcTwo: Int => Int =
 
 ### `braces.single-expr.lambda-body = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 val slbOne: Int => Int =
@@ -3413,7 +3467,7 @@ lazy val slwTwo =
 
 ### `braces.single-expr.lazy-val = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 lazy val slvOne = {
@@ -3443,7 +3497,7 @@ lazy val slwTwo = {
 
 ### `braces.single-expr.lazy-val = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 lazy val slvOne =
@@ -3471,7 +3525,8 @@ lazy val slwTwo =
 
 ### `braces.single-expr.lazy-val = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 lazy val slvOne = {
@@ -3517,7 +3572,7 @@ val swTwo =
 
 ### `braces.single-expr.val = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 val svOne = {
@@ -3547,7 +3602,7 @@ val swTwo = {
 
 ### `braces.single-expr.val = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 val svOne =
@@ -3575,7 +3630,8 @@ val swTwo =
 
 ### `braces.single-expr.val = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 val svOne = {
@@ -3621,7 +3677,7 @@ var ssTwo =
 
 ### `braces.single-expr.var = force-braces`
 
-In curly braces.
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
 
 ```scala
 var srOne = {
@@ -3651,7 +3707,7 @@ var ssTwo = {
 
 ### `braces.single-expr.var = force-indent`
 
-Braceless and without an `end` marker, the body only indented.
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
 
 ```scala
 var srOne =
@@ -3679,7 +3735,8 @@ var ssTwo =
 
 ### `braces.single-expr.var = keep`
 
-As the author wrote it: the first body keeps its braces, the second one stays braceless.
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
 
 ```scala
 var srOne = {

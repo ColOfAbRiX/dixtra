@@ -1,4 +1,3 @@
-
 # Definition sites
 
 The layout of the names where they are declared: the parameters and the type parameters of `def`s and of class

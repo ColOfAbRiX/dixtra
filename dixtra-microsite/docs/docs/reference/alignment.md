@@ -1,4 +1,3 @@
-
 # Alignment
 
 What lines up in columns.
@@ -12,9 +11,11 @@ An item that would not fit once aligned breaks instead, and the items before and
 
 **Default:** `[[val, lazy-val, var, def]]`.
 
-The groups of definition keywords whose adjacent one-line definitions align their `=`. The keywords are `val`,
-`lazy-val`, `var`, `def`, `given-alias` and `type-def`. A keyword is in at most one group, and a keyword in no group
-never aligns and ends the groups around it.
+The groups of definition keywords whose adjacent one-line definitions align their `=`.
+
+The keywords are `val`, `lazy-val`, `var`, `def`, `given-alias` and `type-def`.
+
+A keyword is in at most one group, and a keyword in no group never aligns and ends the groups around it.
 
 Before:
 
@@ -91,7 +92,9 @@ def dddd = 4
 **Default:** `["=", "+=", "-=", "*=", "/=", ":=", "++=", "%", "%%", "%%%"]`.
 
 The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
-laid out one per line. The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
+laid out one per line.
+
+The named arguments follow [`alignment.named-arguments`](#alignment-named-arguments) instead.
 
 Before:
 
@@ -368,8 +371,9 @@ val c =
 
 **Default:** `false`.
 
-Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code. A
-line without a trailing comment ends the group.
+Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code.
+
+A line without a trailing comment ends the group.
 
 Before:
 
@@ -411,8 +415,11 @@ def run(): Unit =
 
 **Default:** `false`.
 
-Whether a comment on its own line between two items keeps them in one group. The items are definitions, statements,
-cases and list elements. A blank line still ends a group, and the enumerators of a `for` always align across comments.
+Whether a comment on its own line between two items keeps them in one group.
+
+The items are definitions, statements, cases and list elements.
+
+A blank line still ends a group, and the enumerators of a `for` always align across comments.
 
 Before:
 
@@ -454,8 +461,9 @@ val bbb = 2
 
 **Default:** `false`.
 
-Whether the descriptions of the tags of a scaladoc start on one column. Wrapped description lines continue under the
-start of their description.
+Whether the descriptions of the tags of a scaladoc start on one column.
+
+Wrapped description lines continue under the start of their description.
 
 Before:
 

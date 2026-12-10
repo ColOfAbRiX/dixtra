@@ -1,4 +1,3 @@
-
 # Setup
 
 ## Requirements
@@ -27,9 +26,6 @@ and check that they are formatted:
 ```shell
 sbt dixtraCheckAll
 ```
-
-Dixtra formats the code it understands and copies the rest, so the first run rarely fails: it reports the files it could
-not format, and the ones it could not parse.
 
 ## The VS Code extension
 

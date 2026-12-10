@@ -1,4 +1,3 @@
-
 # Housekeeping
 
 The housekeeping of a whole file, applied after the other formatting.

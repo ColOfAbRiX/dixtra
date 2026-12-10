@@ -1,4 +1,3 @@
-
 # Rules and limitations
 
 ## Rules that have no setting

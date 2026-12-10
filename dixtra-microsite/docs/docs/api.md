@@ -1,4 +1,3 @@
-
 # API documentation
 
 The scaladoc of the two artifacts is published with the site:

@@ -1,4 +1,3 @@
-
 # Building from source
 
 The build needs sbt 2.0 and a JDK that sbt 2 supports (17 or later). It has five projects:
@@ -44,17 +43,14 @@ Requirements:
 The extension of `dixtra-vscode/` (see [The VS Code extension](vscode.md) for what it does) is published as one
 `.vsix` per platform, each bundling only the executable of its platform:
 
-| Task                                  | Package                                                                |
-| ------------------------------------- | ---------------------------------------------------------------------- |
-| `sbt dixtraVsCode/vscodePackageLinux` | `dixtra-vscode-linux-x64-<version>.vsix`                               |
-| `sbt dixtraVsCode/vscodePackageWin`   | `dixtra-vscode-win32-x64-<version>.vsix`                               |
-| `sbt dixtraVsCode/vscodePackageMac`   | `dixtra-vscode-darwin-arm64-<version>.vsix`                            |
-| `sbt dixtraVsCode/vscodePackage`      | `dixtra-vscode-<version>.vsix`, bundling every executable in `dist/`   |
+| Task                                  | Package                                                              |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| `sbt dixtraVsCode/vscodePackageLinux` | `dixtra-vscode-linux-x64-<version>.vsix`                             |
+| `sbt dixtraVsCode/vscodePackageWin`   | `dixtra-vscode-win32-x64-<version>.vsix`                             |
+| `sbt dixtraVsCode/vscodePackageMac`   | `dixtra-vscode-darwin-arm64-<version>.vsix`                          |
+| `sbt dixtraVsCode/vscodePackage`      | `dixtra-vscode-<version>.vsix`, bundling every executable in `dist/` |
 
-A package takes the executable of its platform from `dist/<platform>/`. When it is missing, the task first builds the
-native image of the machine it runs on, with the requirements of [the command line tool](#the-command-line-tool): a
-machine packages its own platform, and the others only when their executables are put in `dist/` first. The release
-workflow builds each executable on its own platform, then packages the three `.vsix` files.
+A package takes the executable of its platform from `dist/<platform>/`.
 
 Everything lands in `dist/`:
 

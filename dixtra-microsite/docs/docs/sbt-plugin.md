@@ -1,4 +1,3 @@
-
 # The sbt plugin
 
 The plugin requires sbt 2, and runs against Scala 3 code.
@@ -26,12 +25,12 @@ The tasks cover the unmanaged source directories of a configuration, so the gene
 
 ## Settings
 
-| Setting              | Default                                          | What it does                                                |
-| -------------------- | ------------------------------------------------ | ----------------------------------------------------------- |
-| `dixtraVersion`      | the dixtra-cli version the plugin was built with | The version of Dixtra to format with                        |
-| `dixtraConfig`       | `None`                                           | A configuration file, instead of the nearest `.dixtra.conf` |
-| `dixtraChangedSince` | `None`                                           | A git ref: format or check only the files changed since it  |
-| `dixtraOnCompile`    | `false`                                          | Format the sources of a configuration before compiling them |
+| Setting              | Default                               | What it does                                         |
+| -------------------- | ------------------------------------- | ---------------------------------------------------- |
+| `dixtraVersion`      | the version the plugin was built with | The version of Dixtra to format with                 |
+| `dixtraConfig`       | `None`                                | A configuration file, not the nearest `.dixtra.conf` |
+| `dixtraChangedSince` | `None`                                | A git ref: check only the files changed since it     |
+| `dixtraOnCompile`    | `false`                               | Format a configuration's sources before compiling    |
 
 ```scala
 // build.sbt
@@ -46,15 +45,6 @@ The check tasks fail the build when a file is not formatted, which is what a CI 
 ```shell
 sbt dixtraCheckAll
 ```
-
-The message of a failed task tells the two causes apart:
-`some files are not formatted; the dixtraFormat* tasks format them` is fixed by formatting, while
-`some files could not be checked, or a configuration is invalid` points at the problems listed above it, which
-formatting does not fix.
-
-The tasks run the [command line](command-line.md) inside sbt: `dixtraFormat*` run `dixtra format`, `dixtraCheck*` run
-`dixtra check`, and `dixtraValidate` runs `dixtra validate`. Each file gets the nearest `.dixtra.conf`, and a file the
-`paths` of its configuration exclude is not formatted, also when given to `dixtraFormatOnly`.
 
 ## Only the files that changed
 

@@ -1,4 +1,3 @@
-
 # Configuration
 
 Dixtra gets its configuration from `.dixtra.conf` files, written in
@@ -42,11 +41,11 @@ dixtra format --config-override "max-column = 80, braces.style = allman" src
 
 ## The top-level settings
 
-| Setting           | Default | What it does                                                                                                                                                                                                                         |
-| Setting          | Default | What it does                                                                                                                                                                                                           |
-| `config-version` | `1.0.0` | The version of the schema of the configuration. See [configuration version](#configuration-version)                                                                                                                    |
-| `max-column`     | `120`   | The longest a line can be. A construct whose one-line form does not fit within this width breaks                                                                                                                       |
-| `compat213`      | `false` | Whether the output must also be valid Scala 2.13, for the sources of a project cross-compiled for Scala 2.13 and Scala 3                                                                                              |
+| Setting | Default | What it does |
+| Setting | Default | What it does |
+| `config-version` | `1.0.0` | The schema version. See [configuration version](#configuration-version) |
+| `max-column` | `120` | The longest a line can be; a construct that does not fit breaks |
+| `compat213` | `false` | Whether the output must also be valid Scala 2.13, for cross-compiled projects |
 
 ### Configuration version
 
@@ -101,19 +100,19 @@ way.
 The settings are split into one page per group. Each page lists the settings, their defaults and an example for every
 value they take.
 
-| Group                                           | What it holds                                                                                |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [braces](reference/braces.md)                   | The braces, the `end` markers or the indentation of every construct, and where the braces go |
-| [body](reference/body.md)                       | Whether a body stays on the line of its separator, or goes below it                          |
-| [selector-chain](reference/selector-chain.md)   | When a chain of selections breaks, and how                                                   |
-| [alignment](reference/alignment.md)             | What lines up in columns                                                                     |
-| [blank-lines](reference/blank-lines.md)         | The blank lines at the edges of the bodies, between groups and before the scaladocs          |
-| [call-site](reference/call-site.md)             | The arguments of a call and the elements of a tuple: groups and commas                       |
-| [definition-site](reference/definition-site.md) | The parameters of a `def` or of a class, and the selectors of an import: groups and commas   |
-| [overflow](reference/overflow.md)               | What happens to what goes past `max-column`                                                  |
-| [housekeeping](reference/housekeeping.md)       | The trailing whitespace, the line break at the end of the file, the line endings             |
-| [paths](reference/paths.md)                     | The files of a directory to format                                                           |
-| [path-overrides](reference/path-overrides.md)   | Other settings for some of the files                                                         |
+| Group                                           | What it holds                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| [braces](reference/braces.md)                   | The braces, the `end` markers or the indentation of each construct |
+| [body](reference/body.md)                       | Whether a body stays on its separator's line or goes below it      |
+| [selector-chain](reference/selector-chain.md)   | When a chain of selections breaks, and how                         |
+| [alignment](reference/alignment.md)             | What lines up in columns                                           |
+| [blank-lines](reference/blank-lines.md)         | Blank lines at body edges, between groups and before scaladocs     |
+| [call-site](reference/call-site.md)             | Arguments of a call and elements of a tuple: groups and commas     |
+| [definition-site](reference/definition-site.md) | Parameters of a `def` or class and selectors of an import          |
+| [overflow](reference/overflow.md)               | What happens to what goes past `max-column`                        |
+| [housekeeping](reference/housekeeping.md)       | Trailing whitespace, the final line break and the line endings     |
+| [paths](reference/paths.md)                     | The files of a directory to format                                 |
+| [path-overrides](reference/path-overrides.md)   | Other settings for some of the files                               |
 
 ## Settings for some files
 
@@ -168,7 +167,7 @@ The `dixtra: off` markers protect regions of one file. To leave the sources and 
 written, turn the plugin off for that subproject:
 
 ```scala
-lazy val myProject = 
+lazy val myProject =
   project
     .in(file("myProject"))
     .disablePlugins(DixtraPlugin)

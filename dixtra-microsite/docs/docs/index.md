@@ -1,10 +1,10 @@
-
 # Introduction
 
 Dixtra is an opinionated formatter for Scala 3. Its primary goal is visual consistency and clarity across constructs.
 
 Other Scala formatters let you tune typographic details: where the parentheses go, how the indentation works, when a
 comma is written.
+
 Dixtra treats the code as having _visual features_ that must be formatted as a unit, and gives you fewer settings, so
 that the result is consistent by construction.
 
@@ -16,13 +16,13 @@ These are the principles used to develop and design Dixtra:
 
 Dixtra formats visual features:
 
-* alignment blocks
-* blank lines
-* bodies
-* braces
-* call site
-* definition site
-* selector chain
+- alignment blocks
+- blank lines
+- bodies
+- braces
+- call site
+- definition site
+- selector chain
 
 and as such they are formatted as a unit. For example, a definition site with multiple parameter groups
 will uniformly format the parameters.

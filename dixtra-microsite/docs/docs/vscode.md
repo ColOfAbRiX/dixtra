@@ -1,4 +1,3 @@
-
 # The VS Code extension
 
 The extension formats the document of the editor with Dixtra when you run **Format Document** (`Shift+Alt+F`).
@@ -22,10 +21,10 @@ formatter for the Scala files.
 
 ## Settings
 
-| Setting                 | Default | What it does                                                                                  |
-| ----------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `dixtra.executablePath` | empty   | The Dixtra executable to format with. Empty uses the bundled one, or `dixtra` from the `PATH` |
-| `dixtra.arguments`      | `[]`    | Extra arguments of `dixtra format`, e.g. `["--max-column", "100"]`                            |
+| Setting                 | Default | What it does                                                                    |
+| ----------------------- | ------- | ------------------------------------------------------------------------------- |
+| `dixtra.executablePath` | empty   | The executable to format with; empty uses the bundled one or `dixtra` on `PATH` |
+| `dixtra.arguments`      | `[]`    | Extra arguments of `dixtra format`, e.g. `["--max-column", "100"]`              |
 
 ```json
 {
