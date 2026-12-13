@@ -128,7 +128,7 @@ object Config {
           breakAtCount = 3,
           packagePrefix = ChainHeadPolicy.Keep,
           knownPackages = Nil,
-          capitalisedReceiver = ChainHeadPolicy.AlwaysJoin,
+          capitalisedReceiver = ChainHeadPolicy.Keep,
           receiverMinLength = 1,
           inlineChains = InlineChainPolicy.Keep,
           inFor = NestedChainPolicy.NeverBreak,

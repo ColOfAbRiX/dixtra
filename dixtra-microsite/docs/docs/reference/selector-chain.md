@@ -495,7 +495,7 @@ def g =
 
 ## `selector-chain.capitalised-receiver`
 
-**Default:** `always-join`.
+**Default:** `keep`.
 
 Whether the first member selected on a capitalised name stays with it as the receiver.
 
@@ -533,8 +533,7 @@ val b =
 ### `selector-chain.capitalised-receiver = keep`
 
 As `always-join`, unless the author broke the line before its dot. The first chain joins its member, and the second,
-broken before it, breaks like any other selection: As `always-join`, unless the author broke the line before its dot.
-The first chain joins its member, and the second, broken before it, breaks like any other selection:
+broken before it, breaks like any other selection:
 
 ```scala
 val a =

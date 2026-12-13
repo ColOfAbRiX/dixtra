@@ -4,12 +4,14 @@
 
 ## Next
 
-* [MED][TASK] Test the project OS properties (atomic move, work on links, permissions, UTF, ...)
-  across multiple OSes
-* [MED][FEAT] Add a CLI command to recursively validate all dixtra configurations in the project
 * [MED][FEAT] Support special comments tags (NOTE/FIXME/TODO) and align text in them
 * [MED][FEAT] Add option to align end-of-line comments
+* [MED][FEAT] Add an option to align while ignoring max line width
+* [MED][TASK] Compat213 can avoid enforcing braces for single-expression bodies (but keep
+  consistency of branches)
 
+* [LOW][TASK] Test the project OS properties (atomic move, work on links, permissions, UTF, ...)
+  across multiple OSes
 * [LOW][BUG] This case I don't like but it might be a case of bad initial code:
 ```
 val notes =
