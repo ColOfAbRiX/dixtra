@@ -514,7 +514,7 @@
 //   selector-chain.known-packages = [com.**.scala]</span></code></pre>
         
         <h2 id="selector-chain-capitalised-receiver" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver</code></h2>
-        <p><strong>Default:</strong> <code>always-join</code>.</p>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
         <p>Whether the first member selected on a capitalised name stays with it as the receiver.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
@@ -542,8 +542,7 @@
         
         <h3 id="selector-chain-capitalised-receiver-keep" class="section"><a class="anchor-link left" href="#selector-chain-capitalised-receiver-keep"><i class="icofont-laika link">&#xef71;</i></a><code>selector-chain.capitalised-receiver = keep</code></h3>
         <p>As <code>always-join</code>, unless the author broke the line before its dot. The first chain joins its member, and the second,
-        broken before it, breaks like any other selection: As <code>always-join</code>, unless the author broke the line before its dot.
-        The first chain joins its member, and the second, broken before it, breaks like any other selection:</p>
+        broken before it, breaks like any other selection:</p>
         <pre><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> =
   </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="identifier">x</span><span>)
     .</span><span class="identifier">map</span><span>(</span><span class="identifier">f</span><span>)
