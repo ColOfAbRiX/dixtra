@@ -16,7 +16,7 @@ for inconsistent results.
 Add this line to `project/plugins.sbt`:
 
 ```scala
-addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "1.0.0-RC1")
+addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "1.0.0-RC2")
 ```
 
 Then run `sbt dixtraFormatAll`

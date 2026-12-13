@@ -14,7 +14,9 @@ import laika.helium.Helium
 import laika.helium.config._
 import laika.theme.config.Color
 
-lazy val DocsVersion = "1.0.0-RC1"
+// The version the pages document: the release being published when the workflow names one, the last published release
+// otherwise. The pages carry it literally, because Laika does not substitute inside code blocks.
+lazy val DocsVersion = sys.env.getOrElse("DIXTRA_DOCS_VERSION", "1.0.0-RC2")
 
 lazy val copyApiDocs = taskKey[Unit]("Copies the staged API documentation into the built site")
 lazy val site        = taskKey[Unit]("Builds the documentation site, the API documentation included")

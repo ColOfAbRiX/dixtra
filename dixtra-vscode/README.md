@@ -10,12 +10,10 @@ for inconsistent results.
 
 ## Setup
 
-1. Install the extension using:
-
+1. Install the extension from VSCode or from CLI using:
    ```
    code --install-extension dist/dixtra-vscode-<version>.vsix
    ```
-
    The GitHub release holds one package per platform, `dixtra-vscode-<platform>-<version>.vsix`, with `linux-x64`,
    `win32-x64` and `darwin-arm64`.
 

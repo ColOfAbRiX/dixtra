@@ -4,7 +4,7 @@ The plugin requires sbt 2, and runs against Scala 3 code.
 
 ```scala
 // project/plugins.sbt
-addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "1.0.0-RC1")
+addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "1.0.0-RC2")
 ```
 
 ## Tasks

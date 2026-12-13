@@ -7,6 +7,8 @@
 * [MED][FEAT] Support special comments tags (NOTE/FIXME/TODO) and align text in them
 * [MED][FEAT] Add option to align end-of-line comments
 * [MED][FEAT] Add an option to align while ignoring max line width
+* [MED][FEAT] Extend `// dixtra:` comment to support custom inline config overried
+* [MED][FEAT] Add option to align inside a call site ()
 * [MED][TASK] Compat213 can avoid enforcing braces for single-expression bodies (but keep
   consistency of branches)
 

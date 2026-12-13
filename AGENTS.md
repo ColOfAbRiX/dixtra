@@ -92,8 +92,11 @@ A setting crosses several layers; update all of them together:
 - Internal links and anchors are validated by `site`; a broken one fails the build.
 - Theme and layout live in `dixtra-microsite/build.sbt`; page order comes from the
   `directory.conf` files next to the pages.
-- Install snippets contain the published version literally (Laika does not substitute inside
-  code blocks): bump them together with `DocsVersion`.
+- Install snippets carry the published version literally (Laika does not substitute inside code
+  blocks). The workflow names it: on a tag it rewrites the previous version — the fallback of
+  `DocsVersion` in `dixtra-microsite/build.sbt` — to the tag version and exports
+  `DIXTRA_DOCS_VERSION`, so no page is bumped by hand. On any other ref it publishes the fallback
+  as it stands.
 - The microsite sub-build's `project/build.properties` and `project/plugins.sbt` must stay
   tracked, or it cannot load from a clean checkout.
 - The README stays lean; the microsite is the detailed version.

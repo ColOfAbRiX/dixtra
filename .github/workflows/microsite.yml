@@ -68,6 +68,30 @@ jobs:
       - name: Stage the API documentation
         run: sbt --server --batch copyApiDocsToSite
 
+      - name: Name the version the pages document
+        run: |
+          set -euo pipefail
+
+          ref="${{ github.event.inputs.ref || github.ref }}"
+          published="$(grep -oE 'getOrElse\("DIXTRA_DOCS_VERSION", "[^"]+"\)' dixtra-microsite/build.sbt \
+            | grep -oE '"[0-9][^"]+"' | tr -d '"')"
+
+          if [[ "$ref" == refs/tags/v* ]]; then
+            version="${ref#refs/tags/v}"
+          else
+            version="$published"
+          fi
+
+          # The code samples carry the version literally, and Laika does not substitute inside code blocks: the pages
+          # naming the previous release are moved to this one before the site is built
+          if [[ "$version" != "$published" ]]; then
+            previous="${published//./\\.}"
+            find dixtra-microsite/docs -name '*.md' -print0 | xargs -0 sed -i "s/$previous/$version/g"
+          fi
+
+          echo "DIXTRA_DOCS_VERSION=$version" >> "$GITHUB_ENV"
+          echo "the pages name $version (published: $published)"
+
       # Laika renders the site from the markdown under dixtra-microsite/docs; the `site` task then drops the
       # staged scaladoc into target/docs/site/api. No Ruby and no Jekyll are involved.
       - name: Build the microsite
