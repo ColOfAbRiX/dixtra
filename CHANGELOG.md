@@ -9,7 +9,7 @@
 * **Breaking:** Reject `--config-path` together with `--config-override`
 * **Breaking:** Exit with 2 on a failure, keeping 1 for other errors
 * **Breaking:** Match the `paths` globs from the directory of the configuration file
-* **Breaking:** Rename `selector-chain.object-member` to `capitalised-receiver`, default `always-join`
+* **Breaking:** Rename `selector-chain.object-member` to `capitalised-receiver`, default `keep`
 * **Breaking:** Rename `selector-chain.namespace-path` to `package-prefix`
 * **Breaking:** Make `keep` the default of `selector-chain.inline-chains`
 * **Breaking:** Rename `alignment.assignment-groups` to `definition-groups`
@@ -24,7 +24,7 @@
 
 * Add `dixtra validate` and `dixtraValidate` to check the configurations of the paths
 * Add `compat213` for output valid in Scala 2.13, warning about the settings it overrides
-* Add `body.for-guards` to keep a `for` guard on one line when it fits
+* Add `selector-chain.for-guards` to keep a `for` guard on one line when it fits
 * Add `selector-chain.field-paths` for the chains made only of field selections
 * Add `selector-chain.known-packages` to name the packages that start a chain
 
