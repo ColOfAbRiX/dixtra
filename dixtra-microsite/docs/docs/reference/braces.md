@@ -8,140 +8,6 @@ The [configuration](../configuration.md) page explains how to write the settings
 the case bodies, the lambdas and the tests. A `for`, a `while` or an `if` written on one line that fits stays as it is,
 and a case class or an object without a body never gets braces.
 
-## `braces.style`
-
-**Default:** `1tbs`.
-
-Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument
-(`xs.map { x => ... }`) and of a body after `=>` stay where they are. See [Indentation
-Style](https://en.wikipedia.org/wiki/Indentation_style).
-
-Before:
-
-```scala
-def f =
-  if c then {
-    a()
-  } else {
-    b()
-  }
-```
-
-### `braces.style = 1tbs`
-
-The `{` at the end of the header line, and `} else {` on one line:
-
-```scala
-def f =
-  if (c) {
-    a()
-  } else {
-    b()
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.if = force-braces
-//   braces.style = 1tbs
-```
-
-### `braces.style = stroustrup`
-
-As `1tbs`, with `else`, `catch`, `finally` and `yield` starting the line after the closing `}`:
-
-```scala
-def f =
-  if (c) {
-    a()
-  }
-  else {
-    b()
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.if = force-braces
-//   braces.style = stroustrup
-```
-
-### `braces.style = allman`
-
-As `stroustrup`, with every opening `{` of a body on its own line:
-
-```scala
-def f =
-  if (c)
-  {
-    a()
-  }
-  else
-  {
-    b()
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.if = force-braces
-//   braces.style = allman
-```
-
-## `braces.imports`
-
-**Default:** `keep`.
-
-Whether the single selector of an `import` or of an `export` is in braces. The selectors keep their spelling (`_` / `*`,
-`=>` / `as`), and an import with several selectors always keeps its braces.
-
-Before:
-
-```scala
-import a.B
-import c.{ D }
-import e.{ F => G }
-```
-
-### `braces.imports = keep`
-
-As written:
-
-```scala
-import a.B
-import c.{ D }
-import e.{ F => G }
-
-// With settings:
-//   max-column = 80
-//   braces.imports = keep
-```
-
-### `braces.imports = force-braces`
-
-Every single selector in braces; a rename keeps its braces:
-
-```scala
-import a.{ B }
-import c.{ D }
-import e.{ F => G }
-
-// With settings:
-//   max-column = 80
-//   braces.imports = force-braces
-```
-
-### `braces.imports = avoid-braces`
-
-The braces of a single selector go; a rename keeps its braces:
-
-```scala
-import a.B
-import c.D
-import e.{ F => G }
-
-// With settings:
-//   max-column = 80
-//   braces.imports = avoid-braces
-```
-
 ## `braces.abstract-class`
 
 **Default:** `force-braces`.
@@ -1523,6 +1389,63 @@ def branchThree =
 //   braces.if = keep
 ```
 
+## `braces.imports`
+
+**Default:** `keep`.
+
+Whether the single selector of an `import` or of an `export` is in braces. The selectors keep their spelling (`_` / `*`,
+`=>` / `as`), and an import with several selectors always keeps its braces.
+
+Before:
+
+```scala
+import a.B
+import c.{ D }
+import e.{ F => G }
+```
+
+### `braces.imports = keep`
+
+As written:
+
+```scala
+import a.B
+import c.{ D }
+import e.{ F => G }
+
+// With settings:
+//   max-column = 80
+//   braces.imports = keep
+```
+
+### `braces.imports = force-braces`
+
+Every single selector in braces; a rename keeps its braces:
+
+```scala
+import a.{ B }
+import c.{ D }
+import e.{ F => G }
+
+// With settings:
+//   max-column = 80
+//   braces.imports = force-braces
+```
+
+### `braces.imports = avoid-braces`
+
+The braces of a single selector go; a rename keeps its braces:
+
+```scala
+import a.B
+import c.D
+import e.{ F => G }
+
+// With settings:
+//   max-column = 80
+//   braces.imports = avoid-braces
+```
+
 ## `braces.lambda-argument`
 
 **Default:** `force-braces`.
@@ -2294,708 +2217,6 @@ package object ppTwo:
 //   braces.package-object = keep
 ```
 
-## `braces.test-case`
-
-**Default:** `force-braces`.
-
-The block of a test case. It has no `end` marker, so it
-rejects `force-end`.
-
-Before:
-
-```scala
-def tcOne(): Unit =
-  test("a parser") {
-    parse("1")
-    parse("2")
-  }
-
-def tdTwo(): Unit =
-  test("a printer"):
-    format(1)
-    format(2)
-```
-
-### `braces.test-case = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-def tcOne(): Unit =
-  test("a parser") {
-    parse("1")
-    parse("2")
-  }
-
-def tdTwo(): Unit =
-  test("a printer") {
-    format(1)
-    format(2)
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.test-case = force-braces
-```
-
-### `braces.test-case = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-def tcOne(): Unit =
-  test("a parser"):
-    parse("1")
-    parse("2")
-
-def tdTwo(): Unit =
-  test("a printer"):
-    format(1)
-    format(2)
-
-// With settings:
-//   max-column = 80
-//   braces.test-case = force-indent
-```
-
-### `braces.test-case = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-def tcOne(): Unit =
-  test("a parser") {
-    parse("1")
-    parse("2")
-  }
-
-def tdTwo(): Unit =
-  test("a printer"):
-    format(1)
-    format(2)
-
-// With settings:
-//   max-column = 80
-//   braces.test-case = keep
-```
-
-## `braces.test-group`
-
-**Default:** `force-braces`.
-
-The block of a group of tests. It has no `end` marker, so
-it rejects `force-end`.
-
-Before:
-
-```scala
-def tgOne(): Unit =
-  describe("a parser") {
-    it("one") { parse("1") }
-    it("two") { parse("2") }
-  }
-
-def thTwo(): Unit =
-  describe("a printer"):
-    it("one") { format(1) }
-    it("two") { format(2) }
-```
-
-### `braces.test-group = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-def tgOne(): Unit =
-  describe("a parser") {
-    it("one") { parse("1") }
-    it("two") { parse("2") }
-  }
-
-def thTwo(): Unit =
-  describe("a printer") {
-    it("one") { format(1) }
-    it("two") { format(2) }
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.test-group = force-braces
-```
-
-### `braces.test-group = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-def tgOne(): Unit =
-  describe("a parser"):
-    it("one") { parse("1") }
-    it("two") { parse("2") }
-
-def thTwo(): Unit =
-  describe("a printer"):
-    it("one") { format(1) }
-    it("two") { format(2) }
-
-// With settings:
-//   max-column = 80
-//   braces.test-group = force-indent
-```
-
-### `braces.test-group = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-def tgOne(): Unit =
-  describe("a parser") {
-    it("one") { parse("1") }
-    it("two") { parse("2") }
-  }
-
-def thTwo(): Unit =
-  describe("a printer"):
-    it("one") { format(1) }
-    it("two") { format(2) }
-
-// With settings:
-//   max-column = 80
-//   braces.test-group = keep
-```
-
-## `braces.trait`
-
-**Default:** `force-braces`.
-
-A trait.
-
-Before:
-
-```scala
-trait One {
-  def f: Int
-  def g: Int
-}
-
-trait Two:
-  def f: Int
-  def g: Int
-```
-
-### `braces.trait = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-trait One {
-  def f: Int
-  def g: Int
-}
-
-trait Two {
-  def f: Int
-  def g: Int
-}
-
-// With settings:
-//   max-column = 80
-//   braces.trait = force-braces
-```
-
-### `braces.trait = force-end`
-
-No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
-braces.
-
-```scala
-trait One:
-  def f: Int
-  def g: Int
-end One
-
-trait Two:
-  def f: Int
-  def g: Int
-end Two
-
-// With settings:
-//   max-column = 80
-//   braces.trait = force-end
-```
-
-### `braces.trait = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-trait One:
-  def f: Int
-  def g: Int
-
-trait Two:
-  def f: Int
-  def g: Int
-
-// With settings:
-//   max-column = 80
-//   braces.trait = force-indent
-```
-
-### `braces.trait = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-trait One {
-  def f: Int
-  def g: Int
-}
-
-trait Two:
-  def f: Int
-  def g: Int
-
-// With settings:
-//   max-column = 80
-//   braces.trait = keep
-```
-
-## `braces.try`
-
-**Default:** `force-braces`.
-
-The bodies of a try.
-
-Before:
-
-```scala
-def tOne(): Unit =
-  try {
-    a()
-    b()
-  } finally {
-    c()
-  }
-
-def uTwo(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-```
-
-### `braces.try = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-def tOne(): Unit =
-  try {
-    a()
-    b()
-  } finally {
-    c()
-  }
-
-def uTwo(): Unit =
-  try {
-    a()
-    b()
-  } finally {
-    c()
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.try = force-braces
-```
-
-### `braces.try = force-end`
-
-No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
-braces.
-
-```scala
-def tOne(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-  end try
-
-def uTwo(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-  end try
-
-// With settings:
-//   max-column = 80
-//   braces.try = force-end
-```
-
-### `braces.try = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-def tOne(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-
-def uTwo(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-
-// With settings:
-//   max-column = 80
-//   braces.try = force-indent
-```
-
-### `braces.try = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-def tOne(): Unit =
-  try {
-    a()
-    b()
-  } finally {
-    c()
-  }
-
-def uTwo(): Unit =
-  try
-    a()
-    b()
-  finally
-    c()
-
-// With settings:
-//   max-column = 80
-//   braces.try = keep
-```
-
-## `braces.val`
-
-**Default:** `force-indent`.
-
-The body of a val.
-
-Before:
-
-```scala
-val vvOne = {
-  val a = 1
-  a + 1
-}
-
-val vwTwo =
-  val a = 1
-  a + 1
-```
-
-### `braces.val = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-val vvOne = {
-  val a = 1
-  a + 1
-}
-
-val vwTwo = {
-  val a = 1
-  a + 1
-}
-
-// With settings:
-//   max-column = 80
-//   braces.val = force-braces
-```
-
-### `braces.val = force-end`
-
-No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
-braces.
-
-```scala
-val vvOne =
-  val a = 1
-  a + 1
-end vvOne
-
-val vwTwo =
-  val a = 1
-  a + 1
-end vwTwo
-
-// With settings:
-//   max-column = 80
-//   braces.val = force-end
-```
-
-### `braces.val = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-val vvOne =
-  val a = 1
-  a + 1
-
-val vwTwo =
-  val a = 1
-  a + 1
-
-// With settings:
-//   max-column = 80
-//   braces.val = force-indent
-```
-
-### `braces.val = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-val vvOne = {
-  val a = 1
-  a + 1
-}
-
-val vwTwo =
-  val a = 1
-  a + 1
-
-// With settings:
-//   max-column = 80
-//   braces.val = keep
-```
-
-## `braces.var`
-
-**Default:** `force-indent`.
-
-The body of a var.
-
-Before:
-
-```scala
-var vrOne = {
-  val a = 1
-  a + 1
-}
-
-var vsTwo =
-  val a = 1
-  a + 1
-```
-
-### `braces.var = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-var vrOne = {
-  val a = 1
-  a + 1
-}
-
-var vsTwo = {
-  val a = 1
-  a + 1
-}
-
-// With settings:
-//   max-column = 80
-//   braces.var = force-braces
-```
-
-### `braces.var = force-end`
-
-No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
-braces.
-
-```scala
-var vrOne =
-  val a = 1
-  a + 1
-end vrOne
-
-var vsTwo =
-  val a = 1
-  a + 1
-end vsTwo
-
-// With settings:
-//   max-column = 80
-//   braces.var = force-end
-```
-
-### `braces.var = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-var vrOne =
-  val a = 1
-  a + 1
-
-var vsTwo =
-  val a = 1
-  a + 1
-
-// With settings:
-//   max-column = 80
-//   braces.var = force-indent
-```
-
-### `braces.var = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-var vrOne = {
-  val a = 1
-  a + 1
-}
-
-var vsTwo =
-  val a = 1
-  a + 1
-
-// With settings:
-//   max-column = 80
-//   braces.var = keep
-```
-
-## `braces.while`
-
-**Default:** `force-braces`.
-
-The body of a while loop.
-
-Before:
-
-```scala
-def stepOne(): Unit =
-  while c do {
-    step()
-    more()
-  }
-
-def stepTwo(): Unit =
-  while c do
-    step()
-    more()
-```
-
-### `braces.while = force-braces`
-
-Curly braces: the body reads as a block, and the closing brace marks where it ends.
-
-```scala
-def stepOne(): Unit =
-  while (c) {
-    step()
-    more()
-  }
-
-def stepTwo(): Unit =
-  while (c) {
-    step()
-    more()
-  }
-
-// With settings:
-//   max-column = 80
-//   braces.while = force-braces
-```
-
-### `braces.while = force-end`
-
-No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
-braces.
-
-```scala
-def stepOne(): Unit =
-  while c do
-    step()
-    more()
-  end while
-
-def stepTwo(): Unit =
-  while c do
-    step()
-    more()
-  end while
-
-// With settings:
-//   max-column = 80
-//   braces.while = force-end
-```
-
-### `braces.while = force-indent`
-
-No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
-
-```scala
-def stepOne(): Unit =
-  while c do
-    step()
-    more()
-
-def stepTwo(): Unit =
-  while c do
-    step()
-    more()
-
-// With settings:
-//   max-column = 80
-//   braces.while = force-indent
-```
-
-### `braces.while = keep`
-
-Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
-leaves it untouched.
-
-```scala
-def stepOne(): Unit =
-  while c do {
-    step()
-    more()
-  }
-
-def stepTwo(): Unit =
-  while c do
-    step()
-    more()
-
-// With settings:
-//   max-column = 80
-//   braces.while = keep
-```
-
 ## `braces.single-expr.<construct>`
 
 **Default:** `force-indent`.
@@ -3761,4 +2982,783 @@ var ssTwo =
 // With settings:
 //   max-column = 80
 //   braces.single-expr.var = keep
+```
+
+## `braces.style`
+
+**Default:** `1tbs`.
+
+Where the braces go relative to the code around them. It applies to every brace Dixtra writes; the braces of an argument
+(`xs.map { x => ... }`) and of a body after `=>` stay where they are. See [Indentation
+Style](https://en.wikipedia.org/wiki/Indentation_style).
+
+Before:
+
+```scala
+def f =
+  if c then {
+    a()
+  } else {
+    b()
+  }
+```
+
+### `braces.style = 1tbs`
+
+The `{` at the end of the header line, and `} else {` on one line:
+
+```scala
+def f =
+  if (c) {
+    a()
+  } else {
+    b()
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.if = force-braces
+//   braces.style = 1tbs
+```
+
+### `braces.style = stroustrup`
+
+As `1tbs`, with `else`, `catch`, `finally` and `yield` starting the line after the closing `}`:
+
+```scala
+def f =
+  if (c) {
+    a()
+  }
+  else {
+    b()
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.if = force-braces
+//   braces.style = stroustrup
+```
+
+### `braces.style = allman`
+
+As `stroustrup`, with every opening `{` of a body on its own line:
+
+```scala
+def f =
+  if (c)
+  {
+    a()
+  }
+  else
+  {
+    b()
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.if = force-braces
+//   braces.style = allman
+```
+
+## `braces.test-case`
+
+**Default:** `force-braces`.
+
+The block of a test case. It has no `end` marker, so it
+rejects `force-end`.
+
+Before:
+
+```scala
+def tcOne(): Unit =
+  test("a parser") {
+    parse("1")
+    parse("2")
+  }
+
+def tdTwo(): Unit =
+  test("a printer"):
+    format(1)
+    format(2)
+```
+
+### `braces.test-case = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+def tcOne(): Unit =
+  test("a parser") {
+    parse("1")
+    parse("2")
+  }
+
+def tdTwo(): Unit =
+  test("a printer") {
+    format(1)
+    format(2)
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.test-case = force-braces
+```
+
+### `braces.test-case = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+def tcOne(): Unit =
+  test("a parser"):
+    parse("1")
+    parse("2")
+
+def tdTwo(): Unit =
+  test("a printer"):
+    format(1)
+    format(2)
+
+// With settings:
+//   max-column = 80
+//   braces.test-case = force-indent
+```
+
+### `braces.test-case = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+def tcOne(): Unit =
+  test("a parser") {
+    parse("1")
+    parse("2")
+  }
+
+def tdTwo(): Unit =
+  test("a printer"):
+    format(1)
+    format(2)
+
+// With settings:
+//   max-column = 80
+//   braces.test-case = keep
+```
+
+## `braces.test-group`
+
+**Default:** `force-braces`.
+
+The block of a group of tests. It has no `end` marker, so
+it rejects `force-end`.
+
+Before:
+
+```scala
+def tgOne(): Unit =
+  describe("a parser") {
+    it("one") { parse("1") }
+    it("two") { parse("2") }
+  }
+
+def thTwo(): Unit =
+  describe("a printer"):
+    it("one") { format(1) }
+    it("two") { format(2) }
+```
+
+### `braces.test-group = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+def tgOne(): Unit =
+  describe("a parser") {
+    it("one") { parse("1") }
+    it("two") { parse("2") }
+  }
+
+def thTwo(): Unit =
+  describe("a printer") {
+    it("one") { format(1) }
+    it("two") { format(2) }
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.test-group = force-braces
+```
+
+### `braces.test-group = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+def tgOne(): Unit =
+  describe("a parser"):
+    it("one") { parse("1") }
+    it("two") { parse("2") }
+
+def thTwo(): Unit =
+  describe("a printer"):
+    it("one") { format(1) }
+    it("two") { format(2) }
+
+// With settings:
+//   max-column = 80
+//   braces.test-group = force-indent
+```
+
+### `braces.test-group = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+def tgOne(): Unit =
+  describe("a parser") {
+    it("one") { parse("1") }
+    it("two") { parse("2") }
+  }
+
+def thTwo(): Unit =
+  describe("a printer"):
+    it("one") { format(1) }
+    it("two") { format(2) }
+
+// With settings:
+//   max-column = 80
+//   braces.test-group = keep
+```
+
+## `braces.trait`
+
+**Default:** `force-braces`.
+
+A trait.
+
+Before:
+
+```scala
+trait One {
+  def f: Int
+  def g: Int
+}
+
+trait Two:
+  def f: Int
+  def g: Int
+```
+
+### `braces.trait = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+trait One {
+  def f: Int
+  def g: Int
+}
+
+trait Two {
+  def f: Int
+  def g: Int
+}
+
+// With settings:
+//   max-column = 80
+//   braces.trait = force-braces
+```
+
+### `braces.trait = force-end`
+
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
+
+```scala
+trait One:
+  def f: Int
+  def g: Int
+end One
+
+trait Two:
+  def f: Int
+  def g: Int
+end Two
+
+// With settings:
+//   max-column = 80
+//   braces.trait = force-end
+```
+
+### `braces.trait = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+trait One:
+  def f: Int
+  def g: Int
+
+trait Two:
+  def f: Int
+  def g: Int
+
+// With settings:
+//   max-column = 80
+//   braces.trait = force-indent
+```
+
+### `braces.trait = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+trait One {
+  def f: Int
+  def g: Int
+}
+
+trait Two:
+  def f: Int
+  def g: Int
+
+// With settings:
+//   max-column = 80
+//   braces.trait = keep
+```
+
+## `braces.try`
+
+**Default:** `force-braces`.
+
+The bodies of a try.
+
+Before:
+
+```scala
+def tOne(): Unit =
+  try {
+    a()
+    b()
+  } finally {
+    c()
+  }
+
+def uTwo(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+```
+
+### `braces.try = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+def tOne(): Unit =
+  try {
+    a()
+    b()
+  } finally {
+    c()
+  }
+
+def uTwo(): Unit =
+  try {
+    a()
+    b()
+  } finally {
+    c()
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.try = force-braces
+```
+
+### `braces.try = force-end`
+
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
+
+```scala
+def tOne(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+  end try
+
+def uTwo(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+  end try
+
+// With settings:
+//   max-column = 80
+//   braces.try = force-end
+```
+
+### `braces.try = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+def tOne(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+
+def uTwo(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+
+// With settings:
+//   max-column = 80
+//   braces.try = force-indent
+```
+
+### `braces.try = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+def tOne(): Unit =
+  try {
+    a()
+    b()
+  } finally {
+    c()
+  }
+
+def uTwo(): Unit =
+  try
+    a()
+    b()
+  finally
+    c()
+
+// With settings:
+//   max-column = 80
+//   braces.try = keep
+```
+
+## `braces.val`
+
+**Default:** `force-indent`.
+
+The body of a val.
+
+Before:
+
+```scala
+val vvOne = {
+  val a = 1
+  a + 1
+}
+
+val vwTwo =
+  val a = 1
+  a + 1
+```
+
+### `braces.val = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+val vvOne = {
+  val a = 1
+  a + 1
+}
+
+val vwTwo = {
+  val a = 1
+  a + 1
+}
+
+// With settings:
+//   max-column = 80
+//   braces.val = force-braces
+```
+
+### `braces.val = force-end`
+
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
+
+```scala
+val vvOne =
+  val a = 1
+  a + 1
+end vvOne
+
+val vwTwo =
+  val a = 1
+  a + 1
+end vwTwo
+
+// With settings:
+//   max-column = 80
+//   braces.val = force-end
+```
+
+### `braces.val = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+val vvOne =
+  val a = 1
+  a + 1
+
+val vwTwo =
+  val a = 1
+  a + 1
+
+// With settings:
+//   max-column = 80
+//   braces.val = force-indent
+```
+
+### `braces.val = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+val vvOne = {
+  val a = 1
+  a + 1
+}
+
+val vwTwo =
+  val a = 1
+  a + 1
+
+// With settings:
+//   max-column = 80
+//   braces.val = keep
+```
+
+## `braces.var`
+
+**Default:** `force-indent`.
+
+The body of a var.
+
+Before:
+
+```scala
+var vrOne = {
+  val a = 1
+  a + 1
+}
+
+var vsTwo =
+  val a = 1
+  a + 1
+```
+
+### `braces.var = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+var vrOne = {
+  val a = 1
+  a + 1
+}
+
+var vsTwo = {
+  val a = 1
+  a + 1
+}
+
+// With settings:
+//   max-column = 80
+//   braces.var = force-braces
+```
+
+### `braces.var = force-end`
+
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
+
+```scala
+var vrOne =
+  val a = 1
+  a + 1
+end vrOne
+
+var vsTwo =
+  val a = 1
+  a + 1
+end vsTwo
+
+// With settings:
+//   max-column = 80
+//   braces.var = force-end
+```
+
+### `braces.var = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+var vrOne =
+  val a = 1
+  a + 1
+
+var vsTwo =
+  val a = 1
+  a + 1
+
+// With settings:
+//   max-column = 80
+//   braces.var = force-indent
+```
+
+### `braces.var = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+var vrOne = {
+  val a = 1
+  a + 1
+}
+
+var vsTwo =
+  val a = 1
+  a + 1
+
+// With settings:
+//   max-column = 80
+//   braces.var = keep
+```
+
+## `braces.while`
+
+**Default:** `force-braces`.
+
+The body of a while loop.
+
+Before:
+
+```scala
+def stepOne(): Unit =
+  while c do {
+    step()
+    more()
+  }
+
+def stepTwo(): Unit =
+  while c do
+    step()
+    more()
+```
+
+### `braces.while = force-braces`
+
+Curly braces: the body reads as a block, and the closing brace marks where it ends.
+
+```scala
+def stepOne(): Unit =
+  while (c) {
+    step()
+    more()
+  }
+
+def stepTwo(): Unit =
+  while (c) {
+    step()
+    more()
+  }
+
+// With settings:
+//   max-column = 80
+//   braces.while = force-braces
+```
+
+### `braces.while = force-end`
+
+No braces, closed by `end <name>` once the body spans several lines: a long body has a visible end without counting
+braces.
+
+```scala
+def stepOne(): Unit =
+  while c do
+    step()
+    more()
+  end while
+
+def stepTwo(): Unit =
+  while c do
+    step()
+    more()
+  end while
+
+// With settings:
+//   max-column = 80
+//   braces.while = force-end
+```
+
+### `braces.while = force-indent`
+
+No braces and no `end`: only indentation marks the body, the shortest form. A long body has nothing marking its end.
+
+```scala
+def stepOne(): Unit =
+  while c do
+    step()
+    more()
+
+def stepTwo(): Unit =
+  while c do
+    step()
+    more()
+
+// With settings:
+//   max-column = 80
+//   braces.while = force-indent
+```
+
+### `braces.while = keep`
+
+Whatever the author wrote: a formatting run neither adds nor removes braces, so the first run over an existing codebase
+leaves it untouched.
+
+```scala
+def stepOne(): Unit =
+  while c do {
+    step()
+    more()
+  }
+
+def stepTwo(): Unit =
+  while c do
+    step()
+    more()
+
+// With settings:
+//   max-column = 80
+//   braces.while = keep
 ```

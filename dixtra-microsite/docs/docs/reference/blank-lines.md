@@ -15,6 +15,208 @@ case's `{`.
 A test case is a test block that holds no other test block; a group is one that holds them. See [bodies](body.md) for
 the difference.
 
+## `blank-lines.before-scaladoc`
+
+**Default:** `always`.
+
+The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an
+enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge,
+and `blank-lines.body-edges` decides.
+
+Before:
+
+```scala
+def a = 1
+
+/** One line */
+def b = 2
+
+def c = 3
+/** Two lines */
+def d = 4
+
+def e = 5
+/**
+ * Three lines
+ */
+def f = 6
+```
+
+### `blank-lines.before-scaladoc = always`
+
+A blank line before every scaladoc, except a one-line scaladoc right after a line that opens a block:
+
+```scala
+def a = 1
+
+/** One line */
+def b = 2
+
+def c = 3
+
+/** Two lines */
+def d = 4
+
+def e = 5
+
+/**
+ * Three lines
+ */
+def f = 6
+
+// With settings:
+//   max-column = 80
+//   blank-lines.before-scaladoc = always
+```
+
+### `blank-lines.before-scaladoc = always-multiline`
+
+As `always`, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at
+the start of a body:
+
+```scala
+def a = 1
+
+/** One line */
+def b = 2
+
+def c = 3
+/** Two lines */
+def d = 4
+
+def e = 5
+
+/**
+ * Three lines
+ */
+def f = 6
+
+// With settings:
+//   max-column = 80
+//   blank-lines.before-scaladoc = always-multiline
+```
+
+### `blank-lines.before-scaladoc = keep`
+
+As written:
+
+```scala
+def a = 1
+
+/** One line */
+def b = 2
+
+def c = 3
+/** Two lines */
+def d = 4
+
+def e = 5
+/**
+ * Three lines
+ */
+def f = 6
+
+// With settings:
+//   max-column = 80
+//   blank-lines.before-scaladoc = keep
+```
+
+### `blank-lines.before-scaladoc = never`
+
+No blank line, not even before a method; after a line that opens a block, `blank-lines.body-edges` decides:
+
+```scala
+def a = 1
+/** One line */
+def b = 2
+
+def c = 3
+/** Two lines */
+def d = 4
+
+def e = 5
+/**
+ * Three lines
+ */
+def f = 6
+
+// With settings:
+//   max-column = 80
+//   blank-lines.before-scaladoc = never
+```
+
+## `blank-lines.between-definition-groups`
+
+**Default:** `keep`.
+
+The blank line between two adjacent one-line definitions of different definition groups (see
+[`alignment.definition-groups`](alignment.md)). The examples are with `alignment.definition-groups = [[val], [def]]`, so
+a `val` and a `def` are two groups.
+
+Before:
+
+```scala
+val a = 1
+def b = 2
+
+val c = 3
+
+def d = 4
+```
+
+### `blank-lines.between-definition-groups = keep`
+
+As written: no blank line between the first two definitions, one between the last two:
+
+```scala
+val a = 1
+def b = 2
+
+val c = 3
+
+def d = 4
+
+// With settings:
+//   max-column = 80
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = keep
+```
+
+### `blank-lines.between-definition-groups = always`
+
+A blank line between both pairs:
+
+```scala
+val a = 1
+
+def b = 2
+
+val c = 3
+
+def d = 4
+
+// With settings:
+//   max-column = 80
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = always
+```
+
+### `blank-lines.between-definition-groups = never`
+
+No blank line between either pair:
+
+```scala
+val a = 1
+def b = 2
+val c = 3
+def d = 4
+
+// With settings:
+//   max-column = 80
+//   alignment.definition-groups = [[val], [def]]
+//   blank-lines.between-definition-groups = never
+```
+
 ## `blank-lines.body-edges.abstract-class`
 
 **Default:** `keep`.
@@ -2782,206 +2984,4 @@ def fTwo(): Unit =
 // With settings:
 //   max-column = 80
 //   blank-lines.body-edges.while = never
-```
-
-## `blank-lines.between-definition-groups`
-
-**Default:** `keep`.
-
-The blank line between two adjacent one-line definitions of different definition groups (see
-[`alignment.definition-groups`](alignment.md)). The examples are with `alignment.definition-groups = [[val], [def]]`, so
-a `val` and a `def` are two groups.
-
-Before:
-
-```scala
-val a = 1
-def b = 2
-
-val c = 3
-
-def d = 4
-```
-
-### `blank-lines.between-definition-groups = keep`
-
-As written: no blank line between the first two definitions, one between the last two:
-
-```scala
-val a = 1
-def b = 2
-
-val c = 3
-
-def d = 4
-
-// With settings:
-//   max-column = 80
-//   alignment.definition-groups = [[val], [def]]
-//   blank-lines.between-definition-groups = keep
-```
-
-### `blank-lines.between-definition-groups = always`
-
-A blank line between both pairs:
-
-```scala
-val a = 1
-
-def b = 2
-
-val c = 3
-
-def d = 4
-
-// With settings:
-//   max-column = 80
-//   alignment.definition-groups = [[val], [def]]
-//   blank-lines.between-definition-groups = always
-```
-
-### `blank-lines.between-definition-groups = never`
-
-No blank line between either pair:
-
-```scala
-val a = 1
-def b = 2
-val c = 3
-def d = 4
-
-// With settings:
-//   max-column = 80
-//   alignment.definition-groups = [[val], [def]]
-//   blank-lines.between-definition-groups = never
-```
-
-## `blank-lines.before-scaladoc`
-
-**Default:** `always`.
-
-The blank line before a scaladoc that follows a line of code. At the start of a body (a class, an object, a trait, an
-enum, an extension, a package), a scaladoc that gets a blank line counts as a blank line written at the opening edge,
-and `blank-lines.body-edges` decides.
-
-Before:
-
-```scala
-def a = 1
-
-/** One line */
-def b = 2
-
-def c = 3
-/** Two lines */
-def d = 4
-
-def e = 5
-/**
- * Three lines
- */
-def f = 6
-```
-
-### `blank-lines.before-scaladoc = always`
-
-A blank line before every scaladoc, except a one-line scaladoc right after a line that opens a block:
-
-```scala
-def a = 1
-
-/** One line */
-def b = 2
-
-def c = 3
-
-/** Two lines */
-def d = 4
-
-def e = 5
-
-/**
- * Three lines
- */
-def f = 6
-
-// With settings:
-//   max-column = 80
-//   blank-lines.before-scaladoc = always
-```
-
-### `blank-lines.before-scaladoc = always-multiline`
-
-As `always`, for a multi-line scaladoc only; a one-line scaladoc stays as written, and does not count as a blank line at
-the start of a body:
-
-```scala
-def a = 1
-
-/** One line */
-def b = 2
-
-def c = 3
-/** Two lines */
-def d = 4
-
-def e = 5
-
-/**
- * Three lines
- */
-def f = 6
-
-// With settings:
-//   max-column = 80
-//   blank-lines.before-scaladoc = always-multiline
-```
-
-### `blank-lines.before-scaladoc = keep`
-
-As written:
-
-```scala
-def a = 1
-
-/** One line */
-def b = 2
-
-def c = 3
-/** Two lines */
-def d = 4
-
-def e = 5
-/**
- * Three lines
- */
-def f = 6
-
-// With settings:
-//   max-column = 80
-//   blank-lines.before-scaladoc = keep
-```
-
-### `blank-lines.before-scaladoc = never`
-
-No blank line, not even before a method; after a line that opens a block, `blank-lines.body-edges` decides:
-
-```scala
-def a = 1
-/** One line */
-def b = 2
-
-def c = 3
-/** Two lines */
-def d = 4
-
-def e = 5
-/**
- * Three lines
- */
-def f = 6
-
-// With settings:
-//   max-column = 80
-//   blank-lines.before-scaladoc = never
 ```
