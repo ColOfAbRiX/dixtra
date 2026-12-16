@@ -1,7 +1,7 @@
 package com.colofabrix.scala.dixtra.docfx
 
-import com.colofabrix.scala.dixtra.{ Config, Dixtra }
 import com.colofabrix.scala.dixtra.docfx.ReferenceDocs.{ Page, Section, Subsection }
+import com.colofabrix.scala.dixtra.{ Config, Dixtra }
 import java.nio.file.Files
 
 /**

@@ -4,8 +4,8 @@ import com.colofabrix.scala.dixtra.*
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.doc.Doc.++
 import com.colofabrix.scala.dixtra.model.*
-import com.colofabrix.scala.dixtra.render.{ Alignment, EndMarkers }
 import com.colofabrix.scala.dixtra.render.context.{ RenderContext, Span }
+import com.colofabrix.scala.dixtra.render.{ Alignment, EndMarkers }
 import scala.meta.*
 import scala.meta.tokens.Token
 

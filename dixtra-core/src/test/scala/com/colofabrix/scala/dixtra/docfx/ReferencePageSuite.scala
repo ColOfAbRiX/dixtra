@@ -1,6 +1,6 @@
 package com.colofabrix.scala.dixtra.docfx
 
-import com.colofabrix.scala.dixtra.docfx.ReferenceDocs.{ loadPages, Page }
+import com.colofabrix.scala.dixtra.docfx.ReferenceDocs.{ Page, loadPages }
 import java.nio.file.{ Files, Path }
 
 /**

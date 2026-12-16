@@ -1,9 +1,9 @@
 package com.colofabrix.scala.dixtra.docfx
 
-import com.colofabrix.scala.dixtra.docfx.ReferenceDocs.{ parsePage, Page }
+import com.colofabrix.scala.dixtra.docfx.ReferenceDocs.{ Page, parsePage }
+import java.nio.file.Files
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import java.nio.file.Files
 
 object ReferenceDocsCheckerSpec {
 

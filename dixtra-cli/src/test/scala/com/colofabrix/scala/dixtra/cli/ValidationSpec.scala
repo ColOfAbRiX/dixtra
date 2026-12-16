@@ -1,15 +1,15 @@
 package com.colofabrix.scala.dixtra.cli
 
-import cats.effect.{ ExitCode, IO }
 import cats.effect.unsafe.implicits.global
+import cats.effect.{ ExitCode, IO }
 import com.colofabrix.scala.dixtra.Main
 import com.colofabrix.scala.dixtra.cli.config.ConfigCli
 import com.colofabrix.scala.dixtra.testkit.TempFiles
 import com.colofabrix.scala.dixtra.testkit.TempFiles.withTempDir
 import java.nio.file.{ Files, Path }
-import scala.collection.mutable.ListBuffer
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import scala.collection.mutable.ListBuffer
 
 /**
  * `dixtra validate`: every configuration under the paths, and the one formatting each path would use, is checked, every

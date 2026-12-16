@@ -1,8 +1,7 @@
 package com.colofabrix.scala.dixtra.properties
 
 import com.colofabrix.scala.dixtra.cli.config.ConfigCli
-import com.colofabrix.scala.dixtra.testkit.FormatMatchers
-import com.colofabrix.scala.dixtra.testkit.TempFiles
+import com.colofabrix.scala.dixtra.testkit.*
 import java.nio.file.*
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec

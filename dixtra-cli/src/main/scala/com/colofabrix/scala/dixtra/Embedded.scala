@@ -1,7 +1,7 @@
 package com.colofabrix.scala.dixtra
 
-import cats.effect.{ ExitCode, IO }
 import cats.effect.unsafe.implicits.global
+import cats.effect.{ ExitCode, IO }
 import com.colofabrix.scala.dixtra.cli.*
 import com.colofabrix.scala.dixtra.cli.engine.ResultCache
 import com.monovore.decline.Command

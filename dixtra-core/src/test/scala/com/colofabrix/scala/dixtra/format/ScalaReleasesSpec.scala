@@ -1,9 +1,7 @@
 package com.colofabrix.scala.dixtra.format
 
-import com.colofabrix.scala.dixtra.Config
-import com.colofabrix.scala.dixtra.Dixtra
-import com.colofabrix.scala.dixtra.SourceDialect
 import com.colofabrix.scala.dixtra.testkit.FormatMatchers
+import com.colofabrix.scala.dixtra.*
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
