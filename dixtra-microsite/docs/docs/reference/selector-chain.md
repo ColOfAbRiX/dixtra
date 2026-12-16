@@ -26,57 +26,6 @@ the receiver and out of the count, `selector-chain.capitalised-receiver` keeps t
 (`IO.pure(x)`, `Files.exists(p)`) and `selector-chain.receiver-min-length` the first selection of a root name shorter
 than it (`v.trim`, which counts).
 
-## `selector-chain.inline-chains`
-
-**Default:** `keep`.
-
-Whether a chain on the line of its `=` or `=>` breaks at `selector-chain.break-at-count` selections too.
-
-Before:
-
-```scala
-val y = xs.map(_ + 1).filter(_ > 0).sum
-val averageDiscountedPriceOfInStockItems = inventory.filter(_.inStock).map(_.discountedPrice).sum
-```
-
-### `selector-chain.inline-chains = break-at-count`
-
-It breaks like a chain written below the `=`, and goes below it:
-
-```scala
-val y =
-  xs
-    .map(_ + 1)
-    .filter(_ > 0)
-    .sum
-val averageDiscountedPriceOfInStockItems =
-  inventory
-    .filter(_.inStock)
-    .map(_.discountedPrice)
-    .sum
-
-// With settings:
-//   max-column = 80
-//   selector-chain.inline-chains = break-at-count
-```
-
-### `selector-chain.inline-chains = keep`
-
-It stays on one line while it fits:
-
-```scala
-val y = xs.map(_ + 1).filter(_ > 0).sum
-val averageDiscountedPriceOfInStockItems =
-  inventory
-    .filter(_.inStock)
-    .map(_.discountedPrice)
-    .sum
-
-// With settings:
-//   max-column = 80
-//   selector-chain.inline-chains = keep
-```
-
 ## `selector-chain.break-at-count`
 
 **Default:** `3`.
@@ -121,106 +70,83 @@ def total =
 A chain inside an operation, an argument or a condition breaks only when it does not fit, or when the author broke it. A
 chain on the line of its `=` follows `selector-chain.inline-chains`.
 
-## `selector-chain.in-for`
+## `selector-chain.capitalised-receiver`
 
-**Default:** `never-break`.
+**Default:** `keep`.
 
-How a chain breaks in the enumerators of a `for`: the generators (`x <- xs`), the guards (`if ...`) and the value
-definitions (`y = ...`), and everything they hold. The expression after `yield` and the body after `do` are not
-enumerators. A chain there never breaks at `selector-chain.break-at-count` selections, and it always breaks when it does
-not fit.
+Whether the first member selected on a capitalised name stays with it as the receiver.
 
 Before:
 
 ```scala
-def names =
-  for
-    user <- users
-      .filter(_.active)
-  yield user.name
+val a = IO.pure(x)
+  .map(f)
+  .flatMap(g)
+
+val b = IO
+  .pure(x)
+  .map(f)
 ```
 
-### `selector-chain.in-for = never-break`
+### `selector-chain.capitalised-receiver = always-join`
 
-A chain the author broke is joined while it fits:
+Always, even when the author broke the line before its dot:
 
 ```scala
-def names =
-  for
-    user <- users.filter(_.active)
-  yield user.name
+val a =
+  IO.pure(x)
+    .map(f)
+    .flatMap(g)
+
+val b =
+  IO.pure(x)
+    .map(f)
 
 // With settings:
 //   max-column = 80
-//   selector-chain.in-for = never-break
+//   selector-chain.capitalised-receiver = always-join
 ```
 
-### `selector-chain.in-for = keep`
+### `selector-chain.capitalised-receiver = keep`
 
-A chain stays broken where the author broke it:
+As `always-join`, unless the author broke the line before its dot. The first chain joins its member, and the second,
+broken before it, breaks like any other selection:
 
 ```scala
-def names =
-  for
-    user <- users
-              .filter(_.active)
-  yield user.name
+val a =
+  IO.pure(x)
+    .map(f)
+    .flatMap(g)
+
+val b =
+  IO
+    .pure(x)
+    .map(f)
 
 // With settings:
 //   max-column = 80
-//   selector-chain.in-for = keep
+//   selector-chain.capitalised-receiver = keep
 ```
 
-## `selector-chain.in-call`
+### `selector-chain.capitalised-receiver = always-break`
 
-**Default:** `never-break`.
-
-How a chain breaks in the arguments of a call: the arguments of a call or of a constructor, positional or named, the
-elements of a tuple, the arguments of an infix application with several of them (`x shouldBe (a, b)`), and everything
-they hold. The bodies of the lambdas and of the blocks given as arguments are not arguments: a chain there breaks like
-in any other body. A chain in an argument never breaks at `selector-chain.break-at-count` selections, and it always
-breaks when it does not fit. Before:
+The member breaks like any other selection:
 
 ```scala
-val s = SignatureParts(
-  nameEnd = d
-    .name
-    .pos
-    .end,
-)
-```
+val a =
+  IO
+    .pure(x)
+    .map(f)
+    .flatMap(g)
 
-### `selector-chain.in-call = never-break`
-
-A chain the author broke is joined while it fits:
-
-```scala
-val s =
-  SignatureParts(
-    nameEnd = d.name.pos.end,
-  )
+val b =
+  IO
+    .pure(x)
+    .map(f)
 
 // With settings:
 //   max-column = 80
-//   selector-chain.in-call = never-break
-```
-
-### `selector-chain.in-call = keep`
-
-A chain stays broken where the author broke it:
-
-```scala
-val s =
-  SignatureParts(
-    nameEnd = d
-      .name
-      .pos
-      .end,
-  )
-
-// With settings:
-//   max-column = 80
-//   selector-chain.in-call = keep
+//   selector-chain.capitalised-receiver = always-break
 ```
 
 ## `selector-chain.field-paths`
@@ -310,6 +236,247 @@ val url =
 // With settings:
 //   max-column = 80
 //   selector-chain.field-paths = break-at-count
+```
+
+## `selector-chain.in-call`
+
+**Default:** `never-break`.
+
+How a chain breaks in the arguments of a call: the arguments of a call or of a constructor, positional or named, the
+elements of a tuple, the arguments of an infix application with several of them (`x shouldBe (a, b)`), and everything
+they hold. The bodies of the lambdas and of the blocks given as arguments are not arguments: a chain there breaks like
+in any other body. A chain in an argument never breaks at `selector-chain.break-at-count` selections, and it always
+breaks when it does not fit. Before:
+
+```scala
+val s = SignatureParts(
+  nameEnd = d
+    .name
+    .pos
+    .end,
+)
+```
+
+### `selector-chain.in-call = never-break`
+
+A chain the author broke is joined while it fits:
+
+```scala
+val s =
+  SignatureParts(
+    nameEnd = d.name.pos.end,
+  )
+
+// With settings:
+//   max-column = 80
+//   selector-chain.in-call = never-break
+```
+
+### `selector-chain.in-call = keep`
+
+A chain stays broken where the author broke it:
+
+```scala
+val s =
+  SignatureParts(
+    nameEnd = d
+      .name
+      .pos
+      .end,
+  )
+
+// With settings:
+//   max-column = 80
+//   selector-chain.in-call = keep
+```
+
+## `selector-chain.in-for`
+
+**Default:** `never-break`.
+
+How a chain breaks in the enumerators of a `for`: the generators (`x <- xs`), the guards (`if ...`) and the value
+definitions (`y = ...`), and everything they hold. The expression after `yield` and the body after `do` are not
+enumerators. A chain there never breaks at `selector-chain.break-at-count` selections, and it always breaks when it does
+not fit.
+
+Before:
+
+```scala
+def names =
+  for
+    user <- users
+      .filter(_.active)
+  yield user.name
+```
+
+### `selector-chain.in-for = never-break`
+
+A chain the author broke is joined while it fits:
+
+```scala
+def names =
+  for
+    user <- users.filter(_.active)
+  yield user.name
+
+// With settings:
+//   max-column = 80
+//   selector-chain.in-for = never-break
+```
+
+### `selector-chain.in-for = keep`
+
+A chain stays broken where the author broke it:
+
+```scala
+def names =
+  for
+    user <- users
+              .filter(_.active)
+  yield user.name
+
+// With settings:
+//   max-column = 80
+//   selector-chain.in-for = keep
+```
+
+## `selector-chain.inline-chains`
+
+**Default:** `keep`.
+
+Whether a chain on the line of its `=` or `=>` breaks at `selector-chain.break-at-count` selections too.
+
+Before:
+
+```scala
+val y = xs.map(_ + 1).filter(_ > 0).sum
+val averageDiscountedPriceOfInStockItems = inventory.filter(_.inStock).map(_.discountedPrice).sum
+```
+
+### `selector-chain.inline-chains = break-at-count`
+
+It breaks like a chain written below the `=`, and goes below it:
+
+```scala
+val y =
+  xs
+    .map(_ + 1)
+    .filter(_ > 0)
+    .sum
+val averageDiscountedPriceOfInStockItems =
+  inventory
+    .filter(_.inStock)
+    .map(_.discountedPrice)
+    .sum
+
+// With settings:
+//   max-column = 80
+//   selector-chain.inline-chains = break-at-count
+```
+
+### `selector-chain.inline-chains = keep`
+
+It stays on one line while it fits:
+
+```scala
+val y = xs.map(_ + 1).filter(_ > 0).sum
+val averageDiscountedPriceOfInStockItems =
+  inventory
+    .filter(_.inStock)
+    .map(_.discountedPrice)
+    .sum
+
+// With settings:
+//   max-column = 80
+//   selector-chain.inline-chains = keep
+```
+
+## `selector-chain.known-packages`
+
+**Default:** `[]`.
+
+The packages that start a chain as its package prefix.
+
+The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one
+(`java.nio.file.Files`). A package listed here replaces the guess for the chains whose leading names it matches,
+whatever the case of those names. Each entry is a package of dotted segments: a segment matches itself, `*` matches one
+name and `**` any number of them.
+
+A chain that matches no package keeps the guess.
+
+Before:
+
+```scala
+def f =
+  com.colofabrix.scala.Files.exists(path).toString
+
+def g =
+  com.colofabrix.model.Types.read(x).toList
+```
+
+### `selector-chain.known-packages = [com.colofabrix]`
+
+The matched names stay together as the receiver, the selections after them break:
+
+```scala
+def f =
+  com.colofabrix
+    .scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix
+    .model
+    .Types
+    .read(x)
+    .toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-packages = [com.colofabrix]
+```
+
+### `selector-chain.known-packages = [com.colofabrix.*]`
+
+One name follows the package, and the selections after it break:
+
+```scala
+def f =
+  com.colofabrix.scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix.model
+    .Types
+    .read(x)
+    .toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-packages = [com.colofabrix.*]
+```
+
+### `selector-chain.known-packages = [com.**.scala]`
+
+Any number of names follow the package, and a chain whose leading names do not reach a `scala` segment keeps the guess:
+
+```scala
+def f =
+  com.colofabrix.scala
+    .Files
+    .exists(path)
+    .toString
+
+def g =
+  com.colofabrix.model.Types.read(x).toList
+
+// With settings:
+//   max-column = 80
+//   selector-chain.known-packages = [com.**.scala]
 ```
 
 ## `selector-chain.package-prefix`
@@ -402,173 +569,6 @@ val b =
 // With settings:
 //   max-column = 80
 //   selector-chain.package-prefix = always-break
-//   selector-chain.capitalised-receiver = always-break
-```
-
-## `selector-chain.known-packages`
-
-**Default:** `[]`.
-
-The packages that start a chain as its package prefix.
-
-The package prefix of a chain is a guess: the run of lowercase names up to the first capitalised one
-(`java.nio.file.Files`). A package listed here replaces the guess for the chains whose leading names it matches,
-whatever the case of those names. Each entry is a package of dotted segments: a segment matches itself, `*` matches one
-name and `**` any number of them.
-
-A chain that matches no package keeps the guess.
-
-Before:
-
-```scala
-def f =
-  com.colofabrix.scala.Files.exists(path).toString
-
-def g =
-  com.colofabrix.model.Types.read(x).toList
-```
-
-### `selector-chain.known-packages = [com.colofabrix]`
-
-The matched names stay together as the receiver, the selections after them break:
-
-```scala
-def f =
-  com.colofabrix
-    .scala
-    .Files
-    .exists(path)
-    .toString
-
-def g =
-  com.colofabrix
-    .model
-    .Types
-    .read(x)
-    .toList
-
-// With settings:
-//   max-column = 80
-//   selector-chain.known-packages = [com.colofabrix]
-```
-
-### `selector-chain.known-packages = [com.colofabrix.*]`
-
-One name follows the package, and the selections after it break:
-
-```scala
-def f =
-  com.colofabrix.scala
-    .Files
-    .exists(path)
-    .toString
-
-def g =
-  com.colofabrix.model
-    .Types
-    .read(x)
-    .toList
-
-// With settings:
-//   max-column = 80
-//   selector-chain.known-packages = [com.colofabrix.*]
-```
-
-### `selector-chain.known-packages = [com.**.scala]`
-
-Any number of names follow the package, and a chain whose leading names do not reach a `scala` segment keeps the guess:
-
-```scala
-def f =
-  com.colofabrix.scala
-    .Files
-    .exists(path)
-    .toString
-
-def g =
-  com.colofabrix.model.Types.read(x).toList
-
-// With settings:
-//   max-column = 80
-//   selector-chain.known-packages = [com.**.scala]
-```
-
-## `selector-chain.capitalised-receiver`
-
-**Default:** `keep`.
-
-Whether the first member selected on a capitalised name stays with it as the receiver.
-
-Before:
-
-```scala
-val a = IO.pure(x)
-  .map(f)
-  .flatMap(g)
-
-val b = IO
-  .pure(x)
-  .map(f)
-```
-
-### `selector-chain.capitalised-receiver = always-join`
-
-Always, even when the author broke the line before its dot:
-
-```scala
-val a =
-  IO.pure(x)
-    .map(f)
-    .flatMap(g)
-
-val b =
-  IO.pure(x)
-    .map(f)
-
-// With settings:
-//   max-column = 80
-//   selector-chain.capitalised-receiver = always-join
-```
-
-### `selector-chain.capitalised-receiver = keep`
-
-As `always-join`, unless the author broke the line before its dot. The first chain joins its member, and the second,
-broken before it, breaks like any other selection:
-
-```scala
-val a =
-  IO.pure(x)
-    .map(f)
-    .flatMap(g)
-
-val b =
-  IO
-    .pure(x)
-    .map(f)
-
-// With settings:
-//   max-column = 80
-//   selector-chain.capitalised-receiver = keep
-```
-
-### `selector-chain.capitalised-receiver = always-break`
-
-The member breaks like any other selection:
-
-```scala
-val a =
-  IO
-    .pure(x)
-    .map(f)
-    .flatMap(g)
-
-val b =
-  IO
-    .pure(x)
-    .map(f)
-
-// With settings:
-//   max-column = 80
 //   selector-chain.capitalised-receiver = always-break
 ```
 

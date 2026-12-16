@@ -21,12 +21,6 @@ The hidden directories (`.git`, `.metals`, ...) and the `target` directories are
 A file given explicitly, as with `dixtra format $(git diff --name-only)` or `dixtraFormatOnly`, is selected the same
 way.
 
-## `paths.included`
-
-**Default:** `["**"]`.
-
-The files to format.
-
 ## `paths.excluded`
 
 **Default:** `[]`.
@@ -44,3 +38,9 @@ paths {
 
 With that configuration, only the files below `src` are formatted, and the directories named `generated` and the Scala
 files directly in `legacy` are skipped.
+
+## `paths.included`
+
+**Default:** `["**"]`.
+
+The files to format.

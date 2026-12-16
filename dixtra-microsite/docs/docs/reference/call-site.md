@@ -4,103 +4,6 @@ The layout of the arguments where they are passed: calls, constructor calls and 
 
 A trailing `{ ... }` argument (`foldLeft(z) { (acc, x) => ... }`) is not a group, and follows its own rules.
 
-## `call-site.trailing-commas`
-
-**Default:** `always`.
-
-Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
-list on one line never has one.
-
-Before:
-
-```scala
-val r = compute(
-  firstArgument,
-  secondArgument
-)
-```
-
-### `call-site.trailing-commas = always`
-
-The last argument gets its comma:
-
-```scala
-val r =
-  compute(
-    firstArgument,
-    secondArgument,
-  )
-
-// With settings:
-//   max-column = 80
-//   call-site.trailing-commas = always
-```
-
-### `call-site.trailing-commas = never`
-
-The last argument stays without its comma, as written:
-
-```scala
-val r =
-  compute(
-    firstArgument,
-    secondArgument
-  )
-
-// With settings:
-//   max-column = 80
-//   call-site.trailing-commas = never
-```
-
-## `call-site.groups-separator`
-
-**Default:** `previous-group`.
-
-Where `)(` goes between the groups of arguments of a broken call.
-
-Before:
-
-```scala
-val r = Resource.make(
-  acquireResource(config),
-  releaseResource
-)(release)
-```
-
-### `call-site.groups-separator = previous-group`
-
-`)(` goes at the end of the last element of the group before, with the elements of the next group below it:
-
-```scala
-val r =
-  Resource.make(
-    acquireResource(config),
-    releaseResource)(
-    release,
-  )
-
-// With settings:
-//   max-column = 80
-//   call-site.groups-separator = previous-group
-```
-
-### `call-site.groups-separator = next-group`
-
-`)(` goes at the start of the next group, on the line of the closing `)`:
-
-```scala
-val r =
-  Resource.make(
-    acquireResource(config),
-    releaseResource,
-  )(release,
-  )
-
-// With settings:
-//   max-column = 80
-//   call-site.groups-separator = next-group
-```
-
 ## `call-site.groups-break`
 
 **Default:** `last-first`.
@@ -187,4 +90,101 @@ val r =
 // With settings:
 //   max-column = 80
 //   call-site.groups-break = independent
+```
+
+## `call-site.groups-separator`
+
+**Default:** `previous-group`.
+
+Where `)(` goes between the groups of arguments of a broken call.
+
+Before:
+
+```scala
+val r = Resource.make(
+  acquireResource(config),
+  releaseResource
+)(release)
+```
+
+### `call-site.groups-separator = previous-group`
+
+`)(` goes at the end of the last element of the group before, with the elements of the next group below it:
+
+```scala
+val r =
+  Resource.make(
+    acquireResource(config),
+    releaseResource)(
+    release,
+  )
+
+// With settings:
+//   max-column = 80
+//   call-site.groups-separator = previous-group
+```
+
+### `call-site.groups-separator = next-group`
+
+`)(` goes at the start of the next group, on the line of the closing `)`:
+
+```scala
+val r =
+  Resource.make(
+    acquireResource(config),
+    releaseResource,
+  )(release,
+  )
+
+// With settings:
+//   max-column = 80
+//   call-site.groups-separator = next-group
+```
+
+## `call-site.trailing-commas`
+
+**Default:** `always`.
+
+Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
+list on one line never has one.
+
+Before:
+
+```scala
+val r = compute(
+  firstArgument,
+  secondArgument
+)
+```
+
+### `call-site.trailing-commas = always`
+
+The last argument gets its comma:
+
+```scala
+val r =
+  compute(
+    firstArgument,
+    secondArgument,
+  )
+
+// With settings:
+//   max-column = 80
+//   call-site.trailing-commas = always
+```
+
+### `call-site.trailing-commas = never`
+
+The last argument stays without its comma, as written:
+
+```scala
+val r =
+  compute(
+    firstArgument,
+    secondArgument
+  )
+
+// With settings:
+//   max-column = 80
+//   call-site.trailing-commas = never
 ```

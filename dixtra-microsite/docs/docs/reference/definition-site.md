@@ -5,51 +5,6 @@ constructors, and the selectors of an `import` or of an `export`.
 
 A signature that does not fit breaks one parameter per line, and every group of parameters breaks with it.
 
-## `definition-site.trailing-commas`
-
-**Default:** `always`.
-
-Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
-list on one line never has one.
-
-Before:
-
-```scala
-def f(firstArgument: String, secondArgument: Boolean, thirdArgument: Option[Int]): Int = 1
-```
-
-### `definition-site.trailing-commas = always`
-
-The last parameter gets its comma:
-
-```scala
-def f(
-  firstArgument: String,
-  secondArgument: Boolean,
-  thirdArgument: Option[Int],
-): Int = 1
-
-// With settings:
-//   max-column = 80
-//   definition-site.trailing-commas = always
-```
-
-### `definition-site.trailing-commas = never`
-
-The last parameter stays without its comma, as written:
-
-```scala
-def f(
-  firstArgument: String,
-  secondArgument: Boolean,
-  thirdArgument: Option[Int]
-): Int = 1
-
-// With settings:
-//   max-column = 80
-//   definition-site.trailing-commas = never
-```
-
 ## `definition-site.groups-separator`
 
 **Default:** `next-group`.
@@ -100,3 +55,48 @@ def f[A](
 
 A `using` or an `implicit` keyword is placed like a parameter: on a line of its own when its group opens at the end of a
 line, and on the `)(` line with `definition-site.groups-separator = next-group`.
+
+## `definition-site.trailing-commas`
+
+**Default:** `always`.
+
+Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
+list on one line never has one.
+
+Before:
+
+```scala
+def f(firstArgument: String, secondArgument: Boolean, thirdArgument: Option[Int]): Int = 1
+```
+
+### `definition-site.trailing-commas = always`
+
+The last parameter gets its comma:
+
+```scala
+def f(
+  firstArgument: String,
+  secondArgument: Boolean,
+  thirdArgument: Option[Int],
+): Int = 1
+
+// With settings:
+//   max-column = 80
+//   definition-site.trailing-commas = always
+```
+
+### `definition-site.trailing-commas = never`
+
+The last parameter stays without its comma, as written:
+
+```scala
+def f(
+  firstArgument: String,
+  secondArgument: Boolean,
+  thirdArgument: Option[Int]
+): Int = 1
+
+// With settings:
+//   max-column = 80
+//   definition-site.trailing-commas = never
+```

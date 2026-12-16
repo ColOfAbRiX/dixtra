@@ -18,8 +18,9 @@ import laika.theme.config.Color
 // otherwise. The pages carry it literally, because Laika does not substitute inside code blocks.
 lazy val DocsVersion = sys.env.getOrElse("DIXTRA_DOCS_VERSION", "1.0.0-RC2")
 
-lazy val copyApiDocs = taskKey[Unit]("Copies the staged API documentation into the built site")
-lazy val site        = taskKey[Unit]("Builds the documentation site, the API documentation included")
+lazy val copyApiDocs   = taskKey[Unit]("Copies the staged API documentation into the built site")
+lazy val shortenPageNav = taskKey[Unit]("Drops the page prefix from the page navigation labels")
+lazy val site          = taskKey[Unit]("Builds the documentation site, the API documentation included")
 
 // Deep slate chrome with a burnt-amber accent: the palette of a code editor rather than the stock Helium teal, so the
 // Scala snippets and the settings reference pages stay the focus. The light and dark schemes are both configured
@@ -129,7 +130,7 @@ lazy val docsTheme =
       latestReleases = Seq(ReleaseInfo("Latest release", DocsVersion)),
       license = Some("MIT"),
       titleLinks = Seq(
-        ButtonLink.internal(Root / "docs" / "usage.md", "Get started"),
+        ButtonLink.internal(Root / "docs" / "index.md", "Get started"),
         ButtonLink.internal(Root / "docs" / "reference" / "braces.md", "Settings reference"),
       ),
       linkPanel = Some(
@@ -189,5 +190,22 @@ lazy val dixtraMicrosite =
         IO.copyDirectory(coreApi, siteDir / "api" / "core", overwrite = true)
         IO.copyDirectory(cliApi, siteDir / "api" / "cli", overwrite = true)
       },
-      site := Def.sequential(laikaSite, copyApiDocs).value,
+      shortenPageNav := {
+        val referenceDir = (Laika / target).value / "site" / "docs" / "reference"
+        val navPattern   = """(?s)<nav id="page-nav">.*?</nav>""".r
+
+        IO.listFiles(referenceDir)
+          .filter(_.getName.endsWith(".html"))
+          .foreach { file =>
+            val pagePrefix = file.getName.stripSuffix(".html")
+            val utf8       = java.nio.charset.StandardCharsets.UTF_8
+            val html       = new String(java.nio.file.Files.readAllBytes(file.toPath), utf8)
+            val shortened  = navPattern.replaceAllIn(
+              html,
+              matched => java.util.regex.Matcher.quoteReplacement(matched.matched.replace(s"<code>$pagePrefix.", "<code>")),
+            )
+            if (shortened != html) java.nio.file.Files.write(file.toPath, shortened.getBytes(utf8))
+          }
+      },
+      site := Def.sequential(laikaSite, copyApiDocs, shortenPageNav).value,
     )
