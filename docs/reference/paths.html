@@ -112,8 +112,8 @@
   <p class="header"><a href="#">Paths</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#paths-included"><code>paths.included</code></a></li>
-    <li class="level1 nav-leaf"><a href="#paths-excluded"><code>paths.excluded</code></a></li>
+    <li class="level1 nav-leaf"><a href="#paths-excluded"><code>excluded</code></a></li>
+    <li class="level1 nav-leaf"><a href="#paths-included"><code>included</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -138,10 +138,6 @@
         <p>A file given explicitly, as with <code>dixtra format $(git diff --name-only)</code> or <code>dixtraFormatOnly</code>, is selected the same
         way.</p>
         
-        <h2 id="paths-included" class="section"><a class="anchor-link left" href="#paths-included"><i class="icofont-laika link">&#xef71;</i></a><code>paths.included</code></h2>
-        <p><strong>Default:</strong> <code>[&quot;**&quot;]</code>.</p>
-        <p>The files to format.</p>
-        
         <h2 id="paths-excluded" class="section"><a class="anchor-link left" href="#paths-excluded"><i class="icofont-laika link">&#xef71;</i></a><code>paths.excluded</code></h2>
         <p><strong>Default:</strong> <code>[]</code>.</p>
         <p>The files and the directories to skip among the included ones.</p>
@@ -152,6 +148,10 @@
 }</code></pre>
         <p>With that configuration, only the files below <code>src</code> are formatted, and the directories named <code>generated</code> and the Scala
         files directly in <code>legacy</code> are skipped.</p>
+        
+        <h2 id="paths-included" class="section"><a class="anchor-link left" href="#paths-included"><i class="icofont-laika link">&#xef71;</i></a><code>paths.included</code></h2>
+        <p><strong>Default:</strong> <code>[&quot;**&quot;]</code>.</p>
+        <p>The files to format.</p>
 
         
 <hr class="footer-rule"/>

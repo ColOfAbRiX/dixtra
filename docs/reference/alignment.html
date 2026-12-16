@@ -112,16 +112,16 @@
   <p class="header"><a href="#">Alignment</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#alignment-definition-groups-1"><code>alignment.definition-groups</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-operators-1"><code>alignment.operators</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-arrows-cases"><code>alignment.arrows.cases</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-arrows-pairs"><code>alignment.arrows.pairs</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-arrows-for-enumerators"><code>alignment.arrows.for-enumerators</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-extends-clauses"><code>alignment.extends-clauses</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-named-arguments"><code>alignment.named-arguments</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-trailing-comments"><code>alignment.trailing-comments</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-across-comments"><code>alignment.across-comments</code></a></li>
-    <li class="level1 nav-leaf"><a href="#alignment-scaladoc-tags"><code>alignment.scaladoc.tags</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-across-comments"><code>across-comments</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-arrows-cases"><code>arrows.cases</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-arrows-for-enumerators"><code>arrows.for-enumerators</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-arrows-pairs"><code>arrows.pairs</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-definition-groups-1"><code>definition-groups</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-extends-clauses"><code>extends-clauses</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-named-arguments"><code>named-arguments</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-operators-1"><code>operators</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-scaladoc-tags"><code>scaladoc.tags</code></a></li>
+    <li class="level1 nav-leaf"><a href="#alignment-trailing-comments"><code>trailing-comments</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -135,6 +135,138 @@
         <p>Only adjacent one-line items align: a blank line, an item over several lines or any other statement ends a group of
         aligned items.</p>
         <p>An item that would not fit once aligned breaks instead, and the items before and after it align separately.</p>
+        
+        <h2 id="alignment-across-comments" class="section"><a class="anchor-link left" href="#alignment-across-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments</code></h2>
+        <p><strong>Default:</strong> <code>false</code>.</p>
+        <p>Whether a comment on its own line between two items keeps them in one group.</p>
+        <p>The items are definitions, statements, cases and list elements.</p>
+        <p>A blank line still ends a group, and the enumerators of a <code>for</code> always align across comments.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
+</span><span class="comment">// note
+</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span></code></pre>
+        
+        <h3 id="alignment-across-comments-true" class="section"><a class="anchor-link left" href="#alignment-across-comments-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments = true</code></h3>
+        <p>The comment does not end the group, so the two definitions align:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span>   = </span><span class="number-literal">1</span><span>
+</span><span class="comment">// note
+</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.across-comments = true</span></code></pre>
+        
+        <h3 id="alignment-across-comments-false" class="section"><a class="anchor-link left" href="#alignment-across-comments-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments = false</code></h3>
+        <p>The comment ends the group, so the definitions align on their own:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
+</span><span class="comment">// note
+</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.across-comments = false</span></code></pre>
+        
+        <h2 id="alignment-arrows-cases" class="section"><a class="anchor-link left" href="#alignment-arrows-cases"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases</code></h2>
+        <p><strong>Default:</strong> <code>true</code>.</p>
+        <p>Whether the <code>=&gt;</code> of adjacent one-line cases align.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) = </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span>
+  </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
+  </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span> =&gt; </span><span class="keyword">default</span></code></pre>
+        
+        <h3 id="alignment-arrows-cases-true" class="section"><a class="anchor-link left" href="#alignment-arrows-cases-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases = true</code></h3>
+        <p>The <code>=&gt;</code> of the two cases align:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span> {
+    </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
+    </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span>        =&gt; </span><span class="keyword">default</span><span>
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.cases = true</span></code></pre>
+        
+        <h3 id="alignment-arrows-cases-false" class="section"><a class="anchor-link left" href="#alignment-arrows-cases-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases = false</code></h3>
+        <p>Each <code>=&gt;</code> stays after its own pattern:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span> {
+    </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
+    </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span> =&gt; </span><span class="keyword">default</span><span>
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.cases = false</span></code></pre>
+        
+        <h2 id="alignment-arrows-for-enumerators" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators</code></h2>
+        <p><strong>Default:</strong> <code>true</code>.</p>
+        <p>Whether the <code>&lt;-</code> and the <code>=</code> of the enumerators of a <code>for</code> align.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">user</span><span> &lt;- </span><span class="identifier">users</span><span>
+    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
+    </span><span class="identifier">account</span><span> &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span></code></pre>
+        
+        <h3 id="alignment-arrows-for-enumerators-true" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators = true</code></h3>
+        <p>The <code>&lt;-</code> and the <code>=</code> of the three enumerators align:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">user</span><span>     &lt;- </span><span class="identifier">users</span><span>
+    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
+    </span><span class="identifier">account</span><span>  &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.for-enumerators = true</span></code></pre>
+        
+        <h3 id="alignment-arrows-for-enumerators-false" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators = false</code></h3>
+        <p>Each enumerator keeps its own spacing:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">user</span><span> &lt;- </span><span class="identifier">users</span><span>
+    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
+    </span><span class="identifier">account</span><span> &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.for-enumerators = false</span></code></pre>
+        
+        <h2 id="alignment-arrows-pairs" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs</code></h2>
+        <p><strong>Default:</strong> <code>true</code>.</p>
+        <p>Whether the <code>-&gt;</code> of the <code>a -&gt; b</code> elements of a list laid out one per line align.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> = </span><span class="type-name">Map</span><span>(
+  </span><span class="string-literal">&quot;one&quot;</span><span> -&gt; </span><span class="number-literal">1</span><span>,
+  </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
+)</span></code></pre>
+        
+        <h3 id="alignment-arrows-pairs-true" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs = true</code></h3>
+        <p>The <code>-&gt;</code> of the two elements align:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> =
+  </span><span class="type-name">Map</span><span>(
+    </span><span class="string-literal">&quot;one&quot;</span><span>   -&gt; </span><span class="number-literal">1</span><span>,
+    </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.pairs = true</span></code></pre>
+        
+        <h3 id="alignment-arrows-pairs-false" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs = false</code></h3>
+        <p>Each <code>-&gt;</code> stays after its own key:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> =
+  </span><span class="type-name">Map</span><span>(
+    </span><span class="string-literal">&quot;one&quot;</span><span> -&gt; </span><span class="number-literal">1</span><span>,
+    </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.arrows.pairs = false</span></code></pre>
         
         <h2 id="alignment-definition-groups-1" class="section"><a class="anchor-link left" href="#alignment-definition-groups-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.definition-groups</code></h2>
         <p><strong>Default:</strong> <code>[[val, lazy-val, var, def]]</code>.</p>
@@ -191,138 +323,6 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   alignment.definition-groups = []</span></code></pre>
-        
-        <h2 id="alignment-operators-1" class="section"><a class="anchor-link left" href="#alignment-operators-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators</code></h2>
-        <p><strong>Default:</strong> <code>[&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code>.</p>
-        <p>The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
-        laid out one per line.</p>
-        <p>The named arguments follow <a href="#alignment-named-arguments"><code>alignment.named-arguments</code></a> instead.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
-  </span><span class="identifier">n</span><span> = </span><span class="number-literal">0</span></code></pre>
-        
-        <h3 id="alignment-operators-2" class="section"><a class="anchor-link left" href="#alignment-operators-2"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators = [&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code></h3>
-        <p>The <code>=</code> of the two statements aligns with the <code>+=</code>:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
-  </span><span class="identifier">n</span><span>     = </span><span class="number-literal">0</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.operators = [&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</span></code></pre>
-        
-        <h3 id="alignment-operators-3" class="section"><a class="anchor-link left" href="#alignment-operators-3"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators = []</code></h3>
-        <p>No operator aligns:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
-  </span><span class="identifier">n</span><span> = </span><span class="number-literal">0</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.operators = []</span></code></pre>
-        
-        <h2 id="alignment-arrows-cases" class="section"><a class="anchor-link left" href="#alignment-arrows-cases"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases</code></h2>
-        <p><strong>Default:</strong> <code>true</code>.</p>
-        <p>Whether the <code>=&gt;</code> of adjacent one-line cases align.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) = </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span>
-  </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
-  </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span> =&gt; </span><span class="keyword">default</span></code></pre>
-        
-        <h3 id="alignment-arrows-cases-true" class="section"><a class="anchor-link left" href="#alignment-arrows-cases-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases = true</code></h3>
-        <p>The <code>=&gt;</code> of the two cases align:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span> {
-    </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
-    </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span>        =&gt; </span><span class="keyword">default</span><span>
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.cases = true</span></code></pre>
-        
-        <h3 id="alignment-arrows-cases-false" class="section"><a class="anchor-link left" href="#alignment-arrows-cases-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.cases = false</code></h3>
-        <p>Each <code>=&gt;</code> stays after its own pattern:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span> {
-    </span><span class="keyword">case</span><span> </span><span class="type-name">Some</span><span>(</span><span class="identifier">value</span><span>) =&gt; </span><span class="identifier">value</span><span>
-    </span><span class="keyword">case</span><span> </span><span class="type-name">None</span><span> =&gt; </span><span class="keyword">default</span><span>
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.cases = false</span></code></pre>
-        
-        <h2 id="alignment-arrows-pairs" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs</code></h2>
-        <p><strong>Default:</strong> <code>true</code>.</p>
-        <p>Whether the <code>-&gt;</code> of the <code>a -&gt; b</code> elements of a list laid out one per line align.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> = </span><span class="type-name">Map</span><span>(
-  </span><span class="string-literal">&quot;one&quot;</span><span> -&gt; </span><span class="number-literal">1</span><span>,
-  </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
-)</span></code></pre>
-        
-        <h3 id="alignment-arrows-pairs-true" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs = true</code></h3>
-        <p>The <code>-&gt;</code> of the two elements align:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> =
-  </span><span class="type-name">Map</span><span>(
-    </span><span class="string-literal">&quot;one&quot;</span><span>   -&gt; </span><span class="number-literal">1</span><span>,
-    </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.pairs = true</span></code></pre>
-        
-        <h3 id="alignment-arrows-pairs-false" class="section"><a class="anchor-link left" href="#alignment-arrows-pairs-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.pairs = false</code></h3>
-        <p>Each <code>-&gt;</code> stays after its own key:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">m</span><span> =
-  </span><span class="type-name">Map</span><span>(
-    </span><span class="string-literal">&quot;one&quot;</span><span> -&gt; </span><span class="number-literal">1</span><span>,
-    </span><span class="string-literal">&quot;three&quot;</span><span> -&gt; </span><span class="number-literal">3</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.pairs = false</span></code></pre>
-        
-        <h2 id="alignment-arrows-for-enumerators" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators</code></h2>
-        <p><strong>Default:</strong> <code>true</code>.</p>
-        <p>Whether the <code>&lt;-</code> and the <code>=</code> of the enumerators of a <code>for</code> align.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">user</span><span> &lt;- </span><span class="identifier">users</span><span>
-    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
-    </span><span class="identifier">account</span><span> &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span></code></pre>
-        
-        <h3 id="alignment-arrows-for-enumerators-true" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators = true</code></h3>
-        <p>The <code>&lt;-</code> and the <code>=</code> of the three enumerators align:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">user</span><span>     &lt;- </span><span class="identifier">users</span><span>
-    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
-    </span><span class="identifier">account</span><span>  &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.for-enumerators = true</span></code></pre>
-        
-        <h3 id="alignment-arrows-for-enumerators-false" class="section"><a class="anchor-link left" href="#alignment-arrows-for-enumerators-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.arrows.for-enumerators = false</code></h3>
-        <p>Each enumerator keeps its own spacing:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">user</span><span> &lt;- </span><span class="identifier">users</span><span>
-    </span><span class="identifier">userCount</span><span> = </span><span class="identifier">users</span><span>.</span><span class="identifier">size</span><span>
-    </span><span class="identifier">account</span><span> &lt;- </span><span class="identifier">accounts</span><span>(</span><span class="identifier">user</span><span>)
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">account</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.arrows.for-enumerators = false</span></code></pre>
         
         <h2 id="alignment-extends-clauses" class="section"><a class="anchor-link left" href="#alignment-extends-clauses"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.extends-clauses</code></h2>
         <p><strong>Default:</strong> <code>true</code>.</p>
@@ -387,64 +387,35 @@
 //   max-column = 80
 //   alignment.named-arguments = false</span></code></pre>
         
-        <h2 id="alignment-trailing-comments" class="section"><a class="anchor-link left" href="#alignment-trailing-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments</code></h2>
-        <p><strong>Default:</strong> <code>false</code>.</p>
-        <p>Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code.</p>
-        <p>A line without a trailing comment ends the group.</p>
+        <h2 id="alignment-operators-1" class="section"><a class="anchor-link left" href="#alignment-operators-1"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators</code></h2>
+        <p><strong>Default:</strong> <code>[&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code>.</p>
+        <p>The operators that align column by column in adjacent one-line statements, and in adjacent one-line elements of a list
+        laid out one per line.</p>
+        <p>The named arguments follow <a href="#alignment-named-arguments"><code>alignment.named-arguments</code></a> instead.</p>
         <p>Before:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>) </span><span class="comment">// one
-</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two</span></code></pre>
+  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
+  </span><span class="identifier">n</span><span> = </span><span class="number-literal">0</span></code></pre>
         
-        <h3 id="alignment-trailing-comments-true" class="section"><a class="anchor-link left" href="#alignment-trailing-comments-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments = true</code></h3>
-        <p>The two comments start on one column:</p>
+        <h3 id="alignment-operators-2" class="section"><a class="anchor-link left" href="#alignment-operators-2"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators = [&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</code></h3>
+        <p>The <code>=</code> of the two statements aligns with the <code>+=</code>:</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>)     </span><span class="comment">// one
-</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two
-</span><span>
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.trailing-comments = true</span></code></pre>
-        
-        <h3 id="alignment-trailing-comments-false" class="section"><a class="anchor-link left" href="#alignment-trailing-comments-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments = false</code></h3>
-        <p>Each comment follows its own code:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>) </span><span class="comment">// one
-</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two
-</span><span>
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   alignment.trailing-comments = false</span></code></pre>
-        
-        <h2 id="alignment-across-comments" class="section"><a class="anchor-link left" href="#alignment-across-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments</code></h2>
-        <p><strong>Default:</strong> <code>false</code>.</p>
-        <p>Whether a comment on its own line between two items keeps them in one group.</p>
-        <p>The items are definitions, statements, cases and list elements.</p>
-        <p>A blank line still ends a group, and the enumerators of a <code>for</code> always align across comments.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
-</span><span class="comment">// note
-</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span></code></pre>
-        
-        <h3 id="alignment-across-comments-true" class="section"><a class="anchor-link left" href="#alignment-across-comments-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments = true</code></h3>
-        <p>The comment does not end the group, so the two definitions align:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span>   = </span><span class="number-literal">1</span><span>
-</span><span class="comment">// note
-</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span><span>
+  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
+  </span><span class="identifier">n</span><span>     = </span><span class="number-literal">0</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.across-comments = true</span></code></pre>
+//   alignment.operators = [&quot;=&quot;, &quot;+=&quot;, &quot;-=&quot;, &quot;*=&quot;, &quot;/=&quot;, &quot;:=&quot;, &quot;++=&quot;, &quot;%&quot;, &quot;%%&quot;, &quot;%%%&quot;]</span></code></pre>
         
-        <h3 id="alignment-across-comments-false" class="section"><a class="anchor-link left" href="#alignment-across-comments-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.across-comments = false</code></h3>
-        <p>The comment ends the group, so the definitions align on their own:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">a</span><span> = </span><span class="number-literal">1</span><span>
-</span><span class="comment">// note
-</span><span class="keyword">val</span><span> </span><span class="identifier">bbb</span><span> = </span><span class="number-literal">2</span><span>
+        <h3 id="alignment-operators-3" class="section"><a class="anchor-link left" href="#alignment-operators-3"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.operators = []</code></h3>
+        <p>No operator aligns:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">total</span><span> += </span><span class="identifier">x</span><span>
+  </span><span class="identifier">n</span><span> = </span><span class="number-literal">0</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   alignment.across-comments = false</span></code></pre>
+//   alignment.operators = []</span></code></pre>
         
         <h2 id="alignment-scaladoc-tags" class="section"><a class="anchor-link left" href="#alignment-scaladoc-tags"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.scaladoc.tags</code></h2>
         <p><strong>Default:</strong> <code>false</code>.</p>
@@ -483,6 +454,35 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   alignment.scaladoc.tags = false</span></code></pre>
+        
+        <h2 id="alignment-trailing-comments" class="section"><a class="anchor-link left" href="#alignment-trailing-comments"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments</code></h2>
+        <p><strong>Default:</strong> <code>false</code>.</p>
+        <p>Whether the comments at the end of consecutive lines of code start on one column, one space after the longest code.</p>
+        <p>A line without a trailing comment ends the group.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>) </span><span class="comment">// one
+</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two</span></code></pre>
+        
+        <h3 id="alignment-trailing-comments-true" class="section"><a class="anchor-link left" href="#alignment-trailing-comments-true"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments = true</code></h3>
+        <p>The two comments start on one column:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>)     </span><span class="comment">// one
+</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two
+</span><span>
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.trailing-comments = true</span></code></pre>
+        
+        <h3 id="alignment-trailing-comments-false" class="section"><a class="anchor-link left" href="#alignment-trailing-comments-false"><i class="icofont-laika link">&#xef71;</i></a><code>alignment.trailing-comments = false</code></h3>
+        <p>Each comment follows its own code:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">run</span><span>(</span><span class="number-literal">1</span><span>) </span><span class="comment">// one
+</span><span>  </span><span class="identifier">compute</span><span>(</span><span class="number-literal">2</span><span>) </span><span class="comment">// two
+</span><span>
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   alignment.trailing-comments = false</span></code></pre>
 
         
 <hr class="footer-rule"/>

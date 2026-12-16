@@ -112,8 +112,8 @@
   <p class="header"><a href="#">Definition sites</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#definition-site-trailing-commas"><code>definition-site.trailing-commas</code></a></li>
-    <li class="level1 nav-leaf"><a href="#definition-site-groups-separator"><code>definition-site.groups-separator</code></a></li>
+    <li class="level1 nav-leaf"><a href="#definition-site-groups-separator"><code>groups-separator</code></a></li>
+    <li class="level1 nav-leaf"><a href="#definition-site-trailing-commas"><code>trailing-commas</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -126,37 +126,6 @@
         <p>The layout of the names where they are declared: the parameters and the type parameters of <code>def</code>s and of class
         constructors, and the selectors of an <code>import</code> or of an <code>export</code>.</p>
         <p>A signature that does not fit breaks one parameter per line, and every group of parameters breaks with it.</p>
-        
-        <h2 id="definition-site-trailing-commas" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas</code></h2>
-        <p><strong>Default:</strong> <code>always</code>.</p>
-        <p>Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
-        list on one line never has one.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>, </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>, </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span></code></pre>
-        
-        <h3 id="definition-site-trailing-commas-always" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas-always"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas = always</code></h3>
-        <p>The last parameter gets its comma:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(
-  </span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>,
-  </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>,
-  </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>],
-): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   definition-site.trailing-commas = always</span></code></pre>
-        
-        <h3 id="definition-site-trailing-commas-never" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas-never"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas = never</code></h3>
-        <p>The last parameter stays without its comma, as written:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(
-  </span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>,
-  </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>,
-  </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]
-): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   definition-site.trailing-commas = never</span></code></pre>
         
         <h2 id="definition-site-groups-separator" class="section"><a class="anchor-link left" href="#definition-site-groups-separator"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.groups-separator</code></h2>
         <p><strong>Default:</strong> <code>next-group</code>.</p>
@@ -193,6 +162,37 @@
 //   definition-site.groups-separator = previous-group</span></code></pre>
         <p>A <code>using</code> or an <code>implicit</code> keyword is placed like a parameter: on a line of its own when its group opens at the end of a
         line, and on the <code>)(</code> line with <code>definition-site.groups-separator = next-group</code>.</p>
+        
+        <h2 id="definition-site-trailing-commas" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas</code></h2>
+        <p><strong>Default:</strong> <code>always</code>.</p>
+        <p>Whether the last parameter, type parameter or import selector of a list laid out one per line is followed by a comma. A
+        list on one line never has one.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(</span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>, </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>, </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span></code></pre>
+        
+        <h3 id="definition-site-trailing-commas-always" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas-always"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas = always</code></h3>
+        <p>The last parameter gets its comma:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(
+  </span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>,
+  </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>,
+  </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>],
+): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   definition-site.trailing-commas = always</span></code></pre>
+        
+        <h3 id="definition-site-trailing-commas-never" class="section"><a class="anchor-link left" href="#definition-site-trailing-commas-never"><i class="icofont-laika link">&#xef71;</i></a><code>definition-site.trailing-commas = never</code></h3>
+        <p>The last parameter stays without its comma, as written:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(
+  </span><span class="identifier">firstArgument</span><span>: </span><span class="type-name">String</span><span>,
+  </span><span class="identifier">secondArgument</span><span>: </span><span class="type-name">Boolean</span><span>,
+  </span><span class="identifier">thirdArgument</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Int</span><span>]
+): </span><span class="type-name">Int</span><span> = </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   definition-site.trailing-commas = never</span></code></pre>
 
         
 <hr class="footer-rule"/>

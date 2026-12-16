@@ -112,9 +112,9 @@
   <p class="header"><a href="#">Housekeeping</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#housekeeping-trim-trailing-whitespace"><code>housekeeping.trim-trailing-whitespace</code></a></li>
-    <li class="level1 nav-leaf"><a href="#housekeeping-enforce-eof"><code>housekeeping.enforce-eof</code></a></li>
-    <li class="level1 nav-leaf"><a href="#housekeeping-line-ending"><code>housekeeping.line-ending</code></a></li>
+    <li class="level1 nav-leaf"><a href="#housekeeping-enforce-eof"><code>enforce-eof</code></a></li>
+    <li class="level1 nav-leaf"><a href="#housekeeping-line-ending"><code>line-ending</code></a></li>
+    <li class="level1 nav-leaf"><a href="#housekeeping-trim-trailing-whitespace"><code>trim-trailing-whitespace</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -127,16 +127,6 @@
         <p>The housekeeping of a whole file, applied after the other formatting.</p>
         <p>These settings change bytes that a code block cannot show: the spaces at the end of a line, the line break at the end of
         the file, the line break between the lines. They are described here rather than shown.</p>
-        
-        <h2 id="housekeeping-trim-trailing-whitespace" class="section"><a class="anchor-link left" href="#housekeeping-trim-trailing-whitespace"><i class="icofont-laika link">&#xef71;</i></a><code>housekeeping.trim-trailing-whitespace</code></h2>
-        <p><strong>Default:</strong> <code>true</code>.</p>
-        <p>Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always
-        stay.</p>
-        <ul>
-          <li><code>housekeeping.trim-trailing-whitespace = true</code> - removed.</li>
-          <li><code>housekeeping.trim-trailing-whitespace = false</code> - kept, though the layout of comments still trims the end of a
-          comment.</li>
-        </ul>
         
         <h2 id="housekeeping-enforce-eof" class="section"><a class="anchor-link left" href="#housekeeping-enforce-eof"><i class="icofont-laika link">&#xef71;</i></a><code>housekeeping.enforce-eof</code></h2>
         <p><strong>Default:</strong> <code>true</code>.</p>
@@ -155,6 +145,16 @@
           <li><code>housekeeping.line-ending = crlf</code> - <code>\r\n</code>, as on Windows.</li>
           <li><code>housekeeping.line-ending = cr</code> - <code>\r</code>, as on classic macOS (up to Mac OS 9).</li>
           <li><code>housekeeping.line-ending = keep</code> - the line break of the file as it is written.</li>
+        </ul>
+        
+        <h2 id="housekeeping-trim-trailing-whitespace" class="section"><a class="anchor-link left" href="#housekeeping-trim-trailing-whitespace"><i class="icofont-laika link">&#xef71;</i></a><code>housekeeping.trim-trailing-whitespace</code></h2>
+        <p><strong>Default:</strong> <code>true</code>.</p>
+        <p>Whether the spaces and the tabs at the end of each line are removed. The spaces and tabs inside a string literal always
+        stay.</p>
+        <ul>
+          <li><code>housekeeping.trim-trailing-whitespace = true</code> - removed.</li>
+          <li><code>housekeeping.trim-trailing-whitespace = false</code> - kept, though the layout of comments still trims the end of a
+          comment.</li>
         </ul>
 
         

@@ -112,27 +112,27 @@
   <p class="header"><a href="#">Bodies</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#body-def"><code>body.def</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-val"><code>body.val</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-lazy-val"><code>body.lazy-val</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-var"><code>body.var</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-given-alias"><code>body.given-alias</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-type-def"><code>body.type-def</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-assignment"><code>body.assignment</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-named-argument"><code>body.named-argument</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-lambda-argument"><code>body.lambda-argument</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-lambda-body"><code>body.lambda-body</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-block-argument"><code>body.block-argument</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-test-case"><code>body.test-case</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-test-group"><code>body.test-group</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-if"><code>body.if</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-case-body"><code>body.case-body</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-try"><code>body.try</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-for"><code>body.for</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-for-yield"><code>body.for-yield</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-for-guards"><code>body.for-guards</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-while"><code>body.while</code></a></li>
-    <li class="level1 nav-leaf"><a href="#body-semicolon-statements"><code>body.semicolon-statements</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-assignment"><code>assignment</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-block-argument"><code>block-argument</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-case-body"><code>case-body</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-def"><code>def</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-for"><code>for</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-for-guards"><code>for-guards</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-for-yield"><code>for-yield</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-given-alias"><code>given-alias</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-if"><code>if</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-lambda-argument"><code>lambda-argument</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-lambda-body"><code>lambda-body</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-lazy-val"><code>lazy-val</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-named-argument"><code>named-argument</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-semicolon-statements"><code>semicolon-statements</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-test-case"><code>test-case</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-test-group"><code>test-group</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-try"><code>try</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-type-def"><code>type-def</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-val"><code>val</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-var"><code>var</code></a></li>
+    <li class="level1 nav-leaf"><a href="#body-while"><code>while</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -153,239 +153,6 @@
         puts every body of the group below its separator. The settings move bodies only relative to their separators: an <code>else</code>
         written on its own line stays on its own line, and every <code>case</code> is on its own line. With braces (see
         <a href="braces.html">braces</a>), a body below its separator is in braces, and a construct whose bodies are on their lines has none.</p>
-        
-        <h2 id="body-def" class="section"><a class="anchor-link left" href="#body-def"><i class="icofont-laika link">&#xef71;</i></a><code>body.def</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a <code>def</code>.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
-        
-        <h3 id="body-def-keep" class="section"><a class="anchor-link left" href="#body-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.def = keep</span></code></pre>
-        
-        <h3 id="body-def-always-join" class="section"><a class="anchor-link left" href="#body-def-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.def = always-join</span></code></pre>
-        
-        <h3 id="body-def-always-break" class="section"><a class="anchor-link left" href="#body-def-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.def = always-break</span></code></pre>
-        
-        <h2 id="body-val" class="section"><a class="anchor-link left" href="#body-val"><i class="icofont-laika link">&#xef71;</i></a><code>body.val</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a <code>val</code>.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
-        
-        <h3 id="body-val-keep" class="section"><a class="anchor-link left" href="#body-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.val = keep</span></code></pre>
-        
-        <h3 id="body-val-always-join" class="section"><a class="anchor-link left" href="#body-val-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.val = always-join</span></code></pre>
-        
-        <h3 id="body-val-always-break" class="section"><a class="anchor-link left" href="#body-val-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.val = always-break</span></code></pre>
-        
-        <h2 id="body-lazy-val" class="section"><a class="anchor-link left" href="#body-lazy-val"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a <code>lazy val</code>.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
-        
-        <h3 id="body-lazy-val-keep" class="section"><a class="anchor-link left" href="#body-lazy-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lazy-val = keep</span></code></pre>
-        
-        <h3 id="body-lazy-val-always-join" class="section"><a class="anchor-link left" href="#body-lazy-val-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lazy-val = always-join</span></code></pre>
-        
-        <h3 id="body-lazy-val-always-break" class="section"><a class="anchor-link left" href="#body-lazy-val-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lazy-val = always-break</span></code></pre>
-        
-        <h2 id="body-var" class="section"><a class="anchor-link left" href="#body-var"><i class="icofont-laika link">&#xef71;</i></a><code>body.var</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a <code>var</code>.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
-        
-        <h3 id="body-var-keep" class="section"><a class="anchor-link left" href="#body-var-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.var = keep</span></code></pre>
-        
-        <h3 id="body-var-always-join" class="section"><a class="anchor-link left" href="#body-var-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.var = always-join</span></code></pre>
-        
-        <h3 id="body-var-always-break" class="section"><a class="anchor-link left" href="#body-var-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
-</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.var = always-break</span></code></pre>
-        
-        <h2 id="body-given-alias" class="section"><a class="anchor-link left" href="#body-given-alias"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a given alias.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
-</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
-  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span></code></pre>
-        
-        <h3 id="body-given-alias-keep" class="section"><a class="anchor-link left" href="#body-given-alias-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
-
-</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
-  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.given-alias = keep</span></code></pre>
-        
-        <h3 id="body-given-alias-always-join" class="section"><a class="anchor-link left" href="#body-given-alias-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
-
-</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.given-alias = always-join</span></code></pre>
-        
-        <h3 id="body-given-alias-always-break" class="section"><a class="anchor-link left" href="#body-given-alias-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] =
-  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
-
-</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
-  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.given-alias = always-break</span></code></pre>
-        
-        <h2 id="body-type-def" class="section"><a class="anchor-link left" href="#body-type-def"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a type definition.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
-</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
-  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]</span></code></pre>
-        
-        <h3 id="body-type-def-keep" class="section"><a class="anchor-link left" href="#body-type-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
-</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
-  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.type-def = keep</span></code></pre>
-        
-        <h3 id="body-type-def-always-join" class="section"><a class="anchor-link left" href="#body-type-def-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
-</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> = </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.type-def = always-join</span></code></pre>
-        
-        <h3 id="body-type-def-always-break" class="section"><a class="anchor-link left" href="#body-type-def-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> =
-  </span><span class="type-name">Int</span><span>
-</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
-  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.type-def = always-break</span></code></pre>
         
         <h2 id="body-assignment" class="section"><a class="anchor-link left" href="#body-assignment"><i class="icofont-laika link">&#xef71;</i></a><code>body.assignment</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
@@ -428,142 +195,6 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   body.assignment = always-break</span></code></pre>
-        
-        <h2 id="body-named-argument" class="section"><a class="anchor-link left" href="#body-named-argument"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=</code> of a named argument.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> = </span><span class="type-name">Config</span><span>(
-  </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
-  </span><span class="identifier">width</span><span> =
-    </span><span class="number-literal">80</span><span>,
-)</span></code></pre>
-        
-        <h3 id="body-named-argument-keep" class="section"><a class="anchor-link left" href="#body-named-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
-  </span><span class="type-name">Config</span><span>(
-    </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
-    </span><span class="identifier">width</span><span> =
-      </span><span class="number-literal">80</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.named-argument = keep</span></code></pre>
-        
-        <h3 id="body-named-argument-always-join" class="section"><a class="anchor-link left" href="#body-named-argument-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
-  </span><span class="type-name">Config</span><span>(
-    </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
-    </span><span class="identifier">width</span><span> = </span><span class="number-literal">80</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.named-argument = always-join</span></code></pre>
-        
-        <h3 id="body-named-argument-always-break" class="section"><a class="anchor-link left" href="#body-named-argument-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
-  </span><span class="type-name">Config</span><span>(
-    </span><span class="identifier">name</span><span> =
-      </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
-    </span><span class="identifier">width</span><span> =
-      </span><span class="number-literal">80</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.named-argument = always-break</span></code></pre>
-        
-        <h2 id="body-lambda-argument" class="section"><a class="anchor-link left" href="#body-lambda-argument"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=&gt;</code> of a lambda given in braces or after a colon.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  }</span></code></pre>
-        
-        <h3 id="body-lambda-argument-keep" class="section"><a class="anchor-link left" href="#body-lambda-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-argument = keep</span></code></pre>
-        
-        <h3 id="body-lambda-argument-always-join" class="section"><a class="anchor-link left" href="#body-lambda-argument-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-argument = always-join</span></code></pre>
-        
-        <h3 id="body-lambda-argument-always-break" class="section"><a class="anchor-link left" href="#body-lambda-argument-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  }
-  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-argument = always-break</span></code></pre>
-        
-        <h2 id="body-lambda-body" class="section"><a class="anchor-link left" href="#body-lambda-body"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>=&gt;</code> of any other lambda.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
-  </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span></code></pre>
-        
-        <h3 id="body-lambda-body-keep" class="section"><a class="anchor-link left" href="#body-lambda-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> =
-  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
-    </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-body = keep</span></code></pre>
-        
-        <h3 id="body-lambda-body-always-join" class="section"><a class="anchor-link left" href="#body-lambda-body-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-body = always-join</span></code></pre>
-        
-        <h3 id="body-lambda-body-always-break" class="section"><a class="anchor-link left" href="#body-lambda-body-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> =
-  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
-    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
-</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> =
-  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
-    </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.lambda-body = always-break</span></code></pre>
         
         <h2 id="body-block-argument" class="section"><a class="anchor-link left" href="#body-block-argument"><i class="icofont-laika link">&#xef71;</i></a><code>body.block-argument</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
@@ -610,196 +241,6 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   body.block-argument = always-break</span></code></pre>
-        
-        <h2 id="body-test-case" class="section"><a class="anchor-link left" href="#body-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>{</code> or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test
-        block.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
-    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
-  }</span></code></pre>
-        
-        <h3 id="body-test-case-keep" class="section"><a class="anchor-link left" href="#body-test-case-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
-    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-case = keep</span></code></pre>
-        
-        <h3 id="body-test-case-always-join" class="section"><a class="anchor-link left" href="#body-test-case-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) { </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-case = always-join</span></code></pre>
-        
-        <h3 id="body-test-case-always-break" class="section"><a class="anchor-link left" href="#body-test-case-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
-    </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
-  }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
-    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-case = always-break</span></code></pre>
-        
-        <h2 id="body-test-group" class="section"><a class="anchor-link left" href="#body-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group</code></h2>
-        <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>{</code> or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test
-        blocks.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
-    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  }</span></code></pre>
-        
-        <h3 id="body-test-group-keep" class="section"><a class="anchor-link left" href="#body-test-group-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = keep</code></h3>
-        <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
-    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-group = keep</span></code></pre>
-        
-        <h3 id="body-test-group-always-join" class="section"><a class="anchor-link left" href="#body-test-group-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = always-join</code></h3>
-        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-group = always-join</span></code></pre>
-        
-        <h3 id="body-test-group-always-break" class="section"><a class="anchor-link left" href="#body-test-group-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = always-break</code></h3>
-        <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) {
-    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  }
-  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
-    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
-  }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.test-group = always-break</span></code></pre>
-        
-        <h2 id="body-if" class="section"><a class="anchor-link left" href="#body-if"><i class="icofont-laika link">&#xef71;</i></a><code>body.if</code></h2>
-        <p><strong>Default:</strong> <code>break-mixed</code>.</p>
-        <p>The <code>then</code> and the <code>else</code> of an if/else. The branches of an <code>else if</code> chain are one group with those of the outer
-        if/else.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">a</span><span>
-  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">e</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">f</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span></code></pre>
-        
-        <h3 id="body-if-join-mixed" class="section"><a class="anchor-link left" href="#body-if-join-mixed"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = join-mixed</code></h3>
-        <p>A mixed group is joined on the lines of the separators; a group all on its lines, or all below, stays as it is.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">a</span><span>
-  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">e</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">f</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.if = join-mixed</span></code></pre>
-        
-        <h3 id="body-if-always-join" class="section"><a class="anchor-link left" href="#body-if-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = always-join</code></h3>
-        <p>Every body goes on the line of its separator.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">a</span><span>
-  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">e</span><span>
-  </span><span class="keyword">else</span><span> </span><span class="identifier">f</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.if = always-join</span></code></pre>
-        
-        <h3 id="body-if-break-mixed" class="section"><a class="anchor-link left" href="#body-if-break-mixed"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = break-mixed</code></h3>
-        <p>A mixed group goes below the separators; a group all on its lines, or all below, stays as it is.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">a</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">b</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">e</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">f</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.if = break-mixed</span></code></pre>
-        
-        <h3 id="body-if-always-break" class="section"><a class="anchor-link left" href="#body-if-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = always-break</code></h3>
-        <p>Every body goes below its separator.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">a</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">b</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">e</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">f</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> =
-  </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span>
-    </span><span class="identifier">j</span><span>
-  </span><span class="keyword">else</span><span>
-    </span><span class="identifier">k</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.if = always-break</span></code></pre>
         
         <h2 id="body-case-body" class="section"><a class="anchor-link left" href="#body-case-body"><i class="icofont-laika link">&#xef71;</i></a><code>body.case-body</code></h2>
         <p><strong>Default:</strong> <code>break-mixed</code>.</p>
@@ -931,6 +372,665 @@
 //   max-column = 80
 //   body.case-body = always-break</span></code></pre>
         
+        <h2 id="body-def" class="section"><a class="anchor-link left" href="#body-def"><i class="icofont-laika link">&#xef71;</i></a><code>body.def</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a <code>def</code>.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
+        
+        <h3 id="body-def-keep" class="section"><a class="anchor-link left" href="#body-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.def = keep</span></code></pre>
+        
+        <h3 id="body-def-always-join" class="section"><a class="anchor-link left" href="#body-def-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.def = always-join</span></code></pre>
+        
+        <h3 id="body-def-always-break" class="section"><a class="anchor-link left" href="#body-def-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.def = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.def = always-break</span></code></pre>
+        
+        <h2 id="body-for" class="section"><a class="anchor-link left" href="#body-for"><i class="icofont-laika link">&#xef71;</i></a><code>body.for</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>do</code> of a <code>for</code> loop.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)</span></code></pre>
+        
+        <h3 id="body-for-keep" class="section"><a class="anchor-link left" href="#body-for-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for = keep</span></code></pre>
+        
+        <h3 id="body-for-always-join" class="section"><a class="anchor-link left" href="#body-for-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for = always-join</span></code></pre>
+        
+        <h3 id="body-for-always-break" class="section"><a class="anchor-link left" href="#body-for-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for = always-break</span></code></pre>
+        
+        <h2 id="body-for-guards" class="section"><a class="anchor-link left" href="#body-for-guards"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards</code></h2>
+        <p><strong>Default:</strong> <code>always-join</code>.</p>
+        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. A guard goes on its own line when it does not fit after the
+        enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span></code></pre>
+        
+        <h3 id="body-for-guards-always-join" class="section"><a class="anchor-link left" href="#body-for-guards-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-join</code></h3>
+        <p>The guard goes after the enumerator before it when the line still fits:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = always-join</span></code></pre>
+        
+        <h3 id="body-for-guards-keep" class="section"><a class="anchor-link left" href="#body-for-guards-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = keep</code></h3>
+        <p>The guard stays where the author wrote it:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = keep</span></code></pre>
+        
+        <h3 id="body-for-guards-always-break" class="section"><a class="anchor-link left" href="#body-for-guards-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-break</code></h3>
+        <p>The guard goes on a line of its own, even when it fits after its enumerator:</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-guards = always-break</span></code></pre>
+        
+        <h2 id="body-for-yield" class="section"><a class="anchor-link left" href="#body-for-yield"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield</code></h2>
+        <p><strong>Default:</strong> <code>break-complex</code>.</p>
+        <p>The expression after the <code>yield</code> of a for-comprehension.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span>
+    </span><span class="identifier">name</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
+  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span></code></pre>
+        
+        <h3 id="body-for-yield-keep" class="section"><a class="anchor-link left" href="#body-for-yield-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = keep</code></h3>
+        <p>The expression stays where the author wrote it.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span>
+    </span><span class="identifier">name</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-yield = keep</span></code></pre>
+        
+        <h3 id="body-for-yield-always-join" class="section"><a class="anchor-link left" href="#body-for-yield-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">name</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-yield = always-join</span></code></pre>
+        
+        <h3 id="body-for-yield-always-break" class="section"><a class="anchor-link left" href="#body-for-yield-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span>
+    </span><span class="identifier">name</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span>
+    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-yield = always-break</span></code></pre>
+        
+        <h3 id="body-for-yield-break-complex" class="section"><a class="anchor-link left" href="#body-for-yield-break-complex"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = break-complex</code></h3>
+        <p>As <code>always-break</code>, but a simple expression, a single name, a path or a literal stays on the line of the <code>yield</code>.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span> </span><span class="identifier">name</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
+  </span><span class="keyword">for</span><span>
+    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
+  </span><span class="keyword">yield</span><span>
+    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.for-yield = break-complex</span></code></pre>
+        
+        <h2 id="body-given-alias" class="section"><a class="anchor-link left" href="#body-given-alias"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a given alias.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
+</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
+  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span></code></pre>
+        
+        <h3 id="body-given-alias-keep" class="section"><a class="anchor-link left" href="#body-given-alias-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
+
+</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
+  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.given-alias = keep</span></code></pre>
+        
+        <h3 id="body-given-alias-always-join" class="section"><a class="anchor-link left" href="#body-given-alias-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
+
+</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] = </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.given-alias = always-join</span></code></pre>
+        
+        <h3 id="body-given-alias-always-break" class="section"><a class="anchor-link left" href="#body-given-alias-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.given-alias = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">given</span><span> </span><span class="identifier">intOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">Int</span><span>] =
+  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">Int</span><span>
+
+</span><span class="identifier">given</span><span> </span><span class="identifier">stringOrder</span><span>: </span><span class="type-name">Ordering</span><span>[</span><span class="type-name">String</span><span>] =
+  </span><span class="type-name">Ordering</span><span>.</span><span class="type-name">String</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.given-alias = always-break</span></code></pre>
+        
+        <h2 id="body-if" class="section"><a class="anchor-link left" href="#body-if"><i class="icofont-laika link">&#xef71;</i></a><code>body.if</code></h2>
+        <p><strong>Default:</strong> <code>break-mixed</code>.</p>
+        <p>The <code>then</code> and the <code>else</code> of an if/else. The branches of an <code>else if</code> chain are one group with those of the outer
+        if/else.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">a</span><span>
+  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">e</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">f</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span></code></pre>
+        
+        <h3 id="body-if-join-mixed" class="section"><a class="anchor-link left" href="#body-if-join-mixed"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = join-mixed</code></h3>
+        <p>A mixed group is joined on the lines of the separators; a group all on its lines, or all below, stays as it is.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">a</span><span>
+  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">e</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">f</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.if = join-mixed</span></code></pre>
+        
+        <h3 id="body-if-always-join" class="section"><a class="anchor-link left" href="#body-if-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = always-join</code></h3>
+        <p>Every body goes on the line of its separator.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">a</span><span>
+  </span><span class="keyword">else</span><span> </span><span class="identifier">b</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">e</span><span>
+  </span><span class="keyword">else</span><span> </span><span class="identifier">f</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.if = always-join</span></code></pre>
+        
+        <h3 id="body-if-break-mixed" class="section"><a class="anchor-link left" href="#body-if-break-mixed"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = break-mixed</code></h3>
+        <p>A mixed group goes below the separators; a group all on its lines, or all below, stays as it is.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">a</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">b</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">e</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">f</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> = </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span> </span><span class="identifier">j</span><span> </span><span class="keyword">else</span><span> </span><span class="identifier">k</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.if = break-mixed</span></code></pre>
+        
+        <h3 id="body-if-always-break" class="section"><a class="anchor-link left" href="#body-if-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.if = always-break</code></h3>
+        <p>Every body goes below its separator.</p>
+        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">c</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">a</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">b</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">g</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">d</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">e</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">f</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">h</span><span>: </span><span class="type-name">Int</span><span> =
+  </span><span class="keyword">if</span><span> </span><span class="identifier">i</span><span> </span><span class="identifier">then</span><span>
+    </span><span class="identifier">j</span><span>
+  </span><span class="keyword">else</span><span>
+    </span><span class="identifier">k</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.if = always-break</span></code></pre>
+        
+        <h2 id="body-lambda-argument" class="section"><a class="anchor-link left" href="#body-lambda-argument"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=&gt;</code> of a lambda given in braces or after a colon.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  }</span></code></pre>
+        
+        <h3 id="body-lambda-argument-keep" class="section"><a class="anchor-link left" href="#body-lambda-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-argument = keep</span></code></pre>
+        
+        <h3 id="body-lambda-argument-always-join" class="section"><a class="anchor-link left" href="#body-lambda-argument-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt; </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>) }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-argument = always-join</span></code></pre>
+        
+        <h3 id="body-lambda-argument-always-break" class="section"><a class="anchor-link left" href="#body-lambda-argument-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-argument = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  }
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">foreach</span><span> { </span><span class="identifier">x</span><span> =&gt;
+    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-argument = always-break</span></code></pre>
+        
+        <h2 id="body-lambda-body" class="section"><a class="anchor-link left" href="#body-lambda-body"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=&gt;</code> of any other lambda.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
+  </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span></code></pre>
+        
+        <h3 id="body-lambda-body-keep" class="section"><a class="anchor-link left" href="#body-lambda-body-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> =
+  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
+    </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-body = keep</span></code></pre>
+        
+        <h3 id="body-lambda-body-always-join" class="section"><a class="anchor-link left" href="#body-lambda-body-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> = (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt; </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-body = always-join</span></code></pre>
+        
+        <h3 id="body-lambda-body-always-break" class="section"><a class="anchor-link left" href="#body-lambda-body-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lambda-body = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">f</span><span> =
+  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
+    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">g</span><span> =
+  (</span><span class="identifier">x</span><span>: </span><span class="type-name">Int</span><span>) =&gt;
+    </span><span class="identifier">x</span><span> + </span><span class="number-literal">2</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lambda-body = always-break</span></code></pre>
+        
+        <h2 id="body-lazy-val" class="section"><a class="anchor-link left" href="#body-lazy-val"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a <code>lazy val</code>.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
+        
+        <h3 id="body-lazy-val-keep" class="section"><a class="anchor-link left" href="#body-lazy-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lazy-val = keep</span></code></pre>
+        
+        <h3 id="body-lazy-val-always-join" class="section"><a class="anchor-link left" href="#body-lazy-val-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lazy-val = always-join</span></code></pre>
+        
+        <h3 id="body-lazy-val-always-break" class="section"><a class="anchor-link left" href="#body-lazy-val-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.lazy-val = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">lazy</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.lazy-val = always-break</span></code></pre>
+        
+        <h2 id="body-named-argument" class="section"><a class="anchor-link left" href="#body-named-argument"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a named argument.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> = </span><span class="type-name">Config</span><span>(
+  </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
+  </span><span class="identifier">width</span><span> =
+    </span><span class="number-literal">80</span><span>,
+)</span></code></pre>
+        
+        <h3 id="body-named-argument-keep" class="section"><a class="anchor-link left" href="#body-named-argument-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
+  </span><span class="type-name">Config</span><span>(
+    </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
+    </span><span class="identifier">width</span><span> =
+      </span><span class="number-literal">80</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.named-argument = keep</span></code></pre>
+        
+        <h3 id="body-named-argument-always-join" class="section"><a class="anchor-link left" href="#body-named-argument-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
+  </span><span class="type-name">Config</span><span>(
+    </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
+    </span><span class="identifier">width</span><span> = </span><span class="number-literal">80</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.named-argument = always-join</span></code></pre>
+        
+        <h3 id="body-named-argument-always-break" class="section"><a class="anchor-link left" href="#body-named-argument-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.named-argument = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">c</span><span> =
+  </span><span class="type-name">Config</span><span>(
+    </span><span class="identifier">name</span><span> =
+      </span><span class="string-literal">&quot;dixtra&quot;</span><span>,
+    </span><span class="identifier">width</span><span> =
+      </span><span class="number-literal">80</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.named-argument = always-break</span></code></pre>
+        
+        <h2 id="body-semicolon-statements" class="section"><a class="anchor-link left" href="#body-semicolon-statements"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements</code></h2>
+        <p><strong>Default:</strong> <code>always-break</code>.</p>
+        <p>The <code>;</code> between the statements of a body written on one line, whatever the construct.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = { </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>); </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>) }</span></code></pre>
+        
+        <h3 id="body-semicolon-statements-keep" class="section"><a class="anchor-link left" href="#body-semicolon-statements-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements = keep</code></h3>
+        <p>The statements stay on one line, with their braces, while it fits.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = { </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>); </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>) }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.semicolon-statements = keep</span></code></pre>
+        
+        <h3 id="body-semicolon-statements-always-break" class="section"><a class="anchor-link left" href="#body-semicolon-statements-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements = always-break</code></h3>
+        <p>One statement per line, below the <code>=</code>.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>)
+  </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>)
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.semicolon-statements = always-break</span></code></pre>
+        
+        <h2 id="body-test-case" class="section"><a class="anchor-link left" href="#body-test-case"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>{</code> or the colon of a test case: a block of statements given to a call labelled by a string, holding no other test
+        block.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
+    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
+  }</span></code></pre>
+        
+        <h3 id="body-test-case-keep" class="section"><a class="anchor-link left" href="#body-test-case-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
+    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-case = keep</span></code></pre>
+        
+        <h3 id="body-test-case-always-join" class="section"><a class="anchor-link left" href="#body-test-case-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) { </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-case = always-join</span></code></pre>
+        
+        <h3 id="body-test-case-always-break" class="section"><a class="anchor-link left" href="#body-test-case-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-case = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a parser&quot;</span><span>) {
+    </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
+  }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a printer&quot;</span><span>) {
+    </span><span class="identifier">print</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>)
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-case = always-break</span></code></pre>
+        
+        <h2 id="body-test-group" class="section"><a class="anchor-link left" href="#body-test-group"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>{</code> or the colon of a group of tests: a block of statements given to a call labelled by a string, holding other test
+        blocks.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
+    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  }</span></code></pre>
+        
+        <h3 id="body-test-group-keep" class="section"><a class="anchor-link left" href="#body-test-group-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
+    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-group = keep</span></code></pre>
+        
+        <h3 id="body-test-group-always-join" class="section"><a class="anchor-link left" href="#body-test-group-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) { </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) } }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-group = always-join</span></code></pre>
+        
+        <h3 id="body-test-group-always-break" class="section"><a class="anchor-link left" href="#body-test-group-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.test-group = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">suite</span><span>(): </span><span class="type-name">Unit</span><span> =
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group one&quot;</span><span>) {
+    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;a&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  }
+  </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;group two&quot;</span><span>) {
+    </span><span class="identifier">test</span><span>(</span><span class="string-literal">&quot;b&quot;</span><span>) { </span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>) }
+  }
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   body.test-group = always-break</span></code></pre>
+        
         <h2 id="body-try" class="section"><a class="anchor-link left" href="#body-try"><i class="icofont-laika link">&#xef71;</i></a><code>body.try</code></h2>
         <p><strong>Default:</strong> <code>break-mixed</code>.</p>
         <p>The bodies after the <code>try</code> and the <code>finally</code>, which are one group; the cases after <code>catch</code> follow <code>body.case-body</code>.</p>
@@ -1038,195 +1138,119 @@
 //   braces.try = force-indent
 //   body.try = always-break</span></code></pre>
         
-        <h2 id="body-for" class="section"><a class="anchor-link left" href="#body-for"><i class="icofont-laika link">&#xef71;</i></a><code>body.for</code></h2>
+        <h2 id="body-type-def" class="section"><a class="anchor-link left" href="#body-type-def"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
-        <p>The <code>do</code> of a <code>for</code> loop.</p>
+        <p>The <code>=</code> of a type definition.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
+</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
+  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]</span></code></pre>
         
-        <h3 id="body-for-keep" class="section"><a class="anchor-link left" href="#body-for-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = keep</code></h3>
+        <h3 id="body-type-def-keep" class="section"><a class="anchor-link left" href="#body-type-def-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = keep</code></h3>
         <p>The body stays where the author wrote it.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
+</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
+  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for = keep</span></code></pre>
+//   body.type-def = keep</span></code></pre>
         
-        <h3 id="body-for-always-join" class="section"><a class="anchor-link left" href="#body-for-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = always-join</code></h3>
+        <h3 id="body-type-def-always-join" class="section"><a class="anchor-link left" href="#body-type-def-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = always-join</code></h3>
         <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span> </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> = </span><span class="type-name">Int</span><span>
+</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> = </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for = always-join</span></code></pre>
+//   body.type-def = always-join</span></code></pre>
         
-        <h3 id="body-for-always-break" class="section"><a class="anchor-link left" href="#body-for-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for = always-break</code></h3>
+        <h3 id="body-type-def-always-break" class="section"><a class="anchor-link left" href="#body-type-def-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.type-def = always-break</code></h3>
         <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">f</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="identifier">do</span><span>
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">x</span><span>)
-  </span><span class="keyword">for</span><span> </span><span class="identifier">y</span><span> &lt;- </span><span class="identifier">ys</span><span> </span><span class="identifier">do</span><span>
-    </span><span class="identifier">println</span><span>(</span><span class="identifier">y</span><span>)
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">type</span><span> </span><span class="type-name">A</span><span> =
+  </span><span class="type-name">Int</span><span>
+</span><span class="keyword">type</span><span> </span><span class="type-name">B</span><span> =
+  </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for = always-break</span></code></pre>
+//   body.type-def = always-break</span></code></pre>
         
-        <h2 id="body-for-yield" class="section"><a class="anchor-link left" href="#body-for-yield"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield</code></h2>
-        <p><strong>Default:</strong> <code>break-complex</code>.</p>
-        <p>The expression after the <code>yield</code> of a for-comprehension.</p>
+        <h2 id="body-val" class="section"><a class="anchor-link left" href="#body-val"><i class="icofont-laika link">&#xef71;</i></a><code>body.val</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a <code>val</code>.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span>
-    </span><span class="identifier">name</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
-  </span><span class="keyword">for</span><span> </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
         
-        <h3 id="body-for-yield-keep" class="section"><a class="anchor-link left" href="#body-for-yield-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = keep</code></h3>
-        <p>The expression stays where the author wrote it.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span>
-    </span><span class="identifier">name</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+        <h3 id="body-val-keep" class="section"><a class="anchor-link left" href="#body-val-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-yield = keep</span></code></pre>
+//   body.val = keep</span></code></pre>
         
-        <h3 id="body-for-yield-always-join" class="section"><a class="anchor-link left" href="#body-for-yield-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = always-join</code></h3>
+        <h3 id="body-val-always-join" class="section"><a class="anchor-link left" href="#body-val-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = always-join</code></h3>
         <p>The body goes on the line of its separator, even when the author wrote it below.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">name</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-yield = always-join</span></code></pre>
+//   body.val = always-join</span></code></pre>
         
-        <h3 id="body-for-yield-always-break" class="section"><a class="anchor-link left" href="#body-for-yield-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = always-break</code></h3>
+        <h3 id="body-val-always-break" class="section"><a class="anchor-link left" href="#body-val-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.val = always-break</code></h3>
         <p>The body goes below its separator, even when the author wrote it on the line.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span>
-    </span><span class="identifier">name</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span>
-    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-yield = always-break</span></code></pre>
+//   body.val = always-break</span></code></pre>
         
-        <h3 id="body-for-yield-break-complex" class="section"><a class="anchor-link left" href="#body-for-yield-break-complex"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-yield = break-complex</code></h3>
-        <p>As <code>always-break</code>, but a simple expression, a single name, a path or a literal stays on the line of the <code>yield</code>.</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">a</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">name</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">b</span><span> =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-  </span><span class="keyword">yield</span><span>
-    </span><span class="identifier">x</span><span> + </span><span class="number-literal">1</span><span>
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.for-yield = break-complex</span></code></pre>
-        
-        <h2 id="body-for-guards" class="section"><a class="anchor-link left" href="#body-for-guards"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards</code></h2>
-        <p><strong>Default:</strong> <code>always-join</code>.</p>
-        <p>Where a guard (<code>if ...</code>) of the enumerators of a <code>for</code> goes. A guard goes on its own line when it does not fit after the
-        enumerator before it, whatever the setting, and a comment between the two keeps it there too.</p>
+        <h2 id="body-var" class="section"><a class="anchor-link left" href="#body-var"><i class="icofont-laika link">&#xef71;</i></a><code>body.var</code></h2>
+        <p><strong>Default:</strong> <code>keep</code>.</p>
+        <p>The <code>=</code> of a <code>var</code>.</p>
         <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span></code></pre>
         
-        <h3 id="body-for-guards-always-join" class="section"><a class="anchor-link left" href="#body-for-guards-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-join</code></h3>
-        <p>The guard goes after the enumerator before it when the line still fits:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+        <h3 id="body-var-keep" class="section"><a class="anchor-link left" href="#body-var-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = keep</code></h3>
+        <p>The body stays where the author wrote it.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-guards = always-join</span></code></pre>
+//   body.var = keep</span></code></pre>
         
-        <h3 id="body-for-guards-keep" class="section"><a class="anchor-link left" href="#body-for-guards-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = keep</code></h3>
-        <p>The guard stays where the author wrote it:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span> </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+        <h3 id="body-var-always-join" class="section"><a class="anchor-link left" href="#body-var-always-join"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = always-join</code></h3>
+        <p>The body goes on the line of its separator, even when the author wrote it below.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span>   = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> = </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-guards = keep</span></code></pre>
+//   body.var = always-join</span></code></pre>
         
-        <h3 id="body-for-guards-always-break" class="section"><a class="anchor-link left" href="#body-for-guards-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.for-guards = always-break</code></h3>
-        <p>The guard goes on a line of its own, even when it fits after its enumerator:</p>
-        <pre><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">positives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &gt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
-
-</span><span class="keyword">def</span><span> </span><span class="declaration-name">negatives</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Int</span><span>]) =
-  </span><span class="keyword">for</span><span>
-    </span><span class="identifier">x</span><span> &lt;- </span><span class="identifier">xs</span><span>
-         </span><span class="keyword">if</span><span> </span><span class="identifier">x</span><span> &lt; </span><span class="number-literal">0</span><span>
-  </span><span class="keyword">yield</span><span> </span><span class="identifier">x</span><span>
+        <h3 id="body-var-always-break" class="section"><a class="anchor-link left" href="#body-var-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.var = always-break</code></h3>
+        <p>The body goes below its separator, even when the author wrote it on the line.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">var</span><span> </span><span class="identifier">total</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span>
+</span><span class="keyword">var</span><span> </span><span class="identifier">average</span><span> =
+  </span><span class="identifier">xs</span><span>.</span><span class="identifier">sum</span><span> / </span><span class="identifier">xs</span><span>.</span><span class="identifier">size</span><span>
 
 </span><span class="comment">// With settings:
 //   max-column = 80
-//   body.for-guards = always-break</span></code></pre>
+//   body.var = always-break</span></code></pre>
         
         <h2 id="body-while" class="section"><a class="anchor-link left" href="#body-while"><i class="icofont-laika link">&#xef71;</i></a><code>body.while</code></h2>
         <p><strong>Default:</strong> <code>keep</code>.</p>
@@ -1272,30 +1296,6 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   body.while = always-break</span></code></pre>
-        
-        <h2 id="body-semicolon-statements" class="section"><a class="anchor-link left" href="#body-semicolon-statements"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements</code></h2>
-        <p><strong>Default:</strong> <code>always-break</code>.</p>
-        <p>The <code>;</code> between the statements of a body written on one line, whatever the construct.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = { </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>); </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>) }</span></code></pre>
-        
-        <h3 id="body-semicolon-statements-keep" class="section"><a class="anchor-link left" href="#body-semicolon-statements-keep"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements = keep</code></h3>
-        <p>The statements stay on one line, with their braces, while it fits.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> = { </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>); </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>) }
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.semicolon-statements = keep</span></code></pre>
-        
-        <h3 id="body-semicolon-statements-always-break" class="section"><a class="anchor-link left" href="#body-semicolon-statements-always-break"><i class="icofont-laika link">&#xef71;</i></a><code>body.semicolon-statements = always-break</code></h3>
-        <p>One statement per line, below the <code>=</code>.</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">run</span><span>(): </span><span class="type-name">Unit</span><span> =
-  </span><span class="identifier">println</span><span>(</span><span class="number-literal">1</span><span>)
-  </span><span class="identifier">println</span><span>(</span><span class="number-literal">2</span><span>)
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   body.semicolon-statements = always-break</span></code></pre>
 
         
 <hr class="footer-rule"/>

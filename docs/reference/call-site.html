@@ -112,9 +112,9 @@
   <p class="header"><a href="#">Call sites</a></p>
 
   <ul class="nav-list">
-    <li class="level1 nav-leaf"><a href="#call-site-trailing-commas"><code>call-site.trailing-commas</code></a></li>
-    <li class="level1 nav-leaf"><a href="#call-site-groups-separator"><code>call-site.groups-separator</code></a></li>
-    <li class="level1 nav-leaf"><a href="#call-site-groups-break"><code>call-site.groups-break</code></a></li>
+    <li class="level1 nav-leaf"><a href="#call-site-groups-break"><code>groups-break</code></a></li>
+    <li class="level1 nav-leaf"><a href="#call-site-groups-separator"><code>groups-separator</code></a></li>
+    <li class="level1 nav-leaf"><a href="#call-site-trailing-commas"><code>trailing-commas</code></a></li>
   </ul>
 
   <p class="footer"></p>
@@ -126,75 +126,6 @@
         <h1 id="call-sites" class="title">Call sites</h1>
         <p>The layout of the arguments where they are passed: calls, constructor calls and tuples.</p>
         <p>A trailing <code>{ ... }</code> argument (<code>foldLeft(z) { (acc, x) =&gt; ... }</code>) is not a group, and follows its own rules.</p>
-        
-        <h2 id="call-site-trailing-commas" class="section"><a class="anchor-link left" href="#call-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas</code></h2>
-        <p><strong>Default:</strong> <code>always</code>.</p>
-        <p>Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
-        list on one line never has one.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> = </span><span class="identifier">compute</span><span>(
-  </span><span class="identifier">firstArgument</span><span>,
-  </span><span class="identifier">secondArgument</span><span>
-)</span></code></pre>
-        
-        <h3 id="call-site-trailing-commas-always" class="section"><a class="anchor-link left" href="#call-site-trailing-commas-always"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas = always</code></h3>
-        <p>The last argument gets its comma:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
-  </span><span class="identifier">compute</span><span>(
-    </span><span class="identifier">firstArgument</span><span>,
-    </span><span class="identifier">secondArgument</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   call-site.trailing-commas = always</span></code></pre>
-        
-        <h3 id="call-site-trailing-commas-never" class="section"><a class="anchor-link left" href="#call-site-trailing-commas-never"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas = never</code></h3>
-        <p>The last argument stays without its comma, as written:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
-  </span><span class="identifier">compute</span><span>(
-    </span><span class="identifier">firstArgument</span><span>,
-    </span><span class="identifier">secondArgument</span><span>
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   call-site.trailing-commas = never</span></code></pre>
-        
-        <h2 id="call-site-groups-separator" class="section"><a class="anchor-link left" href="#call-site-groups-separator"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator</code></h2>
-        <p><strong>Default:</strong> <code>previous-group</code>.</p>
-        <p>Where <code>)(</code> goes between the groups of arguments of a broken call.</p>
-        <p>Before:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> = </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
-  </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
-  </span><span class="identifier">releaseResource</span><span>
-)(</span><span class="identifier">release</span><span>)</span></code></pre>
-        
-        <h3 id="call-site-groups-separator-previous-group" class="section"><a class="anchor-link left" href="#call-site-groups-separator-previous-group"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator = previous-group</code></h3>
-        <p><code>)(</code> goes at the end of the last element of the group before, with the elements of the next group below it:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
-  </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
-    </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
-    </span><span class="identifier">releaseResource</span><span>)(
-    </span><span class="identifier">release</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   call-site.groups-separator = previous-group</span></code></pre>
-        
-        <h3 id="call-site-groups-separator-next-group" class="section"><a class="anchor-link left" href="#call-site-groups-separator-next-group"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator = next-group</code></h3>
-        <p><code>)(</code> goes at the start of the next group, on the line of the closing <code>)</code>:</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
-  </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
-    </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
-    </span><span class="identifier">releaseResource</span><span>,
-  )(</span><span class="identifier">release</span><span>,
-  )
-
-</span><span class="comment">// With settings:
-//   max-column = 80
-//   call-site.groups-separator = next-group</span></code></pre>
         
         <h2 id="call-site-groups-break" class="section"><a class="anchor-link left" href="#call-site-groups-break"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-break</code></h2>
         <p><strong>Default:</strong> <code>last-first</code>.</p>
@@ -265,6 +196,75 @@
 </span><span class="comment">// With settings:
 //   max-column = 80
 //   call-site.groups-break = independent</span></code></pre>
+        
+        <h2 id="call-site-groups-separator" class="section"><a class="anchor-link left" href="#call-site-groups-separator"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator</code></h2>
+        <p><strong>Default:</strong> <code>previous-group</code>.</p>
+        <p>Where <code>)(</code> goes between the groups of arguments of a broken call.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> = </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
+  </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
+  </span><span class="identifier">releaseResource</span><span>
+)(</span><span class="identifier">release</span><span>)</span></code></pre>
+        
+        <h3 id="call-site-groups-separator-previous-group" class="section"><a class="anchor-link left" href="#call-site-groups-separator-previous-group"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator = previous-group</code></h3>
+        <p><code>)(</code> goes at the end of the last element of the group before, with the elements of the next group below it:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
+  </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
+    </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
+    </span><span class="identifier">releaseResource</span><span>)(
+    </span><span class="identifier">release</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   call-site.groups-separator = previous-group</span></code></pre>
+        
+        <h3 id="call-site-groups-separator-next-group" class="section"><a class="anchor-link left" href="#call-site-groups-separator-next-group"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.groups-separator = next-group</code></h3>
+        <p><code>)(</code> goes at the start of the next group, on the line of the closing <code>)</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
+  </span><span class="type-name">Resource</span><span>.</span><span class="identifier">make</span><span>(
+    </span><span class="identifier">acquireResource</span><span>(</span><span class="identifier">config</span><span>),
+    </span><span class="identifier">releaseResource</span><span>,
+  )(</span><span class="identifier">release</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   call-site.groups-separator = next-group</span></code></pre>
+        
+        <h2 id="call-site-trailing-commas" class="section"><a class="anchor-link left" href="#call-site-trailing-commas"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas</code></h2>
+        <p><strong>Default:</strong> <code>always</code>.</p>
+        <p>Whether the last argument, or the last element of a tuple, of a list laid out one per line is followed by a comma. A
+        list on one line never has one.</p>
+        <p>Before:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> = </span><span class="identifier">compute</span><span>(
+  </span><span class="identifier">firstArgument</span><span>,
+  </span><span class="identifier">secondArgument</span><span>
+)</span></code></pre>
+        
+        <h3 id="call-site-trailing-commas-always" class="section"><a class="anchor-link left" href="#call-site-trailing-commas-always"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas = always</code></h3>
+        <p>The last argument gets its comma:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
+  </span><span class="identifier">compute</span><span>(
+    </span><span class="identifier">firstArgument</span><span>,
+    </span><span class="identifier">secondArgument</span><span>,
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   call-site.trailing-commas = always</span></code></pre>
+        
+        <h3 id="call-site-trailing-commas-never" class="section"><a class="anchor-link left" href="#call-site-trailing-commas-never"><i class="icofont-laika link">&#xef71;</i></a><code>call-site.trailing-commas = never</code></h3>
+        <p>The last argument stays without its comma, as written:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">r</span><span> =
+  </span><span class="identifier">compute</span><span>(
+    </span><span class="identifier">firstArgument</span><span>,
+    </span><span class="identifier">secondArgument</span><span>
+  )
+
+</span><span class="comment">// With settings:
+//   max-column = 80
+//   call-site.trailing-commas = never</span></code></pre>
 
         
 <hr class="footer-rule"/>
