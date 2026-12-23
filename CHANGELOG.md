@@ -1,6 +1,8 @@
 # Changelog
 
-## v1.0.0-RC2 (Unreleased)
+## v1.0.0-RC3 (Unreleased)
+
+## v1.0.0-RC2 (2026-12-13)
 
 ### Changed
 

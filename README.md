@@ -13,10 +13,10 @@ for inconsistent results.
 
 ## Quickstart in your projects
 
-Add this line to `project/plugins.sbt`:
+Add this line to `project/plugins.sbt`, with the version shown by the Maven Central badge above — the latest release:
 
 ```scala
-addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "1.0.0-RC2")
+addSbtPlugin("com.colofabrix.scala" % "sbt-dixtra" % "<version>")
 ```
 
 Then run `sbt dixtraFormatAll`

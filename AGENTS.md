@@ -96,7 +96,10 @@ A setting crosses several layers; update all of them together:
   blocks). The workflow names it: on a tag it rewrites the previous version — the fallback of
   `DocsVersion` in `dixtra-microsite/build.sbt` — to the tag version and exports
   `DIXTRA_DOCS_VERSION`, so no page is bumped by hand. On any other ref it publishes the fallback
-  as it stands.
+  as it stands. That fallback is the latest published release: the microsite never names a version
+  that does not resolve yet, so it is bumped only when a release ships.
+- The `README.md` install snippet names no version: it points at the Maven Central badge, which
+  already shows the latest release. Only the microsite pages and `DocsVersion` carry a literal.
 - The microsite sub-build's `project/build.properties` and `project/plugins.sbt` must stay
   tracked, or it cannot load from a clean checkout.
 - The README stays lean; the microsite is the detailed version.

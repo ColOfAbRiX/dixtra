@@ -159,6 +159,11 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
       }
     }
 
+    "keep the first member as the author wrote it by default" in {
+      val input    = apart
+      val expected = apart
+      input should formatTo(expected)
+    }
     "join the member to a package prefix" in {
       val input    = "def f =\n  fs2.Stream.emits(xs).map(f).filter(g).toList\n"
       val expected = "def f =\n  fs2.Stream.emits(xs)\n    .map(f)\n    .filter(g)\n    .toList\n"
