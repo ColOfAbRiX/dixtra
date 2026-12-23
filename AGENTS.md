@@ -6,7 +6,10 @@ Scala 3. For the contributor workflow (issues, PRs, code of conduct) see
 
 ## Architecture
 
-Multi-module sbt 2 build from the root `build.sbt`:
+Multi-module sbt 2 build from the root `build.sbt`. The design reasoning behind it — module contracts,
+the settings pipeline, config loading, `compat213`, packaging and the docs site — lives in
+[docs/design/](docs/design/); update the matching page when a cross-module contract or design decision
+changes.
 
 | Module          | Directory           | Role                                                                       |
 |-----------------|---------------------|----------------------------------------------------------------------------|
