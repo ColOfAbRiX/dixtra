@@ -3,6 +3,7 @@ package com.colofabrix.scala.dixtra.normalize.comments
 import com.colofabrix.scala.dixtra.normalize.FormatterOff
 import com.colofabrix.scala.dixtra.normalize.SourceEdits.Edit
 import scala.meta.tokens.Token
+import scala.util.matching.Regex
 
 /**
  * The `//` comments: consecutive own-line `//` comments at one column are one comment, reflowed to the width, with at
@@ -19,9 +20,15 @@ private[normalize] object LineComments {
     List("noinspection", "scalastyle:", "scalafmt:", "format:", "$COVERAGE", "#region", "#endregion")
 
   /**
-   * The edits of the `//` comments among `comments`.
+   * The edits of the `//` comments among `comments`; `commentTags` are the tag patterns whose wrapped description lines
+   * align under the text after the tag.
    */
-  def edits(text: CommentSource, comments: Vector[Token.Comment], maxColumn: Int): List[Edit] =
+  def edits(
+    text: CommentSource,
+    comments: Vector[Token.Comment],
+    maxColumn: Int,
+    commentTags: List[Regex],
+  ): List[Edit] =
     val singles         = comments.filter(comment => comment.text.startsWith("//") && !isDirective(comment))
     val (own, trailing) = singles.partition(text.ownLine)
 
@@ -33,7 +40,7 @@ private[normalize] object LineComments {
           Option.when(withSpace != comment.text)(Edit(comment.start, comment.end, withSpace))
         }
 
-    val reflowed = runs(text, own).flatMap(reflow(text, _, maxColumn))
+    val reflowed = runs(text, own).flatMap(reflow(text, _, maxColumn, commentTags))
 
     spacing ++ reflowed
 
@@ -69,13 +76,18 @@ private[normalize] object LineComments {
     val noMarker     = !FormatterOff.isMarker(a.text) && !FormatterOff.isMarker(b.text)
     oneLineApart && sameColumn && noMarker
 
-  private def reflow(text: CommentSource, group: Vector[Token.Comment], maxColumn: Int): Option[Edit] =
+  private def reflow(
+    text: CommentSource,
+    group: Vector[Token.Comment],
+    maxColumn: Int,
+    commentTags: List[Regex],
+  ): Option[Edit] =
     for
       first   <- group.headOption
       last    <- group.lastOption
       col      = text.column(first.start)
       contents = group.map(comment => spaced(comment.text).drop(2).stripTrailing)
-      paras    = Paragraphs.parse(contents, withTags = false)
+      paras    = Paragraphs.parse(contents, withTags = false, commentTags)
       lines    = Paragraphs.render(paras, maxColumn - col - 2, alignTags = false)
       out      = lines.map("//" + _).mkString("\n" + " " * col) if out != text.source.slice(first.start, last.end)
     yield

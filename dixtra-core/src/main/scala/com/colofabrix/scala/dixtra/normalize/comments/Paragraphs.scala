@@ -1,6 +1,7 @@
 package com.colofabrix.scala.dixtra.normalize.comments
 
 import com.colofabrix.scala.dixtra.normalize.SourceEdits
+import scala.util.matching.Regex
 
 /**
  * The text of a comment as paragraphs, and their layout to a width.
@@ -21,6 +22,7 @@ private[normalize] object Paragraphs {
     case Prose(lead: Int, words: Vector[String])
     case Item(lead: Int, marker: String, words: Vector[String])
     case Tag(head: String, words: Vector[String])
+    case Special(lead: Int, head: String, words: Vector[String])
   }
   import Para.*
 
@@ -52,9 +54,10 @@ private[normalize] object Paragraphs {
     banner.matches(line.trim)
 
   /**
-   * The paragraphs of the text lines of a comment; `withTags` reads the lines starting with `@` as scaladoc tags.
+   * The paragraphs of the text lines of a comment; `withTags` reads the lines starting with `@` as scaladoc tags, and
+   * `commentTags` are the patterns of the line comment tags whose description wraps under its text.
    */
-  def parse(contents: Vector[String], withTags: Boolean): Vector[Para] =
+  def parse(contents: Vector[String], withTags: Boolean, commentTags: List[Regex]): Vector[Para] =
     val baseLead =
       contents
         .filter(_.trim.nonEmpty)
@@ -72,7 +75,7 @@ private[normalize] object Paragraphs {
         else if opensFence(trimmed) then
           (paras :+ Verbatim(line), !closesOnSameLine(trimmed))
         else
-          (classify(paras, line, trimmed, baseLead, withTags), false)
+          (classify(paras, line, trimmed, baseLead, withTags, commentTags), false)
       }
       ._1
 
@@ -103,6 +106,8 @@ private[normalize] object Paragraphs {
       case Tag(h, ws) =>
         val column = math.max(tagWidth, h.length)
         wrap(ws, h.padTo(column, ' ') + " ", " " * (column + 1), width)
+      case Special(l, h, ws) =>
+        wrap(ws, " " * l + h, " " * (l + h.length), width)
     }
 
   /**
@@ -156,6 +161,7 @@ private[normalize] object Paragraphs {
     trimmed: String,
     baseLead: Int,
     withTags: Boolean,
+    commentTags: List[Regex],
   ): Vector[Para] =
     val words    = split(trimmed)
     val inTag    = paras.lastOption.exists { case _: Tag => true; case _ => false }
@@ -169,11 +175,46 @@ private[normalize] object Paragraphs {
       paras :+ Verbatim(line)
     else
       itemMark match {
-        case Some(m)                            => paras :+ Item(SourceEdits.indent(line), m, words.drop(1))
-        case None if codeLike(trimmed)          => paras :+ Verbatim(line)
-        case None if noteStart.matches(trimmed) => paras :+ Prose(SourceEdits.indent(line), words)
-        case None                               => continueText(paras, line, words, baseLead)
+        case Some(m) =>
+          paras :+ Item(SourceEdits.indent(line), m, words.drop(1))
+        case None =>
+          specialHead(trimmed, commentTags) match {
+            case Some((head, rest)) =>
+              paras :+ Special(SourceEdits.indent(line), head, rest)
+            case None =>
+              specialContinuation(paras, line, trimmed) match {
+                case Some(joined)                       => joined
+                case None if codeLike(trimmed)          => paras :+ Verbatim(line)
+                case None if noteStart.matches(trimmed) => paras :+ Prose(SourceEdits.indent(line), words)
+                case None                               => continueText(paras, line, words, baseLead)
+              }
+          }
       }
+
+  // A line starting with one of the tags: the matched text is the head, the words after it the description.
+  private def specialHead(trimmed: String, commentTags: List[Regex]): Option[(String, Vector[String])] =
+    commentTags
+      .iterator
+      .flatMap(tag => tag.findPrefixMatchOf(trimmed).filter(_.end > 0))
+      .map(matched => (matched.matched, split(trimmed.drop(matched.end))))
+      .nextOption()
+
+  // A line continuing a tagged comment's description: at the comment's own lead as a sentence continues a paragraph, or
+  // under the description where a wrapped line goes, even when its words happen to look like an assignment.
+  private def specialContinuation(paras: Vector[Para], line: String, trimmed: String): Option[Vector[Para]] =
+    val lead    = SourceEdits.indent(line)
+    val special = paras.lastOption.collect { case s: Special => s }
+    val tagged  = noteStart.matches(trimmed)
+
+    special.flatMap { s =>
+      val underDescription = lead == s.lead + s.head.length && !tagged
+      val atCommentLead    = lead == s.lead && !tagged && !codeLike(trimmed)
+
+      if underDescription || atCommentLead then
+        Some(paras.dropRight(1) :+ s.copy(words = s.words ++ split(trimmed)))
+      else
+        None
+    }
 
   // A line of text: it continues the paragraph or the list item above it, or else it is code when indented past the
   // text, or a new paragraph.

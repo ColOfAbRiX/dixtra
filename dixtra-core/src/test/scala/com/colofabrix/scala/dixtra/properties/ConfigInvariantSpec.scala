@@ -45,6 +45,8 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
       "def f =\n  // note\n  a(1) // one\n  bbb(2) // two\n" +
       "  c(3) // a trailing comment long enough to go past the maximum width of the line when aligned\n\n" +
       "  d(4) // four\n",
+      "object A {\n  // FIXME: A very long description that goes past the maximum width of the line and therefore has to wrap " +
+      "onto the next line here\n  val x = 1\n}\n",
       "class VeryLongServiceName(firstDependency: Dependency, secondDependency: Dependency) extends ServiceBase" +
       " with Logging {\n  def run() = 1\n}\n",
     ) ++
@@ -129,6 +131,11 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
       Setting(
         "scaladoc.tags",
         Vector(true, false).map(b => (c: Config) => alignment(c)(_.copy(scaladoc = ScaladocAlignmentConfig(b)))),
+      ),
+      Setting(
+        "comment-tags",
+        Vector(Config.default.alignment.commentTags, Nil, List("TODO:\\s*"), List("HACK\\([^)]*\\):\\s*"))
+          .map(tags => (c: Config) => alignment(c)(_.copy(commentTags = tags))),
       ),
       Setting(
         "extends-clauses",

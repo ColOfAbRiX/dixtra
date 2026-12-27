@@ -8,6 +8,7 @@ import pureconfig.error.*
 import pureconfig.generic.ProductHint
 import pureconfig.generic.scala3.HintsAwareConfigReaderDerivation.deriveReader
 import pureconfig.generic.scala3.HintsAwareConfigWriterDerivation.deriveWriter
+import scala.util.Try
 
 /**
  * The pureconfig hints, readers and writers for [[Config]].
@@ -258,7 +259,21 @@ object ConfigInstances {
       else if alignment.operators.exists(_.isBlank) then
         Left(cannotConvert("\"\"", "an operator cannot be empty"))
       else
-        Right(alignment)
+        alignment.commentTags.find(blankOrEmptyMatch) match {
+          case Some(tag) =>
+            Left(
+              cannotConvert(tag, "a comment tag must be a valid regular expression that matches no empty text"),
+            )
+          case None =>
+            Right(alignment)
+        }
+    }
+
+  // A comment tag that is not a valid regular expression, or that can match the empty string (a zero-width tag).
+  private def blankOrEmptyMatch(tag: String): Boolean =
+    Try(tag.r).toOption match {
+      case None        => true
+      case Some(regex) => regex.findPrefixMatchOf("").exists(_.end == 0)
     }
 
   given ConfigReader[Config] =

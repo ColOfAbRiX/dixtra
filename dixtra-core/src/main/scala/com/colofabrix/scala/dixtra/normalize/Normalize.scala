@@ -36,7 +36,12 @@ object Normalize {
 
     val arrowSpaced =
       ArrowSpacingNormalizer.normalize(
-        CommentNormalizer.normalize(moved, config.maxColumn, config.alignment.scaladoc.tags),
+        CommentNormalizer.normalize(
+          moved,
+          config.maxColumn,
+          config.alignment.scaladoc.tags,
+          config.alignment.commentTags,
+        ),
       )
 
     val methodsSpaced =

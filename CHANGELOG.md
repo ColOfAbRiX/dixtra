@@ -2,6 +2,10 @@
 
 ## v1.0.0-RC3 (Unreleased)
 
+### Added
+
+* Add `alignment.comment-tags` to wrap tagged `//` comments under their description
+
 ### Fixed
 
 * Format `inline match` and `inline if` like their unprefixed forms

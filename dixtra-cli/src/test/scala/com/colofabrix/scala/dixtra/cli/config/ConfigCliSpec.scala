@@ -191,6 +191,11 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             true,
           ),
           (
+            """alignment.comment-tags = ["TODO:\\s*"]""",
+            _.alignment.commentTags,
+            List("TODO:\\s*"),
+          ),
+          (
             "selector-chain.break-at-count = 4",
             _.selectorChain.breakAtCount,
             4,
@@ -648,6 +653,8 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
           "braces.single-expr.def = sometimes"                -> "force-braces",
           "alignment.definition-groups = [[val], [val, def]]" -> "only one definition group",
           """alignment.operators = ["=", " "]"""              -> "cannot be empty",
+          """alignment.comment-tags = ["TODO:["]"""           -> "valid regular expression",
+          """alignment.comment-tags = ["\\s*"]"""             -> "valid regular expression",
           "selector-chain.break-at-count = 1"                 -> "at least 2",
           "housekeeping.line-ending = macos"                  -> "macos",
         )

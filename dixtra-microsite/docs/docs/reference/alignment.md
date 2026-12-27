@@ -197,6 +197,50 @@ val m =
 //   alignment.arrows.pairs = false
 ```
 
+## `alignment.comment-tags`
+
+**Default:** `["FIXME:\\s*", "TODO:\\s*", "NOTE:\\s*"]`.
+
+Regular expressions for the tags of a `//` comment whose description, when it wraps, continues under the text after
+the tag instead of under the `//`.
+
+Each expression is matched at the start of the comment text, and the text it matches is the tag: the description wraps
+with its continuation lines aligned under the first word after it. An empty list turns the wrapping off.
+
+Before:
+
+```scala
+// FIXME: A very long description that goes beyond max width = 50
+val someVariable = "abcd"
+```
+
+### `alignment.comment-tags = ["FIXME:\\s*", "TODO:\\s*", "NOTE:\\s*"]`
+
+The description wraps under the text after the tag:
+
+```scala
+// FIXME: A very long description that goes beyond
+//        max width = 50
+val someVariable = "abcd"
+
+// With settings:
+//   max-column = 50
+//   alignment.comment-tags = ["FIXME:\\s*", "TODO:\\s*", "NOTE:\\s*"]
+```
+
+### `alignment.comment-tags = []`
+
+No tag is special, so the comment is laid out as plain text:
+
+```scala
+// FIXME: A very long description that goes beyond max width = 50
+val someVariable = "abcd"
+
+// With settings:
+//   max-column = 50
+//   alignment.comment-tags = []
+```
+
 ## `alignment.definition-groups`
 
 **Default:** `[[val, lazy-val, var, def]]`.

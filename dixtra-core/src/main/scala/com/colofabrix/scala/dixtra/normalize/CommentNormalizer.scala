@@ -3,6 +3,7 @@ package com.colofabrix.scala.dixtra.normalize
 import com.colofabrix.scala.dixtra.normalize.SourceEdits.Edit
 import com.colofabrix.scala.dixtra.normalize.comments.*
 import scala.meta.tokens.Token
+import scala.util.Try
 
 /**
  * Comment normalisation: comments reflowed to the maximum line width and scaladoc in the javadoc layout.
@@ -23,14 +24,16 @@ object CommentNormalizer {
     """\A\n((?:[ \t]*\n)+)""".r
 
   /**
-   * Normalise the comments of `source` for the given maximum line width.
+   * Normalise the comments of `source` for the given maximum line width; `commentTags` are the regular expressions of
+   * the tags whose wrapped description lines align under the text after the tag.
    */
-  def normalize(source: String, maxColumn: Int, alignTags: Boolean): String =
+  def normalize(source: String, maxColumn: Int, alignTags: Boolean, commentTags: List[String]): String =
     SourceEdits.edited(source) { tokens =>
       val text     = new CommentSource(source)
       val comments = tokens.collect { case c: Token.Comment => c }
+      val patterns = commentTags.flatMap(tag => Try(tag.r).toOption)
 
-      LineComments.edits(text, comments, maxColumn) ++
+      LineComments.edits(text, comments, maxColumn, patterns) ++
       BlockComments.edits(text, comments, maxColumn, alignTags) ++
       docGaps(text, comments)
     }

@@ -182,6 +182,7 @@ object Config {
           trailingComments = false,
           scaladoc = ScaladocAlignmentConfig(tags = false),
           acrossComments = false,
+          commentTags = List("FIXME:\\s*", "TODO:\\s*", "NOTE:\\s*"),
         ),
       blankLines = BlankLinesConfig.default,
       housekeeping = HousekeepingConfig(

@@ -151,8 +151,8 @@ A setting crosses several layers; update all of them together:
 - One entry per user-facing change, on a single line of at most 120 characters. Start it with
   an imperative verb (`Add`, `Rename`, `Fix`, …) and say what changed for users, not how or
   why: no internals, no explanations, no examples.
-- A change that breaks existing configurations, command lines or output starts with
-  `**Breaking:**` and goes first in its group. A rename says both names
+- A change that breaks existing configuration keys, CLI arguments, sbt tasks, or another
+  part of the user interface starts with `**Breaking:**` and goes first in its group. A rename says both names
   (``Rename `a` to `b` ``).
 - Changing something not yet released edits its existing entry rather than adding a new one.
   Renaming or reworking an unreleased setting is not breaking, and the entry names only the

@@ -43,6 +43,8 @@ final case class ScaladocAlignmentConfig(tags: Boolean)
  * @param scaladoc What aligns in scaladoc comments.
  * @param acrossComments Whether a comment on its own line between two items (definitions, statements, cases, list
  *                       elements, enumerators) keeps them in one alignment group.
+ * @param commentTags Regular expressions matched at the start of a `//` comment's text; a comment starting with one of
+ *                    them wraps its description with the continuation lines aligned under the text after the tag.
  */
 final case class AlignmentConfig(
   definitionGroups: List[Set[DefinitionKind]],
@@ -53,6 +55,7 @@ final case class AlignmentConfig(
   trailingComments: Boolean,
   scaladoc: ScaladocAlignmentConfig,
   acrossComments: Boolean,
+  commentTags: List[String],
 ) {
 
   /**

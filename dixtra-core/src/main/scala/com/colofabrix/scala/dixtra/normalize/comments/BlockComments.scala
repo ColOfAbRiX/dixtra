@@ -38,7 +38,7 @@ private[normalize] object BlockComments {
     val oneLineFits = oneLine && text.lineWidth(comment.start) <= maxColumn
     val hasBanner   = contents.exists(Paragraphs.isBanner)
     val untouched   = oneLineFits || hasBanner
-    val paras       = docParas(Paragraphs.parse(contents, withTags = true))
+    val paras       = docParas(Paragraphs.parse(contents, withTags = true, commentTags = Nil))
     val width       = maxColumn - col - 3
 
     Option
@@ -141,7 +141,7 @@ private[normalize] object BlockComments {
     val texts   = first ++ middle.map(shape.content(_, col))
 
     val closeInline = tail.trim.nonEmpty
-    val paras       = Paragraphs.parse(texts, withTags = false)
+    val paras       = Paragraphs.parse(texts, withTags = false, commentTags = Nil)
     val closer      = if closeInline then withCloser(paras) else None
     val rendered    = Paragraphs.render(closer.getOrElse(paras), maxColumn - shape.textColumn, alignTags = false)
     val body        = rendered.zipWithIndex.map(shape.line)

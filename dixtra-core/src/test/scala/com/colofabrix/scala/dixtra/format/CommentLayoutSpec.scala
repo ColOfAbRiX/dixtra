@@ -19,6 +19,14 @@ class CommentLayoutSpec extends AnyWordSpec with Matchers with LayoutRows {
     val config = at(width)
     config.copy(alignment = config.alignment.copy(scaladoc = ScaladocAlignmentConfig(tags = true)))
 
+  private def withoutTags(width: Int): Config =
+    val config = at(width)
+    config.copy(alignment = config.alignment.copy(commentTags = Nil))
+
+  private def tagPatterns(width: Int, patterns: List[String]): Config =
+    val config = at(width)
+    config.copy(alignment = config.alignment.copy(commentTags = patterns))
+
   private val rows: List[(String, Config, String, String)] =
     List(
       (
@@ -188,6 +196,72 @@ class CommentLayoutSpec extends AnyWordSpec with Matchers with LayoutRows {
         at(40),
         "/**\n * Some text.\n * NOTE: this stays\n * on its line\n */\ndef f = 1\n",
         "/**\n * Some text.\n * NOTE: this stays on its line\n */\ndef f = 1\n",
+      ),
+      (
+        "a tagged // comment wrapping under its description",
+        at(50),
+        "// FIXME: A very long description that goes beyond max width = 50\nval someVariable = \"abcd\"\n",
+        "// FIXME: A very long description that goes beyond\n//        max width = 50\nval someVariable = \"abcd\"\n",
+      ),
+      (
+        "a tagged // comment kept when the tags are off",
+        withoutTags(50),
+        "// FIXME: A very long description that goes beyond max width = 50\nval someVariable = \"abcd\"\n",
+        "// FIXME: A very long description that goes beyond max width = 50\nval someVariable = \"abcd\"\n",
+      ),
+      (
+        "consecutive tagged // comments wrapping independently",
+        at(40),
+        "// TODO: short\n// FIXME: a long description that has to wrap under its text\nval a = 1\n",
+        "// TODO: short\n// FIXME: a long description that has to\n//        wrap under its text\nval a = 1\n",
+      ),
+      (
+        "a sentence continuing a tagged // comment on the next line",
+        at(40),
+        "// NOTE: first part of the text\n// continues here\nval a = 1\n",
+        "// NOTE: first part of the text\n//       continues here\nval a = 1\n",
+      ),
+      (
+        "a code line after a tagged // comment kept",
+        at(40),
+        "// FIXME: fix this\n// val x = f(a)\nval a = 1\n",
+        "// FIXME: fix this\n// val x = f(a)\nval a = 1\n",
+      ),
+      (
+        "a line deeper than the description kept",
+        at(40),
+        "// FIXME: fix this\n//           val x = f(a)\nval a = 1\n",
+        "// FIXME: fix this\n//           val x = f(a)\nval a = 1\n",
+      ),
+      (
+        "a configured tag pattern wrapping under its text",
+        tagPatterns(40, List("HACK\\([^)]*\\):\\s*")),
+        "// HACK(alice): some description that goes past the width here\nval a = 1\n",
+        "// HACK(alice): some description that\n//              goes past the width here\nval a = 1\n",
+      ),
+      (
+        "a tag glued to its text kept glued",
+        at(40),
+        "// TODO:text that goes on and on and on and needs to wrap here\nval a = 1\n",
+        "// TODO:text that goes on and on and on\n//      and needs to wrap here\nval a = 1\n",
+      ),
+      (
+        "a lowercase tag wrapped under the //",
+        at(40),
+        "// fixme: a very long description that goes on and on and on\nval a = 1\n",
+        "// fixme: a very long description that\n// goes on and on and on\nval a = 1\n",
+      ),
+      (
+        "an empty tagged description kept",
+        at(40),
+        "// TODO:\nval a = 1\n",
+        "// TODO:\nval a = 1\n",
+      ),
+      (
+        "a long word in a tagged description not broken",
+        at(40),
+        "// TODO: see https://example.com/a/very/long/path/that/exceeds/the/width\nval a = 1\n",
+        "// TODO: see\n//       https://example.com/a/very/long/path/that/exceeds/the/width\nval a = 1\n",
       ),
     )
 

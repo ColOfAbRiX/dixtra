@@ -60,6 +60,8 @@ object ReferenceSettings extends SettingsResolver {
         parseGroups(value).map(groups => config.copy(alignment = config.alignment.copy(definitionGroups = groups)))),
       "alignment.operators" -> ((config, value) =>
         parseOperators(value).map(operators => config.copy(alignment = config.alignment.copy(operators = operators)))),
+      "alignment.comment-tags" -> ((config, value) =>
+        parseCommentTags(value).map(tags => config.copy(alignment = config.alignment.copy(commentTags = tags)))),
       "braces.style" -> ((config, value) =>
         enumValue(BracesStyle.values)(_.key, value).map(
           style =>
@@ -755,6 +757,7 @@ object ReferenceSettings extends SettingsResolver {
         .key),
       "alignment.definition-groups" -> (config => renderGroups(config.alignment.definitionGroups)),
       "alignment.operators"         -> (config => renderOperators(config.alignment.operators)),
+      "alignment.comment-tags"      -> (config => renderCommentTags(config.alignment.commentTags)),
       "braces.style" -> (_
         .braces
         .style
@@ -1239,5 +1242,15 @@ object ReferenceSettings extends SettingsResolver {
 
   private def renderOperators(operators: List[String]): String =
     operators.map(operator => s"\"$operator\"").mkString("[", ", ", "]")
+
+  private def parseCommentTags(value: String): Either[String, List[String]] =
+    val inner = value.stripPrefix("[").stripSuffix("]")
+    if inner.isBlank then
+      Right(Nil)
+    else
+      Right(inner.split(",").toList.map(tag => tag.trim.stripPrefix("\"").stripSuffix("\"").replace("\\\\", "\\")))
+
+  private def renderCommentTags(tags: List[String]): String =
+    tags.map(tag => "\"" + tag.replace("\\", "\\\\") + "\"").mkString("[", ", ", "]")
 
 }
