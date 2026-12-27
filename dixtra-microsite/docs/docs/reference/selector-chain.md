@@ -1,9 +1,10 @@
 # Selector chains
 
 When a chain of selections (`a.b(x).c.d`) breaks, the receiver stays on the first line and each selection goes below it,
-one level in. A chain of two or more selections breaks when it does not fit, and stays broken where the author broke it
-before a dot, unless `selector-chain.in-call`, `selector-chain.in-for` or `selector-chain.field-paths` is `never-break`
-there and joins it while it fits.
+one level in; a receiver whose last line is a closing parenthesis or brace of its own has the selections lined up with
+that line instead. A chain of two or more selections breaks when it does not fit, and stays broken where the author
+broke it before a dot, unless `selector-chain.in-call`, `selector-chain.in-for` or `selector-chain.field-paths` is
+`never-break` there and joins it while it fits.
 
 Which setting decides whether a chain that fits breaks depends on where the chain is; the first case that matches
 applies:

@@ -110,6 +110,45 @@ class SelectChainSpec extends AnyWordSpec with Matchers with FormatMatchers {
 
   }
 
+  "a chain whose receiver ends with a closing brace" should {
+
+    "keep the selections aligned with the closing brace of the receiver" in {
+      val input =
+        """val x =
+          |  Try {
+          |    effect()
+          |  }
+          |  .toOption
+          |  .flatten
+          |""".stripMargin
+
+      input should formatStablyTo(input)
+    }
+
+    "align selections the author hung one level further in" in {
+      val input =
+        """val x =
+          |  Try {
+          |    effect()
+          |  }
+          |    .toOption
+          |    .flatten
+          |""".stripMargin
+
+      val expected =
+        """val x =
+          |  Try {
+          |    effect()
+          |  }
+          |  .toOption
+          |  .flatten
+          |""".stripMargin
+
+      input should formatStablyTo(expected)
+    }
+
+  }
+
   "a fitting-but-author-broken chain (wrapped)" should {
 
     "explode within an object body, preserving indentation" in {

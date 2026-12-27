@@ -5,6 +5,7 @@
 ### Fixed
 
 * Format `inline match` and `inline if` like their unprefixed forms
+* Align the selections of a chain with the closing brace of its receiver
 
 ## v1.0.0-RC2 (2026-12-13)
 
