@@ -74,11 +74,13 @@ private[term] final class IfElseRenderer(ctx: RenderContext, terms: TermRenderer
       if kept then !hasThen
       else braces
 
-    val ifThen =
+    val keyword =
       if parens then
         Doc.text("if (") ++ ctx.ownSourceDoc(ifTerm.cond) ++ Doc.text(")")
       else
         Doc.text("if ") ++ ctx.ownSourceDoc(ifTerm.cond) ++ Doc.text(" then")
+
+    val ifThen = ctx.modifiersPrefix(ifTerm.mods) ++ keyword
 
     (braces, ifThen)
 

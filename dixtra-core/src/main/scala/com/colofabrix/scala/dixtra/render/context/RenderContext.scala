@@ -25,6 +25,12 @@ final class RenderContext(original: String, val config: Config) {
   export docs.*
 
   /**
+   * The modifiers (e.g. `inline`) in source order, each followed by a space; empty when there are none.
+   */
+  def modifiersPrefix(mods: List[Mod]): Doc =
+    Doc.concat(mods.flatMap(mod => List(sourceDoc(mod.pos.start, mod.pos.end), Doc.text(" "))))
+
+  /**
    * True when a fully-decided document renders on one line and fits within the max column at the given indent. A
    * document containing a hard line break never fits: a multiline child always forces its parent to explode.
    */

@@ -2,6 +2,10 @@
 
 ## v1.0.0-RC3 (Unreleased)
 
+### Fixed
+
+* Format `inline match` and `inline if` like their unprefixed forms
+
 ## v1.0.0-RC2 (2026-12-13)
 
 ### Changed

@@ -46,12 +46,14 @@ private[term] final class CaseClauseRenderer(ctx: RenderContext, terms: TermRend
             .find(!_.is[Token.Whitespace])
             .exists(_.is[Token.LeftBrace])
 
+        val lead = ctx.modifiersPrefix(matchTerm.mods) ++ ctx.sourceDoc(matchTerm.expr)
+
         if ctx.usesBraces(Construct.Match, written) then
-          ctx.sourceDoc(matchTerm.expr) ++
+          lead ++
           Doc.text(" match ") ++
           Doc.braced(clauses(ctx.config.blankLines(Construct.Match)))
         else
-          ctx.sourceDoc(matchTerm.expr) ++
+          lead ++
           Doc.text(" match") ++
           Doc.Nest(
             2,

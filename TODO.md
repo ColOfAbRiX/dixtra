@@ -11,11 +11,14 @@
 * [MED][FEAT] Add an option to align while ignoring max line width
 * [MED][FEAT] Add option to align inside a call site ()
 
-* [HIGH][BUG] Dixtra seems to not touch `inline` code. `inline match` should be formatted like `match`
-  and so on with all other constructs:
+* [HIGH][BUG] UNCONFIRMED: Investigate why .toOption.flatten do not align with the closing curly
+  brace here. Seen in src\main\scala\com\colofabrix\scala\beesight\wind\OpenMeteoWind.scala
+  
 ```
-final inline def derived[A](using inline m: Mirror.Of[A]): UrlParamsEncoder[A] =
-  inline m match
-    case s: Mirror.SumOf[A] => deriveSumType(using s)
-    case p: Mirror.ProductOf[A] => deriveProductType(using p)
+Try {
+  // Some generic code here
+  println("Hello, world!")
+}
+  .toOption
+  .flatten
 ```
