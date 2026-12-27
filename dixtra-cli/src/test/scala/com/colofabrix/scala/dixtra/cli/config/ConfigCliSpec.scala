@@ -336,6 +336,11 @@ class ConfigCliSpec extends AnyWordSpec with Matchers {
             TrailingOverflow.MoveAbove,
           ),
           (
+            "overflow.ignore-alignment = true",
+            _.overflow.ignoreAlignment,
+            true,
+          ),
+          (
             "definition-site.trailing-commas = always",
             _.definitionSite.trailingCommas,
             TrailingCommas.Always,

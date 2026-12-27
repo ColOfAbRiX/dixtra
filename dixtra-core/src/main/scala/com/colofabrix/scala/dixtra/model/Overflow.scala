@@ -21,7 +21,10 @@ enum TrailingOverflow(val key: String) {
  * What happens to what goes past the maximum width.
  *
  * @param trailingComment What happens to a line that goes past the maximum width only because of its trailing comment.
+ * @param ignoreAlignment Whether separator alignment (`=`, `=>`, `->`) keeps padding to the widest item of a group even
+ *                        when the padded lines would exceed `max-column`.
  */
 final case class OverflowConfig(
   trailingComment: TrailingOverflow,
+  ignoreAlignment: Boolean,
 )

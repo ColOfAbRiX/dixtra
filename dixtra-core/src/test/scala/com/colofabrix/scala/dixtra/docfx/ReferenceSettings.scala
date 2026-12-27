@@ -56,6 +56,8 @@ object ReferenceSettings extends SettingsResolver {
         enumValue(TrailingOverflow.values)(_.key, value).map(
           overflow => config.copy(overflow = config.overflow.copy(trailingComment = overflow)),
         )),
+      "overflow.ignore-alignment" -> ((config, value) =>
+        parseBoolean(value).map(ignore => config.copy(overflow = config.overflow.copy(ignoreAlignment = ignore)))),
       "alignment.definition-groups" -> ((config, value) =>
         parseGroups(value).map(groups => config.copy(alignment = config.alignment.copy(definitionGroups = groups)))),
       "alignment.operators" -> ((config, value) =>
@@ -755,6 +757,10 @@ object ReferenceSettings extends SettingsResolver {
         .overflow
         .trailingComment
         .key),
+      "overflow.ignore-alignment" -> (_
+        .overflow
+        .ignoreAlignment
+        .toString),
       "alignment.definition-groups" -> (config => renderGroups(config.alignment.definitionGroups)),
       "alignment.operators"         -> (config => renderOperators(config.alignment.operators)),
       "alignment.comment-tags"      -> (config => renderCommentTags(config.alignment.commentTags)),

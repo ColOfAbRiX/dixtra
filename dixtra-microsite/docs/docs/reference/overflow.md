@@ -40,3 +40,45 @@ val total = pricesAndDiscounts.sum
 //   max-column = 80
 //   overflow.trailing-comment = move-above
 ```
+
+## `overflow.ignore-alignment`
+
+**Default:** `false`.
+
+Whether separator alignment (`=`, `=>`, `->`) pads to the widest item of a group even when the padded lines would exceed `max-column`.
+
+Before:
+
+```scala
+val a = abcdefghijklmnopqrst
+val bbbbbbbbbbbbbbbb = 2
+val c = 3
+```
+
+### `overflow.ignore-alignment = false`
+An item that would not fit once aligned breaks after its `=`, so `val a` is not padded:
+
+```scala
+val a =
+  abcdefghijklmnopqrst
+val bbbbbbbbbbbbbbbb = 2
+val c                = 3
+
+// With settings:
+//   max-column = 30
+//   overflow.ignore-alignment = false
+```
+
+### `overflow.ignore-alignment = true`
+All `=` align to the widest item, even when the padded line exceeds `max-column`:
+
+```scala
+val a                =
+  abcdefghijklmnopqrst
+val bbbbbbbbbbbbbbbb = 2
+val c                = 3
+
+// With settings:
+//   max-column = 30
+//   overflow.ignore-alignment = true
+```

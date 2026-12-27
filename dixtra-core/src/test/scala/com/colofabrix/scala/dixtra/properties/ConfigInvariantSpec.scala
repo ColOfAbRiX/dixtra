@@ -49,6 +49,7 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
       "onto the next line here\n  val x = 1\n}\n",
       "class VeryLongServiceName(firstDependency: Dependency, secondDependency: Dependency) extends ServiceBase" +
       " with Logging {\n  def run() = 1\n}\n",
+      "val aa = 1\nval bbbbbbbbbbbbbbbbb = 2\nval cc = 3\n",
     ) ++
     List(
       "Config.scala",
@@ -159,7 +160,14 @@ class ConfigInvariantSpec extends AnyWordSpec with Matchers with FormatMatchers 
       ),
       Setting(
         "overflow.trailing-comment",
-        TrailingOverflow.values.toVector.map(p => (c: Config) => c.copy(overflow = OverflowConfig(p))),
+        TrailingOverflow
+          .values
+          .toVector
+          .map(p => (c: Config) => c.copy(overflow = OverflowConfig(p, c.overflow.ignoreAlignment))),
+      ),
+      Setting(
+        "overflow.ignore-alignment",
+        Vector(true, false).map(b => (c: Config) => c.copy(overflow = c.overflow.copy(ignoreAlignment = b))),
       ),
       Setting(
         "trim-trailing-whitespace",

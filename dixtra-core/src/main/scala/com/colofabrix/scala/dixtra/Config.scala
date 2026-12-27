@@ -121,7 +121,7 @@ object Config {
   val default: Config =
     Config(
       maxColumn = 120,
-      overflow = OverflowConfig(trailingComment = TrailingOverflow.Keep),
+      overflow = OverflowConfig(trailingComment = TrailingOverflow.Keep, ignoreAlignment = false),
       braces = BraceConfig.default,
       selectorChain =
         SelectorChainConfig(

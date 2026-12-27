@@ -1,8 +1,9 @@
 package com.colofabrix.scala.dixtra.render
 
+import com.colofabrix.scala.dixtra.Config
 import com.colofabrix.scala.dixtra.doc.*
 import com.colofabrix.scala.dixtra.render.context.RenderContext
-import scala.annotation.tailrec
+import scala.annotation.{ targetName, tailrec }
 import scala.meta.*
 
 /**
@@ -61,8 +62,10 @@ private[render] object Alignment {
     fitsAt: (T, Int) => Boolean,
   ): List[Option[Int]] =
     val indexed = items.toVector
+    val fits    = ignore(ctx.config, fitsAt)
+
     settledRuns(indexed, item => eligible(item) && width(item).isDefined, adjacency[T](ctx, grouping)) { group =>
-      settle(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
+      settle(group, i => width(indexed(i)).getOrElse(0), (i, w) => fits(indexed(i), w))
     }
 
   /**
@@ -100,9 +103,10 @@ private[render] object Alignment {
     val indexed   = items.toVector
     val candidate = (item: T) => eligible(item) && width(item).isDefined
     val adjacency = (prev: T, next: T) => sameGroup(prev, next) && adjacent(ctx, prev, next)
+    val fits      = ignore(ctx.config, fitsAt)
 
     settledRuns(indexed, candidate, adjacency) { group =>
-      split(group, i => width(indexed(i)).getOrElse(0), (i, w) => fitsAt(indexed(i), w))
+      split(group, i => width(indexed(i)).getOrElse(0), (i, w) => fits(indexed(i), w))
     }
 
   /**
@@ -128,9 +132,10 @@ private[render] object Alignment {
   ): List[Option[List[Int]]] =
     val indexed   = items.toVector
     val candidate = (item: T) => eligible(item) && segments(item).exists(_.nonEmpty)
+    val fits      = ignore(ctx.config, fitsAt)
 
     settledRuns(indexed, candidate, adjacency[T](ctx, grouping)) { group =>
-      settleColumns(group, i => segments(indexed(i)).getOrElse(Nil), (i, p) => fitsAt(indexed(i), p))
+      settleColumns(group, i => segments(indexed(i)).getOrElse(Nil), (i, p) => fits(indexed(i), p))
     }
 
   private def adjacency[T <: Tree](ctx: RenderContext, grouping: Grouping): (T, T) => Boolean =
@@ -299,5 +304,15 @@ private[render] object Alignment {
         group.map(i => (i, target))
       else
         settle(kept, width, fitsAt)
+
+  // When `overflow.ignore-alignment` is on, separator alignment pads to the widest member of a group even when the
+  // padded lines exceed `max-column`: nothing is dropped or broken for width.
+  @targetName("ignoreInt")
+  private def ignore[T](config: Config, fitsAt: (T, Int) => Boolean): (T, Int) => Boolean =
+    if config.overflow.ignoreAlignment then (_: T, _: Int) => true else fitsAt
+
+  @targetName("ignoreColumns")
+  private def ignore[T](config: Config, fitsAt: (T, List[Int]) => Boolean): (T, List[Int]) => Boolean =
+    if config.overflow.ignoreAlignment then (_: T, _: List[Int]) => true else fitsAt
 
 }

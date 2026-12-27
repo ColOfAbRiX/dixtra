@@ -1835,7 +1835,7 @@ class LayoutSettingsSpec extends AnyWordSpec with Matchers with LayoutRows {
     withAlignment(_.copy(trailingComments = on), Config.withMaxColumn(maxColumn))
 
   private def trailingOverflow(policy: TrailingOverflow, maxColumn: Int): Config =
-    Config.withMaxColumn(maxColumn).copy(overflow = OverflowConfig(trailingComment = policy))
+    Config.withMaxColumn(maxColumn).copy(overflow = OverflowConfig(trailingComment = policy, ignoreAlignment = false))
 
   private def chainHead(
     packagePrefix: ChainHeadPolicy = ChainHeadPolicy.Keep,

@@ -5,6 +5,7 @@
 ### Added
 
 * Add `alignment.comment-tags` to wrap tagged `//` comments under their description
+* Add `overflow.ignore-alignment` to align separators past `max-column`
 
 ### Fixed
 

@@ -289,6 +289,49 @@ class AlignmentSpec extends AnyWordSpec with Matchers with FormatMatchers {
       input should formatStablyTo(expected, 30)
     }
 
+    "align past max-column with overflow.ignore-alignment" in {
+      val input =
+        """val aa = 1
+          |val bbbbbbbbbbbbbbbbb = 2
+          |val cc = 3
+          |""".stripMargin
+
+      val expected =
+        """val aa                = 1
+          |val bbbbbbbbbbbbbbbbb = 2
+          |val cc                = 3
+          |""".stripMargin
+
+      val config =
+        Config
+          .default
+          .copy(maxColumn = 30, overflow = OverflowConfig(TrailingOverflow.Keep, ignoreAlignment = true))
+
+      input should formatStablyTo(expected, config)
+    }
+
+    "align past max-column and break past it too" in {
+      val input =
+        """val a = abcdefghijklmnopqrst
+          |val bb = 1
+          |val cccc = 2
+          |""".stripMargin
+
+      val expected =
+        """val a    =
+          |  abcdefghijklmnopqrst
+          |val bb   = 1
+          |val cccc = 2
+          |""".stripMargin
+
+      val config =
+        Config
+          .default
+          .copy(maxColumn = 30, overflow = OverflowConfig(TrailingOverflow.Keep, ignoreAlignment = true))
+
+      input should formatTo(expected, config)
+    }
+
     "align the definitions before and after a broken one separately" in {
       val input =
         """val a = 1
