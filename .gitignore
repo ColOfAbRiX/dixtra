@@ -22,3 +22,8 @@ project/plugins/project/
 sbt specific
 target/
 dixtra-microsite/api-docs/
+
+# Architecture tooling (generated from sources, never committed)
+docs/architecture/export/
+docs/architecture/.structurizr/
+docs/architecture/workspace.json
