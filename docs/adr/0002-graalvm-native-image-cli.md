@@ -4,7 +4,7 @@ Status: Accepted
 
 ## Context
 
-dixtra runs inside developer workflows — terminals, CI jobs, editor extensions — where a JVM startup and a
+dixtra runs inside developer workflows - terminals, CI jobs, editor extensions - where a JVM startup and a
 dependency cache are friction. The CLI had to ship as a single self-contained executable without giving up
 the sbt build or JVM testing of the same code.
 

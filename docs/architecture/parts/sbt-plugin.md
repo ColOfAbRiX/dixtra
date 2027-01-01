@@ -1,6 +1,6 @@
 # sbt-dixtra plugin
 
-<!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
+<!-- Status: existing. Prose contract: architecture-level description - no class-as-subject narration. -->
 
 Read this page before changing the sbt tasks, plugin resolution, classloader isolation or the on-compile hook.
 
@@ -37,7 +37,7 @@ directory.
 ## Failure modes
 
 - An invalid configuration fails its files but not the whole task run. - A file that fails to parse is left to the
-compiler under `dixtraOnCompile` — the build does not stop for a formatter problem. - The plugin
+compiler under `dixtraOnCompile` - the build does not stop for a formatter problem. - The plugin
   never loads dixtra into
 sbt's own classloader, so a dixtra version mismatch cannot corrupt the build JVM.
 

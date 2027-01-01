@@ -1,25 +1,25 @@
 # Architecture tooling
 
 Two committed layers keep dixtra's architecture described and drawn.
-The checks are manual — no CI step or sbt task runs
+The checks are manual - no CI step or sbt task runs
 them yet; they run when an agent or a contributor follows the triggers below. Command names here are
 environment-neutral; how binaries are invoked (native install, war, container) is machine-specific and lives in your
 environment's tooling notes, not in this repo.
 
-- **Visual** — source: `workspace.dsl` (this directory). Update when a module-facing part, external
+- **Visual** - source: `workspace.dsl` (this directory). Update when a module-facing part, external
   system, data store,
 flow or deployment node is added, removed or re-wired. Commands: `structurizr validate -workspace
 docs/architecture/workspace.dsl`, then `structurizr export -workspace docs/architecture/workspace.dsl -format mermaid
 -output docs/architecture/export` and `structurizr export -workspace docs/architecture/workspace.dsl -format static
 -output docs/architecture/export/static`. Verify: `validate` exits 0 and both exports are regenerated. - **Design
-decisions** — source: `../design/` pages (reasoning) and `../adr/` (per-decision records). Update when a decision is
+decisions** - source: `../design/` pages (reasoning) and `../adr/` (per-decision records). Update when a decision is
 made, reversed or superseded. Verify: record and page agree.
 
 ## Scope: what each layer covers
 
 - **Structurizr** shows the structural picture: the system context (Developer; external systems git, artifact
-repository, sbt 2, VS Code, GraalVM native-image), all four application containers — `dixtra-core`, `dixtra-cli`,
-`sbt-dixtra`, VS Code extension — and the data stores (Scala sources, config files, CLI result cache, sbt cache). Each
+repository, sbt 2, VS Code, GraalVM native-image), all four application containers - `dixtra-core`, `dixtra-cli`,
+`sbt-dixtra`, VS Code extension - and the data stores (Scala sources, config files, CLI result cache, sbt cache). Each
 container has a component view; a dynamic view covers each runtime flow (CLI, format pipeline, sbt task, Format
 Document); two deployment views cover the developer workstation and the release pipeline. Every relationship carries a
 purpose and, where it crosses a process/store boundary, a technology. It is hand-maintained; the sync triggers live in
@@ -30,19 +30,19 @@ and are linked from each ADR. A record never restates a page's policy details.
 
 - `dixtraCore` is the formatter implementation: no I/O and no dependency on another module.
 - `dixtraCli` and `dixtraBench` depend on `dixtraCore` (`build.sbt`); no module depends on a front-end.
-- `sbtDixtra` loads the `dixtra-cli` jars at task run time in its own classloader — no build-time dependency on
+- `sbtDixtra` loads the `dixtra-cli` jars at task run time in its own classloader - no build-time dependency on
   `dixtraCore`.
 - `dixtraVsCode` spawns the `dixtra` executable; it does not import dixtra.
 - `dixtra-microsite` is a separate sbt 1.x build.
 
-Enforced by: review only — the module edges are set in `build.sbt` (see ADR 0005); no automated boundary check exists.
+Enforced by: review only - the module edges are set in `build.sbt` (see ADR 0005); no automated boundary check exists.
 
 ## Files
 
-- `workspace.dsl` — the only hand-edited file here. Twelve views: systemContext, container, component views of
+- `workspace.dsl` - the only hand-edited file here. Twelve views: systemContext, container, component views of
 `dixtra-core`, `dixtra-cli`, `sbt-dixtra` and the VS Code extension, four dynamic views and two deployment views. -
-`export/*.mmd` — **generated, gitignored, never hand-edited.** Regenerate with the export commands above; the DSL is the
-truth, missing outputs are not a problem. - `export/static/index.html` — generated self-contained viewer for the same
+`export/*.mmd` - **generated, gitignored, never hand-edited.** Regenerate with the export commands above; the DSL is the
+truth, missing outputs are not a problem. - `export/static/index.html` - generated self-contained viewer for the same
 model (open in a browser).
 
 ## Coverage table (the no-miss invariant)
@@ -124,5 +124,5 @@ Items = modelled + narrated + excluded reconcile: no item is neither.
 
 ## Layout
 
-Tooling docs and files live under `docs/architecture/`; ADRs under `docs/adr/`. `AGENTS.md` stays at the repo root —
+Tooling docs and files live under `docs/architecture/`; ADRs under `docs/adr/`. `AGENTS.md` stays at the repo root -
 agent tools look for it there.

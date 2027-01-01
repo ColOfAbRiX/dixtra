@@ -20,8 +20,8 @@ on their pages (see [README.md](README.md)).
   `dixtra-cli/src/test/resources/golden` and `SelfFormatSpec` (the project formatted by dixtra itself).
   Failing tests are fixed in the production code or the default configuration, never by editing expected
   values; a genuinely outdated expectation is reported first and rewritten only on approval.
-- **Decisions about a construct's formatting are confirmed empirically** — parse or dump the AST node type,
-  or run the formatter on a one-construct probe — never by intuition about syntax. An exemption names
+- **Decisions about a construct's formatting are confirmed empirically** - parse or dump the AST node type,
+  or run the formatter on a one-construct probe - never by intuition about syntax. An exemption names
   explicitly which construct kinds receive it and why each one.
 
 ## Style invariants

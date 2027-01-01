@@ -1,4 +1,4 @@
-# ADR-0010: Scope discipline — user-visible changes land complete, consumers stay read-only
+# ADR-0010: Scope discipline - user-visible changes land complete, consumers stay read-only
 
 Status: Accepted
 

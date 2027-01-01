@@ -2,7 +2,7 @@
 
 One decision per file, numbered, with a status. An ADR records *that* a decision was taken, its status over
 time, and its consequences; the full reasoning, rejected alternatives and invariants live on the matching
-[design page](../design/README.md), which every ADR links to. An ADR never restates a page's policy details —
+[design page](../design/README.md), which every ADR links to. An ADR never restates a page's policy details -
 that duplication is how a record drifts from the truth (ADR-0001 was caught inverted against its own page
 during the first adversary review). When record and page would disagree, the design page is corrected first.
 
@@ -35,7 +35,7 @@ What was chosen, stated affirmatively.
 
 ## Consequences
 
-What this makes easier, harder, or forbids — including rejected alternatives, briefly.
+What this makes easier, harder, or forbids - including rejected alternatives, briefly.
 
 ## See also
 

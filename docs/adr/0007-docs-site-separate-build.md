@@ -17,7 +17,7 @@ by hand-bumping pages.
 
 ## Consequences
 
-- Docs cannot drift from behaviour without the docfx suite failing — but a deviating heading is skipped
+- Docs cannot drift from behaviour without the docfx suite failing - but a deviating heading is skipped
   silently, so green must be confirmed to have listed the page's subsections.
 - The site's sbt version and plugins are maintained independently of the root build.
 

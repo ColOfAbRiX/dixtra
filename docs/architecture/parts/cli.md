@@ -1,6 +1,6 @@
 # Command line (dixtra-cli)
 
-<!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
+<!-- Status: existing. Prose contract: architecture-level description - no class-as-subject narration. -->
 
 Read this page before changing CLI commands, file discovery, reports, exit codes or the result cache.
 
@@ -24,7 +24,7 @@ by configuration.** Each file gets the configuration of its nearest `.dixtra.con
 configuration run together. 3. **Select.** With `--changed-since`, only files git reports changed since a ref are
 processed; otherwise all discovered files. 4. **Format each file.** The first file alone links the JVM call sites once,
 then the rest run in parallel. Each file is read, checked against the digest cache (a known-formatted file is not
-formatted again), formatted through the core, and — in format mode — written atomically: temp file,
+formatted again), formatted through the core, and - in format mode - written atomically: temp file,
   then rename, so a
 crash never leaves a half-written file. In check mode nothing is written; a differing file is reported. A Scala 2 file
 is skipped. One invalid configuration fails its files but not the whole run. 5. **Report.** Results are emitted in

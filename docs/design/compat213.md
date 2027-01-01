@@ -30,7 +30,7 @@ Forcing is per construct (the `braces.<construct>` map), not a global style swit
 
 Scala 3.3.9 under `-source:3.0-migration` does not parse an indented multi-statement body after `=` or `do`
 as a block (a body starting with `val` fails with E018; one starting with an expression keeps only its first
-line). Braced bodies parse in every source mode — which is why compat mode forces braces for multi-statement
+line). Braced bodies parse in every source mode - which is why compat mode forces braces for multi-statement
 bodies rather than relying on indentation.
 
 ## Decisions

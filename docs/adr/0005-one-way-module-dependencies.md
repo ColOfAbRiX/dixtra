@@ -11,7 +11,7 @@ grow file system or config concerns, and every front-end would re-implement part
 
 Front-ends (`cli`, `sbt`, `vscode`, `bench`) depend on `core`, never the reverse, and `core` stays free
 of I/O: it receives sources and a resolved `Config` and returns results. The sbt plugin additionally does
-not depend on dixtra at build time — it loads `dixtra-cli` at task run time in its own classloader.
+not depend on dixtra at build time - it loads `dixtra-cli` at task run time in its own classloader.
 
 ## Consequences
 

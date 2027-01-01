@@ -10,12 +10,12 @@
 | `sbtDixtra` | `dixtra-sbt/` | sbt 2 plugin. Loads `dixtra-cli` at task run time in its own classloader |
 | `dixtraVsCode` | `dixtra-vscode/` | VS Code extension, built with npm |
 | `dixtraBench` | `dixtra-bench/` | JMH benchmarks over a frozen corpus. Not published |
-| — | `dixtra-microsite/` | Docs site (Laika). Separate sbt 1.x build, not aggregated |
+| - | `dixtra-microsite/` | Docs site (Laika). Separate sbt 1.x build, not aggregated |
 
 ## Dependency rule
 
 Front-ends (`cli`, `sbt`, `vscode`, `bench`) depend on `core`, never the reverse. Everything the formatter
-decides — parse, normalize, render, settings — lives in `core` as pure functions over strings and `Config`.
+decides - parse, normalize, render, settings - lives in `core` as pure functions over strings and `Config`.
 Anything that touches the file system, the environment or a build tool lives in a front-end.
 
 ## Decisions

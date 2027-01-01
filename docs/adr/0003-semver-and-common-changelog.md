@@ -11,7 +11,7 @@ not happen by accident.
 ## Decision
 
 Versions follow Semantic Versioning 2.0.0 with semver pre-release identifiers; `CHANGELOG.md` follows
-Common Changelog. A pushed `v*` tag is the release trigger and counts as a public publication — no tag is
+Common Changelog. A pushed `v*` tag is the release trigger and counts as a public publication - no tag is
 created or pushed unless the user names the exact version and explicitly asks for the release; a release
 that seems warranted stops at a proposal.
 

@@ -23,7 +23,7 @@ and checks each after-block against real formatter output. Running it with `DIXT
 `-Ddixtra.docs.write=true`) regenerates the pages instead. Two failure modes are silent and must be kept in
 mind: **a deviating heading is skipped and the check passes vacuously**, so confirm the suite listed the
 page's subsections before trusting green; and a Scala snippet must parse as a standalone Scala 3 unit (wrap
-bare top-level statements in a `def`) — generating the after-block from the formatter does not ground the
+bare top-level statements in a `def`) - generating the after-block from the formatter does not ground the
 before-block.
 
 When two values render identically, the subsection declares it with `<!-- same-output-as: <value> -->` and
@@ -54,7 +54,7 @@ and anchors are validated by `site`. Page order comes from the `directory.conf` 
   contradicted real behaviour (see [settings-pipeline.md](settings-pipeline.md)); the docfx suite is the
   generator *and* the checker, so the page cannot drift from the code.
 - **Markdown keeps to 120 columns** (tables, fenced code and unbreakable links exempt; reflow whole
-  paragraphs; list continuations indent to the text). Tables hold short cells only — a sentence becomes a
+  paragraphs; list continuations indent to the text). Tables hold short cells only - a sentence becomes a
   list item, as on the `selector-chain` precedence list.
 - **Publishing is verified on `gh-pages`, not in the log**: the step status alone does not prove it, and sbt
   prints success even when the GitHub tree commit failed with a 422. Treat a publish as done only when the

@@ -5,8 +5,8 @@ workflow (issues, PRs, code of conduct) see [CONTRIBUTING](.github/CONTRIBUTING.
 
 ## Architecture
 
-Multi-module sbt 2 build from the root `build.sbt`. The design reasoning behind it — module contracts, the settings
-pipeline, config loading, `compat213`, packaging and the docs site — lives in [docs/design/](docs/design/); update the
+Multi-module sbt 2 build from the root `build.sbt`. The design reasoning behind it - module contracts, the settings
+pipeline, config loading, `compat213`, packaging and the docs site - lives in [docs/design/](docs/design/); update the
 matching page when a cross-module contract or design decision changes.
 
 | Module          | Directory           | Role                                                                       |
@@ -28,11 +28,11 @@ before assuming one version everywhere. - The formatter's behaviour is pinned by
 ## Architecture tooling
 
 Architecture docs live in `docs/` (index: `docs/README.md`): a C4 model (`docs/architecture/ workspace.dsl`), a
-narrative (`docs/architecture/overview.md` + `docs/architecture/parts/`), ADRs (`docs/adr/`), and no wiremap model —
+narrative (`docs/architecture/overview.md` + `docs/architecture/parts/`), ADRs (`docs/adr/`), and no wiremap model -
 dixtra is a single offline CLI, so wiremap would give one node and zero edges (see `docs/architecture/README.md`,
 exclusion rules). Generated output (`docs/architecture/export/`) is gitignored: regenerate, never hand-edit or commit.
 
-Before changing an area, read its page first — each part page states what a change must preserve and how to verify
+Before changing an area, read its page first - each part page states what a change must preserve and how to verify
 it:
 
 | Area (change keywords) | Read first |
@@ -116,8 +116,8 @@ settings meant for the root build. To start over use `sbt clean`, not a hand-del
 render). Output lands in `dixtra-microsite/target/docs/site`. - Internal links and anchors are validated by `site`; a
 broken one fails the build. - Theme and layout live in `dixtra-microsite/build.sbt`; page order comes from the
 `directory.conf` files next to the pages. - Install snippets carry the published version literally (Laika does not
-substitute inside code blocks). The workflow names it: on a tag it rewrites the previous version — the fallback of
-`DocsVersion` in `dixtra-microsite/build.sbt` — to the tag version and exports `DIXTRA_DOCS_VERSION`, so no page is
+substitute inside code blocks). The workflow names it: on a tag it rewrites the previous version - the fallback of
+`DocsVersion` in `dixtra-microsite/build.sbt` - to the tag version and exports `DIXTRA_DOCS_VERSION`, so no page is
 bumped by hand. On any other ref it publishes the fallback as it stands. That fallback is the latest published release:
 the microsite never names a version that does not resolve yet, so it is bumped only when a release ships. - The
 `README.md` install snippet names no version: it points at the Maven Central badge, which already shows the latest

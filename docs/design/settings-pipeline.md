@@ -26,7 +26,7 @@ policy values are lowercase words joined by hyphens.
 ## Decisions
 
 - **Policy values are `always-join | keep | always-break`** (body/guard/chain-head policies). Fit-fallback is
-  universal — a joined construct still breaks when it does not fit — so it is never encoded in a value name:
+  universal - a joined construct still breaks when it does not fit - so it is never encoded in a value name:
   `join-when-fits` is not a value. Rejected: a fourth value encoding fit behaviour; it doubled the vocabulary
   while describing what every value already does.
 - **Settings are flat within their group**, addressed by their full dotted path (`braces.style`); no

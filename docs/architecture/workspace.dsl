@@ -1,4 +1,4 @@
-// C4 model of dixtra. Excluded: dixtra-microsite (docs site) and dixtra-bench (JMH) —
+// C4 model of dixtra. Excluded: dixtra-microsite (docs site) and dixtra-bench (JMH) -
 // see docs/architecture/README.md for the mapping rules.
 workspace "dixtra" "Opinionated formatter for Scala 3" {
 
@@ -125,7 +125,7 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
 
       vscode = container "dixtra VS Code extension" "Document formatter for Scala files in VS Code" "TypeScript, VS Code API" {
         vscodeActivate = component "Extension host" "activate: creates the log channel, registers the configuration listener and the DocumentFormattingEditProvider" "TypeScript, VS Code API"
-        vscodeProvider = component "Formatting provider" "DixtraFormatter: provideDocumentFormattingEdits — save dirty file, format, re-read disk, return one TextEdit" "TypeScript, VS Code API"
+        vscodeProvider = component "Formatting provider" "DixtraFormatter: provideDocumentFormattingEdits - save dirty file, format, re-read disk, return one TextEdit" "TypeScript, VS Code API"
         vscodeResolver = component "Executable resolver" "formatFile: dixtra.executablePath, bundled bin/<platform>/dixtra, PATH fallback, --version probe" "TypeScript, Node.js"
         vscodeRunner = component "Process runner" "run: spawns the executable with the format args, collects stdout / stderr and exit code" "TypeScript, node:child_process"
         vscodeChannel = component "Log channel" "vscode.LogOutputChannel dixtra: diagnostics, configuration, version probe" "TypeScript, VS Code API"
@@ -216,41 +216,41 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
     systemContext dixtraSystem {
       include *
       autolayout lr
-      title "dixtra — system context"
+      title "dixtra - system context"
     }
 
     container dixtraSystem {
       include *
       autolayout lr
-      title "dixtra — containers"
+      title "dixtra - containers"
     }
 
     component core {
       include *
       autolayout lr
-      title "dixtra-core — formatter pipeline"
+      title "dixtra-core - formatter pipeline"
     }
 
     component cli {
       include *
       autolayout lr
-      title "dixtra CLI — command pipeline"
+      title "dixtra CLI - command pipeline"
     }
 
     component sbt {
       include *
       autolayout lr
-      title "sbt-dixtra plugin — task pipeline"
+      title "sbt-dixtra plugin - task pipeline"
     }
 
     component vscode {
       include *
       autolayout lr
-      title "dixtra VS Code extension — formatting channel"
+      title "dixtra VS Code extension - formatting channel"
     }
 
     dynamic cli {
-      title "dixtra format — CLI components"
+      title "dixtra format - CLI components"
       cliMain -> cliParser "parses the subcommand and options"
       cliMain -> cliConfig "groups files by their config and applies overrides"
       cliMain -> cliFiles "discovers sources and selects git changes"
@@ -268,7 +268,7 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
     }
 
     dynamic core {
-      title "dixtra-core — format pipeline"
+      title "dixtra-core - format pipeline"
       corePipeline -> coreConfig "reads Config.effective"
       corePipeline -> coreHousekeeping "withLf / separator / withSeparator"
       corePipeline -> corePreRenderPasses "Whitespace, ImportSpacing, DocCommentSpacing.glued"
@@ -280,7 +280,7 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
     }
 
     dynamic sbt {
-      title "dixtraFormat — sbt task"
+      title "dixtraFormat - sbt task"
       sbtPlugin -> sbtResolver "requests dixtraClasspath"
       sbtResolver -> artifactRepo "resolves dixtraModule_3 jars"
       sbtPlugin -> sbtInvoker "calls invoke(classpath, args, cacheFile, ...)"
@@ -290,7 +290,7 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
     }
 
     dynamic vscode {
-      title "Format Document — VS Code extension"
+      title "Format Document - VS Code extension"
       vscodeProvider -> vscodeResolver "formatFile(document.uri.fsPath)"
       vscodeResolver -> vscodeRunner "runs each candidate executable"
       vscodeRunner -> cli "spawns dixtra format <file>"
@@ -301,13 +301,13 @@ workspace "dixtra" "Opinionated formatter for Scala 3" {
     deployment * development {
       include *
       autolayout lr
-      title "dixtra — deployment (developer workstation)"
+      title "dixtra - deployment (developer workstation)"
     }
 
     deployment * release {
       include *
       autolayout lr
-      title "dixtra — deployment (release pipeline)"
+      title "dixtra - deployment (release pipeline)"
     }
 
     styles {
