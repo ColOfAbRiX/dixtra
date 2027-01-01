@@ -2,6 +2,8 @@
 
 <!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
 
+Read this page before changing extension activation, Format Document or executable resolution.
+
 ## Purpose
 
 The dixtra VS Code extension registers a document-formatting provider for Scala files. On Format Document it saves the
@@ -41,3 +43,8 @@ tries the next candidate.
 works with any `dixtra` release that understands `dixtra format <file>`. - The extension never writes itself: `dixtra`
 writes atomically; the extension only re-reads what `dixtra` wrote. - Formatting is triggered by the editor (Format
 Document), not by save — the extension re-reads after `dixtra` has written.
+
+## How to verify
+
+- Package the extension: `sbt dixtraVsCode/vscodePackage` — packaging fails when a bundled executable is missing or
+  does not match the build version. No unit tests exist for the extension; packaging is the check.

@@ -2,6 +2,8 @@
 
 <!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
 
+Read this page before changing configuration resolution, `.dixtra.conf` discovery, overrides or the schema.
+
 ## Purpose
 
 Configuration resolution decides how every file is formatted. It exists as one concern because the command line, the sbt
@@ -43,3 +45,8 @@ configurations fail validation with named errors and do not format their files.
 - Every entry point resolves configuration identically: nearest `.dixtra.conf`, defaults, overrides last. - One loaded
 configuration can serve many files; each file keeps its own path-overrides. - Schema evolution is one-directional: older
 dixtra rejects newer major versions, tolerates newer minor/patch.
+
+## How to verify
+
+- Run the config specs in `dixtra-cli` (`sbt test`), plus `ConfigInvariantSpec` for setting values.
+- `sbt dixtraCheckAll` exercises resolution through the CLI.

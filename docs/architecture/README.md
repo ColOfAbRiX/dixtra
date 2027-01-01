@@ -26,6 +26,17 @@ purpose and, where it crosses a process/store boundary, a technology. It is hand
 `AGENTS.md`. - **ADRs** in `../adr/` are thin one-decision records with a status; `../design/` pages keep the reasoning
 and are linked from each ADR. A record never restates a page's policy details.
 
+## Dependency rules
+
+- `dixtraCore` is the formatter implementation: no I/O and no dependency on another module.
+- `dixtraCli` and `dixtraBench` depend on `dixtraCore` (`build.sbt`); no module depends on a front-end.
+- `sbtDixtra` loads the `dixtra-cli` jars at task run time in its own classloader — no build-time dependency on
+  `dixtraCore`.
+- `dixtraVsCode` spawns the `dixtra` executable; it does not import dixtra.
+- `dixtra-microsite` is a separate sbt 1.x build.
+
+Enforced by: review only — the module edges are set in `build.sbt` (see ADR 0005); no automated boundary check exists.
+
 ## Files
 
 - `workspace.dsl` — the only hand-edited file here. Twelve views: systemContext, container, component views of

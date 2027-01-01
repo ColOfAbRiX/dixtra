@@ -32,6 +32,17 @@ narrative (`docs/architecture/overview.md` + `docs/architecture/parts/`), ADRs (
 dixtra is a single offline CLI, so wiremap would give one node and zero edges (see `docs/architecture/README.md`,
 exclusion rules). Generated output (`docs/architecture/export/`) is gitignored: regenerate, never hand-edit or commit.
 
+Before changing an area, read its page first — each part page states what a change must preserve and how to verify
+it:
+
+| Area (change keywords) | Read first |
+|------------------------|------------|
+| formatter rules, parser, renderers, normalize, equivalence | `docs/architecture/parts/formatter-core.md` |
+| CLI commands, file discovery, reports, exit codes, cache | `docs/architecture/parts/cli.md` |
+| configuration, `.dixtra.conf`, overrides, config schema | `docs/architecture/parts/config.md` |
+| sbt tasks, plugin, classloader | `docs/architecture/parts/sbt-plugin.md` |
+| VS Code extension, Format Document, executable resolution | `docs/architecture/parts/vscode.md` |
+
 Keep every part up to date. When your change fires a trigger, do the action and the verify:
 
 | Trigger | Action | Verify |
@@ -48,9 +59,8 @@ Commands (from the repo root): `structurizr validate -workspace docs/architectur
 -workspace docs/architecture/workspace.dsl -format mermaid -output docs/architecture/export` `structurizr export
 -workspace docs/architecture/workspace.dsl -format static -output docs/architecture/export/static`
 
-How to write the narrative (purpose → inputs → processing → outputs → failures → invariants; never
-code-level narration)
-is in `docs/architecture/README.md` and `docs/architecture/overview.md`.
+How to write the narrative (purpose → inputs → processing → outputs → failures → invariants → how to
+verify; never code-level narration) is in `docs/architecture/README.md` and `docs/architecture/overview.md`.
 
 
 ## Build and verify

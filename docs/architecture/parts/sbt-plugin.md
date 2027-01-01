@@ -2,6 +2,8 @@
 
 <!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
 
+Read this page before changing the sbt tasks, plugin resolution, classloader isolation or the on-compile hook.
+
 ## Purpose
 
 sbt-dixtra is an sbt 2 AutoPlugin that brings the formatter into the build: format, check and validate tasks for source
@@ -44,3 +46,7 @@ sbt's own classloader, so a dixtra version mismatch cannot corrupt the build JVM
 - Plugin and CLI are released independently: the plugin pins `dixtraVersion` at build time and resolves it at task run
 time. - One classloader per classpath, cached across runs: repeated tasks do not re-resolve jars. - Configuration is
 resolved per file from its nearest `.dixtra.conf`, exactly as the command line does.
+
+## How to verify
+
+- Run the plugin's scripted tests: `sbt sbtDixtra/scripted`.

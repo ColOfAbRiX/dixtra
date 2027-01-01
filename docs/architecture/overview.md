@@ -35,6 +35,8 @@ validate schema version. - **hosts** — sbt task wiring and the VS Code extensi
 
 Each part has a page under `parts/`.
 
+Before changing a part, read its page first: it lists what a change must preserve and how to verify it.
+
 ## Data flow
 
 ### Format a file (the main flow)

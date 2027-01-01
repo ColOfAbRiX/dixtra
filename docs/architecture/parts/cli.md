@@ -2,6 +2,8 @@
 
 <!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
 
+Read this page before changing CLI commands, file discovery, reports, exit codes or the result cache.
+
 ## Purpose
 
 dixtra-cli is the standalone program (`dixtra format / check / validate`), shipped as a GraalVM native executable. It
@@ -45,3 +47,9 @@ why.
 - Atomic writes: a file is either fully replaced or untouched. - Cache invalidation: changing settings invalidates the
 digest cache, so new rules are never applied to stale digests. - One summary and one exit code per run, regardless of
 how many files were processed.
+
+## How to verify
+
+- Run `sbt test`, or the narrowest `sbt "dixtraCli/testOnly <spec>"`; the golden fixtures under
+  `dixtra-cli/src/test/resources/golden` pin end-to-end formatting.
+- `sbt dixtraCheckAll` runs the CLI against the project's own sources.

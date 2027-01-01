@@ -2,6 +2,8 @@
 
 <!-- Status: existing. Prose contract: architecture-level description — no class-as-subject narration. -->
 
+Read this page before changing formatter rules, the parser, the renderers, normalization or the equivalence check.
+
 ## Purpose
 
 dixtra-core is the pure formatter library: it takes Scala 3 source text and configuration and returns formatted text,
@@ -49,3 +51,10 @@ continues.
 - Round-trip safety: re-parsing formatted output yields structure equivalent to the input, comments preserved. - No I/O
 inside the core: identical behaviour from command line, sbt plugin or extension. - Idempotence: formatting an
 already-formatted file writes nothing and reports no change.
+
+## How to verify
+
+- Run `sbt test`, or the narrowest `sbt "dixtraCore/testOnly <spec>"`.
+- Golden fixtures under `dixtra-cli/src/test/resources/golden` pin formatting behaviour; `SelfFormatSpec` formats
+  dixtra's own sources; `sbt dixtraCheckAll` requires the project to be formatted by dixtra itself.
+- Equivalence is checked on every run: formatted output is re-parsed and compared with the input tree.
